@@ -5,12 +5,12 @@ from math import prod
 from torch import nn
 
 from clusflot.har import HARCNN, WINDOW_LENGTH
-from clusflot.models.prunable_models import CIFAR10_IMAGE_SIZE, PrunableCNN, channel_widths
+from clusflot.models.prunable_models import CIFAR10_IMAGE_SIZE, PrunableCNN, channel_widths, shared_model_state
 
 
 def model_payload_bytes(model: nn.Module) -> int:
     """Count raw tensor payload, excluding transport and serialization overhead."""
-    return sum(value.numel() * value.element_size() for value in model.state_dict().values())
+    return sum(value.numel() * value.element_size() for value in shared_model_state(model).values())
 
 
 def model_params(model: nn.Module) -> int:

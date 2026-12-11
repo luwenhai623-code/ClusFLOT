@@ -1,9 +1,9 @@
 """HeteroFL and FedRolex channel slicing under the common CNN protocol.
 
-Both adaptations use the common model without activation scaling or static batch
-normalization and use the runner's shared cross-entropy and optimizer. The
-aggregation is sample-weighted, including for FedRolex, whose main protocol
-weights clients equally.
+Both adaptations use the common model and the runner's shared cross-entropy and
+optimizer. Optional local normalization is kept per client. The aggregation is
+sample-weighted, including for FedRolex, whose main protocol weights clients
+equally.
 """
 
 from __future__ import annotations
@@ -14,8 +14,8 @@ import torch
 
 from clusflot.core.server import Dispatch, Upload
 from clusflot.models.prunable_models import (
-    ChannelIndices, PrunableCNN, build_submodel, channel_widths, parameter_slices,
-    retained_channel_widths,
+    ChannelIndices, PrunableCNN, build_submodel, channel_widths, copy_local_batchnorm,
+    local_batchnorm_layers, parameter_slices, retained_channel_widths, shared_model_state,
 )
 
 
@@ -28,6 +28,7 @@ class SlicingServer:
         self.model = deepcopy(reference).cpu()
         self.pruning_rates = dict(sorted(pruning_rates.items()))
         self.rolling = rolling
+        self._client_norms: dict[int, torch.nn.ModuleList] = {}
         self.completed_round = 0
 
     def _channel_indices(self, round_id: int, rho: float) -> ChannelIndices:
@@ -45,6 +46,8 @@ class SlicingServer:
         rho = self.pruning_rates[client_id]
         indices = self._channel_indices(round_id, rho)
         model = build_submodel(self.model, rho, channel_indices=indices)
+        if client_id in self._client_norms:
+            copy_local_batchnorm(self._client_norms[client_id], local_batchnorm_layers(model), indices)
         return Dispatch(model=model, cluster=0, rho=rho, alpha=1.0, migration_age=3)
 
     @torch.no_grad()
@@ -58,20 +61,31 @@ class SlicingServer:
         if any(upload.samples < 1 for upload in uploads.values()):
             raise ValueError("Every upload must contain at least one training example")
 
-        state = self.model.state_dict()
+        state = shared_model_state(self.model)
         sums = {name: torch.zeros_like(value, dtype=torch.float64) for name, value in state.items()}
         samples = {name: torch.zeros_like(value, dtype=torch.long) for name, value in state.items()}
+        default_norms = local_batchnorm_layers(self.model)
+        client_norms = {}
         records = {}
         for client_id, rho in self.pruning_rates.items():
-            positions = parameter_slices(self.model, self._channel_indices(round_id, rho))
+            channel_indices = self._channel_indices(round_id, rho)
+            positions = parameter_slices(self.model, channel_indices)
             upload = uploads[client_id]
-            local = upload.model.state_dict()
-            for name, indices in positions.items():
+            local = shared_model_state(upload.model)
+            for name in state:
+                indices = positions[name]
                 target = sums[name][indices]
                 if local[name].shape != target.shape:
                     raise ValueError(f"Upload from client {client_id} has the wrong shape for {name}")
                 sums[name][indices] = target.add_(local[name].to(target), alpha=upload.samples)
                 samples[name][indices] += upload.samples
+            if default_norms:
+                # Compact rolling positions can represent different canonical channels next round.
+                bank = deepcopy(self._client_norms.get(client_id, default_norms))
+                copy_local_batchnorm(
+                    local_batchnorm_layers(upload.model), bank, channel_indices, scatter=True
+                )
+                client_norms[client_id] = bank
 
             packet = dispatches[client_id]
             records[client_id] = {
@@ -82,6 +96,7 @@ class SlicingServer:
         for name, value in state.items():
             present = samples[name] > 0
             value[present] = (sums[name][present] / samples[name][present]).to(value.dtype)
+        self._client_norms = client_norms
         self.completed_round = round_id
         return {
             "emd_solves": 0, "strategy": "position_average", "reclustered": False,

@@ -23,7 +23,8 @@ from clusflot.core.server import Dispatch, Upload
 from clusflot.har_split import Arrays
 from clusflot.models.prunable_models import (
     ChannelIndices, PrunableCNN, build_submodel, channel_widths, convolution_layers,
-    parameter_slices, retained_channel_widths,
+    copy_local_batchnorm, local_batchnorm_layers, parameter_slices, retained_channel_widths,
+    shared_model_state,
 )
 
 
@@ -84,10 +85,11 @@ def _cluster_masks(
 
 @dataclass(frozen=True)
 class MSCFLUpload(Upload):
-    """Compact submodel and all retained source-channel index vectors."""
+    """Compact update, retained channel indices, and simulator-only private BN state."""
 
     model: PrunableCNN
     channel_indices: ChannelIndices
+    full_local_norms: torch.nn.ModuleList | None = None
 
 
 def _masked_average(reference: PrunableCNN, uploads: list[MSCFLUpload]) -> PrunableCNN:
@@ -95,12 +97,12 @@ def _masked_average(reference: PrunableCNN, uploads: list[MSCFLUpload]) -> Pruna
     if not uploads:
         return new_model
 
-    output = new_model.state_dict()
+    output = shared_model_state(new_model)
     sums = {name: torch.zeros_like(value, dtype=torch.float64) for name, value in output.items()}
     counts = {name: torch.zeros_like(value, dtype=torch.int64) for name, value in output.items()}
     for upload in uploads:
         selections = parameter_slices(reference, upload.channel_indices)
-        for name, value in upload.model.state_dict().items():
+        for name, value in shared_model_state(upload.model).items():
             selection = selections[name]
             value = value.to(sums[name])
             finite = torch.isfinite(value)
@@ -146,6 +148,13 @@ def train_mscfl_client(
         local_epochs=local_epochs - pre_epochs, batch_size=batch_size, lr=lr,
         seed=seed, sar_lambda=0.0, shuffle_generator=generator, vision_fast_path=vision_fast_path,
     )
+    full_norms = local_batchnorm_layers(full_model)
+    if full_norms:
+        # Carry compact training into the private bank while keeping the full pretrain state
+        # for the channels absent from the compact model.
+        copy_local_batchnorm(
+            local_batchnorm_layers(trained), full_norms, channel_indices, scatter=True
+        )
     full_examples = full_training["examples_seen"]
     pruned_examples = pruned_training["examples_seen"]
     examples = full_examples + pruned_examples
@@ -156,7 +165,7 @@ def train_mscfl_client(
         "phase_examples": {"full": full_examples, "pruned": pruned_examples},
         "full_pretrain_epochs": pre_epochs, "pruned_train_epochs": local_epochs - pre_epochs,
     }
-    return MSCFLUpload(trained, len(train_arrays[1]), channel_indices), metrics
+    return MSCFLUpload(trained, len(train_arrays[1]), channel_indices, full_norms or None), metrics
 
 
 class MSCFLServer:
@@ -182,6 +191,7 @@ class MSCFLServer:
         self._assignments = dict.fromkeys(self.pruning_rates, 0)
         self._masks: dict[int, torch.Tensor] = {}
         self._hamming: dict[int, int] = {}
+        self._client_norms: dict[int, torch.nn.ModuleList] = {}
         self.completed_round = 0
 
     @torch.no_grad()
@@ -189,7 +199,10 @@ class MSCFLServer:
         if round_id != self.completed_round + 1:
             raise ValueError("The MSCFL server can only dispatch the next round")
         cluster = self._assignments[client_id]
-        return Dispatch(deepcopy(self.models[cluster]), cluster, self.pruning_rates[client_id], 1.0, 3)
+        model = deepcopy(self.models[cluster])
+        if client_id in self._client_norms:
+            copy_local_batchnorm(self._client_norms[client_id], local_batchnorm_layers(model))
+        return Dispatch(model, cluster, self.pruning_rates[client_id], 1.0, 3)
 
     @torch.no_grad()
     def finish_round(
@@ -208,9 +221,15 @@ class MSCFLServer:
         initial = round_id == 1
         masks = {}
         hamming = {}
+        client_norms = {}
+        use_local_norms = bool(local_batchnorm_layers(self.models[0]))
         records = {}
         for client, rho in self.pruning_rates.items():
             upload = uploads[client]
+            if use_local_norms:
+                if upload.full_local_norms is None:
+                    raise ValueError("Expected MSCFL's full per-client normalization state")
+                client_norms[client] = deepcopy(upload.full_local_norms)
             mask = _channel_mask(upload.channel_indices, self._channel_widths)
             masks[client] = mask
             previous = self._masks.get(client)
@@ -249,6 +268,7 @@ class MSCFLServer:
         self._assignments = assignments
         self._masks = masks
         self._hamming = hamming
+        self._client_norms = client_norms
         self.completed_round = round_id
         return {
             "emd_solves": 0,
