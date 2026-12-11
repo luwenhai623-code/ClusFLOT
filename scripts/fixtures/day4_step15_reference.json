@@ -1,0 +1,19 @@
+{
+  "reference": "Archived Step15 feature-drift ClusFLOT, seed=42, 40 rounds",
+  "canonicalization": "JSON sort_keys=True,separators=(comma,colon),allow_nan=False; clients list includes round wrappers; rounds exclude dispatch_s/receive_s/server_s/client_s",
+  "canonical_clients_sha256": "a816b2cb094f3b8cdfaf17c41bc4fde3c36f3499aa9bf69cf72e6e6c2ddc7d3e",
+  "canonical_non_timing_rounds_sha256": "750d7f3839f2fd25a33b42bac837e7618281783ac255c222828ae7d5877193e3",
+  "reference_raw_sha256": {
+    "feature-drift/clusflot/seed-42/config.json": "1f3afa6a69b305e1484aaa14941a2c537fd4f931385603150fd5ce601ea18552",
+    "feature-drift/clusflot/seed-42/clients.jsonl": "d86bce9062481c0ed6ea3661326cec1e4d74c081ca175bd370b49cfd0769a43d",
+    "feature-drift/clusflot/seed-42/rounds.csv": "5566daf911f3509545e7a93ab1611d7f31c377c719edd385a5b488d3af3b41ce",
+    "feature-drift/clusflot/seed-42/summary.json": "e3a2bda4aa23e985cac90050c7fef542a386f75fe51059dde85aa5ae04d07c65"
+  },
+  "reference_source_archive_sha256": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+  "expected_diagnostics": {
+    "r21_drift_detected": 6,
+    "r21_needs_cluster_change": 7,
+    "r21_target_reached_among_needs_change": 5,
+    "r21_departed_correct_target": 0
+  }
+}

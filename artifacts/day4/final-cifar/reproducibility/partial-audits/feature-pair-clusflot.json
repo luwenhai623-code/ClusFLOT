@@ -1,0 +1,311 @@
+{
+  "feature-static": {
+    "integrity": {
+      "verified_rounds": 40,
+      "verified_client_rounds": 1200,
+      "config_and_budget_verified": true,
+      "round_metrics_recomputed": true,
+      "detector_scalar_state_replayed": true,
+      "emd_formula_verified": true,
+      "budget_sha256": "ca5b68cdf53f6829b6fcd40e4500a072211049e09c03b7da93b13ad082c254c8"
+    },
+    "summary": {
+      "scenario": "feature-static",
+      "method": "clusflot",
+      "seed": 42,
+      "r40_pre": 0.5092077107047167,
+      "r40_post": 0.46580832329335325,
+      "r40_drift_group_post": null,
+      "r20_post": 0.3845881809953666,
+      "r21_pre": 0.44671078263892633,
+      "r21_post": 0.3839135542728357,
+      "r21_all_triggered": null,
+      "r21_all_migrated": null,
+      "r21_shifted_triggered": null,
+      "r21_shifted_migrated": null,
+      "r21_control_triggered": null,
+      "r21_control_migrated": null,
+      "static_trigger_events": 2,
+      "static_client_rounds": 1200,
+      "static_eligible_opportunities": 1040,
+      "static_fpr_all_client_rounds": 0.0016666666666666668,
+      "static_fpr_eligible_opportunities": 0.0019230769230769232,
+      "post_drift_control_flags": null,
+      "post_drift_control_client_rounds": null,
+      "post_drift_control_fpr": null,
+      "download_mb_per_client_round": 0.7680762666666666,
+      "upload_mb_per_client_round": 0.7680762666666666,
+      "mean_client_peak_model_params": 192019.06666666668,
+      "max_client_peak_model_params": 390986,
+      "conv_linear_train_mflops_per_client_round": 219327.4715904,
+      "mean_dispatch_s": 0.07951424000202678,
+      "mean_receive_s": 0.4032900425023399,
+      "mean_server_s": 0.4828042825043667,
+      "total_emd_solves": 984,
+      "total_migration_events": 0,
+      "needs_cluster_change": null,
+      "r21_reached_target_among_needs_change": null,
+      "r21_departed_preexisting_correct_target": null
+    },
+    "migration": null
+  },
+  "feature-drift": {
+    "integrity": {
+      "verified_rounds": 40,
+      "verified_client_rounds": 1200,
+      "config_and_budget_verified": true,
+      "round_metrics_recomputed": true,
+      "detector_scalar_state_replayed": true,
+      "emd_formula_verified": true,
+      "budget_sha256": "ca5b68cdf53f6829b6fcd40e4500a072211049e09c03b7da93b13ad082c254c8"
+    },
+    "summary": {
+      "scenario": "feature-drift",
+      "method": "clusflot",
+      "seed": 42,
+      "r40_pre": 0.5142058225890561,
+      "r40_post": 0.45820101538664415,
+      "r40_drift_group_post": 0.4163694632756509,
+      "r20_post": 0.3845881809953666,
+      "r21_pre": 0.39938920956885027,
+      "r21_post": 0.3707015398632165,
+      "r21_all_triggered": 6,
+      "r21_all_migrated": 6,
+      "r21_shifted_triggered": 6,
+      "r21_shifted_migrated": 6,
+      "r21_control_triggered": 0,
+      "r21_control_migrated": 0,
+      "static_trigger_events": 2,
+      "static_client_rounds": 600,
+      "static_eligible_opportunities": 440,
+      "static_fpr_all_client_rounds": 0.0033333333333333335,
+      "static_fpr_eligible_opportunities": 0.004545454545454545,
+      "post_drift_control_flags": 1,
+      "post_drift_control_client_rounds": 420,
+      "post_drift_control_fpr": 0.002380952380952381,
+      "download_mb_per_client_round": 0.7680762666666666,
+      "upload_mb_per_client_round": 0.7680762666666666,
+      "mean_client_peak_model_params": 192019.06666666668,
+      "max_client_peak_model_params": 390986,
+      "conv_linear_train_mflops_per_client_round": 219327.4715904,
+      "mean_dispatch_s": 0.07910038501722738,
+      "mean_receive_s": 0.41429882500087845,
+      "mean_server_s": 0.4933992100181058,
+      "total_emd_solves": 1044,
+      "total_migration_events": 7,
+      "needs_cluster_change": 7,
+      "r21_reached_target_among_needs_change": 5,
+      "r21_departed_preexisting_correct_target": 0
+    },
+    "migration": {
+      "fixed_r20_mapping": {
+        "mapping_source_round": 20,
+        "cluster_by_rotation_counts": [
+          [
+            9,
+            0,
+            2
+          ],
+          [
+            1,
+            10,
+            1
+          ],
+          [
+            0,
+            0,
+            7
+          ]
+        ],
+        "hungarian_matched_clients": 26,
+        "number_of_optimal_assignments": 1,
+        "rotation_to_target_cluster": {
+          "0": 0,
+          "1": 1,
+          "2": 2
+        },
+        "target_candidates": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ]
+        },
+        "target_ambiguous": {
+          "0": false,
+          "1": false,
+          "2": false
+        },
+        "mapping_frozen_before_drift": true,
+        "algorithm": "Exhaustive 3! maximum assignment, lexicographic tie choice; tied or nonmodal targets excluded"
+      },
+      "clients": [
+        {
+          "client": "2",
+          "rho": 0.25,
+          "target_cluster_frozen_r20": 0,
+          "target_ambiguous": false,
+          "source_cluster": 1,
+          "r21_cluster": 1,
+          "needs_cluster_change": true,
+          "r21_triggered": false,
+          "r21_migrated": false,
+          "r21_target_reached": false,
+          "r21_departed_preexisting_correct_target": false,
+          "r40_target_reached": false
+        },
+        {
+          "client": "7",
+          "rho": 0.75,
+          "target_cluster_frozen_r20": 0,
+          "target_ambiguous": false,
+          "source_cluster": 0,
+          "r21_cluster": 0,
+          "needs_cluster_change": false,
+          "r21_triggered": false,
+          "r21_migrated": false,
+          "r21_target_reached": true,
+          "r21_departed_preexisting_correct_target": false,
+          "r40_target_reached": true
+        },
+        {
+          "client": "9",
+          "rho": 0.75,
+          "target_cluster_frozen_r20": 1,
+          "target_ambiguous": false,
+          "source_cluster": 0,
+          "r21_cluster": 1,
+          "needs_cluster_change": true,
+          "r21_triggered": true,
+          "r21_migrated": true,
+          "r21_target_reached": true,
+          "r21_departed_preexisting_correct_target": false,
+          "r40_target_reached": true
+        },
+        {
+          "client": "11",
+          "rho": 0.0,
+          "target_cluster_frozen_r20": 2,
+          "target_ambiguous": false,
+          "source_cluster": 1,
+          "r21_cluster": 2,
+          "needs_cluster_change": true,
+          "r21_triggered": true,
+          "r21_migrated": true,
+          "r21_target_reached": true,
+          "r21_departed_preexisting_correct_target": false,
+          "r40_target_reached": true
+        },
+        {
+          "client": "18",
+          "rho": 0.5,
+          "target_cluster_frozen_r20": 0,
+          "target_ambiguous": false,
+          "source_cluster": 2,
+          "r21_cluster": 0,
+          "needs_cluster_change": true,
+          "r21_triggered": true,
+          "r21_migrated": true,
+          "r21_target_reached": true,
+          "r21_departed_preexisting_correct_target": false,
+          "r40_target_reached": true
+        },
+        {
+          "client": "22",
+          "rho": 0.75,
+          "target_cluster_frozen_r20": 2,
+          "target_ambiguous": false,
+          "source_cluster": 1,
+          "r21_cluster": 0,
+          "needs_cluster_change": true,
+          "r21_triggered": true,
+          "r21_migrated": true,
+          "r21_target_reached": false,
+          "r21_departed_preexisting_correct_target": false,
+          "r40_target_reached": false
+        },
+        {
+          "client": "27",
+          "rho": 0.75,
+          "target_cluster_frozen_r20": 1,
+          "target_ambiguous": false,
+          "source_cluster": 1,
+          "r21_cluster": 1,
+          "needs_cluster_change": false,
+          "r21_triggered": false,
+          "r21_migrated": false,
+          "r21_target_reached": true,
+          "r21_departed_preexisting_correct_target": false,
+          "r40_target_reached": true
+        },
+        {
+          "client": "28",
+          "rho": 0.5,
+          "target_cluster_frozen_r20": 1,
+          "target_ambiguous": false,
+          "source_cluster": 0,
+          "r21_cluster": 1,
+          "needs_cluster_change": true,
+          "r21_triggered": true,
+          "r21_migrated": true,
+          "r21_target_reached": true,
+          "r21_departed_preexisting_correct_target": false,
+          "r40_target_reached": true
+        },
+        {
+          "client": "29",
+          "rho": 0.25,
+          "target_cluster_frozen_r20": 2,
+          "target_ambiguous": false,
+          "source_cluster": 1,
+          "r21_cluster": 2,
+          "needs_cluster_change": true,
+          "r21_triggered": true,
+          "r21_migrated": true,
+          "r21_target_reached": true,
+          "r21_departed_preexisting_correct_target": false,
+          "r40_target_reached": true
+        }
+      ],
+      "summary": {
+        "drift_clients": 9,
+        "ambiguous_targets": 0,
+        "needs_cluster_change": 7,
+        "r21_detected_all9": 6,
+        "r21_detected_among_needs_change": 6,
+        "r21_reached_target_among_needs_change": 5,
+        "r21_departed_preexisting_correct_target": 0,
+        "r40_reached_target_among_needs_change": 5
+      },
+      "limitation": "Frozen R20 cluster labels may change semantics after drift; this is identity tracking, not causal proof of recovery."
+    },
+    "step15_replay": {
+      "fixture_sha256": "b30318b50a44fea9ab7ee41e36807da275c0a7384f54161017c1508dbd1aa58a",
+      "all_1200_clients_exact": true,
+      "all_40_nontiming_rounds_exact": true,
+      "reference": {
+        "reference": "Archived Step15 feature-drift ClusFLOT, seed=42, 40 rounds",
+        "canonicalization": "JSON sort_keys=True,separators=(comma,colon),allow_nan=False; clients list includes round wrappers; rounds exclude dispatch_s/receive_s/server_s/client_s",
+        "canonical_clients_sha256": "a816b2cb094f3b8cdfaf17c41bc4fde3c36f3499aa9bf69cf72e6e6c2ddc7d3e",
+        "canonical_non_timing_rounds_sha256": "750d7f3839f2fd25a33b42bac837e7618281783ac255c222828ae7d5877193e3",
+        "reference_raw_sha256": {
+          "feature-drift/clusflot/seed-42/config.json": "1f3afa6a69b305e1484aaa14941a2c537fd4f931385603150fd5ce601ea18552",
+          "feature-drift/clusflot/seed-42/clients.jsonl": "d86bce9062481c0ed6ea3661326cec1e4d74c081ca175bd370b49cfd0769a43d",
+          "feature-drift/clusflot/seed-42/rounds.csv": "5566daf911f3509545e7a93ab1611d7f31c377c719edd385a5b488d3af3b41ce",
+          "feature-drift/clusflot/seed-42/summary.json": "e3a2bda4aa23e985cac90050c7fef542a386f75fe51059dde85aa5ae04d07c65"
+        },
+        "reference_source_archive_sha256": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+        "expected_diagnostics": {
+          "r21_drift_detected": 6,
+          "r21_needs_cluster_change": 7,
+          "r21_target_reached_among_needs_change": 5,
+          "r21_departed_correct_target": 0
+        }
+      }
+    }
+  }
+}

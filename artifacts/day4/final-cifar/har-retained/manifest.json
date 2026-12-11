@@ -1,0 +1,1836 @@
+{
+  "scope": "Retained historical UCI-HAR results; no new training; not a Step 15 rerun",
+  "status": "complete",
+  "expected_cells": 35,
+  "complete_cells": 35,
+  "rounds_per_cell": 40,
+  "clients_per_round": 30,
+  "total_round_records": 1400,
+  "total_client_records": 42000,
+  "matrix": {
+    "static": {
+      "methods": [
+        "heterofl",
+        "fedrolex",
+        "mscfl",
+        "subflot",
+        "clusflot"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "drift": {
+      "methods": [
+        "heterofl",
+        "fedrolex",
+        "mscfl",
+        "subflot",
+        "clusflot"
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "gradual": {
+      "methods": [
+        "heterofl",
+        "fedrolex",
+        "mscfl",
+        "subflot",
+        "clusflot"
+      ],
+      "seeds": [
+        42
+      ]
+    }
+  },
+  "checks": {
+    "all_cell_audit_passed": true,
+    "all_140_raw_files_byte_identical_to_original_day4_release": true,
+    "seed42_40_raw_files_byte_identical_to_corresponding_day3_release": true,
+    "all_recovered_launch_sources_match_original_sha256": true,
+    "fixed_split_matches_all_configs": true,
+    "hyperparameters_match_across_methods_within_each_scenario": true,
+    "initial_weights_match_across_methods_for_each_seed": true,
+    "all_recorded_client_rhos_match_config": true
+  },
+  "protocol": {
+    "model": "HARCNN; Conv1d; 8070 full-width parameters",
+    "optimizer": "Adam",
+    "learning_rate": 0.002,
+    "local_epochs": 3,
+    "batch_size": 64,
+    "protocol_seed": 42,
+    "drift_after_round": 20,
+    "clusflot_alpha": 0.5,
+    "sar_lambda": 1.0,
+    "pruning_rates": [
+      0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "split_sha256": "4cdfca025a8e651bb985b44e26b3758b4f76c7898bd3ea3a9d504019bde5a958",
+    "split_manifest_sha256": "e19464278860fa5ae3ed53b2e1a97c305a6798dce18d5edb3e98d7f478a46c7a",
+    "gradual_schedule": {
+      "16": 0.2,
+      "18": 0.4,
+      "20": 0.6,
+      "22": 0.8,
+      "24": 1.0
+    },
+    "gradual_transition_rounds": [
+      16,
+      25
+    ]
+  },
+  "hardware_profiles": [
+    {
+      "scenarios": [
+        "static",
+        "drift"
+      ],
+      "device": "NVIDIA GeForce RTX 5060 Ti",
+      "torch": "2.9.1+cu128",
+      "cuda": "12.8"
+    },
+    {
+      "scenarios": [
+        "gradual"
+      ],
+      "device": "cpu",
+      "torch": "2.11.0",
+      "cuda": null
+    }
+  ],
+  "source_lineage": {
+    "static_drift_seed42_baselines": "day3-original",
+    "static_drift_seed42_clusflot": "day3-hotfix",
+    "static_drift_seed43_44_baselines": "har-cuda/baseline",
+    "static_drift_seed43_44_clusflot": "har-cuda/hotfix",
+    "gradual_all": "har-gradual-cpu"
+  },
+  "source_version_note": "Original archives and per-file SHA256 identify runtime sources. No historical git commit is inferred, and none of these cells is claimed to have run under the final CIFAR commit.",
+  "accuracy_unit": "fraction",
+  "dispersion": "sample standard deviation; blank for single-seed gradual",
+  "timing_scope": "Only compare methods within the same scenario and hardware profile",
+  "original_release_archives": {
+    "day3-original": {
+      "filename": "ClusFLOT-Day3-Seed42.zip",
+      "bytes": 1025030,
+      "sha256": "fda0f4fc91ad063ee97b7bbc6e590349f22fc919b68ba036109620e9d9942026"
+    },
+    "day3-hotfix": {
+      "filename": "ClusFLOT-Day3-Hotfix.zip",
+      "bytes": 1345381,
+      "sha256": "b10016aadf7b94872d1f793d1b623749354dba25c68f2c8f86c82546c4c5e7a8"
+    },
+    "day4": {
+      "filename": "ClusFLOT-Day4.zip",
+      "bytes": 4852350,
+      "sha256": "b9b6ceaf86b2402cd9690faf119b15ce343763e1e08fbd146e56ee7cc385d6a4"
+    }
+  },
+  "original_launch_bundles": {
+    "har-cuda": {
+      "launch_zip_sha256": "6d867bdb0fedc5d9851bd994f842c6cbba271f272b22b4b9cac7ae2db9bcb9a8",
+      "files": {
+        "baseline/run_har_bench.py": {
+          "sha256": "49466eb00b6ca61bb97ee15cf862e6a99e1773433ada61e3009854d8455cc7e1",
+          "artifact_path": "repro/day4-launch/har-cuda/baseline/run_har_bench.py",
+          "repository_path": "run_har_bench.py"
+        },
+        "baseline/run_har_smoke.py": {
+          "sha256": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331",
+          "artifact_path": "run_har_smoke.py",
+          "repository_path": "run_har_smoke.py"
+        },
+        "baseline/clusflot/har_split.py": {
+          "sha256": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01",
+          "artifact_path": "clusflot/har_split.py",
+          "repository_path": "clusflot/har_split.py"
+        },
+        "baseline/clusflot/core/server.py": {
+          "sha256": "ff28e7b87101e7e92094d39746e2f4f6c7b8e7d336442468e0113b5b43b07d72",
+          "artifact_path": "repro/day4-launch/har-cuda/baseline/clusflot/core/server.py",
+          "repository_path": "clusflot/core/server.py"
+        },
+        "baseline/clusflot/core/client.py": {
+          "sha256": "ff5a84116a748a3990b93a72a0dd9051881fe776b8647ac85ebfaf81473d8379",
+          "artifact_path": "repro/day4-launch/har-cuda/baseline/clusflot/core/client.py",
+          "repository_path": "clusflot/core/client.py"
+        },
+        "baseline/clusflot/core/ot_align.py": {
+          "sha256": "46d4c439d95d6568be1cf8c07872c4d51e745afc63e10479c45eae03dd06b521",
+          "artifact_path": "repro/day4-launch/har-cuda/baseline/clusflot/core/ot_align.py",
+          "repository_path": "clusflot/core/ot_align.py"
+        },
+        "baseline/clusflot/models/prunable_models.py": {
+          "sha256": "867276acfcf2a7ae0cc99345e19189c29a6a46f35c3b0a4493e571000f332c3a",
+          "artifact_path": "repro/day4-launch/har-cuda/baseline/clusflot/models/prunable_models.py",
+          "repository_path": "clusflot/models/prunable_models.py"
+        },
+        "baseline/clusflot/baselines/accounting.py": {
+          "sha256": "83f353825c6c9a87dc99cf8f73bd96e59d41948cf1b5a94444979599f2cbfa38",
+          "artifact_path": "repro/day4-launch/har-cuda/baseline/clusflot/baselines/accounting.py",
+          "repository_path": "clusflot/baselines/accounting.py"
+        },
+        "baseline/clusflot/baselines/__init__.py": {
+          "sha256": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3",
+          "artifact_path": "clusflot/baselines/__init__.py",
+          "repository_path": "clusflot/baselines/__init__.py"
+        },
+        "baseline/clusflot/baselines/slicing.py": {
+          "sha256": "c034fd8b25105bd943cf338610d5d575be7421edefa04d2c4207b443882a7dc5",
+          "artifact_path": "repro/day4-launch/har-cuda/baseline/clusflot/baselines/slicing.py",
+          "repository_path": "clusflot/baselines/slicing.py"
+        },
+        "baseline/clusflot/baselines/mscfl.py": {
+          "sha256": "db982b93784db4b5ac891fcee0c001e41bf4441df5e721ab93a9fd2da4b17777",
+          "artifact_path": "repro/day4-launch/har-cuda/baseline/clusflot/baselines/mscfl.py",
+          "repository_path": "clusflot/baselines/mscfl.py"
+        },
+        "baseline/clusflot/baselines/report.py": {
+          "sha256": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98",
+          "artifact_path": "clusflot/baselines/report.py",
+          "repository_path": "clusflot/baselines/report.py"
+        },
+        "baseline/clusflot/baselines/subflot.py": {
+          "sha256": "b4ba4c2b283635604dea88c59fcfd6f5d4e1fd23ee55de2a01b12b4c9bc62464",
+          "artifact_path": "repro/day4-launch/har-cuda/baseline/clusflot/baselines/subflot.py",
+          "repository_path": "clusflot/baselines/subflot.py"
+        },
+        "baseline/clusflot/har.py": {
+          "sha256": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5",
+          "artifact_path": "clusflot/har.py",
+          "repository_path": "clusflot/har.py"
+        },
+        "hotfix/run_har_bench.py": {
+          "sha256": "49466eb00b6ca61bb97ee15cf862e6a99e1773433ada61e3009854d8455cc7e1",
+          "artifact_path": "repro/day4-launch/har-cuda/hotfix/run_har_bench.py",
+          "repository_path": "run_har_bench.py"
+        },
+        "hotfix/run_har_smoke.py": {
+          "sha256": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331",
+          "artifact_path": "run_har_smoke.py",
+          "repository_path": "run_har_smoke.py"
+        },
+        "hotfix/clusflot/har_split.py": {
+          "sha256": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01",
+          "artifact_path": "clusflot/har_split.py",
+          "repository_path": "clusflot/har_split.py"
+        },
+        "hotfix/clusflot/core/server.py": {
+          "sha256": "17574d73908d5656c57f24562da3d4d000d544e8b91cff57415f29297ccae252",
+          "artifact_path": "clusflot/core/server.py",
+          "repository_path": "clusflot/core/server.py"
+        },
+        "hotfix/clusflot/core/client.py": {
+          "sha256": "ff5a84116a748a3990b93a72a0dd9051881fe776b8647ac85ebfaf81473d8379",
+          "artifact_path": "repro/day4-launch/har-cuda/hotfix/clusflot/core/client.py",
+          "repository_path": "clusflot/core/client.py"
+        },
+        "hotfix/clusflot/core/ot_align.py": {
+          "sha256": "2a78674bc90e361c04deddc496c438e1f37ba0bc9f169278077afe2aaff427f7",
+          "artifact_path": "repro/day4-launch/har-cuda/hotfix/clusflot/core/ot_align.py",
+          "repository_path": "clusflot/core/ot_align.py"
+        },
+        "hotfix/clusflot/models/prunable_models.py": {
+          "sha256": "867276acfcf2a7ae0cc99345e19189c29a6a46f35c3b0a4493e571000f332c3a",
+          "artifact_path": "repro/day4-launch/har-cuda/hotfix/clusflot/models/prunable_models.py",
+          "repository_path": "clusflot/models/prunable_models.py"
+        },
+        "hotfix/clusflot/baselines/accounting.py": {
+          "sha256": "83f353825c6c9a87dc99cf8f73bd96e59d41948cf1b5a94444979599f2cbfa38",
+          "artifact_path": "repro/day4-launch/har-cuda/hotfix/clusflot/baselines/accounting.py",
+          "repository_path": "clusflot/baselines/accounting.py"
+        },
+        "hotfix/clusflot/baselines/__init__.py": {
+          "sha256": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3",
+          "artifact_path": "clusflot/baselines/__init__.py",
+          "repository_path": "clusflot/baselines/__init__.py"
+        },
+        "hotfix/clusflot/baselines/slicing.py": {
+          "sha256": "c034fd8b25105bd943cf338610d5d575be7421edefa04d2c4207b443882a7dc5",
+          "artifact_path": "repro/day4-launch/har-cuda/hotfix/clusflot/baselines/slicing.py",
+          "repository_path": "clusflot/baselines/slicing.py"
+        },
+        "hotfix/clusflot/baselines/mscfl.py": {
+          "sha256": "db982b93784db4b5ac891fcee0c001e41bf4441df5e721ab93a9fd2da4b17777",
+          "artifact_path": "repro/day4-launch/har-cuda/hotfix/clusflot/baselines/mscfl.py",
+          "repository_path": "clusflot/baselines/mscfl.py"
+        },
+        "hotfix/clusflot/baselines/report.py": {
+          "sha256": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98",
+          "artifact_path": "clusflot/baselines/report.py",
+          "repository_path": "clusflot/baselines/report.py"
+        },
+        "hotfix/clusflot/baselines/subflot.py": {
+          "sha256": "b4ba4c2b283635604dea88c59fcfd6f5d4e1fd23ee55de2a01b12b4c9bc62464",
+          "artifact_path": "repro/day4-launch/har-cuda/hotfix/clusflot/baselines/subflot.py",
+          "repository_path": "clusflot/baselines/subflot.py"
+        },
+        "hotfix/clusflot/har.py": {
+          "sha256": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5",
+          "artifact_path": "clusflot/har.py",
+          "repository_path": "clusflot/har.py"
+        }
+      }
+    },
+    "har-gradual-cpu": {
+      "launch_zip_sha256": "74e576a08961ce27b2ae02c7634de70e25f91a1b2fcb4a3e22d374650b3cc39f",
+      "files": {
+        "clusflot/har_split.py": {
+          "sha256": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01",
+          "artifact_path": "clusflot/har_split.py",
+          "repository_path": "clusflot/har_split.py"
+        },
+        "clusflot/cifar_split.py": {
+          "sha256": "7351de3e3f01dbcc9114d851f13d8d5bf72700763db6a1a36c11e05b075e2a34",
+          "artifact_path": "clusflot/cifar_split.py",
+          "repository_path": "clusflot/cifar_split.py"
+        },
+        "clusflot/core/server.py": {
+          "sha256": "17574d73908d5656c57f24562da3d4d000d544e8b91cff57415f29297ccae252",
+          "artifact_path": "clusflot/core/server.py",
+          "repository_path": "clusflot/core/server.py"
+        },
+        "clusflot/core/client.py": {
+          "sha256": "f230d1fdf52a9a5d24e69b2375c5af75e6596db9e2abef758e270925782e82e1",
+          "artifact_path": "clusflot/core/client.py",
+          "repository_path": "clusflot/core/client.py"
+        },
+        "clusflot/core/ot_align.py": {
+          "sha256": "50c4b228aa4d71e9f4868b8a3fd95306c4d401411e0a09a7e4b81f9137078cbd",
+          "artifact_path": "clusflot/core/ot_align.py",
+          "repository_path": "clusflot/core/ot_align.py"
+        },
+        "clusflot/models/prunable_models.py": {
+          "sha256": "b4a98e09c7297f4918137929e60f59a3e429983d69b83329ee7a68257d5105d7",
+          "artifact_path": "clusflot/models/prunable_models.py",
+          "repository_path": "clusflot/models/prunable_models.py"
+        },
+        "clusflot/baselines/accounting.py": {
+          "sha256": "231739208921be64d80ed9e1cf205f648213235c6900287294fc706fcc0d9e01",
+          "artifact_path": "clusflot/baselines/accounting.py",
+          "repository_path": "clusflot/baselines/accounting.py"
+        },
+        "clusflot/baselines/__init__.py": {
+          "sha256": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3",
+          "artifact_path": "clusflot/baselines/__init__.py",
+          "repository_path": "clusflot/baselines/__init__.py"
+        },
+        "clusflot/baselines/slicing.py": {
+          "sha256": "889fa30cb318a134227d404afdd12a454b5deea689b02ac04c75fbaae770d9b0",
+          "artifact_path": "clusflot/baselines/slicing.py",
+          "repository_path": "clusflot/baselines/slicing.py"
+        },
+        "clusflot/baselines/mscfl.py": {
+          "sha256": "993f774efb7236a5877d20cb759eca2656caf5187ed685e05741f5434bd31e45",
+          "artifact_path": "clusflot/baselines/mscfl.py",
+          "repository_path": "clusflot/baselines/mscfl.py"
+        },
+        "clusflot/baselines/day4_report.py": {
+          "sha256": "2380523e6f34a88809f2f9dab2d46a3487585eb6ab43e0325d5888490586b63d",
+          "artifact_path": "repro/day4-launch/har-gradual-cpu/clusflot/baselines/day4_report.py",
+          "repository_path": "clusflot/baselines/day4_report.py"
+        },
+        "clusflot/baselines/report.py": {
+          "sha256": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98",
+          "artifact_path": "clusflot/baselines/report.py",
+          "repository_path": "clusflot/baselines/report.py"
+        },
+        "clusflot/baselines/subflot.py": {
+          "sha256": "4cc0697b6435c9f738b63a32919f26c26593d7fa8f827267c53b74705d1fd6c5",
+          "artifact_path": "repro/day4-launch/har-gradual-cpu/clusflot/baselines/subflot.py",
+          "repository_path": "clusflot/baselines/subflot.py"
+        },
+        "clusflot/har.py": {
+          "sha256": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5",
+          "artifact_path": "clusflot/har.py",
+          "repository_path": "clusflot/har.py"
+        },
+        "run_har_bench.py": {
+          "sha256": "a6347acec5dc059d00b249d89925ccc898101db44aea65a7daa0af36b96a42f4",
+          "artifact_path": "run_har_bench.py",
+          "repository_path": "run_har_bench.py"
+        },
+        "run_har_smoke.py": {
+          "sha256": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331",
+          "artifact_path": "run_har_smoke.py",
+          "repository_path": "run_har_smoke.py"
+        }
+      }
+    }
+  },
+  "raw_files": {
+    "artifacts/day4/har/drift/clusflot/seed-42/config.json": {
+      "sha256": "0c22d01105f4f76f7f6428474a218afd2eef48a774211767bd4d5cbe6015a39b",
+      "bytes": 2418
+    },
+    "artifacts/day4/har/drift/clusflot/seed-42/rounds.csv": {
+      "sha256": "fefb1eca62bf6dcd8b673018b1c17526666e56730a580c841f7b62e35de83cf6",
+      "bytes": 11760
+    },
+    "artifacts/day4/har/drift/clusflot/seed-42/clients.jsonl": {
+      "sha256": "ff891bffdf5bb54e379e4db59e4a3aca66a1e663938eecd800a68e53f92771a0",
+      "bytes": 1155162
+    },
+    "artifacts/day4/har/drift/clusflot/seed-42/summary.json": {
+      "sha256": "2cc0f1ba59dcbc1dd499aa210dd24a4473402d4a81e9fdb5e2bffc188c658c2b",
+      "bytes": 957
+    },
+    "artifacts/day4/har/drift/clusflot/seed-43/config.json": {
+      "sha256": "e7c4036bf47d5147ae9e1882fc53ba23d6dd25cde51c14df908d2a923989f984",
+      "bytes": 2418
+    },
+    "artifacts/day4/har/drift/clusflot/seed-43/rounds.csv": {
+      "sha256": "416aa0bff6ef7ecb9f19d9e360d06834fb7ad25d05645a0867a2dffa4249c9e7",
+      "bytes": 11738
+    },
+    "artifacts/day4/har/drift/clusflot/seed-43/clients.jsonl": {
+      "sha256": "37e09024c80e055fd1f2fd364485a85d4f5bbdf28581d192988bfa78e611151c",
+      "bytes": 1154354
+    },
+    "artifacts/day4/har/drift/clusflot/seed-43/summary.json": {
+      "sha256": "fa850d0f5375cf8a07381ee1125631b69837151fbb3e9427bb2c3c44b5bf5162",
+      "bytes": 952
+    },
+    "artifacts/day4/har/drift/clusflot/seed-44/config.json": {
+      "sha256": "564cc1ddb6501888e6b83ed19813d9feaab55d8f8187e70b38499103846d8e90",
+      "bytes": 2418
+    },
+    "artifacts/day4/har/drift/clusflot/seed-44/rounds.csv": {
+      "sha256": "a4d9ac7ef78137a37fcafdde9a7d782adb793699b97d2d0cd7c46da310ca5ef1",
+      "bytes": 11739
+    },
+    "artifacts/day4/har/drift/clusflot/seed-44/clients.jsonl": {
+      "sha256": "9ad8821bd85587457503044234185028fb0ed628bfe577d44b4939597bcbee5a",
+      "bytes": 1154112
+    },
+    "artifacts/day4/har/drift/clusflot/seed-44/summary.json": {
+      "sha256": "120628e18c8203c538d102ee43db7daca8aff2d134fb6b62c7aba7e827afab05",
+      "bytes": 959
+    },
+    "artifacts/day4/har/drift/fedrolex/seed-42/config.json": {
+      "sha256": "e2865db8754b5d81d76155e7fba216c586c0c995ff6953cf151ff3640c5a2a8d",
+      "bytes": 2354
+    },
+    "artifacts/day4/har/drift/fedrolex/seed-42/rounds.csv": {
+      "sha256": "51bab4be04cdf743b3762abb04920c3b05021ad2619471554546f517ec04ebbe",
+      "bytes": 11157
+    },
+    "artifacts/day4/har/drift/fedrolex/seed-42/clients.jsonl": {
+      "sha256": "df196cf06ce6ec055ed35421cf4e65aab5b14f5d39f82541f1a3a990728a00c2",
+      "bytes": 890511
+    },
+    "artifacts/day4/har/drift/fedrolex/seed-42/summary.json": {
+      "sha256": "fcf24b5e1c38cce2f983f3e11f7110d00a06c454ba61621e2a253afd6fae9bb7",
+      "bytes": 941
+    },
+    "artifacts/day4/har/drift/fedrolex/seed-43/config.json": {
+      "sha256": "9e9a7a1d5dde4cfc5497871634280d699faa6dc3d617bdb6153399654578af0b",
+      "bytes": 2354
+    },
+    "artifacts/day4/har/drift/fedrolex/seed-43/rounds.csv": {
+      "sha256": "9987d4a8a1a9993d1f88c1640a0fbf8426a88b81c48b58ebeeaa908862a07a41",
+      "bytes": 11191
+    },
+    "artifacts/day4/har/drift/fedrolex/seed-43/clients.jsonl": {
+      "sha256": "f25e0fd8fa926144139fb96ece8988bfbd40e4c29017e430dcf88f57eb5651fa",
+      "bytes": 890663
+    },
+    "artifacts/day4/har/drift/fedrolex/seed-43/summary.json": {
+      "sha256": "8173caf7d91cee8e605aaa31fa4e737f019ea7c04c6e66707114ffcf771d1112",
+      "bytes": 940
+    },
+    "artifacts/day4/har/drift/fedrolex/seed-44/config.json": {
+      "sha256": "d5c568c54e3504f93ed4cb18a0045d36bedcd20fc8bfa374ac6242ebb391b219",
+      "bytes": 2354
+    },
+    "artifacts/day4/har/drift/fedrolex/seed-44/rounds.csv": {
+      "sha256": "e061499942ce5f7480a61dbf848bcd12ee77e413a204544091f2dd4ee711119f",
+      "bytes": 11134
+    },
+    "artifacts/day4/har/drift/fedrolex/seed-44/clients.jsonl": {
+      "sha256": "b51115ea2f351d4933f0e33d4b7a3586f0d37adb4cd98b6a88bdfeb698529ad5",
+      "bytes": 890651
+    },
+    "artifacts/day4/har/drift/fedrolex/seed-44/summary.json": {
+      "sha256": "d3196f1437a6e603ecf68d98328f359eb3f35b38be267c2927559da90d1c27f8",
+      "bytes": 943
+    },
+    "artifacts/day4/har/drift/heterofl/seed-42/config.json": {
+      "sha256": "246dd0d6a2ccd01a3a0ed308b5b5314e557eba389b78526d72a23d2855eb2ac5",
+      "bytes": 2354
+    },
+    "artifacts/day4/har/drift/heterofl/seed-42/rounds.csv": {
+      "sha256": "759a05d578a49a5ea48cf02ed83bf8ecaa219b638aa03fab4c131cb8957e7790",
+      "bytes": 11156
+    },
+    "artifacts/day4/har/drift/heterofl/seed-42/clients.jsonl": {
+      "sha256": "036f5596a91fc66abc8429c03e5267dd407d52414d9e2217b7f3cf0fb91951a1",
+      "bytes": 890345
+    },
+    "artifacts/day4/har/drift/heterofl/seed-42/summary.json": {
+      "sha256": "f22654c8f4bff186bf8822513c0912ab7d14fb3ac22bf16601186653cf09facc",
+      "bytes": 939
+    },
+    "artifacts/day4/har/drift/heterofl/seed-43/config.json": {
+      "sha256": "99737a380d9ccae5003810bc8dc048d5514b3c1477c32c9d79959312ce8abfa5",
+      "bytes": 2354
+    },
+    "artifacts/day4/har/drift/heterofl/seed-43/rounds.csv": {
+      "sha256": "d58853a0f4b7cc3de854efb075118e2b7ded742f5b5ceb0350f8fbe885935407",
+      "bytes": 11206
+    },
+    "artifacts/day4/har/drift/heterofl/seed-43/clients.jsonl": {
+      "sha256": "da8381434d35bc3225c39ef16d2c075c8cd3f08a73597b7dce868b31e68928b3",
+      "bytes": 890950
+    },
+    "artifacts/day4/har/drift/heterofl/seed-43/summary.json": {
+      "sha256": "54f04e1bb3247391dba418dfa05af2f9818a26b0ee115f8d9c5796879a815759",
+      "bytes": 941
+    },
+    "artifacts/day4/har/drift/heterofl/seed-44/config.json": {
+      "sha256": "ded73846a8dee1241fdc4069d757ac40f694d549bf72fb4f79676a88dbc960ac",
+      "bytes": 2354
+    },
+    "artifacts/day4/har/drift/heterofl/seed-44/rounds.csv": {
+      "sha256": "392c6e802ab240dd4f1df1ce189124f5e3e0fdfc634bc4b5679a23d8f75e3145",
+      "bytes": 11147
+    },
+    "artifacts/day4/har/drift/heterofl/seed-44/clients.jsonl": {
+      "sha256": "ca2d692a2bffae8744798ffe795b83220493228318e98083bb8e6cfb8554c9f4",
+      "bytes": 890230
+    },
+    "artifacts/day4/har/drift/heterofl/seed-44/summary.json": {
+      "sha256": "71f961851f3beea1fd1c61bc684b50368d1a9788d2fe980f39940e5cb26ed1ee",
+      "bytes": 943
+    },
+    "artifacts/day4/har/drift/mscfl/seed-42/config.json": {
+      "sha256": "3e6ce4df08b3c806aa14e2ec24d93eb502cfaaab4a9ad1d3f0fa5572474fa394",
+      "bytes": 2429
+    },
+    "artifacts/day4/har/drift/mscfl/seed-42/rounds.csv": {
+      "sha256": "39e0598e24bd5e1e09e8a50ee07ca9ecc1bc6d0d34f2e7d158f58c2e8343bf2b",
+      "bytes": 11580
+    },
+    "artifacts/day4/har/drift/mscfl/seed-42/clients.jsonl": {
+      "sha256": "8592b81e8856ee78c38732874450c8b4820f9984bf4ccb922981f5b631d20d13",
+      "bytes": 1130229
+    },
+    "artifacts/day4/har/drift/mscfl/seed-42/summary.json": {
+      "sha256": "52d833304388f10ef88e123cfd7e92223ef2916488a437d935f2a25ee54860e7",
+      "bytes": 950
+    },
+    "artifacts/day4/har/drift/mscfl/seed-43/config.json": {
+      "sha256": "d589e4aec25119f36861cc7fcd18c2dd0a6a85c3b8b1ef31dd43c1d92e54b521",
+      "bytes": 2429
+    },
+    "artifacts/day4/har/drift/mscfl/seed-43/rounds.csv": {
+      "sha256": "27606dd70a67072cc27991e6c63c43e7a48c8dcc518d4fd8b8a5e492eb83c4e7",
+      "bytes": 11588
+    },
+    "artifacts/day4/har/drift/mscfl/seed-43/clients.jsonl": {
+      "sha256": "88931e71f1ae043039fc4e036038691ab749362f7ab9c22fba1fe4e1bbca4d81",
+      "bytes": 1131661
+    },
+    "artifacts/day4/har/drift/mscfl/seed-43/summary.json": {
+      "sha256": "cfe34ada02d814ea53c0cc9641abfb5ef4fec59322e9dfc68fe474e511aa52f6",
+      "bytes": 953
+    },
+    "artifacts/day4/har/drift/mscfl/seed-44/config.json": {
+      "sha256": "fe1e11b1efef0c1cc0af073c2850e70ec64622a2332b6625a615d2dee3379034",
+      "bytes": 2429
+    },
+    "artifacts/day4/har/drift/mscfl/seed-44/rounds.csv": {
+      "sha256": "d0a1a038a25c86ef8aacd4dddd7b88e0681c66d8f8003b06404f8e94de5b6de0",
+      "bytes": 11588
+    },
+    "artifacts/day4/har/drift/mscfl/seed-44/clients.jsonl": {
+      "sha256": "9ca1db030d106f1bab4932a7200c65f9d89803c415f25943db510669b1bfecd1",
+      "bytes": 1129846
+    },
+    "artifacts/day4/har/drift/mscfl/seed-44/summary.json": {
+      "sha256": "054e8b13bf477fbe19f791c503ec6015fe42c1eeab815f16261cb6b139468cfa",
+      "bytes": 949
+    },
+    "artifacts/day4/har/drift/subflot/seed-42/config.json": {
+      "sha256": "7ee6e4504cc8853dba71df231b8299bed11ff8dd27222cb9efd9e5cac16411db",
+      "bytes": 2381
+    },
+    "artifacts/day4/har/drift/subflot/seed-42/rounds.csv": {
+      "sha256": "7d2e05d2754ab44fcf77ed9261b681276600b471258fefccf9b82c292943fc01",
+      "bytes": 11178
+    },
+    "artifacts/day4/har/drift/subflot/seed-42/clients.jsonl": {
+      "sha256": "e01d2135ed810beaef1e85a08858641148518c14b77be46443502fa735c3e9e6",
+      "bytes": 854666
+    },
+    "artifacts/day4/har/drift/subflot/seed-42/summary.json": {
+      "sha256": "da8628a5b42bd8b5d3bb1cef37eedf7ca824f29beded49cf42507a3d52851674",
+      "bytes": 947
+    },
+    "artifacts/day4/har/drift/subflot/seed-43/config.json": {
+      "sha256": "083bbbaf5c9fd63b053981a7d1e8a314b625cc1ceb972c32414a35c15537e722",
+      "bytes": 2381
+    },
+    "artifacts/day4/har/drift/subflot/seed-43/rounds.csv": {
+      "sha256": "1d045c75c203b7c508e5c7425d60f37bf9ae1123a8d5f92e49a319484766a3b1",
+      "bytes": 11161
+    },
+    "artifacts/day4/har/drift/subflot/seed-43/clients.jsonl": {
+      "sha256": "cef71452026561fad6f53c13b9fcfbfe52128aa05fa70e6996d310b25841f9ba",
+      "bytes": 854974
+    },
+    "artifacts/day4/har/drift/subflot/seed-43/summary.json": {
+      "sha256": "31ff567f7c49128c4bf74fff049c3599105b2dd5b27bf82c85056923b765ff5d",
+      "bytes": 939
+    },
+    "artifacts/day4/har/drift/subflot/seed-44/config.json": {
+      "sha256": "4f89fc3552b851c91c6375776abff13834e63ebaf458c74b0b5e1d3f514d9308",
+      "bytes": 2381
+    },
+    "artifacts/day4/har/drift/subflot/seed-44/rounds.csv": {
+      "sha256": "b8d6c2eca65da4ba3fc1e3619e746e3b65369771c280f280cdba31d20861fc39",
+      "bytes": 11208
+    },
+    "artifacts/day4/har/drift/subflot/seed-44/clients.jsonl": {
+      "sha256": "acd6910592d448ded3be4c424853764d903fdb0ccddf2f1b61b6c34154479602",
+      "bytes": 854684
+    },
+    "artifacts/day4/har/drift/subflot/seed-44/summary.json": {
+      "sha256": "b9dd2db5e1429a3f4a156a60b9887b9fb646f12bcda84ffc0257a893decbdc2c",
+      "bytes": 943
+    },
+    "artifacts/day4/har/gradual/clusflot/seed-42/config.json": {
+      "sha256": "8fcdbfa788b970e97e5a88110e7cca9f4afce9060646a433da2c64cd767322c4",
+      "bytes": 2510
+    },
+    "artifacts/day4/har/gradual/clusflot/seed-42/rounds.csv": {
+      "sha256": "ae5a99a06e98ae451dac5945cd21cdf1d75de0863320d26b953b1244b5014cad",
+      "bytes": 11785
+    },
+    "artifacts/day4/har/gradual/clusflot/seed-42/clients.jsonl": {
+      "sha256": "eb94d50e687e1cc8da74a7066784b0fb94fd6b7c5f3acd2c5b4ebccba1fd7758",
+      "bytes": 1182510
+    },
+    "artifacts/day4/har/gradual/clusflot/seed-42/summary.json": {
+      "sha256": "c6c88486540f6a1c424ec95c30e01bbca7d73d0eb47bc98848a2e7b7fa33d0e6",
+      "bytes": 928
+    },
+    "artifacts/day4/har/gradual/fedrolex/seed-42/config.json": {
+      "sha256": "ade6adf2c88b60ad1f78c92b80938a09807647a27613f9aeb4f59c97130200cf",
+      "bytes": 2451
+    },
+    "artifacts/day4/har/gradual/fedrolex/seed-42/rounds.csv": {
+      "sha256": "923bb606264ade499200a34542293488d1581138b3380a11828174a3fd9b774e",
+      "bytes": 11218
+    },
+    "artifacts/day4/har/gradual/fedrolex/seed-42/clients.jsonl": {
+      "sha256": "7fc04672a3108942ae76ee2765be5083ab47be90b287f6352e440d8007c9074f",
+      "bytes": 918552
+    },
+    "artifacts/day4/har/gradual/fedrolex/seed-42/summary.json": {
+      "sha256": "9a1abff9a7f0681d091cdef98d227a52c8d974a9b08b090976bb69d4c2116be5",
+      "bytes": 911
+    },
+    "artifacts/day4/har/gradual/heterofl/seed-42/config.json": {
+      "sha256": "53df464975e259304da6ad69cdb6c31d52798761fde10fc1c15225782f5fce70",
+      "bytes": 2451
+    },
+    "artifacts/day4/har/gradual/heterofl/seed-42/rounds.csv": {
+      "sha256": "24e4ccab3841423240df6e9200f1676b4abe1a75eb5938df8a9bb00916bb2ad4",
+      "bytes": 11192
+    },
+    "artifacts/day4/har/gradual/heterofl/seed-42/clients.jsonl": {
+      "sha256": "ed5c10116936e1427efa608d0eda4bf96f61aae2ef71d9e6b0864318b8a6ead7",
+      "bytes": 918207
+    },
+    "artifacts/day4/har/gradual/heterofl/seed-42/summary.json": {
+      "sha256": "bf871667d268021fca009ece8f46ea3a89ea6c86e1e4c9c1ff00b4c82bb445d0",
+      "bytes": 913
+    },
+    "artifacts/day4/har/gradual/mscfl/seed-42/config.json": {
+      "sha256": "01da2f98a289ff8882ed2fcea4afc1f455f0ac8d2330ecdfb5f417048048c190",
+      "bytes": 2523
+    },
+    "artifacts/day4/har/gradual/mscfl/seed-42/rounds.csv": {
+      "sha256": "6cb36eef672ca0dd0c999d1637a415d83a3192e308c53fed9fd5a0b1378b6e0a",
+      "bytes": 11616
+    },
+    "artifacts/day4/har/gradual/mscfl/seed-42/clients.jsonl": {
+      "sha256": "0366e61730bccd93a22fdfbdc57bdcd1f2a0318a96aa25f14f5e97789a0ff97c",
+      "bytes": 1158023
+    },
+    "artifacts/day4/har/gradual/mscfl/seed-42/summary.json": {
+      "sha256": "080e9b59f5a896605d6fe6029c406d788f568d53361828bc251eb0c9b6703b25",
+      "bytes": 921
+    },
+    "artifacts/day4/har/gradual/subflot/seed-42/config.json": {
+      "sha256": "833835ac6dbc03ae64602bd073072d003871863941abce74a240c1b17b715832",
+      "bytes": 2476
+    },
+    "artifacts/day4/har/gradual/subflot/seed-42/rounds.csv": {
+      "sha256": "2d6c5fc75998c4f4fcdf039824fba53662713b85f07f10f8095d018bf6e66efd",
+      "bytes": 11223
+    },
+    "artifacts/day4/har/gradual/subflot/seed-42/clients.jsonl": {
+      "sha256": "e85b98635bb65a0318e8db9e0827280ef8bbbaba522a9e7369f716eb409d7c91",
+      "bytes": 882332
+    },
+    "artifacts/day4/har/gradual/subflot/seed-42/summary.json": {
+      "sha256": "01411322353bae9a6f8d1a5e6dd9f863970382815867d9120c589d3b9402e1cb",
+      "bytes": 909
+    },
+    "artifacts/day4/har/static/clusflot/seed-42/config.json": {
+      "sha256": "18c3bc3f920b11dd01e7a589c742a55d104904907019230d14104fe6dfe7a63a",
+      "bytes": 2419
+    },
+    "artifacts/day4/har/static/clusflot/seed-42/rounds.csv": {
+      "sha256": "bed836cc23ac4694a81575ba3bda25e06e5957768f49d6818d7f79dd185899e0",
+      "bytes": 11786
+    },
+    "artifacts/day4/har/static/clusflot/seed-42/clients.jsonl": {
+      "sha256": "323b2f5956630516f93bf3f359de3cea67469b855bacb5bed56dcb75f9af308e",
+      "bytes": 1154226
+    },
+    "artifacts/day4/har/static/clusflot/seed-42/summary.json": {
+      "sha256": "41b036eaf12e539dcc386f82663fd39e15ebf6c9fc77a164465932b869693fb2",
+      "bytes": 961
+    },
+    "artifacts/day4/har/static/clusflot/seed-43/config.json": {
+      "sha256": "7eab7b60955a88ec28b5f5cf22f2d31eb391ae249cc53d32bbe4982e3d9d3fb6",
+      "bytes": 2419
+    },
+    "artifacts/day4/har/static/clusflot/seed-43/rounds.csv": {
+      "sha256": "cdb8c18c2cbb6f5028d9f31a65b1cf1b2d88a26ba9a44b8d4c61f2765fb9969f",
+      "bytes": 11752
+    },
+    "artifacts/day4/har/static/clusflot/seed-43/clients.jsonl": {
+      "sha256": "bfcf65cd2fd61a56cbb6738595d599a7de6b68d3b7bad56b1903c82caab01a04",
+      "bytes": 1154239
+    },
+    "artifacts/day4/har/static/clusflot/seed-43/summary.json": {
+      "sha256": "fbd6552530e7a4a09985359a1fd81c15d4b607938cf8f172c3b9e689ee161b30",
+      "bytes": 957
+    },
+    "artifacts/day4/har/static/clusflot/seed-44/config.json": {
+      "sha256": "d108ba11a73dc330a4be5a13d0c4b98227bd5fd30f6e0b8cc16f0a305c9958ee",
+      "bytes": 2419
+    },
+    "artifacts/day4/har/static/clusflot/seed-44/rounds.csv": {
+      "sha256": "559948bdc72cdd10fa91eb55a761863288db49efbe6aabc3cf8962f2d316d918",
+      "bytes": 11776
+    },
+    "artifacts/day4/har/static/clusflot/seed-44/clients.jsonl": {
+      "sha256": "23681c74e507fa4a3f1cc81cc96c5f9bacaa968ae9a25c1d381b6c4fda2d6702",
+      "bytes": 1154251
+    },
+    "artifacts/day4/har/static/clusflot/seed-44/summary.json": {
+      "sha256": "e02b976d0205bcb558e9e14b1398c4c2f7725efc4dbe1c568b9176ca2272e389",
+      "bytes": 957
+    },
+    "artifacts/day4/har/static/fedrolex/seed-42/config.json": {
+      "sha256": "0e5c224387defe452eed27691e2ded21a4c6ade8beccd1aa015a22b22e480dd3",
+      "bytes": 2355
+    },
+    "artifacts/day4/har/static/fedrolex/seed-42/rounds.csv": {
+      "sha256": "adce92edcd731534bb488820d5085d0985bd53f1cbbe5e79c233bfec719db02b",
+      "bytes": 11181
+    },
+    "artifacts/day4/har/static/fedrolex/seed-42/clients.jsonl": {
+      "sha256": "67f513a155c14a3bf364eb6e91fd0a2984491e6a19162fbf66d3e118df9dc2d9",
+      "bytes": 890631
+    },
+    "artifacts/day4/har/static/fedrolex/seed-42/summary.json": {
+      "sha256": "8080d5eed545b0552c3d15a887ca28635d5de2571300122cd0e587820b2e1626",
+      "bytes": 943
+    },
+    "artifacts/day4/har/static/fedrolex/seed-43/config.json": {
+      "sha256": "05bf7be7df7a0c88e1766af8a3109a5ae4196b6b178fdbf8009c0ad3d10e8cc6",
+      "bytes": 2355
+    },
+    "artifacts/day4/har/static/fedrolex/seed-43/rounds.csv": {
+      "sha256": "0878f22e288f06ee38721f8f6b781d0b701e9f14696aa804103526d8bee140a2",
+      "bytes": 11218
+    },
+    "artifacts/day4/har/static/fedrolex/seed-43/clients.jsonl": {
+      "sha256": "83b5671270affdc09ff07c33d0dd2b1b3f36b00ed5af55101454247beedcdcbc",
+      "bytes": 890881
+    },
+    "artifacts/day4/har/static/fedrolex/seed-43/summary.json": {
+      "sha256": "aa14181fab714706904e126475424be8c8b20533368152fc461c437456cfddc1",
+      "bytes": 943
+    },
+    "artifacts/day4/har/static/fedrolex/seed-44/config.json": {
+      "sha256": "9b9a49d6e4ccd0e8b33bd790ad5e6bb77f2f400b3afd45d989cc7ccf21b17063",
+      "bytes": 2355
+    },
+    "artifacts/day4/har/static/fedrolex/seed-44/rounds.csv": {
+      "sha256": "51d1483a201b46a359a39bba7e7ead32367f640c1fd6eb76d05256b32330484a",
+      "bytes": 11169
+    },
+    "artifacts/day4/har/static/fedrolex/seed-44/clients.jsonl": {
+      "sha256": "285a0b41c8dcbf90e5d9e38890dad43f5e4abd8252f6f531befd53530f32f70e",
+      "bytes": 890759
+    },
+    "artifacts/day4/har/static/fedrolex/seed-44/summary.json": {
+      "sha256": "6f7357616b2b6ed113abc742931cad1f45f63e4f178c00f6ec1f8720ef30bf48",
+      "bytes": 939
+    },
+    "artifacts/day4/har/static/heterofl/seed-42/config.json": {
+      "sha256": "94c2bc7c356c837a7b6aa1907366636528d2f3c3815d8eacf2b984abe6d8d84f",
+      "bytes": 2355
+    },
+    "artifacts/day4/har/static/heterofl/seed-42/rounds.csv": {
+      "sha256": "acfc38c79a0b8816cf77f0f31e410ce5d5cc23c24e96dd5f242b220b5ef94e4a",
+      "bytes": 11175
+    },
+    "artifacts/day4/har/static/heterofl/seed-42/clients.jsonl": {
+      "sha256": "2ad6d14ef0adbc2df8cf547f5d7e7186bdb2dcb7acc0cfd137140973aa2bb3a6",
+      "bytes": 890372
+    },
+    "artifacts/day4/har/static/heterofl/seed-42/summary.json": {
+      "sha256": "732bc203a85fb3f1a0dd22349fcbca0afdba6f03d6d717c8aa4bb62c8ae0e47c",
+      "bytes": 941
+    },
+    "artifacts/day4/har/static/heterofl/seed-43/config.json": {
+      "sha256": "f686bc4d6cb3f27b92f63d456fa25691fca47ddfcee72a07385e9ca1b4fa6049",
+      "bytes": 2355
+    },
+    "artifacts/day4/har/static/heterofl/seed-43/rounds.csv": {
+      "sha256": "ffe4f01bacf529840ed0b0e186ba0534508aeffb8890c59f22c8d9f5cde6f08a",
+      "bytes": 11171
+    },
+    "artifacts/day4/har/static/heterofl/seed-43/clients.jsonl": {
+      "sha256": "244281870e4e2a6a38a9b4ed47c796db1069e8b901f32938399171de2d46b0aa",
+      "bytes": 890757
+    },
+    "artifacts/day4/har/static/heterofl/seed-43/summary.json": {
+      "sha256": "662d0cf3e6c2a406a45cd74f0baa89181edbe5870333ea23865fbc47e26302df",
+      "bytes": 942
+    },
+    "artifacts/day4/har/static/heterofl/seed-44/config.json": {
+      "sha256": "e2abf836b649e5fc0b777ecd95bcdde6ce81b2ac002f3e8c3e22b915771fe330",
+      "bytes": 2355
+    },
+    "artifacts/day4/har/static/heterofl/seed-44/rounds.csv": {
+      "sha256": "9e0a4ced54913d993132a94a3dbad592e95bb9f3efcb0b1360c1c191891ed0f9",
+      "bytes": 11174
+    },
+    "artifacts/day4/har/static/heterofl/seed-44/clients.jsonl": {
+      "sha256": "42ea65d1fa31744bfe732adbd6ad2b173832f00b6971a6a601ff4b92d9d8b5b5",
+      "bytes": 890463
+    },
+    "artifacts/day4/har/static/heterofl/seed-44/summary.json": {
+      "sha256": "f0cfa02fae02e1aca9c1ac90397f6a30377348833e504bc770892307a40bc4c8",
+      "bytes": 941
+    },
+    "artifacts/day4/har/static/mscfl/seed-42/config.json": {
+      "sha256": "ec33fd36679bc693ad07ea16ea1e60b147e24581cc6d6ac8a0264501fb37be80",
+      "bytes": 2430
+    },
+    "artifacts/day4/har/static/mscfl/seed-42/rounds.csv": {
+      "sha256": "2700d1aab27b52038726ce270253cc2e725d071a69172a8ab88aad9745a5c8bb",
+      "bytes": 11586
+    },
+    "artifacts/day4/har/static/mscfl/seed-42/clients.jsonl": {
+      "sha256": "4cc6406acd7c8c0f5035a06eefb04bc2feb2ddd7fe4270048d85beb5cdd33ec9",
+      "bytes": 1130163
+    },
+    "artifacts/day4/har/static/mscfl/seed-42/summary.json": {
+      "sha256": "7f2cade72b95175204e2c8e55c47c931289288abfc685bbd40c1541667e6721e",
+      "bytes": 951
+    },
+    "artifacts/day4/har/static/mscfl/seed-43/config.json": {
+      "sha256": "00df98b70fc3234148ef1aa4afe86ecfb8d044f3518f8803b15937c1e18c62d4",
+      "bytes": 2430
+    },
+    "artifacts/day4/har/static/mscfl/seed-43/rounds.csv": {
+      "sha256": "d7f10b30528ebb911bf54c6d267d286425e1517e3fef3ae57a7f0b0805c8be8f",
+      "bytes": 11600
+    },
+    "artifacts/day4/har/static/mscfl/seed-43/clients.jsonl": {
+      "sha256": "45d0835d1eb19d60fde41908bcbe994937ffcec9b3c45a411590ea35ca707257",
+      "bytes": 1130839
+    },
+    "artifacts/day4/har/static/mscfl/seed-43/summary.json": {
+      "sha256": "363fbb5e037af1c623909bfb7bcbd02e58827fad2fcb4ac95205f472daedb6cc",
+      "bytes": 952
+    },
+    "artifacts/day4/har/static/mscfl/seed-44/config.json": {
+      "sha256": "df3a6ff3518d02ff1533e9ad3d11cd4f327e6fd298641e1f30541135f3e8c85f",
+      "bytes": 2430
+    },
+    "artifacts/day4/har/static/mscfl/seed-44/rounds.csv": {
+      "sha256": "9f9b7d9c6c88e25d5c55bf0c174f3e3d728c5364fd79cacc1e1e8ae537159136",
+      "bytes": 11619
+    },
+    "artifacts/day4/har/static/mscfl/seed-44/clients.jsonl": {
+      "sha256": "03b24870ca8c7a2d4ecfb160633007c2acde5c8a0e7baf2c1deed143f9d93385",
+      "bytes": 1130533
+    },
+    "artifacts/day4/har/static/mscfl/seed-44/summary.json": {
+      "sha256": "1f7f2be52fd82ff0e43e4753fe044acde8b72ab744b4fe8a725c7fee8c801ae8",
+      "bytes": 955
+    },
+    "artifacts/day4/har/static/subflot/seed-42/config.json": {
+      "sha256": "55a68f1c82d15c2b1f12fd2a9309fc8ebe0efb7f4be2170d8b6c673fda4b4d2a",
+      "bytes": 2382
+    },
+    "artifacts/day4/har/static/subflot/seed-42/rounds.csv": {
+      "sha256": "ce8043819c0429a1947678787ff3a94429f2ceb63971a7d42b112957e0a9baf8",
+      "bytes": 11191
+    },
+    "artifacts/day4/har/static/subflot/seed-42/clients.jsonl": {
+      "sha256": "4d46f5d7e57a7b798a809d3c9bfbeef95740c181e088a8c2dc526516479aaebc",
+      "bytes": 855172
+    },
+    "artifacts/day4/har/static/subflot/seed-42/summary.json": {
+      "sha256": "12fba4fd61af60d24b14fa11bc4ea3528c0e550b0c97b3c71fed7b1303e02433",
+      "bytes": 941
+    },
+    "artifacts/day4/har/static/subflot/seed-43/config.json": {
+      "sha256": "e1e01fe5ffa6560f4b0f8d37d085a115f827690bbf5e1a2287754a02ef9af918",
+      "bytes": 2382
+    },
+    "artifacts/day4/har/static/subflot/seed-43/rounds.csv": {
+      "sha256": "3f7a39c337646f6e208cd8be4db7e37e699e25d7a03b943c571997830efdd308",
+      "bytes": 11199
+    },
+    "artifacts/day4/har/static/subflot/seed-43/clients.jsonl": {
+      "sha256": "163a2bc2766c070e6df7ca4c4005579e8941079027e5dbdd82c95e5d410a5fa5",
+      "bytes": 855363
+    },
+    "artifacts/day4/har/static/subflot/seed-43/summary.json": {
+      "sha256": "1373aa40b85824b1764ad67cb2ae07102c4a12900c024e50d184857c42549d23",
+      "bytes": 941
+    },
+    "artifacts/day4/har/static/subflot/seed-44/config.json": {
+      "sha256": "d110830d8a0fcc8b2bab1ad8bc967569e26089bc449a2a43def1a725f660ef02",
+      "bytes": 2382
+    },
+    "artifacts/day4/har/static/subflot/seed-44/rounds.csv": {
+      "sha256": "1c97963f909414a3c4d2c791c09d6e93574bbd00bdc10bb7dd1bd045b9abae66",
+      "bytes": 11193
+    },
+    "artifacts/day4/har/static/subflot/seed-44/clients.jsonl": {
+      "sha256": "d4c765edcc9db4b4044c74246a6627534f23ea766cab378b1fffe28b279be948",
+      "bytes": 854739
+    },
+    "artifacts/day4/har/static/subflot/seed-44/summary.json": {
+      "sha256": "7f635919967d6ce418a2f01dc22750e7a133727791d3921e7719c8a4c0d7bbe0",
+      "bytes": 946
+    }
+  },
+  "retained_source_files": {
+    "source/day3-original/clusflot/baselines/__init__.py": {
+      "sha256": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3",
+      "bytes": 70,
+      "origin": {
+        "archive": "day3-original",
+        "member": "clusflot/baselines/__init__.py"
+      }
+    },
+    "source/day3-original/clusflot/baselines/accounting.py": {
+      "sha256": "83f353825c6c9a87dc99cf8f73bd96e59d41948cf1b5a94444979599f2cbfa38",
+      "bytes": 1540,
+      "origin": {
+        "archive": "day3-original",
+        "member": "clusflot/baselines/accounting.py"
+      }
+    },
+    "source/day3-original/clusflot/baselines/mscfl.py": {
+      "sha256": "db982b93784db4b5ac891fcee0c001e41bf4441df5e721ab93a9fd2da4b17777",
+      "bytes": 11634,
+      "origin": {
+        "archive": "day3-original",
+        "member": "clusflot/baselines/mscfl.py"
+      }
+    },
+    "source/day3-original/clusflot/baselines/report.py": {
+      "sha256": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98",
+      "bytes": 16050,
+      "origin": {
+        "archive": "day3-original",
+        "member": "clusflot/baselines/report.py"
+      }
+    },
+    "source/day3-original/clusflot/baselines/slicing.py": {
+      "sha256": "c034fd8b25105bd943cf338610d5d575be7421edefa04d2c4207b443882a7dc5",
+      "bytes": 4464,
+      "origin": {
+        "archive": "day3-original",
+        "member": "clusflot/baselines/slicing.py"
+      }
+    },
+    "source/day3-original/clusflot/baselines/subflot.py": {
+      "sha256": "b4ba4c2b283635604dea88c59fcfd6f5d4e1fd23ee55de2a01b12b4c9bc62464",
+      "bytes": 3632,
+      "origin": {
+        "archive": "day3-original",
+        "member": "clusflot/baselines/subflot.py"
+      }
+    },
+    "source/day3-original/clusflot/core/client.py": {
+      "sha256": "ff5a84116a748a3990b93a72a0dd9051881fe776b8647ac85ebfaf81473d8379",
+      "bytes": 5249,
+      "origin": {
+        "archive": "day3-original",
+        "member": "clusflot/core/client.py"
+      }
+    },
+    "source/day3-original/clusflot/core/ot_align.py": {
+      "sha256": "46d4c439d95d6568be1cf8c07872c4d51e745afc63e10479c45eae03dd06b521",
+      "bytes": 9663,
+      "origin": {
+        "archive": "day3-original",
+        "member": "clusflot/core/ot_align.py"
+      }
+    },
+    "source/day3-original/clusflot/core/server.py": {
+      "sha256": "ff28e7b87101e7e92094d39746e2f4f6c7b8e7d336442468e0113b5b43b07d72",
+      "bytes": 11121,
+      "origin": {
+        "archive": "day3-original",
+        "member": "clusflot/core/server.py"
+      }
+    },
+    "source/day3-original/clusflot/har.py": {
+      "sha256": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5",
+      "bytes": 6699,
+      "origin": {
+        "archive": "day3-original",
+        "member": "clusflot/har.py"
+      }
+    },
+    "source/day3-original/clusflot/har_split.py": {
+      "sha256": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01",
+      "bytes": 7415,
+      "origin": {
+        "archive": "day3-original",
+        "member": "clusflot/har_split.py"
+      }
+    },
+    "source/day3-original/clusflot/models/prunable_models.py": {
+      "sha256": "867276acfcf2a7ae0cc99345e19189c29a6a46f35c3b0a4493e571000f332c3a",
+      "bytes": 4103,
+      "origin": {
+        "archive": "day3-original",
+        "member": "clusflot/models/prunable_models.py"
+      }
+    },
+    "source/day3-original/requirements-day1.txt": {
+      "sha256": "ef88490996d5c05d8768b9fabcf72820db0e79d2f48f8b7962b36c109ea78f9f",
+      "bytes": 127,
+      "origin": {
+        "archive": "day3-original",
+        "member": "requirements-day1.txt"
+      }
+    },
+    "source/day3-original/run_har_bench.py": {
+      "sha256": "49466eb00b6ca61bb97ee15cf862e6a99e1773433ada61e3009854d8455cc7e1",
+      "bytes": 12813,
+      "origin": {
+        "archive": "day3-original",
+        "member": "run_har_bench.py"
+      }
+    },
+    "source/day3-original/run_har_smoke.py": {
+      "sha256": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331",
+      "bytes": 18718,
+      "origin": {
+        "archive": "day3-original",
+        "member": "run_har_smoke.py"
+      }
+    },
+    "source/day3-hotfix/clusflot/baselines/__init__.py": {
+      "sha256": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3",
+      "bytes": 70,
+      "origin": {
+        "archive": "day3-hotfix",
+        "member": "clusflot/baselines/__init__.py"
+      }
+    },
+    "source/day3-hotfix/clusflot/baselines/accounting.py": {
+      "sha256": "83f353825c6c9a87dc99cf8f73bd96e59d41948cf1b5a94444979599f2cbfa38",
+      "bytes": 1540,
+      "origin": {
+        "archive": "day3-hotfix",
+        "member": "clusflot/baselines/accounting.py"
+      }
+    },
+    "source/day3-hotfix/clusflot/baselines/mscfl.py": {
+      "sha256": "db982b93784db4b5ac891fcee0c001e41bf4441df5e721ab93a9fd2da4b17777",
+      "bytes": 11634,
+      "origin": {
+        "archive": "day3-hotfix",
+        "member": "clusflot/baselines/mscfl.py"
+      }
+    },
+    "source/day3-hotfix/clusflot/baselines/report.py": {
+      "sha256": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98",
+      "bytes": 16050,
+      "origin": {
+        "archive": "day3-hotfix",
+        "member": "clusflot/baselines/report.py"
+      }
+    },
+    "source/day3-hotfix/clusflot/baselines/slicing.py": {
+      "sha256": "c034fd8b25105bd943cf338610d5d575be7421edefa04d2c4207b443882a7dc5",
+      "bytes": 4464,
+      "origin": {
+        "archive": "day3-hotfix",
+        "member": "clusflot/baselines/slicing.py"
+      }
+    },
+    "source/day3-hotfix/clusflot/baselines/subflot.py": {
+      "sha256": "b4ba4c2b283635604dea88c59fcfd6f5d4e1fd23ee55de2a01b12b4c9bc62464",
+      "bytes": 3632,
+      "origin": {
+        "archive": "day3-hotfix",
+        "member": "clusflot/baselines/subflot.py"
+      }
+    },
+    "source/day3-hotfix/clusflot/core/client.py": {
+      "sha256": "ff5a84116a748a3990b93a72a0dd9051881fe776b8647ac85ebfaf81473d8379",
+      "bytes": 5249,
+      "origin": {
+        "archive": "day3-hotfix",
+        "member": "clusflot/core/client.py"
+      }
+    },
+    "source/day3-hotfix/clusflot/core/ot_align.py": {
+      "sha256": "2a78674bc90e361c04deddc496c438e1f37ba0bc9f169278077afe2aaff427f7",
+      "bytes": 11201,
+      "origin": {
+        "archive": "day3-hotfix",
+        "member": "clusflot/core/ot_align.py"
+      }
+    },
+    "source/day3-hotfix/clusflot/core/server.py": {
+      "sha256": "17574d73908d5656c57f24562da3d4d000d544e8b91cff57415f29297ccae252",
+      "bytes": 11670,
+      "origin": {
+        "archive": "day3-hotfix",
+        "member": "clusflot/core/server.py"
+      }
+    },
+    "source/day3-hotfix/clusflot/har.py": {
+      "sha256": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5",
+      "bytes": 6699,
+      "origin": {
+        "archive": "day3-hotfix",
+        "member": "clusflot/har.py"
+      }
+    },
+    "source/day3-hotfix/clusflot/har_split.py": {
+      "sha256": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01",
+      "bytes": 7415,
+      "origin": {
+        "archive": "day3-hotfix",
+        "member": "clusflot/har_split.py"
+      }
+    },
+    "source/day3-hotfix/clusflot/models/prunable_models.py": {
+      "sha256": "867276acfcf2a7ae0cc99345e19189c29a6a46f35c3b0a4493e571000f332c3a",
+      "bytes": 4103,
+      "origin": {
+        "archive": "day3-hotfix",
+        "member": "clusflot/models/prunable_models.py"
+      }
+    },
+    "source/day3-hotfix/requirements-day1.txt": {
+      "sha256": "ef88490996d5c05d8768b9fabcf72820db0e79d2f48f8b7962b36c109ea78f9f",
+      "bytes": 127,
+      "origin": {
+        "archive": "day3-hotfix",
+        "member": "requirements-day1.txt"
+      }
+    },
+    "source/day3-hotfix/run_har_bench.py": {
+      "sha256": "49466eb00b6ca61bb97ee15cf862e6a99e1773433ada61e3009854d8455cc7e1",
+      "bytes": 12813,
+      "origin": {
+        "archive": "day3-hotfix",
+        "member": "run_har_bench.py"
+      }
+    },
+    "source/day3-hotfix/run_har_smoke.py": {
+      "sha256": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331",
+      "bytes": 18718,
+      "origin": {
+        "archive": "day3-hotfix",
+        "member": "run_har_smoke.py"
+      }
+    },
+    "source/har-cuda/baseline/run_har_bench.py": {
+      "sha256": "49466eb00b6ca61bb97ee15cf862e6a99e1773433ada61e3009854d8455cc7e1",
+      "bytes": 12813,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-cuda/baseline/run_har_bench.py",
+        "launch_manifest_sha256": "49466eb00b6ca61bb97ee15cf862e6a99e1773433ada61e3009854d8455cc7e1"
+      }
+    },
+    "source/har-cuda/baseline/run_har_smoke.py": {
+      "sha256": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331",
+      "bytes": 18718,
+      "origin": {
+        "archive": "day4",
+        "member": "run_har_smoke.py",
+        "launch_manifest_sha256": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331"
+      }
+    },
+    "source/har-cuda/baseline/clusflot/har_split.py": {
+      "sha256": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01",
+      "bytes": 7415,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/har_split.py",
+        "launch_manifest_sha256": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01"
+      }
+    },
+    "source/har-cuda/baseline/clusflot/core/server.py": {
+      "sha256": "ff28e7b87101e7e92094d39746e2f4f6c7b8e7d336442468e0113b5b43b07d72",
+      "bytes": 11121,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-cuda/baseline/clusflot/core/server.py",
+        "launch_manifest_sha256": "ff28e7b87101e7e92094d39746e2f4f6c7b8e7d336442468e0113b5b43b07d72"
+      }
+    },
+    "source/har-cuda/baseline/clusflot/core/client.py": {
+      "sha256": "ff5a84116a748a3990b93a72a0dd9051881fe776b8647ac85ebfaf81473d8379",
+      "bytes": 5249,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-cuda/baseline/clusflot/core/client.py",
+        "launch_manifest_sha256": "ff5a84116a748a3990b93a72a0dd9051881fe776b8647ac85ebfaf81473d8379"
+      }
+    },
+    "source/har-cuda/baseline/clusflot/core/ot_align.py": {
+      "sha256": "46d4c439d95d6568be1cf8c07872c4d51e745afc63e10479c45eae03dd06b521",
+      "bytes": 9663,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-cuda/baseline/clusflot/core/ot_align.py",
+        "launch_manifest_sha256": "46d4c439d95d6568be1cf8c07872c4d51e745afc63e10479c45eae03dd06b521"
+      }
+    },
+    "source/har-cuda/baseline/clusflot/models/prunable_models.py": {
+      "sha256": "867276acfcf2a7ae0cc99345e19189c29a6a46f35c3b0a4493e571000f332c3a",
+      "bytes": 4103,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-cuda/baseline/clusflot/models/prunable_models.py",
+        "launch_manifest_sha256": "867276acfcf2a7ae0cc99345e19189c29a6a46f35c3b0a4493e571000f332c3a"
+      }
+    },
+    "source/har-cuda/baseline/clusflot/baselines/accounting.py": {
+      "sha256": "83f353825c6c9a87dc99cf8f73bd96e59d41948cf1b5a94444979599f2cbfa38",
+      "bytes": 1540,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-cuda/baseline/clusflot/baselines/accounting.py",
+        "launch_manifest_sha256": "83f353825c6c9a87dc99cf8f73bd96e59d41948cf1b5a94444979599f2cbfa38"
+      }
+    },
+    "source/har-cuda/baseline/clusflot/baselines/__init__.py": {
+      "sha256": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3",
+      "bytes": 70,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/baselines/__init__.py",
+        "launch_manifest_sha256": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3"
+      }
+    },
+    "source/har-cuda/baseline/clusflot/baselines/slicing.py": {
+      "sha256": "c034fd8b25105bd943cf338610d5d575be7421edefa04d2c4207b443882a7dc5",
+      "bytes": 4464,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-cuda/baseline/clusflot/baselines/slicing.py",
+        "launch_manifest_sha256": "c034fd8b25105bd943cf338610d5d575be7421edefa04d2c4207b443882a7dc5"
+      }
+    },
+    "source/har-cuda/baseline/clusflot/baselines/mscfl.py": {
+      "sha256": "db982b93784db4b5ac891fcee0c001e41bf4441df5e721ab93a9fd2da4b17777",
+      "bytes": 11634,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-cuda/baseline/clusflot/baselines/mscfl.py",
+        "launch_manifest_sha256": "db982b93784db4b5ac891fcee0c001e41bf4441df5e721ab93a9fd2da4b17777"
+      }
+    },
+    "source/har-cuda/baseline/clusflot/baselines/report.py": {
+      "sha256": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98",
+      "bytes": 16050,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/baselines/report.py",
+        "launch_manifest_sha256": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98"
+      }
+    },
+    "source/har-cuda/baseline/clusflot/baselines/subflot.py": {
+      "sha256": "b4ba4c2b283635604dea88c59fcfd6f5d4e1fd23ee55de2a01b12b4c9bc62464",
+      "bytes": 3632,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-cuda/baseline/clusflot/baselines/subflot.py",
+        "launch_manifest_sha256": "b4ba4c2b283635604dea88c59fcfd6f5d4e1fd23ee55de2a01b12b4c9bc62464"
+      }
+    },
+    "source/har-cuda/baseline/clusflot/har.py": {
+      "sha256": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5",
+      "bytes": 6699,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/har.py",
+        "launch_manifest_sha256": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5"
+      }
+    },
+    "source/har-cuda/hotfix/run_har_bench.py": {
+      "sha256": "49466eb00b6ca61bb97ee15cf862e6a99e1773433ada61e3009854d8455cc7e1",
+      "bytes": 12813,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-cuda/hotfix/run_har_bench.py",
+        "launch_manifest_sha256": "49466eb00b6ca61bb97ee15cf862e6a99e1773433ada61e3009854d8455cc7e1"
+      }
+    },
+    "source/har-cuda/hotfix/run_har_smoke.py": {
+      "sha256": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331",
+      "bytes": 18718,
+      "origin": {
+        "archive": "day4",
+        "member": "run_har_smoke.py",
+        "launch_manifest_sha256": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331"
+      }
+    },
+    "source/har-cuda/hotfix/clusflot/har_split.py": {
+      "sha256": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01",
+      "bytes": 7415,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/har_split.py",
+        "launch_manifest_sha256": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01"
+      }
+    },
+    "source/har-cuda/hotfix/clusflot/core/server.py": {
+      "sha256": "17574d73908d5656c57f24562da3d4d000d544e8b91cff57415f29297ccae252",
+      "bytes": 11670,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/core/server.py",
+        "launch_manifest_sha256": "17574d73908d5656c57f24562da3d4d000d544e8b91cff57415f29297ccae252"
+      }
+    },
+    "source/har-cuda/hotfix/clusflot/core/client.py": {
+      "sha256": "ff5a84116a748a3990b93a72a0dd9051881fe776b8647ac85ebfaf81473d8379",
+      "bytes": 5249,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-cuda/hotfix/clusflot/core/client.py",
+        "launch_manifest_sha256": "ff5a84116a748a3990b93a72a0dd9051881fe776b8647ac85ebfaf81473d8379"
+      }
+    },
+    "source/har-cuda/hotfix/clusflot/core/ot_align.py": {
+      "sha256": "2a78674bc90e361c04deddc496c438e1f37ba0bc9f169278077afe2aaff427f7",
+      "bytes": 11201,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-cuda/hotfix/clusflot/core/ot_align.py",
+        "launch_manifest_sha256": "2a78674bc90e361c04deddc496c438e1f37ba0bc9f169278077afe2aaff427f7"
+      }
+    },
+    "source/har-cuda/hotfix/clusflot/models/prunable_models.py": {
+      "sha256": "867276acfcf2a7ae0cc99345e19189c29a6a46f35c3b0a4493e571000f332c3a",
+      "bytes": 4103,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-cuda/hotfix/clusflot/models/prunable_models.py",
+        "launch_manifest_sha256": "867276acfcf2a7ae0cc99345e19189c29a6a46f35c3b0a4493e571000f332c3a"
+      }
+    },
+    "source/har-cuda/hotfix/clusflot/baselines/accounting.py": {
+      "sha256": "83f353825c6c9a87dc99cf8f73bd96e59d41948cf1b5a94444979599f2cbfa38",
+      "bytes": 1540,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-cuda/hotfix/clusflot/baselines/accounting.py",
+        "launch_manifest_sha256": "83f353825c6c9a87dc99cf8f73bd96e59d41948cf1b5a94444979599f2cbfa38"
+      }
+    },
+    "source/har-cuda/hotfix/clusflot/baselines/__init__.py": {
+      "sha256": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3",
+      "bytes": 70,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/baselines/__init__.py",
+        "launch_manifest_sha256": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3"
+      }
+    },
+    "source/har-cuda/hotfix/clusflot/baselines/slicing.py": {
+      "sha256": "c034fd8b25105bd943cf338610d5d575be7421edefa04d2c4207b443882a7dc5",
+      "bytes": 4464,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-cuda/hotfix/clusflot/baselines/slicing.py",
+        "launch_manifest_sha256": "c034fd8b25105bd943cf338610d5d575be7421edefa04d2c4207b443882a7dc5"
+      }
+    },
+    "source/har-cuda/hotfix/clusflot/baselines/mscfl.py": {
+      "sha256": "db982b93784db4b5ac891fcee0c001e41bf4441df5e721ab93a9fd2da4b17777",
+      "bytes": 11634,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-cuda/hotfix/clusflot/baselines/mscfl.py",
+        "launch_manifest_sha256": "db982b93784db4b5ac891fcee0c001e41bf4441df5e721ab93a9fd2da4b17777"
+      }
+    },
+    "source/har-cuda/hotfix/clusflot/baselines/report.py": {
+      "sha256": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98",
+      "bytes": 16050,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/baselines/report.py",
+        "launch_manifest_sha256": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98"
+      }
+    },
+    "source/har-cuda/hotfix/clusflot/baselines/subflot.py": {
+      "sha256": "b4ba4c2b283635604dea88c59fcfd6f5d4e1fd23ee55de2a01b12b4c9bc62464",
+      "bytes": 3632,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-cuda/hotfix/clusflot/baselines/subflot.py",
+        "launch_manifest_sha256": "b4ba4c2b283635604dea88c59fcfd6f5d4e1fd23ee55de2a01b12b4c9bc62464"
+      }
+    },
+    "source/har-cuda/hotfix/clusflot/har.py": {
+      "sha256": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5",
+      "bytes": 6699,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/har.py",
+        "launch_manifest_sha256": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5"
+      }
+    },
+    "source/har-gradual-cpu/clusflot/har_split.py": {
+      "sha256": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01",
+      "bytes": 7415,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/har_split.py",
+        "launch_manifest_sha256": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01"
+      }
+    },
+    "source/har-gradual-cpu/clusflot/cifar_split.py": {
+      "sha256": "7351de3e3f01dbcc9114d851f13d8d5bf72700763db6a1a36c11e05b075e2a34",
+      "bytes": 10562,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/cifar_split.py",
+        "launch_manifest_sha256": "7351de3e3f01dbcc9114d851f13d8d5bf72700763db6a1a36c11e05b075e2a34"
+      }
+    },
+    "source/har-gradual-cpu/clusflot/core/server.py": {
+      "sha256": "17574d73908d5656c57f24562da3d4d000d544e8b91cff57415f29297ccae252",
+      "bytes": 11670,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/core/server.py",
+        "launch_manifest_sha256": "17574d73908d5656c57f24562da3d4d000d544e8b91cff57415f29297ccae252"
+      }
+    },
+    "source/har-gradual-cpu/clusflot/core/client.py": {
+      "sha256": "f230d1fdf52a9a5d24e69b2375c5af75e6596db9e2abef758e270925782e82e1",
+      "bytes": 7819,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/core/client.py",
+        "launch_manifest_sha256": "f230d1fdf52a9a5d24e69b2375c5af75e6596db9e2abef758e270925782e82e1"
+      }
+    },
+    "source/har-gradual-cpu/clusflot/core/ot_align.py": {
+      "sha256": "50c4b228aa4d71e9f4868b8a3fd95306c4d401411e0a09a7e4b81f9137078cbd",
+      "bytes": 11450,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/core/ot_align.py",
+        "launch_manifest_sha256": "50c4b228aa4d71e9f4868b8a3fd95306c4d401411e0a09a7e4b81f9137078cbd"
+      }
+    },
+    "source/har-gradual-cpu/clusflot/models/prunable_models.py": {
+      "sha256": "b4a98e09c7297f4918137929e60f59a3e429983d69b83329ee7a68257d5105d7",
+      "bytes": 5917,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/models/prunable_models.py",
+        "launch_manifest_sha256": "b4a98e09c7297f4918137929e60f59a3e429983d69b83329ee7a68257d5105d7"
+      }
+    },
+    "source/har-gradual-cpu/clusflot/baselines/accounting.py": {
+      "sha256": "231739208921be64d80ed9e1cf205f648213235c6900287294fc706fcc0d9e01",
+      "bytes": 2234,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/baselines/accounting.py",
+        "launch_manifest_sha256": "231739208921be64d80ed9e1cf205f648213235c6900287294fc706fcc0d9e01"
+      }
+    },
+    "source/har-gradual-cpu/clusflot/baselines/__init__.py": {
+      "sha256": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3",
+      "bytes": 70,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/baselines/__init__.py",
+        "launch_manifest_sha256": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3"
+      }
+    },
+    "source/har-gradual-cpu/clusflot/baselines/slicing.py": {
+      "sha256": "889fa30cb318a134227d404afdd12a454b5deea689b02ac04c75fbaae770d9b0",
+      "bytes": 4162,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/baselines/slicing.py",
+        "launch_manifest_sha256": "889fa30cb318a134227d404afdd12a454b5deea689b02ac04c75fbaae770d9b0"
+      }
+    },
+    "source/har-gradual-cpu/clusflot/baselines/mscfl.py": {
+      "sha256": "993f774efb7236a5877d20cb759eca2656caf5187ed685e05741f5434bd31e45",
+      "bytes": 11463,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/baselines/mscfl.py",
+        "launch_manifest_sha256": "993f774efb7236a5877d20cb759eca2656caf5187ed685e05741f5434bd31e45"
+      }
+    },
+    "source/har-gradual-cpu/clusflot/baselines/day4_report.py": {
+      "sha256": "2380523e6f34a88809f2f9dab2d46a3487585eb6ab43e0325d5888490586b63d",
+      "bytes": 23937,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-gradual-cpu/clusflot/baselines/day4_report.py",
+        "launch_manifest_sha256": "2380523e6f34a88809f2f9dab2d46a3487585eb6ab43e0325d5888490586b63d"
+      }
+    },
+    "source/har-gradual-cpu/clusflot/baselines/report.py": {
+      "sha256": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98",
+      "bytes": 16050,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/baselines/report.py",
+        "launch_manifest_sha256": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98"
+      }
+    },
+    "source/har-gradual-cpu/clusflot/baselines/subflot.py": {
+      "sha256": "4cc0697b6435c9f738b63a32919f26c26593d7fa8f827267c53b74705d1fd6c5",
+      "bytes": 3658,
+      "origin": {
+        "archive": "day4",
+        "member": "repro/day4-launch/har-gradual-cpu/clusflot/baselines/subflot.py",
+        "launch_manifest_sha256": "4cc0697b6435c9f738b63a32919f26c26593d7fa8f827267c53b74705d1fd6c5"
+      }
+    },
+    "source/har-gradual-cpu/clusflot/har.py": {
+      "sha256": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5",
+      "bytes": 6699,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/har.py",
+        "launch_manifest_sha256": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5"
+      }
+    },
+    "source/har-gradual-cpu/run_har_bench.py": {
+      "sha256": "a6347acec5dc059d00b249d89925ccc898101db44aea65a7daa0af36b96a42f4",
+      "bytes": 15697,
+      "origin": {
+        "archive": "day4",
+        "member": "run_har_bench.py",
+        "launch_manifest_sha256": "a6347acec5dc059d00b249d89925ccc898101db44aea65a7daa0af36b96a42f4"
+      }
+    },
+    "source/har-gradual-cpu/run_har_smoke.py": {
+      "sha256": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331",
+      "bytes": 18718,
+      "origin": {
+        "archive": "day4",
+        "member": "run_har_smoke.py",
+        "launch_manifest_sha256": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331"
+      }
+    },
+    "audit-source/day4_report.py": {
+      "sha256": "8892587d4dd033ef223f8a96cca3063de3380577b3a3821be0caf47d65e030df",
+      "bytes": 28256,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/baselines/day4_report.py"
+      }
+    },
+    "audit-source/report.py": {
+      "sha256": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98",
+      "bytes": 16050,
+      "origin": {
+        "archive": "day4",
+        "member": "clusflot/baselines/report.py"
+      }
+    },
+    "source_manifest.original.json": {
+      "sha256": "2d7b6778aee5a981260a37e325b913ef4a02e7c226eab1286239458ce21ffa26",
+      "bytes": 21435,
+      "origin": {
+        "repository": "artifacts/day4/source_manifest.json"
+      }
+    },
+    "README.original.md": {
+      "sha256": "0c5649b616df18f4824c3e097fe1b3983d3edcea7f7ffb2950de1af4c6e00729",
+      "bytes": 14755,
+      "origin": {
+        "repository": "artifacts/day4/README.md"
+      }
+    },
+    "har_split.json": {
+      "sha256": "e19464278860fa5ae3ed53b2e1a97c305a6798dce18d5edb3e98d7f478a46c7a",
+      "bytes": 156809,
+      "origin": {
+        "repository": "artifacts/day2/har_split.json"
+      }
+    }
+  },
+  "seed42_exact_archive_comparisons": [
+    {
+      "current": "artifacts/day4/har/drift/clusflot/seed-42/config.json",
+      "archive": "day3-hotfix",
+      "member": "artifacts/day3-hotfix/drift/clusflot/seed-42/config.json"
+    },
+    {
+      "current": "artifacts/day4/har/drift/clusflot/seed-42/rounds.csv",
+      "archive": "day3-hotfix",
+      "member": "artifacts/day3-hotfix/drift/clusflot/seed-42/rounds.csv"
+    },
+    {
+      "current": "artifacts/day4/har/drift/clusflot/seed-42/clients.jsonl",
+      "archive": "day3-hotfix",
+      "member": "artifacts/day3-hotfix/drift/clusflot/seed-42/clients.jsonl"
+    },
+    {
+      "current": "artifacts/day4/har/drift/clusflot/seed-42/summary.json",
+      "archive": "day3-hotfix",
+      "member": "artifacts/day3-hotfix/drift/clusflot/seed-42/summary.json"
+    },
+    {
+      "current": "artifacts/day4/har/drift/fedrolex/seed-42/config.json",
+      "archive": "day3-original",
+      "member": "artifacts/day3/drift/fedrolex/seed-42/config.json"
+    },
+    {
+      "current": "artifacts/day4/har/drift/fedrolex/seed-42/rounds.csv",
+      "archive": "day3-original",
+      "member": "artifacts/day3/drift/fedrolex/seed-42/rounds.csv"
+    },
+    {
+      "current": "artifacts/day4/har/drift/fedrolex/seed-42/clients.jsonl",
+      "archive": "day3-original",
+      "member": "artifacts/day3/drift/fedrolex/seed-42/clients.jsonl"
+    },
+    {
+      "current": "artifacts/day4/har/drift/fedrolex/seed-42/summary.json",
+      "archive": "day3-original",
+      "member": "artifacts/day3/drift/fedrolex/seed-42/summary.json"
+    },
+    {
+      "current": "artifacts/day4/har/drift/heterofl/seed-42/config.json",
+      "archive": "day3-original",
+      "member": "artifacts/day3/drift/heterofl/seed-42/config.json"
+    },
+    {
+      "current": "artifacts/day4/har/drift/heterofl/seed-42/rounds.csv",
+      "archive": "day3-original",
+      "member": "artifacts/day3/drift/heterofl/seed-42/rounds.csv"
+    },
+    {
+      "current": "artifacts/day4/har/drift/heterofl/seed-42/clients.jsonl",
+      "archive": "day3-original",
+      "member": "artifacts/day3/drift/heterofl/seed-42/clients.jsonl"
+    },
+    {
+      "current": "artifacts/day4/har/drift/heterofl/seed-42/summary.json",
+      "archive": "day3-original",
+      "member": "artifacts/day3/drift/heterofl/seed-42/summary.json"
+    },
+    {
+      "current": "artifacts/day4/har/drift/mscfl/seed-42/config.json",
+      "archive": "day3-original",
+      "member": "artifacts/day3/drift/mscfl/seed-42/config.json"
+    },
+    {
+      "current": "artifacts/day4/har/drift/mscfl/seed-42/rounds.csv",
+      "archive": "day3-original",
+      "member": "artifacts/day3/drift/mscfl/seed-42/rounds.csv"
+    },
+    {
+      "current": "artifacts/day4/har/drift/mscfl/seed-42/clients.jsonl",
+      "archive": "day3-original",
+      "member": "artifacts/day3/drift/mscfl/seed-42/clients.jsonl"
+    },
+    {
+      "current": "artifacts/day4/har/drift/mscfl/seed-42/summary.json",
+      "archive": "day3-original",
+      "member": "artifacts/day3/drift/mscfl/seed-42/summary.json"
+    },
+    {
+      "current": "artifacts/day4/har/drift/subflot/seed-42/config.json",
+      "archive": "day3-original",
+      "member": "artifacts/day3/drift/subflot/seed-42/config.json"
+    },
+    {
+      "current": "artifacts/day4/har/drift/subflot/seed-42/rounds.csv",
+      "archive": "day3-original",
+      "member": "artifacts/day3/drift/subflot/seed-42/rounds.csv"
+    },
+    {
+      "current": "artifacts/day4/har/drift/subflot/seed-42/clients.jsonl",
+      "archive": "day3-original",
+      "member": "artifacts/day3/drift/subflot/seed-42/clients.jsonl"
+    },
+    {
+      "current": "artifacts/day4/har/drift/subflot/seed-42/summary.json",
+      "archive": "day3-original",
+      "member": "artifacts/day3/drift/subflot/seed-42/summary.json"
+    },
+    {
+      "current": "artifacts/day4/har/static/clusflot/seed-42/config.json",
+      "archive": "day3-hotfix",
+      "member": "artifacts/day3-hotfix/static/clusflot/seed-42/config.json"
+    },
+    {
+      "current": "artifacts/day4/har/static/clusflot/seed-42/rounds.csv",
+      "archive": "day3-hotfix",
+      "member": "artifacts/day3-hotfix/static/clusflot/seed-42/rounds.csv"
+    },
+    {
+      "current": "artifacts/day4/har/static/clusflot/seed-42/clients.jsonl",
+      "archive": "day3-hotfix",
+      "member": "artifacts/day3-hotfix/static/clusflot/seed-42/clients.jsonl"
+    },
+    {
+      "current": "artifacts/day4/har/static/clusflot/seed-42/summary.json",
+      "archive": "day3-hotfix",
+      "member": "artifacts/day3-hotfix/static/clusflot/seed-42/summary.json"
+    },
+    {
+      "current": "artifacts/day4/har/static/fedrolex/seed-42/config.json",
+      "archive": "day3-original",
+      "member": "artifacts/day3/static/fedrolex/seed-42/config.json"
+    },
+    {
+      "current": "artifacts/day4/har/static/fedrolex/seed-42/rounds.csv",
+      "archive": "day3-original",
+      "member": "artifacts/day3/static/fedrolex/seed-42/rounds.csv"
+    },
+    {
+      "current": "artifacts/day4/har/static/fedrolex/seed-42/clients.jsonl",
+      "archive": "day3-original",
+      "member": "artifacts/day3/static/fedrolex/seed-42/clients.jsonl"
+    },
+    {
+      "current": "artifacts/day4/har/static/fedrolex/seed-42/summary.json",
+      "archive": "day3-original",
+      "member": "artifacts/day3/static/fedrolex/seed-42/summary.json"
+    },
+    {
+      "current": "artifacts/day4/har/static/heterofl/seed-42/config.json",
+      "archive": "day3-original",
+      "member": "artifacts/day3/static/heterofl/seed-42/config.json"
+    },
+    {
+      "current": "artifacts/day4/har/static/heterofl/seed-42/rounds.csv",
+      "archive": "day3-original",
+      "member": "artifacts/day3/static/heterofl/seed-42/rounds.csv"
+    },
+    {
+      "current": "artifacts/day4/har/static/heterofl/seed-42/clients.jsonl",
+      "archive": "day3-original",
+      "member": "artifacts/day3/static/heterofl/seed-42/clients.jsonl"
+    },
+    {
+      "current": "artifacts/day4/har/static/heterofl/seed-42/summary.json",
+      "archive": "day3-original",
+      "member": "artifacts/day3/static/heterofl/seed-42/summary.json"
+    },
+    {
+      "current": "artifacts/day4/har/static/mscfl/seed-42/config.json",
+      "archive": "day3-original",
+      "member": "artifacts/day3/static/mscfl/seed-42/config.json"
+    },
+    {
+      "current": "artifacts/day4/har/static/mscfl/seed-42/rounds.csv",
+      "archive": "day3-original",
+      "member": "artifacts/day3/static/mscfl/seed-42/rounds.csv"
+    },
+    {
+      "current": "artifacts/day4/har/static/mscfl/seed-42/clients.jsonl",
+      "archive": "day3-original",
+      "member": "artifacts/day3/static/mscfl/seed-42/clients.jsonl"
+    },
+    {
+      "current": "artifacts/day4/har/static/mscfl/seed-42/summary.json",
+      "archive": "day3-original",
+      "member": "artifacts/day3/static/mscfl/seed-42/summary.json"
+    },
+    {
+      "current": "artifacts/day4/har/static/subflot/seed-42/config.json",
+      "archive": "day3-original",
+      "member": "artifacts/day3/static/subflot/seed-42/config.json"
+    },
+    {
+      "current": "artifacts/day4/har/static/subflot/seed-42/rounds.csv",
+      "archive": "day3-original",
+      "member": "artifacts/day3/static/subflot/seed-42/rounds.csv"
+    },
+    {
+      "current": "artifacts/day4/har/static/subflot/seed-42/clients.jsonl",
+      "archive": "day3-original",
+      "member": "artifacts/day3/static/subflot/seed-42/clients.jsonl"
+    },
+    {
+      "current": "artifacts/day4/har/static/subflot/seed-42/summary.json",
+      "archive": "day3-original",
+      "member": "artifacts/day3/static/subflot/seed-42/summary.json"
+    }
+  ],
+  "package": {
+    "path": "historical-har-reproduction.zip",
+    "bytes": 3722475,
+    "sha256": "0c59f572a90da0477d346d77624282bf6d50f42012d78a86f1cb349ca39cc970",
+    "contains_dataset": false
+  },
+  "limitations": [
+    "HAR is historical and uses a different architecture and optimization protocol from locked CIFAR-10.",
+    "The 80/20 split is within participating subjects and may share overlapping signal windows; it is not held-out subject generalization.",
+    "Static and abrupt results have three training seeds; gradual results have one seed.",
+    "CIFAR results from the old Day4 release are deliberately excluded."
+  ],
+  "summary_files": {
+    "per_seed.csv": {
+      "sha256": "73479538a58a91dead887801d4db229c7b9e3979e4c4743020137952b04bfc78",
+      "bytes": 15816
+    },
+    "aggregate.csv": {
+      "sha256": "69819ad1e655d55897bfb4369047690d643173e328172cb5797beaa3a2d58269",
+      "bytes": 7688
+    },
+    "integrity.csv": {
+      "sha256": "311ae10afa57de117255603606abc243c0ddb346af884d49db2d9dff98a42441",
+      "bytes": 2147
+    }
+  }
+}

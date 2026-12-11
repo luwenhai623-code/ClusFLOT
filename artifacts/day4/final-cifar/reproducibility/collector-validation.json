@@ -1,0 +1,23 @@
+{
+  "kind": "synthetic local collector fixture; no training performed",
+  "checks": [
+    "install and idempotent verification: feature-pair-clusflot",
+    "install and idempotent verification: label-clusflot",
+    "install and idempotent verification: feature-pair-heterofl",
+    "install and idempotent verification: label-heterofl",
+    "install and idempotent verification: feature-pair-fedrolex",
+    "install and idempotent verification: label-fedrolex",
+    "install and idempotent verification: feature-pair-mscfl",
+    "install and idempotent verification: label-mscfl",
+    "install and idempotent verification: feature-pair-subflot",
+    "install and idempotent verification: label-subflot",
+    "reject: unexpected zip member",
+    "reject: wrong optimizer",
+    "reject: wrong source commit",
+    "reject: missing raw file",
+    "reject: divergent shared prefix",
+    "reject: changed already-installed raw file"
+  ],
+  "count": 16,
+  "passed": true
+}

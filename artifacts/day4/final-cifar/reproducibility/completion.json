@@ -1,0 +1,80 @@
+{
+  "queried_at_utc": "2026-12-11T19:48:16.932686+00:00",
+  "worker_done": {
+    "source_commit": "2f074a459ca9c0aefef98ecb2c4a316d5428a188",
+    "source_sha256": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+    "completed_trials": [
+      "feature-pair-clusflot",
+      "label-clusflot",
+      "feature-pair-heterofl",
+      "label-heterofl",
+      "feature-pair-fedrolex",
+      "label-fedrolex",
+      "feature-pair-mscfl",
+      "label-mscfl",
+      "feature-pair-subflot",
+      "label-subflot"
+    ],
+    "completed_at_utc": "2026-12-11T19:47:18.321443+00:00"
+  },
+  "worker_failed_present": false,
+  "recorded_process_states": {
+    "worker.process.json": {
+      "pid": 28512,
+      "creation": "134414891663863943",
+      "alive_with_matching_creation_time": false
+    },
+    "feature-pair-clusflot.process.json": {
+      "pid": 8600,
+      "creation": "134414891666635471",
+      "alive_with_matching_creation_time": false
+    },
+    "feature-pair-fedrolex.process.json": {
+      "pid": 35976,
+      "creation": "134414903304379264",
+      "alive_with_matching_creation_time": false
+    },
+    "feature-pair-heterofl.process.json": {
+      "pid": 30212,
+      "creation": "134414898384019458",
+      "alive_with_matching_creation_time": false
+    },
+    "feature-pair-mscfl.process.json": {
+      "pid": 39912,
+      "creation": "134414908293993203",
+      "alive_with_matching_creation_time": false
+    },
+    "feature-pair-subflot.process.json": {
+      "pid": 39348,
+      "creation": "134414913529486115",
+      "alive_with_matching_creation_time": false
+    },
+    "label-clusflot.process.json": {
+      "pid": 37992,
+      "creation": "134414895638087501",
+      "alive_with_matching_creation_time": false
+    },
+    "label-fedrolex.process.json": {
+      "pid": 21232,
+      "creation": "134414906331067293",
+      "alive_with_matching_creation_time": false
+    },
+    "label-heterofl.process.json": {
+      "pid": 39312,
+      "creation": "134414901341439786",
+      "alive_with_matching_creation_time": false
+    },
+    "label-mscfl.process.json": {
+      "pid": 34800,
+      "creation": "134414911456220785",
+      "alive_with_matching_creation_time": false
+    },
+    "label-subflot.process.json": {
+      "pid": 7728,
+      "creation": "134414917638774650",
+      "alive_with_matching_creation_time": false
+    }
+  },
+  "remote_files_preserved": true,
+  "action": "read-only state and PID creation-time checks; no training/framework initialization"
+}

@@ -1,0 +1,61 @@
+{
+  "archive_sha256": "7708a3b3a3d863cbe0bcfd94fe3fe9d3375c9973e99f8957fc1073f754c9891e",
+  "files_sha256": {
+    "label-static/heterofl/seed-42/config.json": "ce5fd5b25dd93a3a104a6e6bcc0b3a5ac7fe8ae5856f5644892f6785c7854f51",
+    "label-static/heterofl/seed-42/rounds.csv": "3e8ae20846d13206e332fa1f0a9b2e9b7ecc96d0f5005c84218b85c5a76b3bd2",
+    "label-static/heterofl/seed-42/clients.jsonl": "64deab30511e57c6d6a97995dd4b6ce5d2fb4ea37b3aec67b0f09c1ac79c533c",
+    "label-static/heterofl/seed-42/summary.json": "fdfb1862225e5b1c56f99a2ba49904b8e5c0309be7914cc807dbdf846acb0f9f",
+    "execution.json": "c0a9b49faffe5a1d4a1570f703579735c95146709ae04c196fc4d76e0b6d527d"
+  },
+  "execution": {
+    "trial": "label-heterofl",
+    "method": "heterofl",
+    "invocation_scenario": "label-static",
+    "outputs": [
+      "label-static"
+    ],
+    "source_sha256": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+    "source_commit": "2f074a459ca9c0aefef98ecb2c4a316d5428a188",
+    "source_repository": "https://github.com/luwenhai623-code/ClusFLOT",
+    "args_template": [
+      "--scenario",
+      "label-static",
+      "--method",
+      "heterofl",
+      "--beta",
+      "0.3",
+      "--device",
+      "cuda",
+      "--seed",
+      "42",
+      "--rounds",
+      "40",
+      "--drift-after",
+      "20",
+      "--groupnorm",
+      "--local-epochs",
+      "3",
+      "--mscfl-pre-epochs",
+      "1",
+      "--batch-size",
+      "128",
+      "--optimizer",
+      "sgd",
+      "--lr",
+      "0.01",
+      "--archive",
+      "CIFAR_ARCHIVE",
+      "--output",
+      "results"
+    ],
+    "started_at_utc": "2026-12-11T19:15:34.137336+00:00",
+    "completed_at_utc": "2026-12-11T19:18:50.409931+00:00",
+    "process_exit_code": 0,
+    "supervisor_recovered_existing_cell": false,
+    "physical_training_rounds": 40,
+    "logical_result_rounds": 40,
+    "shared_prefix_rounds": 0,
+    "physical_rounds_definition": "R1-R20 is executed once, then static R21-R40 and drift R21-R40 independently",
+    "process_wall_seconds": 196.27259516716003
+  }
+}

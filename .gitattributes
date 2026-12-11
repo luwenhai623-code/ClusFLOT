@@ -1,0 +1,7 @@
+# Keep runnable source and audit fixtures hash-stable across platforms.
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+scripts/fixtures/*.json text eol=lf
+# Preserve raw experiment files and archived snapshots byte for byte.
+artifacts/** -text

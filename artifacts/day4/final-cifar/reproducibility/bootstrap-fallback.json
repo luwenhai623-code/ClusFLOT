@@ -1,0 +1,8 @@
+{
+  "reason": "Start-Process from Windows SSH bootstrap did not survive session end; no worker state or START/cell before fallback",
+  "method": "Invoke-CimMethod Win32_Process Create",
+  "script": "cim-start.ps1",
+  "ReturnValue": 0,
+  "ProcessId": 37312,
+  "worker_or_runtime_source_changed": false
+}

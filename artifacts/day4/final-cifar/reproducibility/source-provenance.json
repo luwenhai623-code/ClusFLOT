@@ -1,0 +1,63 @@
+{
+  "job": "clusflot-day4-final-cifar",
+  "source_commit": "2f074a459ca9c0aefef98ecb2c4a316d5428a188",
+  "source_commit_url": "https://github.com/luwenhai623-code/ClusFLOT/commit/2f074a459ca9c0aefef98ecb2c4a316d5428a188",
+  "runtime_archive_sha256": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+  "runtime_source_files": 17,
+  "step15_base_archive_sha256": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+  "source_delta_paths": [],
+  "all_17_runtime_files_equal_git_commit": true,
+  "helper_sha256": {
+    "clusflot_day4_final_launch.py": "05e6f5f95053d16cc64428c2880f2d5817e429d93e23bd2516b5730cb17f258d",
+    "clusflot_day4_final_worker.py": "332bf8ad60f211458174885dedd49de3d0fd7b8e6ff5e799f9910ada8cee13ff",
+    "clusflot_day4_final_watch.py": "db767cdb9e71b5e7b0eb34dc6a3c41abc7bd62dcd1fd29f6a2e29a8f5f4581ab",
+    "clusflot_day4_final_collect.py": "3735fbe0d6611e2aa018c9b467dfaab68fde30861965ae823e8aed533895383c",
+    "clusflot_day4_final_repro_archive.py": "97173971c8b4d064fdd0f7958bc091acf2c325ffb74200656be6648dfee818d2",
+    "clusflot_day4_final_collect_fixture.py": "e6d9903eac74c46c1673ecbf8c333fddf6d8fd75dfc52ff87c5b5d6b7a3c91ec",
+    "clusflot_day4_final_monitor.py": "f20a5dcc8e8a8d5990885e794dfc01e58886067c6e939b1a8bf604b6d5dd7b96",
+    "clusflot_day4_final_environment.py": "3980054b20f48720f060f72817b31ab6fe573675a82c36db438e6bfc16c91314",
+    "clusflot_day4_final_completion.py": "77a6a91b3792594e1546e60a3faf53b38494f3743035b44b92abf7ee4de97e90"
+  },
+  "tests": "tests-metadata.json",
+  "worker_cells": 10,
+  "logical_result_cells": 15,
+  "physical_training_rounds": 500,
+  "logical_result_rounds": 600,
+  "physical_accounting": "Each method trains feature R1-R20 once, static R21-R40 once, drift R21-R40 once, and label R1-R40 once.",
+  "observed_start_source_sha256": {
+    "feature-pair-clusflot": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+    "label-clusflot": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+    "feature-pair-heterofl": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+    "label-heterofl": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+    "feature-pair-fedrolex": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+    "label-fedrolex": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+    "feature-pair-mscfl": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+    "label-mscfl": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+    "feature-pair-subflot": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+    "label-subflot": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028"
+  },
+  "observed_done_archive_sha256": {
+    "feature-pair-clusflot": "b7f9a17ebc8d0fc63c4b05d29814f43755321557a612b80f14b1ff0a1593bded",
+    "label-clusflot": "2f3100c4588d1eed4111cd9f702bb8bbe9a39a9006a77aa85f6d70ff8f8d22b0",
+    "feature-pair-heterofl": "6392e0e224de43c692348931224ca0521e4d7ffa5f81772d0757b6bba86acb41",
+    "label-heterofl": "7708a3b3a3d863cbe0bcfd94fe3fe9d3375c9973e99f8957fc1073f754c9891e",
+    "feature-pair-fedrolex": "ad10da89623d0b9e09b67c215f96c01678045efb47242dc394b281c7089e3bee",
+    "label-fedrolex": "1a27523ba56ddda6e74ab81849dafb9194812fe9efa85b5dc3ae8ec6e993e668",
+    "feature-pair-mscfl": "086202fda6ba886a70d3c3bc4041c0bfdb11257d14729e900b88fc8b445be15d",
+    "label-mscfl": "8c48accd20cb14db24bd464e480acbb52a140dc7ff6ab2f48d51119f1ae55639",
+    "feature-pair-subflot": "d97c0aca04eb05073eed6d93d4ec921a88e5c683fb72ac1f78c6a27031de9f3a",
+    "label-subflot": "2ce3e2acbeec0ed3cdcbd7ea5da70b1bef69f0843bd12c9442c163f695307ffa"
+  },
+  "run_complete": true,
+  "run_log_sha256": "e492a901d72a6e8b9ab976cdf3a58f4ebc9463b58119d9429376d5c84422ae5b",
+  "runtime_worker_verified_source": true,
+  "observed_done_archive_hash_scope": "Worker ZIP hashes; collected/*.json records independently verified raw archive and member hashes.",
+  "bootstrap_fallback_sha256": "69a6f892c4f31844a0b95075099c062cb0cd8eaf9fbc63d5cad7afd2261e1cb1",
+  "bootstrap_fallback_evidence_sha256": {
+    "cim-start.ps1": "21bf4e8df78e6db00a0ab75e2a79e83ad4984086a877c237f1cab80bbae174fa",
+    "clusflot-day4-final-attach.py": "e331c36c41b1fab26c4ca64e85c21c553087bc8d0510ec5c7808299542555678",
+    "clusflot-day4-final-launch.log": "f5f166f492244e6a75086d5c9aef9afe40689fc0c35836855eee3cb9f702c888"
+  },
+  "environment_metadata_sha256": "da0f2345ee1819ff232b304513b7e32d2fd4dfac34989956e25a17ad4f6eec4d",
+  "completion_state_sha256": "b522181294358fac57fd376507848659a3469eb239b338d2ef726f266a5d4065"
+}

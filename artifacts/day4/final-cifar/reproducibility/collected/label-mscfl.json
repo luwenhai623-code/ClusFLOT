@@ -1,0 +1,61 @@
+{
+  "archive_sha256": "8c48accd20cb14db24bd464e480acbb52a140dc7ff6ab2f48d51119f1ae55639",
+  "files_sha256": {
+    "label-static/mscfl/seed-42/config.json": "5c63853717a4eab340951066fa270e9868b454b09361ccb715095368475f07cf",
+    "label-static/mscfl/seed-42/rounds.csv": "c4630b8d486596dbcb702f0b716bc7b6e46acd36287b04b36b3b12d9ba238073",
+    "label-static/mscfl/seed-42/clients.jsonl": "f3cabdc44196b3d86e6c988dbae3ee81efe9ddd06d17ffb74ba2ff669f697c21",
+    "label-static/mscfl/seed-42/summary.json": "59b95db4bb67172228ea588990b914509d9457e3df5f87040d00f7893b62eeeb",
+    "execution.json": "8d3420d0fdcd8b099baf1b1f8c819aa5227c04f062b4e0f29d6a3cd3eaa6b745"
+  },
+  "execution": {
+    "trial": "label-mscfl",
+    "method": "mscfl",
+    "invocation_scenario": "label-static",
+    "outputs": [
+      "label-static"
+    ],
+    "source_sha256": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+    "source_commit": "2f074a459ca9c0aefef98ecb2c4a316d5428a188",
+    "source_repository": "https://github.com/luwenhai623-code/ClusFLOT",
+    "args_template": [
+      "--scenario",
+      "label-static",
+      "--method",
+      "mscfl",
+      "--beta",
+      "0.3",
+      "--device",
+      "cuda",
+      "--seed",
+      "42",
+      "--rounds",
+      "40",
+      "--drift-after",
+      "20",
+      "--groupnorm",
+      "--local-epochs",
+      "3",
+      "--mscfl-pre-epochs",
+      "1",
+      "--batch-size",
+      "128",
+      "--optimizer",
+      "sgd",
+      "--lr",
+      "0.01",
+      "--archive",
+      "CIFAR_ARCHIVE",
+      "--output",
+      "results"
+    ],
+    "started_at_utc": "2026-12-11T19:32:25.618628+00:00",
+    "completed_at_utc": "2026-12-11T19:35:52.910506+00:00",
+    "process_exit_code": 0,
+    "supervisor_recovered_existing_cell": false,
+    "physical_training_rounds": 40,
+    "logical_result_rounds": 40,
+    "shared_prefix_rounds": 0,
+    "physical_rounds_definition": "R1-R20 is executed once, then static R21-R40 and drift R21-R40 independently",
+    "process_wall_seconds": 207.2918770313263
+  }
+}

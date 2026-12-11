@@ -1,0 +1,436 @@
+{
+  "release_scope": "final",
+  "complete_cells": 50,
+  "expected_cells": 50,
+  "hardware_profiles": [
+    {
+      "dataset": "cifar",
+      "scenario": "feature-drift",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 5060 Ti",
+      "torch": "2.9.1+cu128",
+      "cuda": "12.8",
+      "client_precision": "bf16_autocast_fp32_parameters",
+      "included_cells": 5
+    },
+    {
+      "dataset": "cifar",
+      "scenario": "feature-static",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 5060 Ti",
+      "torch": "2.9.1+cu128",
+      "cuda": "12.8",
+      "client_precision": "bf16_autocast_fp32_parameters",
+      "included_cells": 5
+    },
+    {
+      "dataset": "cifar",
+      "scenario": "label-static",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 5060 Ti",
+      "torch": "2.9.1+cu128",
+      "cuda": "12.8",
+      "client_precision": "bf16_autocast_fp32_parameters",
+      "included_cells": 5
+    },
+    {
+      "dataset": "har",
+      "scenario": "drift",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 5060 Ti",
+      "torch": "2.9.1+cu128",
+      "cuda": "12.8",
+      "client_precision": "fp32",
+      "included_cells": 15
+    },
+    {
+      "dataset": "har",
+      "scenario": "gradual",
+      "device": "cpu",
+      "device_name": "cpu",
+      "torch": "2.11.0",
+      "cuda": null,
+      "client_precision": "fp32",
+      "included_cells": 5
+    },
+    {
+      "dataset": "har",
+      "scenario": "static",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 5060 Ti",
+      "torch": "2.9.1+cu128",
+      "cuda": "12.8",
+      "client_precision": "fp32",
+      "included_cells": 15
+    }
+  ],
+  "published_source_sha256": {
+    "clusflot/baselines/__init__.py": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3",
+    "clusflot/baselines/accounting.py": "231739208921be64d80ed9e1cf205f648213235c6900287294fc706fcc0d9e01",
+    "clusflot/baselines/day4_report.py": "8892587d4dd033ef223f8a96cca3063de3380577b3a3821be0caf47d65e030df",
+    "clusflot/baselines/mscfl.py": "993f774efb7236a5877d20cb759eca2656caf5187ed685e05741f5434bd31e45",
+    "clusflot/baselines/report.py": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98",
+    "clusflot/baselines/slicing.py": "889fa30cb318a134227d404afdd12a454b5deea689b02ac04c75fbaae770d9b0",
+    "clusflot/baselines/subflot.py": "3bb282727fddf51a8510e772b81ac72f38e51f9f9effec097005683fd6dccc5b",
+    "clusflot/cifar_split.py": "7351de3e3f01dbcc9114d851f13d8d5bf72700763db6a1a36c11e05b075e2a34",
+    "clusflot/core/client.py": "f230d1fdf52a9a5d24e69b2375c5af75e6596db9e2abef758e270925782e82e1",
+    "clusflot/core/ot_align.py": "50c4b228aa4d71e9f4868b8a3fd95306c4d401411e0a09a7e4b81f9137078cbd",
+    "clusflot/core/server.py": "17574d73908d5656c57f24562da3d4d000d544e8b91cff57415f29297ccae252",
+    "clusflot/har.py": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5",
+    "clusflot/har_split.py": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01",
+    "clusflot/models/prunable_models.py": "b4a98e09c7297f4918137929e60f59a3e429983d69b83329ee7a68257d5105d7",
+    "run_cifar_bench.py": "1b98feffed5bd854a774d9ea6737acfaf4b80a11fa0a2c9a8b57443a0971e136",
+    "run_har_bench.py": "a6347acec5dc059d00b249d89925ccc898101db44aea65a7daa0af36b96a42f4",
+    "run_har_smoke.py": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331",
+    "tests/test_cifar_models.py": "b88de9e6670a7ae45f3b64dcebb13e3f78d156256a974c352faa95077b5e038a",
+    "tests/test_day4_protocol.py": "6af977266e3a03b8ef01041fbeddc4f29e3e421b3232a6c9399007ea72ad070a",
+    "tests/test_federated_server.py": "c7321d9dceebea917ebea24db7ef2ab95ae6889054da325e95e064f0ce304d08",
+    "tests/test_har_baselines.py": "770787c2c37da54533bf3a3ab56e9242b9bee293e587f62dd055f9ead7620977",
+    "tests/test_ot_align.py": "c0f45d1cafd1f6e6c64020b5533365102ce179a799f5fe5c70a685923dca4b48"
+  },
+  "launch_bundles": {
+    "har-cuda": {
+      "launch_zip_sha256": "6d867bdb0fedc5d9851bd994f842c6cbba271f272b22b4b9cac7ae2db9bcb9a8",
+      "files": {
+        "baseline/run_har_bench.py": {
+          "sha256": "49466eb00b6ca61bb97ee15cf862e6a99e1773433ada61e3009854d8455cc7e1",
+          "artifact_path": "repro/day4-launch/har-cuda/baseline/run_har_bench.py",
+          "repository_path": "run_har_bench.py"
+        },
+        "baseline/run_har_smoke.py": {
+          "sha256": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331",
+          "artifact_path": "run_har_smoke.py",
+          "repository_path": "run_har_smoke.py"
+        },
+        "baseline/clusflot/har_split.py": {
+          "sha256": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01",
+          "artifact_path": "clusflot/har_split.py",
+          "repository_path": "clusflot/har_split.py"
+        },
+        "baseline/clusflot/core/server.py": {
+          "sha256": "ff28e7b87101e7e92094d39746e2f4f6c7b8e7d336442468e0113b5b43b07d72",
+          "artifact_path": "repro/day4-launch/har-cuda/baseline/clusflot/core/server.py",
+          "repository_path": "clusflot/core/server.py"
+        },
+        "baseline/clusflot/core/client.py": {
+          "sha256": "ff5a84116a748a3990b93a72a0dd9051881fe776b8647ac85ebfaf81473d8379",
+          "artifact_path": "repro/day4-launch/har-cuda/baseline/clusflot/core/client.py",
+          "repository_path": "clusflot/core/client.py"
+        },
+        "baseline/clusflot/core/ot_align.py": {
+          "sha256": "46d4c439d95d6568be1cf8c07872c4d51e745afc63e10479c45eae03dd06b521",
+          "artifact_path": "repro/day4-launch/har-cuda/baseline/clusflot/core/ot_align.py",
+          "repository_path": "clusflot/core/ot_align.py"
+        },
+        "baseline/clusflot/models/prunable_models.py": {
+          "sha256": "867276acfcf2a7ae0cc99345e19189c29a6a46f35c3b0a4493e571000f332c3a",
+          "artifact_path": "repro/day4-launch/har-cuda/baseline/clusflot/models/prunable_models.py",
+          "repository_path": "clusflot/models/prunable_models.py"
+        },
+        "baseline/clusflot/baselines/accounting.py": {
+          "sha256": "83f353825c6c9a87dc99cf8f73bd96e59d41948cf1b5a94444979599f2cbfa38",
+          "artifact_path": "repro/day4-launch/har-cuda/baseline/clusflot/baselines/accounting.py",
+          "repository_path": "clusflot/baselines/accounting.py"
+        },
+        "baseline/clusflot/baselines/__init__.py": {
+          "sha256": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3",
+          "artifact_path": "clusflot/baselines/__init__.py",
+          "repository_path": "clusflot/baselines/__init__.py"
+        },
+        "baseline/clusflot/baselines/slicing.py": {
+          "sha256": "c034fd8b25105bd943cf338610d5d575be7421edefa04d2c4207b443882a7dc5",
+          "artifact_path": "repro/day4-launch/har-cuda/baseline/clusflot/baselines/slicing.py",
+          "repository_path": "clusflot/baselines/slicing.py"
+        },
+        "baseline/clusflot/baselines/mscfl.py": {
+          "sha256": "db982b93784db4b5ac891fcee0c001e41bf4441df5e721ab93a9fd2da4b17777",
+          "artifact_path": "repro/day4-launch/har-cuda/baseline/clusflot/baselines/mscfl.py",
+          "repository_path": "clusflot/baselines/mscfl.py"
+        },
+        "baseline/clusflot/baselines/report.py": {
+          "sha256": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98",
+          "artifact_path": "clusflot/baselines/report.py",
+          "repository_path": "clusflot/baselines/report.py"
+        },
+        "baseline/clusflot/baselines/subflot.py": {
+          "sha256": "b4ba4c2b283635604dea88c59fcfd6f5d4e1fd23ee55de2a01b12b4c9bc62464",
+          "artifact_path": "repro/day4-launch/har-cuda/baseline/clusflot/baselines/subflot.py",
+          "repository_path": "clusflot/baselines/subflot.py"
+        },
+        "baseline/clusflot/har.py": {
+          "sha256": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5",
+          "artifact_path": "clusflot/har.py",
+          "repository_path": "clusflot/har.py"
+        },
+        "hotfix/run_har_bench.py": {
+          "sha256": "49466eb00b6ca61bb97ee15cf862e6a99e1773433ada61e3009854d8455cc7e1",
+          "artifact_path": "repro/day4-launch/har-cuda/hotfix/run_har_bench.py",
+          "repository_path": "run_har_bench.py"
+        },
+        "hotfix/run_har_smoke.py": {
+          "sha256": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331",
+          "artifact_path": "run_har_smoke.py",
+          "repository_path": "run_har_smoke.py"
+        },
+        "hotfix/clusflot/har_split.py": {
+          "sha256": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01",
+          "artifact_path": "clusflot/har_split.py",
+          "repository_path": "clusflot/har_split.py"
+        },
+        "hotfix/clusflot/core/server.py": {
+          "sha256": "17574d73908d5656c57f24562da3d4d000d544e8b91cff57415f29297ccae252",
+          "artifact_path": "clusflot/core/server.py",
+          "repository_path": "clusflot/core/server.py"
+        },
+        "hotfix/clusflot/core/client.py": {
+          "sha256": "ff5a84116a748a3990b93a72a0dd9051881fe776b8647ac85ebfaf81473d8379",
+          "artifact_path": "repro/day4-launch/har-cuda/hotfix/clusflot/core/client.py",
+          "repository_path": "clusflot/core/client.py"
+        },
+        "hotfix/clusflot/core/ot_align.py": {
+          "sha256": "2a78674bc90e361c04deddc496c438e1f37ba0bc9f169278077afe2aaff427f7",
+          "artifact_path": "repro/day4-launch/har-cuda/hotfix/clusflot/core/ot_align.py",
+          "repository_path": "clusflot/core/ot_align.py"
+        },
+        "hotfix/clusflot/models/prunable_models.py": {
+          "sha256": "867276acfcf2a7ae0cc99345e19189c29a6a46f35c3b0a4493e571000f332c3a",
+          "artifact_path": "repro/day4-launch/har-cuda/hotfix/clusflot/models/prunable_models.py",
+          "repository_path": "clusflot/models/prunable_models.py"
+        },
+        "hotfix/clusflot/baselines/accounting.py": {
+          "sha256": "83f353825c6c9a87dc99cf8f73bd96e59d41948cf1b5a94444979599f2cbfa38",
+          "artifact_path": "repro/day4-launch/har-cuda/hotfix/clusflot/baselines/accounting.py",
+          "repository_path": "clusflot/baselines/accounting.py"
+        },
+        "hotfix/clusflot/baselines/__init__.py": {
+          "sha256": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3",
+          "artifact_path": "clusflot/baselines/__init__.py",
+          "repository_path": "clusflot/baselines/__init__.py"
+        },
+        "hotfix/clusflot/baselines/slicing.py": {
+          "sha256": "c034fd8b25105bd943cf338610d5d575be7421edefa04d2c4207b443882a7dc5",
+          "artifact_path": "repro/day4-launch/har-cuda/hotfix/clusflot/baselines/slicing.py",
+          "repository_path": "clusflot/baselines/slicing.py"
+        },
+        "hotfix/clusflot/baselines/mscfl.py": {
+          "sha256": "db982b93784db4b5ac891fcee0c001e41bf4441df5e721ab93a9fd2da4b17777",
+          "artifact_path": "repro/day4-launch/har-cuda/hotfix/clusflot/baselines/mscfl.py",
+          "repository_path": "clusflot/baselines/mscfl.py"
+        },
+        "hotfix/clusflot/baselines/report.py": {
+          "sha256": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98",
+          "artifact_path": "clusflot/baselines/report.py",
+          "repository_path": "clusflot/baselines/report.py"
+        },
+        "hotfix/clusflot/baselines/subflot.py": {
+          "sha256": "b4ba4c2b283635604dea88c59fcfd6f5d4e1fd23ee55de2a01b12b4c9bc62464",
+          "artifact_path": "repro/day4-launch/har-cuda/hotfix/clusflot/baselines/subflot.py",
+          "repository_path": "clusflot/baselines/subflot.py"
+        },
+        "hotfix/clusflot/har.py": {
+          "sha256": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5",
+          "artifact_path": "clusflot/har.py",
+          "repository_path": "clusflot/har.py"
+        }
+      }
+    },
+    "har-gradual-cpu": {
+      "launch_zip_sha256": "74e576a08961ce27b2ae02c7634de70e25f91a1b2fcb4a3e22d374650b3cc39f",
+      "files": {
+        "clusflot/har_split.py": {
+          "sha256": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01",
+          "artifact_path": "clusflot/har_split.py",
+          "repository_path": "clusflot/har_split.py"
+        },
+        "clusflot/cifar_split.py": {
+          "sha256": "7351de3e3f01dbcc9114d851f13d8d5bf72700763db6a1a36c11e05b075e2a34",
+          "artifact_path": "clusflot/cifar_split.py",
+          "repository_path": "clusflot/cifar_split.py"
+        },
+        "clusflot/core/server.py": {
+          "sha256": "17574d73908d5656c57f24562da3d4d000d544e8b91cff57415f29297ccae252",
+          "artifact_path": "clusflot/core/server.py",
+          "repository_path": "clusflot/core/server.py"
+        },
+        "clusflot/core/client.py": {
+          "sha256": "f230d1fdf52a9a5d24e69b2375c5af75e6596db9e2abef758e270925782e82e1",
+          "artifact_path": "clusflot/core/client.py",
+          "repository_path": "clusflot/core/client.py"
+        },
+        "clusflot/core/ot_align.py": {
+          "sha256": "50c4b228aa4d71e9f4868b8a3fd95306c4d401411e0a09a7e4b81f9137078cbd",
+          "artifact_path": "clusflot/core/ot_align.py",
+          "repository_path": "clusflot/core/ot_align.py"
+        },
+        "clusflot/models/prunable_models.py": {
+          "sha256": "b4a98e09c7297f4918137929e60f59a3e429983d69b83329ee7a68257d5105d7",
+          "artifact_path": "clusflot/models/prunable_models.py",
+          "repository_path": "clusflot/models/prunable_models.py"
+        },
+        "clusflot/baselines/accounting.py": {
+          "sha256": "231739208921be64d80ed9e1cf205f648213235c6900287294fc706fcc0d9e01",
+          "artifact_path": "clusflot/baselines/accounting.py",
+          "repository_path": "clusflot/baselines/accounting.py"
+        },
+        "clusflot/baselines/__init__.py": {
+          "sha256": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3",
+          "artifact_path": "clusflot/baselines/__init__.py",
+          "repository_path": "clusflot/baselines/__init__.py"
+        },
+        "clusflot/baselines/slicing.py": {
+          "sha256": "889fa30cb318a134227d404afdd12a454b5deea689b02ac04c75fbaae770d9b0",
+          "artifact_path": "clusflot/baselines/slicing.py",
+          "repository_path": "clusflot/baselines/slicing.py"
+        },
+        "clusflot/baselines/mscfl.py": {
+          "sha256": "993f774efb7236a5877d20cb759eca2656caf5187ed685e05741f5434bd31e45",
+          "artifact_path": "clusflot/baselines/mscfl.py",
+          "repository_path": "clusflot/baselines/mscfl.py"
+        },
+        "clusflot/baselines/day4_report.py": {
+          "sha256": "2380523e6f34a88809f2f9dab2d46a3487585eb6ab43e0325d5888490586b63d",
+          "artifact_path": "repro/day4-launch/har-gradual-cpu/clusflot/baselines/day4_report.py",
+          "repository_path": "clusflot/baselines/day4_report.py"
+        },
+        "clusflot/baselines/report.py": {
+          "sha256": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98",
+          "artifact_path": "clusflot/baselines/report.py",
+          "repository_path": "clusflot/baselines/report.py"
+        },
+        "clusflot/baselines/subflot.py": {
+          "sha256": "4cc0697b6435c9f738b63a32919f26c26593d7fa8f827267c53b74705d1fd6c5",
+          "artifact_path": "repro/day4-launch/har-gradual-cpu/clusflot/baselines/subflot.py",
+          "repository_path": "clusflot/baselines/subflot.py"
+        },
+        "clusflot/har.py": {
+          "sha256": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5",
+          "artifact_path": "clusflot/har.py",
+          "repository_path": "clusflot/har.py"
+        },
+        "run_har_bench.py": {
+          "sha256": "a6347acec5dc059d00b249d89925ccc898101db44aea65a7daa0af36b96a42f4",
+          "artifact_path": "run_har_bench.py",
+          "repository_path": "run_har_bench.py"
+        },
+        "run_har_smoke.py": {
+          "sha256": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331",
+          "artifact_path": "run_har_smoke.py",
+          "repository_path": "run_har_smoke.py"
+        }
+      }
+    },
+    "cifar-cuda": {
+      "launch_zip_sha256": "67fad25d6a800132e6c17ae0c5704f031f033f70cfb73186bed0d01792bb4732",
+      "files": {
+        "clusflot/har_split.py": {
+          "sha256": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01",
+          "artifact_path": "clusflot/har_split.py",
+          "repository_path": "clusflot/har_split.py"
+        },
+        "clusflot/cifar_split.py": {
+          "sha256": "7351de3e3f01dbcc9114d851f13d8d5bf72700763db6a1a36c11e05b075e2a34",
+          "artifact_path": "clusflot/cifar_split.py",
+          "repository_path": "clusflot/cifar_split.py"
+        },
+        "clusflot/core/server.py": {
+          "sha256": "17574d73908d5656c57f24562da3d4d000d544e8b91cff57415f29297ccae252",
+          "artifact_path": "clusflot/core/server.py",
+          "repository_path": "clusflot/core/server.py"
+        },
+        "clusflot/core/client.py": {
+          "sha256": "f230d1fdf52a9a5d24e69b2375c5af75e6596db9e2abef758e270925782e82e1",
+          "artifact_path": "clusflot/core/client.py",
+          "repository_path": "clusflot/core/client.py"
+        },
+        "clusflot/core/ot_align.py": {
+          "sha256": "50c4b228aa4d71e9f4868b8a3fd95306c4d401411e0a09a7e4b81f9137078cbd",
+          "artifact_path": "clusflot/core/ot_align.py",
+          "repository_path": "clusflot/core/ot_align.py"
+        },
+        "clusflot/models/prunable_models.py": {
+          "sha256": "b4a98e09c7297f4918137929e60f59a3e429983d69b83329ee7a68257d5105d7",
+          "artifact_path": "clusflot/models/prunable_models.py",
+          "repository_path": "clusflot/models/prunable_models.py"
+        },
+        "clusflot/baselines/accounting.py": {
+          "sha256": "231739208921be64d80ed9e1cf205f648213235c6900287294fc706fcc0d9e01",
+          "artifact_path": "clusflot/baselines/accounting.py",
+          "repository_path": "clusflot/baselines/accounting.py"
+        },
+        "clusflot/baselines/__init__.py": {
+          "sha256": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3",
+          "artifact_path": "clusflot/baselines/__init__.py",
+          "repository_path": "clusflot/baselines/__init__.py"
+        },
+        "clusflot/baselines/slicing.py": {
+          "sha256": "889fa30cb318a134227d404afdd12a454b5deea689b02ac04c75fbaae770d9b0",
+          "artifact_path": "clusflot/baselines/slicing.py",
+          "repository_path": "clusflot/baselines/slicing.py"
+        },
+        "clusflot/baselines/mscfl.py": {
+          "sha256": "993f774efb7236a5877d20cb759eca2656caf5187ed685e05741f5434bd31e45",
+          "artifact_path": "clusflot/baselines/mscfl.py",
+          "repository_path": "clusflot/baselines/mscfl.py"
+        },
+        "clusflot/baselines/day4_report.py": {
+          "sha256": "8892587d4dd033ef223f8a96cca3063de3380577b3a3821be0caf47d65e030df",
+          "artifact_path": "clusflot/baselines/day4_report.py",
+          "repository_path": "clusflot/baselines/day4_report.py"
+        },
+        "clusflot/baselines/report.py": {
+          "sha256": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98",
+          "artifact_path": "clusflot/baselines/report.py",
+          "repository_path": "clusflot/baselines/report.py"
+        },
+        "clusflot/baselines/subflot.py": {
+          "sha256": "3bb282727fddf51a8510e772b81ac72f38e51f9f9effec097005683fd6dccc5b",
+          "artifact_path": "clusflot/baselines/subflot.py",
+          "repository_path": "clusflot/baselines/subflot.py"
+        },
+        "clusflot/har.py": {
+          "sha256": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5",
+          "artifact_path": "clusflot/har.py",
+          "repository_path": "clusflot/har.py"
+        },
+        "run_har_bench.py": {
+          "sha256": "a6347acec5dc059d00b249d89925ccc898101db44aea65a7daa0af36b96a42f4",
+          "artifact_path": "run_har_bench.py",
+          "repository_path": "run_har_bench.py"
+        },
+        "run_har_smoke.py": {
+          "sha256": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331",
+          "artifact_path": "run_har_smoke.py",
+          "repository_path": "run_har_smoke.py"
+        },
+        "run_cifar_bench.py": {
+          "sha256": "1b98feffed5bd854a774d9ea6737acfaf4b80a11fa0a2c9a8b57443a0971e136",
+          "artifact_path": "run_cifar_bench.py",
+          "repository_path": "run_cifar_bench.py"
+        }
+      }
+    }
+  },
+  "inherited_har_seed42": {
+    "day3-original": {
+      "release_zip_sha256": "fda0f4fc91ad063ee97b7bbc6e590349f22fc919b68ba036109620e9d9942026",
+      "matching_cells": [
+        "har/static/heterofl/seed-42",
+        "har/static/fedrolex/seed-42",
+        "har/static/mscfl/seed-42",
+        "har/static/subflot/seed-42",
+        "har/drift/heterofl/seed-42",
+        "har/drift/fedrolex/seed-42",
+        "har/drift/mscfl/seed-42",
+        "har/drift/subflot/seed-42"
+      ]
+    },
+    "day3-hotfix": {
+      "release_zip_sha256": "b10016aadf7b94872d1f793d1b623749354dba25c68f2c8f86c82546c4c5e7a8",
+      "matching_cells": [
+        "har/static/clusflot/seed-42",
+        "har/drift/clusflot/seed-42"
+      ]
+    }
+  },
+  "har_split_manifest_sha256": "e19464278860fa5ae3ed53b2e1a97c305a6798dce18d5edb3e98d7f478a46c7a"
+}

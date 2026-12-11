@@ -1,0 +1,15 @@
+{
+  "count": 63,
+  "result": "pass",
+  "runtime_archive_sha256": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+  "test_snapshot_files": 15,
+  "device": "cpu",
+  "environment": {
+    "python": "3.11.15",
+    "torch": "2.11.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1",
+    "pot": "0.9.7.post1"
+  }
+}

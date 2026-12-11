@@ -1,0 +1,63 @@
+{
+  "archive_sha256": "2ce3e2acbeec0ed3cdcbd7ea5da70b1bef69f0843bd12c9442c163f695307ffa",
+  "files_sha256": {
+    "label-static/subflot/seed-42/config.json": "7f6fb4297f38b2a4743df10d2f4e2f42cf2a2c2da214ca277590c27dbbfa8231",
+    "label-static/subflot/seed-42/rounds.csv": "2a201a76ec3d5f47a978fcada77d31bae750fc905591ac04e5a8c09d4b7cf3b2",
+    "label-static/subflot/seed-42/clients.jsonl": "c66d7d47aff948c75274cfd9314a68efeaa25a03e97287d2592c6ce6426fe234",
+    "label-static/subflot/seed-42/summary.json": "5877164fdb1d323e8569838831bfb561855275f027a076ee44aef5b065c4e570",
+    "execution.json": "b043eea441e1467aaf2cbdc7543610a1df9376235f3eb422c5e5bd5d0e599f19"
+  },
+  "execution": {
+    "trial": "label-subflot",
+    "method": "subflot",
+    "invocation_scenario": "label-static",
+    "outputs": [
+      "label-static"
+    ],
+    "source_sha256": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+    "source_commit": "2f074a459ca9c0aefef98ecb2c4a316d5428a188",
+    "source_repository": "https://github.com/luwenhai623-code/ClusFLOT",
+    "args_template": [
+      "--scenario",
+      "label-static",
+      "--method",
+      "subflot",
+      "--beta",
+      "0.3",
+      "--device",
+      "cuda",
+      "--seed",
+      "42",
+      "--rounds",
+      "40",
+      "--drift-after",
+      "20",
+      "--groupnorm",
+      "--local-epochs",
+      "3",
+      "--mscfl-pre-epochs",
+      "1",
+      "--batch-size",
+      "128",
+      "--optimizer",
+      "sgd",
+      "--lr",
+      "0.01",
+      "--archive",
+      "CIFAR_ARCHIVE",
+      "--output",
+      "results",
+      "--sar-lambda",
+      "0.01"
+    ],
+    "started_at_utc": "2026-12-11T19:42:43.872724+00:00",
+    "completed_at_utc": "2026-12-11T19:47:18.291844+00:00",
+    "process_exit_code": 0,
+    "supervisor_recovered_existing_cell": false,
+    "physical_training_rounds": 40,
+    "logical_result_rounds": 40,
+    "shared_prefix_rounds": 0,
+    "physical_rounds_definition": "R1-R20 is executed once, then static R21-R40 and drift R21-R40 independently",
+    "process_wall_seconds": 274.4191200733185
+  }
+}

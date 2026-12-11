@@ -1,0 +1,20 @@
+Exact Step15 source d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028; 10 worker cells / 15 outputs, 500 physical rounds
+Prepared 4 staged parts; bootstrap 2529 encoded characters
+Verified payload-ecbd7b1d516d1de2-000.txt
+Verified payload-ecbd7b1d516d1de2-001.txt
+Verified payload-ecbd7b1d516d1de2-002.txt
+Verified payload-ecbd7b1d516d1de2-003.txt
+READY day4-final-cifar
+Attaching durable journal from byte 0, attempt 1
+Worker did not start within 30 seconds
+Traceback (most recent call last):
+  File "/private/tmp/clusflot_day4_final_launch.py", line 221, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/private/tmp/clusflot_day4_final_launch.py", line 218, in main
+    if args.mode=='run':run(protocol,parts,payload_sha)
+                        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/clusflot_day4_final_launch.py", line 207, in run
+    if status not in (255,):raise RuntimeError(f'Journal watcher exited {status}; rerun launcher for a stopped supervisor, never delete cell guards')
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Journal watcher exited 1; rerun launcher for a stopped supervisor, never delete cell guards

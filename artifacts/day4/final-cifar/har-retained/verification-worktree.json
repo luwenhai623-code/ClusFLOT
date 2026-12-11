@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "scope": "Historical HAR retention only; no training and no Git changes",
+  "worktree": "/Users/luwenhai/.codex/worktrees/day4-final/ClusFLOT",
+  "raw_files_verified": 140,
+  "raw_copy_policy": "Existing originals were retained; missing files only were eligible for copying. All 140 present files match the original manifest.",
+  "worktree_verifier": {
+    "command": "python3 artifacts/day4/final-cifar/har-retained/verify_retained.py",
+    "exit_code": 0,
+    "stdout": {
+      "status": "complete",
+      "sha256_files_verified": 222,
+      "cells": 35,
+      "rounds": 1400,
+      "client_records": 42000
+    },
+    "stderr": ""
+  },
+  "package": {
+    "file": "historical-har-reproduction.zip",
+    "bytes": 3722475,
+    "sha256": "0c59f572a90da0477d346d77624282bf6d50f42012d78a86f1cb349ca39cc970",
+    "zip_crc": "passed",
+    "members": 225,
+    "no_pycache": true
+  },
+  "isolated_extract_verifier": {
+    "exit_code": 0,
+    "stdout": {
+      "status": "complete",
+      "sha256_files_verified": 222,
+      "cells": 35,
+      "rounds": 1400,
+      "client_records": 42000
+    },
+    "stderr": ""
+  },
+  "relative_readme_links": {
+    "worktree": "passed",
+    "isolated_package": "passed",
+    "repository_targets": [
+      "manifest.json",
+      "per_seed.csv",
+      "aggregate.csv",
+      "integrity.csv",
+      "../../har/",
+      "historical-har-reproduction.zip",
+      "source/",
+      "source_manifest.original.json",
+      "README.original.md"
+    ],
+    "package_targets": [
+      "manifest.json",
+      "per_seed.csv",
+      "aggregate.csv",
+      "integrity.csv",
+      "../../har/",
+      "source/",
+      "source_manifest.original.json",
+      "README.original.md"
+    ],
+    "note": "The embedded README renders its containing archive name as plain text; the repository README retains its download link."
+  }
+}

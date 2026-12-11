@@ -1,6 +1,5 @@
 """Shared-prefix replay must equal independent scenario runs for every method."""
 from contextlib import redirect_stdout
-from copy import deepcopy
 from io import StringIO
 import json
 from pathlib import Path

@@ -1,0 +1,2432 @@
+{
+  "results": [
+    {
+      "flat": {
+        "scenario": "feature-static",
+        "method": "heterofl",
+        "seed": 42,
+        "r40_pre": 0.4412852972733212,
+        "r40_post": 0.40799272326218433,
+        "r40_drift_group_post": null,
+        "r20_post": 0.3350940761120402,
+        "r21_pre": 0.36429063794333255,
+        "r21_post": 0.34288809767851686,
+        "r21_all_triggered": null,
+        "r21_all_migrated": null,
+        "r21_shifted_triggered": null,
+        "r21_shifted_migrated": null,
+        "r21_control_triggered": null,
+        "r21_control_migrated": null,
+        "static_trigger_events": null,
+        "static_client_rounds": 1200,
+        "static_eligible_opportunities": null,
+        "static_fpr_all_client_rounds": null,
+        "static_fpr_eligible_opportunities": null,
+        "post_drift_control_flags": null,
+        "post_drift_control_client_rounds": null,
+        "post_drift_control_fpr": null,
+        "download_mb_per_client_round": 0.7680762666666666,
+        "upload_mb_per_client_round": 0.7680762666666666,
+        "mean_client_peak_model_params": 192019.06666666668,
+        "max_client_peak_model_params": 390986,
+        "conv_linear_train_mflops_per_client_round": 219327.4715904,
+        "mean_dispatch_s": 0.08781244748242897,
+        "mean_receive_s": 0.08892872000214994,
+        "mean_server_s": 0.1767411674845789,
+        "total_emd_solves": 0,
+        "total_migration_events": 0,
+        "needs_cluster_change": null,
+        "r21_reached_target_among_needs_change": null,
+        "r21_departed_preexisting_correct_target": null
+      },
+      "r40_by_rho": [
+        {
+          "scenario": "feature-static",
+          "method": "heterofl",
+          "rho": 0.0,
+          "clients": 8,
+          "r40_pre": 0.4902447357537178,
+          "r40_post": 0.4651665138192084,
+          "r40_local_gain_pp": -2.507822193450937,
+          "r40_ce_loss": 1.3418551534414291,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-static",
+          "method": "heterofl",
+          "rho": 0.25,
+          "clients": 8,
+          "r40_pre": 0.47579390768013524,
+          "r40_post": 0.4491759723795652,
+          "r40_local_gain_pp": -2.661793530057005,
+          "r40_ce_loss": 1.3728857189416885,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-static",
+          "method": "heterofl",
+          "rho": 0.5,
+          "clients": 7,
+          "r40_pre": 0.4465894465894466,
+          "r40_post": 0.4024024024024024,
+          "r40_local_gain_pp": -4.418704418704422,
+          "r40_ce_loss": 1.4954689741134644,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-static",
+          "method": "heterofl",
+          "rho": 0.75,
+          "clients": 7,
+          "r40_pre": 0.3405890920860981,
+          "r40_post": 0.3011749987797892,
+          "r40_local_gain_pp": -3.941409330630891,
+          "r40_ce_loss": 1.7589634316308158,
+          "r40_sar_loss": 0.0
+        }
+      ],
+      "static_events": {
+        "status": "not_applicable_no_detector",
+        "client_rounds": 1200,
+        "trigger_events": null,
+        "migration_events": null,
+        "eligible_opportunities": null,
+        "event_rate_all_client_rounds": null,
+        "event_rate_eligible_opportunities": null
+      },
+      "post_drift_control_events": null,
+      "r21_shifted_events": null,
+      "migration": null,
+      "checkpoints": [
+        {
+          "round": 20,
+          "all_pre": 0.3711930493367619,
+          "all_post": 0.3350940761120402,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 21,
+          "all_pre": 0.36429063794333255,
+          "all_post": 0.34288809767851686,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 22,
+          "all_pre": 0.37528846211480943,
+          "all_post": 0.3486888085690481,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 25,
+          "all_pre": 0.38928988869108627,
+          "all_post": 0.3460951969934006,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 30,
+          "all_pre": 0.4077853302404201,
+          "all_post": 0.3549864235492978,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 40,
+          "all_pre": 0.4412852972733212,
+          "all_post": 0.40799272326218433,
+          "shift_pre": null,
+          "shift_post": null
+        }
+      ]
+    },
+    {
+      "flat": {
+        "scenario": "feature-static",
+        "method": "fedrolex",
+        "seed": 42,
+        "r40_pre": 0.38837490184795576,
+        "r40_post": 0.39097870325415235,
+        "r40_drift_group_post": null,
+        "r20_post": 0.3329766892641144,
+        "r21_pre": 0.3255977534420648,
+        "r21_post": 0.32536488584392775,
+        "r21_all_triggered": null,
+        "r21_all_migrated": null,
+        "r21_shifted_triggered": null,
+        "r21_shifted_migrated": null,
+        "r21_control_triggered": null,
+        "r21_control_migrated": null,
+        "static_trigger_events": null,
+        "static_client_rounds": 1200,
+        "static_eligible_opportunities": null,
+        "static_fpr_all_client_rounds": null,
+        "static_fpr_eligible_opportunities": null,
+        "post_drift_control_flags": null,
+        "post_drift_control_client_rounds": null,
+        "post_drift_control_fpr": null,
+        "download_mb_per_client_round": 0.7680762666666666,
+        "upload_mb_per_client_round": 0.7680762666666666,
+        "mean_client_peak_model_params": 192019.06666666668,
+        "max_client_peak_model_params": 390986,
+        "conv_linear_train_mflops_per_client_round": 219327.4715904,
+        "mean_dispatch_s": 0.08932782998817856,
+        "mean_receive_s": 0.0905857624973578,
+        "mean_server_s": 0.17991359248553634,
+        "total_emd_solves": 0,
+        "total_migration_events": 0,
+        "needs_cluster_change": null,
+        "r21_reached_target_among_needs_change": null,
+        "r21_departed_preexisting_correct_target": null
+      },
+      "r40_by_rho": [
+        {
+          "scenario": "feature-static",
+          "method": "fedrolex",
+          "rho": 0.0,
+          "clients": 8,
+          "r40_pre": 0.4662589235942529,
+          "r40_post": 0.4711455467443491,
+          "r40_local_gain_pp": 0.4886623150096192,
+          "r40_ce_loss": 1.3920782208442688,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-static",
+          "method": "fedrolex",
+          "rho": 0.25,
+          "clients": 8,
+          "r40_pre": 0.4240561669453885,
+          "r40_post": 0.4405243566920214,
+          "r40_local_gain_pp": 1.6468189746632889,
+          "r40_ce_loss": 1.4440167993307114,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-static",
+          "method": "fedrolex",
+          "rho": 0.5,
+          "clients": 7,
+          "r40_pre": 0.37966537966537967,
+          "r40_post": 0.35478335478335477,
+          "r40_local_gain_pp": -2.4882024882024902,
+          "r40_ce_loss": 1.6193550484521049,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-static",
+          "method": "fedrolex",
+          "rho": 0.75,
+          "clients": 7,
+          "r40_pre": 0.26729552478055474,
+          "r40_post": 0.27893119809287475,
+          "r40_local_gain_pp": 1.1635673312320016,
+          "r40_ce_loss": 1.8723448174340385,
+          "r40_sar_loss": 0.0
+        }
+      ],
+      "static_events": {
+        "status": "not_applicable_no_detector",
+        "client_rounds": 1200,
+        "trigger_events": null,
+        "migration_events": null,
+        "eligible_opportunities": null,
+        "event_rate_all_client_rounds": null,
+        "event_rate_eligible_opportunities": null
+      },
+      "post_drift_control_events": null,
+      "r21_shifted_events": null,
+      "migration": null,
+      "checkpoints": [
+        {
+          "round": 20,
+          "all_pre": 0.3226891562220904,
+          "all_post": 0.3329766892641144,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 21,
+          "all_pre": 0.3255977534420648,
+          "all_post": 0.32536488584392775,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 22,
+          "all_pre": 0.3338844832856809,
+          "all_post": 0.34058549567531604,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 25,
+          "all_pre": 0.33278548009086933,
+          "all_post": 0.334485982988977,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 30,
+          "all_pre": 0.31456576336815856,
+          "all_post": 0.34057800315285347,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 40,
+          "all_pre": 0.38837490184795576,
+          "all_post": 0.39097870325415235,
+          "shift_pre": null,
+          "shift_post": null
+        }
+      ]
+    },
+    {
+      "flat": {
+        "scenario": "feature-static",
+        "method": "mscfl",
+        "seed": 42,
+        "r40_pre": 0.45079630528732323,
+        "r40_post": 0.4107032181882481,
+        "r40_drift_group_post": null,
+        "r20_post": 0.3393905881929834,
+        "r21_pre": 0.3562955170739602,
+        "r21_post": 0.3446964929000857,
+        "r21_all_triggered": null,
+        "r21_all_migrated": null,
+        "r21_shifted_triggered": null,
+        "r21_shifted_migrated": null,
+        "r21_control_triggered": null,
+        "r21_control_migrated": null,
+        "static_trigger_events": 308,
+        "static_client_rounds": 1200,
+        "static_eligible_opportunities": 1140,
+        "static_fpr_all_client_rounds": 0.25666666666666665,
+        "static_fpr_eligible_opportunities": 0.27017543859649124,
+        "post_drift_control_flags": null,
+        "post_drift_control_client_rounds": null,
+        "post_drift_control_fpr": null,
+        "download_mb_per_client_round": 1.563944,
+        "upload_mb_per_client_round": 0.7681362666666667,
+        "mean_client_peak_model_params": 390986,
+        "max_client_peak_model_params": 390986,
+        "conv_linear_train_mflops_per_client_round": 293699.9143936,
+        "mean_dispatch_s": 0.03578349751041969,
+        "mean_receive_s": 0.13936186249920865,
+        "mean_server_s": 0.17514536000962835,
+        "total_emd_solves": 0,
+        "total_migration_events": 8,
+        "needs_cluster_change": null,
+        "r21_reached_target_among_needs_change": null,
+        "r21_departed_preexisting_correct_target": null
+      },
+      "r40_by_rho": [
+        {
+          "scenario": "feature-static",
+          "method": "mscfl",
+          "rho": 0.0,
+          "clients": 8,
+          "r40_pre": 0.48165493337649024,
+          "r40_post": 0.43331355307403213,
+          "r40_local_gain_pp": -4.834138030245811,
+          "r40_ce_loss": 1.2626285751660664,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-static",
+          "method": "mscfl",
+          "rho": 0.25,
+          "clients": 8,
+          "r40_pre": 0.43417893941846036,
+          "r40_post": 0.46493274711837584,
+          "r40_local_gain_pp": 3.075380769991548,
+          "r40_ce_loss": 1.3255152106285095,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-static",
+          "method": "mscfl",
+          "rho": 0.5,
+          "clients": 7,
+          "r40_pre": 0.429000429000429,
+          "r40_post": 0.40283140283140284,
+          "r40_local_gain_pp": -2.6169026169026166,
+          "r40_ce_loss": 1.4439017942973547,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-static",
+          "method": "mscfl",
+          "rho": 0.75,
+          "clients": 7,
+          "r40_pre": 0.45631645332244136,
+          "r40_post": 0.3307580463269086,
+          "r40_local_gain_pp": -12.555840699553277,
+          "r40_ce_loss": 1.5957429125195457,
+          "r40_sar_loss": 0.0
+        }
+      ],
+      "static_events": {
+        "status": "measured",
+        "client_rounds": 1200,
+        "trigger_events": 308,
+        "migration_events": 8,
+        "eligible_opportunities": 1140,
+        "event_rate_all_client_rounds": 0.25666666666666665,
+        "event_rate_eligible_opportunities": 0.27017543859649124
+      },
+      "post_drift_control_events": null,
+      "r21_shifted_events": null,
+      "migration": null,
+      "checkpoints": [
+        {
+          "round": 20,
+          "all_pre": 0.3572968177758597,
+          "all_post": 0.3393905881929834,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 21,
+          "all_pre": 0.3562955170739602,
+          "all_post": 0.3446964929000857,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 22,
+          "all_pre": 0.37859356362350377,
+          "all_post": 0.3528840217462972,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 25,
+          "all_pre": 0.4026029023035011,
+          "all_post": 0.3483792175408942,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 30,
+          "all_pre": 0.424886862910815,
+          "all_post": 0.3637158116200032,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 40,
+          "all_pre": 0.45079630528732323,
+          "all_post": 0.4107032181882481,
+          "shift_pre": null,
+          "shift_post": null
+        }
+      ]
+    },
+    {
+      "flat": {
+        "scenario": "feature-static",
+        "method": "subflot",
+        "seed": 42,
+        "r40_pre": 0.35839312366258474,
+        "r40_post": 0.34928251604898314,
+        "r40_drift_group_post": null,
+        "r20_post": 0.2814943686201171,
+        "r21_pre": 0.30419970869072666,
+        "r21_post": 0.2860884836932741,
+        "r21_all_triggered": null,
+        "r21_all_migrated": null,
+        "r21_shifted_triggered": null,
+        "r21_shifted_migrated": null,
+        "r21_control_triggered": null,
+        "r21_control_migrated": null,
+        "static_trigger_events": null,
+        "static_client_rounds": 1200,
+        "static_eligible_opportunities": null,
+        "static_fpr_all_client_rounds": null,
+        "static_fpr_eligible_opportunities": null,
+        "post_drift_control_flags": null,
+        "post_drift_control_client_rounds": null,
+        "post_drift_control_fpr": null,
+        "download_mb_per_client_round": 0.7680762666666666,
+        "upload_mb_per_client_round": 0.7680762666666666,
+        "mean_client_peak_model_params": 192019.06666666668,
+        "max_client_peak_model_params": 390986,
+        "conv_linear_train_mflops_per_client_round": 219327.4715904,
+        "mean_dispatch_s": 0.36284513251448514,
+        "mean_receive_s": 0.3473897899959411,
+        "mean_server_s": 0.7102349225104263,
+        "total_emd_solves": 9600,
+        "total_migration_events": 0,
+        "needs_cluster_change": null,
+        "r21_reached_target_among_needs_change": null,
+        "r21_departed_preexisting_correct_target": null
+      },
+      "r40_by_rho": [
+        {
+          "scenario": "feature-static",
+          "method": "subflot",
+          "rho": 0.0,
+          "clients": 8,
+          "r40_pre": 0.3714339339339339,
+          "r40_post": 0.3703280376184568,
+          "r40_local_gain_pp": -0.11058963154771395,
+          "r40_ce_loss": 1.6109746247529984,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-static",
+          "method": "subflot",
+          "rho": 0.25,
+          "clients": 8,
+          "r40_pre": 0.37457854561147974,
+          "r40_post": 0.3831739673805542,
+          "r40_local_gain_pp": 0.8595421769074463,
+          "r40_ce_loss": 1.6220059841871262,
+          "r40_sar_loss": 0.0005117220061947592
+        },
+        {
+          "scenario": "feature-static",
+          "method": "subflot",
+          "rho": 0.5,
+          "clients": 7,
+          "r40_pre": 0.3577863577863578,
+          "r40_post": 0.3401973401973402,
+          "r40_local_gain_pp": -1.7589017589017597,
+          "r40_ce_loss": 1.6714882339750017,
+          "r40_sar_loss": 0.0010596370723630702
+        },
+        {
+          "scenario": "feature-static",
+          "method": "subflot",
+          "rho": 0.75,
+          "clients": 7,
+          "r40_pre": 0.32559848128710406,
+          "r40_post": 0.29558258001371773,
+          "r40_local_gain_pp": -3.0015901273386323,
+          "r40_ce_loss": 1.8665541751044137,
+          "r40_sar_loss": 0.0032754133987639633
+        }
+      ],
+      "static_events": {
+        "status": "not_applicable_no_detector",
+        "client_rounds": 1200,
+        "trigger_events": null,
+        "migration_events": null,
+        "eligible_opportunities": null,
+        "event_rate_all_client_rounds": null,
+        "event_rate_eligible_opportunities": null
+      },
+      "post_drift_control_events": null,
+      "r21_shifted_events": null,
+      "migration": null,
+      "checkpoints": [
+        {
+          "round": 20,
+          "all_pre": 0.3035229840619062,
+          "all_post": 0.2814943686201171,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 21,
+          "all_pre": 0.30419970869072666,
+          "all_post": 0.2860884836932741,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 22,
+          "all_pre": 0.30079750409091727,
+          "all_post": 0.3002931074787362,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 25,
+          "all_pre": 0.33621226016435596,
+          "all_post": 0.2906061750373128,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 30,
+          "all_pre": 0.3442841044637452,
+          "all_post": 0.31069842297387207,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 40,
+          "all_pre": 0.35839312366258474,
+          "all_post": 0.34928251604898314,
+          "shift_pre": null,
+          "shift_post": null
+        }
+      ]
+    },
+    {
+      "flat": {
+        "scenario": "feature-static",
+        "method": "clusflot",
+        "seed": 42,
+        "r40_pre": 0.5092077107047167,
+        "r40_post": 0.46580832329335325,
+        "r40_drift_group_post": null,
+        "r20_post": 0.3845881809953666,
+        "r21_pre": 0.44671078263892633,
+        "r21_post": 0.3839135542728357,
+        "r21_all_triggered": null,
+        "r21_all_migrated": null,
+        "r21_shifted_triggered": null,
+        "r21_shifted_migrated": null,
+        "r21_control_triggered": null,
+        "r21_control_migrated": null,
+        "static_trigger_events": 2,
+        "static_client_rounds": 1200,
+        "static_eligible_opportunities": 1040,
+        "static_fpr_all_client_rounds": 0.0016666666666666668,
+        "static_fpr_eligible_opportunities": 0.0019230769230769232,
+        "post_drift_control_flags": null,
+        "post_drift_control_client_rounds": null,
+        "post_drift_control_fpr": null,
+        "download_mb_per_client_round": 0.7680762666666666,
+        "upload_mb_per_client_round": 0.7680762666666666,
+        "mean_client_peak_model_params": 192019.06666666668,
+        "max_client_peak_model_params": 390986,
+        "conv_linear_train_mflops_per_client_round": 219327.4715904,
+        "mean_dispatch_s": 0.07951424000202678,
+        "mean_receive_s": 0.4032900425023399,
+        "mean_server_s": 0.4828042825043667,
+        "total_emd_solves": 984,
+        "total_migration_events": 0,
+        "needs_cluster_change": null,
+        "r21_reached_target_among_needs_change": null,
+        "r21_departed_preexisting_correct_target": null
+      },
+      "r40_by_rho": [
+        {
+          "scenario": "feature-static",
+          "method": "clusflot",
+          "rho": 0.0,
+          "clients": 8,
+          "r40_pre": 0.5640959072845301,
+          "r40_post": 0.5067747388106669,
+          "r40_local_gain_pp": -5.732116847386315,
+          "r40_ce_loss": 1.0574155002832413,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-static",
+          "method": "clusflot",
+          "rho": 0.25,
+          "clients": 8,
+          "r40_pre": 0.5421948895002787,
+          "r40_post": 0.497191427954901,
+          "r40_local_gain_pp": -4.500346154537771,
+          "r40_ce_loss": 1.1993722319602966,
+          "r40_sar_loss": 0.0006649332681263331
+        },
+        {
+          "scenario": "feature-static",
+          "method": "clusflot",
+          "rho": 0.5,
+          "clients": 7,
+          "r40_pre": 0.5225225225225225,
+          "r40_post": 0.4706134706134706,
+          "r40_local_gain_pp": -5.190905190905193,
+          "r40_ce_loss": 1.2643849338803972,
+          "r40_sar_loss": 0.0011541143841376261
+        },
+        {
+          "scenario": "feature-static",
+          "method": "clusflot",
+          "rho": 0.75,
+          "clients": 7,
+          "r40_pre": 0.3954638984579104,
+          "r40_post": 0.378318010054537,
+          "r40_local_gain_pp": -1.7145888403373388,
+          "r40_ce_loss": 1.6653162922177995,
+          "r40_sar_loss": 0.003257187665440142
+        }
+      ],
+      "static_events": {
+        "status": "measured",
+        "client_rounds": 1200,
+        "trigger_events": 2,
+        "migration_events": 0,
+        "eligible_opportunities": 1040,
+        "event_rate_all_client_rounds": 0.0016666666666666668,
+        "event_rate_eligible_opportunities": 0.0019230769230769232
+      },
+      "post_drift_control_events": null,
+      "r21_shifted_events": null,
+      "migration": null,
+      "checkpoints": [
+        {
+          "round": 20,
+          "all_pre": 0.43660966355577135,
+          "all_post": 0.3845881809953666,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 21,
+          "all_pre": 0.44671078263892633,
+          "all_post": 0.3839135542728357,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 22,
+          "all_pre": 0.44381327435219653,
+          "all_post": 0.3826955698213183,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 25,
+          "all_pre": 0.45430700161239085,
+          "all_post": 0.3887911863959768,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 30,
+          "all_pre": 0.4732990475505445,
+          "all_post": 0.40430160699621775,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 40,
+          "all_pre": 0.5092077107047167,
+          "all_post": 0.46580832329335325,
+          "shift_pre": null,
+          "shift_post": null
+        }
+      ]
+    },
+    {
+      "flat": {
+        "scenario": "feature-drift",
+        "method": "heterofl",
+        "seed": 42,
+        "r40_pre": 0.43979248709787633,
+        "r40_post": 0.40227922533311755,
+        "r40_drift_group_post": 0.37400674127221034,
+        "r20_post": 0.3350940761120402,
+        "r21_pre": 0.36119532706359053,
+        "r21_post": 0.335984787182392,
+        "r21_all_triggered": null,
+        "r21_all_migrated": null,
+        "r21_shifted_triggered": null,
+        "r21_shifted_migrated": null,
+        "r21_control_triggered": null,
+        "r21_control_migrated": null,
+        "static_trigger_events": null,
+        "static_client_rounds": 600,
+        "static_eligible_opportunities": null,
+        "static_fpr_all_client_rounds": null,
+        "static_fpr_eligible_opportunities": null,
+        "post_drift_control_flags": null,
+        "post_drift_control_client_rounds": 420,
+        "post_drift_control_fpr": null,
+        "download_mb_per_client_round": 0.7680762666666666,
+        "upload_mb_per_client_round": 0.7680762666666666,
+        "mean_client_peak_model_params": 192019.06666666668,
+        "max_client_peak_model_params": 390986,
+        "conv_linear_train_mflops_per_client_round": 219327.4715904,
+        "mean_dispatch_s": 0.08915872248835513,
+        "mean_receive_s": 0.08871268499860889,
+        "mean_server_s": 0.177871407486964,
+        "total_emd_solves": 0,
+        "total_migration_events": 0,
+        "needs_cluster_change": null,
+        "r21_reached_target_among_needs_change": null,
+        "r21_departed_preexisting_correct_target": null
+      },
+      "r40_by_rho": [
+        {
+          "scenario": "feature-drift",
+          "method": "heterofl",
+          "rho": 0.0,
+          "clients": 8,
+          "r40_pre": 0.4913809767851684,
+          "r40_post": 0.45352201003398607,
+          "r40_local_gain_pp": -3.7858966751182335,
+          "r40_ce_loss": 1.3547867983579636,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-drift",
+          "method": "heterofl",
+          "rho": 0.25,
+          "clients": 8,
+          "r40_pre": 0.4754241516966068,
+          "r40_post": 0.4473035910161659,
+          "r40_local_gain_pp": -2.8120560680440887,
+          "r40_ce_loss": 1.3848543763160706,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-drift",
+          "method": "heterofl",
+          "rho": 0.5,
+          "clients": 7,
+          "r40_pre": 0.444015444015444,
+          "r40_post": 0.37794937794937794,
+          "r40_local_gain_pp": -6.606606606606608,
+          "r40_ce_loss": 1.5131009135927473,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-drift",
+          "method": "heterofl",
+          "rho": 0.75,
+          "clients": 7,
+          "r40_pre": 0.3358893538534257,
+          "r40_post": 0.31658947227809503,
+          "r40_local_gain_pp": -1.929988157533069,
+          "r40_ce_loss": 1.7661350454602922,
+          "r40_sar_loss": 0.0
+        }
+      ],
+      "static_events": {
+        "status": "not_applicable_no_detector",
+        "client_rounds": 600,
+        "trigger_events": null,
+        "migration_events": null,
+        "eligible_opportunities": null,
+        "event_rate_all_client_rounds": null,
+        "event_rate_eligible_opportunities": null
+      },
+      "post_drift_control_events": {
+        "status": "not_applicable_no_detector",
+        "client_rounds": 420,
+        "trigger_events": null,
+        "migration_events": null,
+        "eligible_opportunities": null,
+        "event_rate_all_client_rounds": null,
+        "event_rate_eligible_opportunities": null
+      },
+      "r21_shifted_events": {
+        "status": "not_applicable_no_detector",
+        "client_rounds": 9,
+        "trigger_events": null,
+        "migration_events": null,
+        "eligible_opportunities": null,
+        "event_rate_all_client_rounds": null,
+        "event_rate_eligible_opportunities": null
+      },
+      "migration": null,
+      "checkpoints": [
+        {
+          "round": 20,
+          "all_pre": 0.3711930493367619,
+          "all_post": 0.3350940761120402,
+          "shift_pre": 0.3586840333347319,
+          "shift_post": 0.32133930337523153
+        },
+        {
+          "round": 21,
+          "all_pre": 0.36119532706359053,
+          "all_post": 0.335984787182392,
+          "shift_pre": 0.34537231842621063,
+          "shift_post": 0.2906759054463645
+        },
+        {
+          "round": 22,
+          "all_pre": 0.362692632752513,
+          "all_post": 0.34878681076285867,
+          "shift_pre": 0.33904063744383106,
+          "shift_post": 0.33634932337527146
+        },
+        {
+          "round": 25,
+          "all_pre": 0.38809348270426114,
+          "all_post": 0.35178711645777516,
+          "shift_pre": 0.3667060273846701,
+          "shift_post": 0.3340136543729358
+        },
+        {
+          "round": 30,
+          "all_pre": 0.4072887258516001,
+          "all_post": 0.3531930133726541,
+          "shift_pre": 0.38935742129354906,
+          "shift_post": 0.30902159644674615
+        },
+        {
+          "round": 40,
+          "all_pre": 0.43979248709787633,
+          "all_post": 0.40227922533311755,
+          "shift_pre": 0.4193704682726639,
+          "shift_post": 0.37400674127221034
+        }
+      ]
+    },
+    {
+      "flat": {
+        "scenario": "feature-drift",
+        "method": "fedrolex",
+        "seed": 42,
+        "r40_pre": 0.38328208447968926,
+        "r40_post": 0.38678289067510624,
+        "r40_drift_group_post": 0.35303666940393486,
+        "r20_post": 0.3329766892641144,
+        "r21_pre": 0.32380044715374057,
+        "r21_post": 0.3293652934371497,
+        "r21_all_triggered": null,
+        "r21_all_migrated": null,
+        "r21_shifted_triggered": null,
+        "r21_shifted_migrated": null,
+        "r21_control_triggered": null,
+        "r21_control_migrated": null,
+        "static_trigger_events": null,
+        "static_client_rounds": 600,
+        "static_eligible_opportunities": null,
+        "static_fpr_all_client_rounds": null,
+        "static_fpr_eligible_opportunities": null,
+        "post_drift_control_flags": null,
+        "post_drift_control_client_rounds": 420,
+        "post_drift_control_fpr": null,
+        "download_mb_per_client_round": 0.7680762666666666,
+        "upload_mb_per_client_round": 0.7680762666666666,
+        "mean_client_peak_model_params": 192019.06666666668,
+        "max_client_peak_model_params": 390986,
+        "conv_linear_train_mflops_per_client_round": 219327.4715904,
+        "mean_dispatch_s": 0.08795833499680157,
+        "mean_receive_s": 0.08903131249826401,
+        "mean_server_s": 0.17698964749506557,
+        "total_emd_solves": 0,
+        "total_migration_events": 0,
+        "needs_cluster_change": null,
+        "r21_reached_target_among_needs_change": null,
+        "r21_departed_preexisting_correct_target": null
+      },
+      "r40_by_rho": [
+        {
+          "scenario": "feature-drift",
+          "method": "fedrolex",
+          "rho": 0.0,
+          "clients": 8,
+          "r40_pre": 0.46813130495765226,
+          "r40_post": 0.471905288522055,
+          "r40_local_gain_pp": 0.37739835644027275,
+          "r40_ce_loss": 1.392307087779045,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-drift",
+          "method": "fedrolex",
+          "rho": 0.25,
+          "clients": 8,
+          "r40_pre": 0.4285617953282624,
+          "r40_post": 0.4349162036287785,
+          "r40_local_gain_pp": 0.635440830051609,
+          "r40_ce_loss": 1.4535218328237534,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-drift",
+          "method": "fedrolex",
+          "rho": 0.5,
+          "clients": 7,
+          "r40_pre": 0.3715143715143715,
+          "r40_post": 0.3504933504933505,
+          "r40_local_gain_pp": -2.102102102102099,
+          "r40_ce_loss": 1.6196774584906442,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-drift",
+          "method": "fedrolex",
+          "rho": 0.75,
+          "clients": 7,
+          "r40_pre": 0.2463310187861086,
+          "r40_post": 0.2707801899418666,
+          "r40_local_gain_pp": 2.444917115575798,
+          "r40_ce_loss": 1.8968799795423235,
+          "r40_sar_loss": 0.0
+        }
+      ],
+      "static_events": {
+        "status": "not_applicable_no_detector",
+        "client_rounds": 600,
+        "trigger_events": null,
+        "migration_events": null,
+        "eligible_opportunities": null,
+        "event_rate_all_client_rounds": null,
+        "event_rate_eligible_opportunities": null
+      },
+      "post_drift_control_events": {
+        "status": "not_applicable_no_detector",
+        "client_rounds": 420,
+        "trigger_events": null,
+        "migration_events": null,
+        "eligible_opportunities": null,
+        "event_rate_all_client_rounds": null,
+        "event_rate_eligible_opportunities": null
+      },
+      "r21_shifted_events": {
+        "status": "not_applicable_no_detector",
+        "client_rounds": 9,
+        "trigger_events": null,
+        "migration_events": null,
+        "eligible_opportunities": null,
+        "event_rate_all_client_rounds": null,
+        "event_rate_eligible_opportunities": null
+      },
+      "migration": null,
+      "checkpoints": [
+        {
+          "round": 20,
+          "all_pre": 0.3226891562220904,
+          "all_post": 0.3329766892641144,
+          "shift_pre": 0.3056869244493995,
+          "shift_post": 0.29799659939380496
+        },
+        {
+          "round": 21,
+          "all_pre": 0.32380044715374057,
+          "all_post": 0.3293652934371497,
+          "shift_pre": 0.2883861905817994,
+          "shift_post": 0.310647973322624
+        },
+        {
+          "round": 22,
+          "all_pre": 0.33609267950585314,
+          "all_post": 0.337989186791582,
+          "shift_pre": 0.3103662544780309,
+          "shift_post": 0.3303483123842405
+        },
+        {
+          "round": 25,
+          "all_pre": 0.3316906727086368,
+          "all_post": 0.33778509047970123,
+          "shift_pre": 0.2980335625046204,
+          "shift_post": 0.3190086293878709
+        },
+        {
+          "round": 30,
+          "all_pre": 0.308867250484017,
+          "all_post": 0.3360797923672175,
+          "shift_pre": 0.2740275205345066,
+          "shift_post": 0.3123352893811976
+        },
+        {
+          "round": 40,
+          "all_pre": 0.38328208447968926,
+          "all_post": 0.38678289067510624,
+          "shift_pre": 0.34304264344184504,
+          "shift_post": 0.35303666940393486
+        }
+      ]
+    },
+    {
+      "flat": {
+        "scenario": "feature-drift",
+        "method": "mscfl",
+        "seed": 42,
+        "r40_pre": 0.4384914854974735,
+        "r40_post": 0.41121241001480524,
+        "r40_drift_group_post": 0.3970477463491435,
+        "r20_post": 0.3393905881929834,
+        "r21_pre": 0.336487385589182,
+        "r21_post": 0.3421939903975832,
+        "r21_all_triggered": 10,
+        "r21_all_migrated": 0,
+        "r21_shifted_triggered": 5,
+        "r21_shifted_migrated": 0,
+        "r21_control_triggered": 5,
+        "r21_control_migrated": 0,
+        "static_trigger_events": 146,
+        "static_client_rounds": 600,
+        "static_eligible_opportunities": 540,
+        "static_fpr_all_client_rounds": 0.24333333333333335,
+        "static_fpr_eligible_opportunities": 0.27037037037037037,
+        "post_drift_control_flags": 89,
+        "post_drift_control_client_rounds": 420,
+        "post_drift_control_fpr": 0.2119047619047619,
+        "download_mb_per_client_round": 1.563944,
+        "upload_mb_per_client_round": 0.7681362666666667,
+        "mean_client_peak_model_params": 390986,
+        "max_client_peak_model_params": 390986,
+        "conv_linear_train_mflops_per_client_round": 293699.9143936,
+        "mean_dispatch_s": 0.03579008500673808,
+        "mean_receive_s": 0.14413446750259026,
+        "mean_server_s": 0.17992455250932834,
+        "total_emd_solves": 0,
+        "total_migration_events": 8,
+        "needs_cluster_change": null,
+        "r21_reached_target_among_needs_change": null,
+        "r21_departed_preexisting_correct_target": null
+      },
+      "r40_by_rho": [
+        {
+          "scenario": "feature-drift",
+          "method": "mscfl",
+          "rho": 0.0,
+          "clients": 8,
+          "r40_pre": 0.48951309093524664,
+          "r40_post": 0.42243441045836255,
+          "r40_local_gain_pp": -6.707868047688409,
+          "r40_ce_loss": 1.2710529218117397,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-drift",
+          "method": "mscfl",
+          "rho": 0.25,
+          "clients": 8,
+          "r40_pre": 0.4225805146463829,
+          "r40_post": 0.45706110301918684,
+          "r40_local_gain_pp": 3.448058837280393,
+          "r40_ce_loss": 1.354887252052625,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-drift",
+          "method": "mscfl",
+          "rho": 0.5,
+          "clients": 7,
+          "r40_pre": 0.4088374088374088,
+          "r40_post": 0.4096954096954097,
+          "r40_local_gain_pp": 0.08580008580008625,
+          "r40_ce_loss": 1.455216680254255,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-drift",
+          "method": "mscfl",
+          "rho": 0.75,
+          "clients": 7,
+          "r40_pre": 0.42801912262990105,
+          "r40_post": 0.34750576067941336,
+          "r40_local_gain_pp": -8.05133619504877,
+          "r40_ce_loss": 1.6059514000302268,
+          "r40_sar_loss": 0.0
+        }
+      ],
+      "static_events": {
+        "status": "measured",
+        "client_rounds": 600,
+        "trigger_events": 146,
+        "migration_events": 8,
+        "eligible_opportunities": 540,
+        "event_rate_all_client_rounds": 0.24333333333333335,
+        "event_rate_eligible_opportunities": 0.27037037037037037
+      },
+      "post_drift_control_events": {
+        "status": "measured",
+        "client_rounds": 420,
+        "trigger_events": 89,
+        "migration_events": 0,
+        "eligible_opportunities": 420,
+        "event_rate_all_client_rounds": 0.2119047619047619,
+        "event_rate_eligible_opportunities": 0.2119047619047619
+      },
+      "r21_shifted_events": {
+        "status": "measured",
+        "client_rounds": 9,
+        "trigger_events": 5,
+        "migration_events": 0,
+        "eligible_opportunities": 9,
+        "event_rate_all_client_rounds": 0.5555555555555556,
+        "event_rate_eligible_opportunities": 0.5555555555555556
+      },
+      "migration": null,
+      "checkpoints": [
+        {
+          "round": 20,
+          "all_pre": 0.3572968177758597,
+          "all_post": 0.3393905881929834,
+          "shift_pre": 0.38669407930884975,
+          "shift_post": 0.3346520172867478
+        },
+        {
+          "round": 21,
+          "all_pre": 0.336487385589182,
+          "all_post": 0.3421939903975832,
+          "shift_pre": 0.32565599531667394,
+          "shift_post": 0.31600962239684793
+        },
+        {
+          "round": 22,
+          "all_pre": 0.35318851785917654,
+          "all_post": 0.34418909927891966,
+          "shift_pre": 0.34498170825516133,
+          "shift_post": 0.33034131936327543
+        },
+        {
+          "round": 25,
+          "all_pre": 0.39629210048371727,
+          "all_post": 0.3580898263532994,
+          "shift_pre": 0.4069808331285377,
+          "shift_post": 0.32967698237159315
+        },
+        {
+          "round": 30,
+          "all_pre": 0.3978868089646533,
+          "all_post": 0.36121270971570374,
+          "shift_pre": 0.3996531461601322,
+          "shift_post": 0.3293273313233393
+        },
+        {
+          "round": 40,
+          "all_pre": 0.4384914854974735,
+          "all_post": 0.41121241001480524,
+          "shift_pre": 0.4386582190973409,
+          "shift_post": 0.3970477463491435
+        }
+      ]
+    },
+    {
+      "flat": {
+        "scenario": "feature-drift",
+        "method": "subflot",
+        "seed": 42,
+        "r40_pre": 0.3562895230559901,
+        "r40_post": 0.3425964887042731,
+        "r40_drift_group_post": 0.3186799574025123,
+        "r20_post": 0.2814943686201171,
+        "r21_pre": 0.2857956759154364,
+        "r21_post": 0.2911914908920897,
+        "r21_all_triggered": null,
+        "r21_all_migrated": null,
+        "r21_shifted_triggered": null,
+        "r21_shifted_migrated": null,
+        "r21_control_triggered": null,
+        "r21_control_migrated": null,
+        "static_trigger_events": null,
+        "static_client_rounds": 600,
+        "static_eligible_opportunities": null,
+        "static_fpr_all_client_rounds": null,
+        "static_fpr_eligible_opportunities": null,
+        "post_drift_control_flags": null,
+        "post_drift_control_client_rounds": 420,
+        "post_drift_control_fpr": null,
+        "download_mb_per_client_round": 0.7680762666666666,
+        "upload_mb_per_client_round": 0.7680762666666666,
+        "mean_client_peak_model_params": 192019.06666666668,
+        "max_client_peak_model_params": 390986,
+        "conv_linear_train_mflops_per_client_round": 219327.4715904,
+        "mean_dispatch_s": 0.3617892225011019,
+        "mean_receive_s": 0.3495738374986104,
+        "mean_server_s": 0.7113630599997123,
+        "total_emd_solves": 9600,
+        "total_migration_events": 0,
+        "needs_cluster_change": null,
+        "r21_reached_target_among_needs_change": null,
+        "r21_departed_preexisting_correct_target": null
+      },
+      "r40_by_rho": [
+        {
+          "scenario": "feature-drift",
+          "method": "subflot",
+          "rho": 0.0,
+          "clients": 8,
+          "r40_pre": 0.37030668392943844,
+          "r40_post": 0.37445042347736957,
+          "r40_local_gain_pp": 0.41437395479311245,
+          "r40_ce_loss": 1.6074604094028473,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-drift",
+          "method": "subflot",
+          "rho": 0.25,
+          "clients": 8,
+          "r40_pre": 0.36295651939364515,
+          "r40_post": 0.37494043444642244,
+          "r40_local_gain_pp": 1.1983915052777294,
+          "r40_ce_loss": 1.6013322472572327,
+          "r40_sar_loss": 0.00046047891373746097
+        },
+        {
+          "scenario": "feature-drift",
+          "method": "subflot",
+          "rho": 0.5,
+          "clients": 7,
+          "r40_pre": 0.3530673530673531,
+          "r40_post": 0.33247533247533245,
+          "r40_local_gain_pp": -2.0592020592020646,
+          "r40_ce_loss": 1.6737412895475114,
+          "r40_sar_loss": 0.00106986439121621
+        },
+        {
+          "scenario": "feature-drift",
+          "method": "subflot",
+          "rho": 0.75,
+          "clients": 7,
+          "r40_pre": 0.3358726562319377,
+          "r40_post": 0.27934863863007575,
+          "r40_local_gain_pp": -5.652401760186193,
+          "r40_ce_loss": 1.859800134386335,
+          "r40_sar_loss": 0.003555373854136893
+        }
+      ],
+      "static_events": {
+        "status": "not_applicable_no_detector",
+        "client_rounds": 600,
+        "trigger_events": null,
+        "migration_events": null,
+        "eligible_opportunities": null,
+        "event_rate_all_client_rounds": null,
+        "event_rate_eligible_opportunities": null
+      },
+      "post_drift_control_events": {
+        "status": "not_applicable_no_detector",
+        "client_rounds": 420,
+        "trigger_events": null,
+        "migration_events": null,
+        "eligible_opportunities": null,
+        "event_rate_all_client_rounds": null,
+        "event_rate_eligible_opportunities": null
+      },
+      "r21_shifted_events": {
+        "status": "not_applicable_no_detector",
+        "client_rounds": 9,
+        "trigger_events": null,
+        "migration_events": null,
+        "eligible_opportunities": null,
+        "event_rate_all_client_rounds": null,
+        "event_rate_eligible_opportunities": null
+      },
+      "migration": null,
+      "checkpoints": [
+        {
+          "round": 20,
+          "all_pre": 0.3035229840619062,
+          "all_post": 0.2814943686201171,
+          "shift_pre": 0.27306148463833096,
+          "shift_post": 0.25467183750616884
+        },
+        {
+          "round": 21,
+          "all_pre": 0.2857956759154364,
+          "all_post": 0.2911914908920897,
+          "shift_pre": 0.22934111756467046,
+          "shift_post": 0.26302550055045065
+        },
+        {
+          "round": 22,
+          "all_pre": 0.30830141518764276,
+          "all_post": 0.30339770908633185,
+          "shift_pre": 0.2867028705352059,
+          "shift_post": 0.2973372574170977
+        },
+        {
+          "round": 25,
+          "all_pre": 0.33459867052681425,
+          "all_post": 0.30140469811128495,
+          "shift_pre": 0.3330196463928999,
+          "shift_post": 0.29135822449195703
+        },
+        {
+          "round": 30,
+          "all_pre": 0.3451856047664431,
+          "all_post": 0.29850269431107757,
+          "shift_pre": 0.3446680213147279,
+          "shift_post": 0.2673541805278332
+        },
+        {
+          "round": 40,
+          "all_pre": 0.3562895230559901,
+          "all_post": 0.3425964887042731,
+          "shift_pre": 0.36600872329415246,
+          "shift_post": 0.3186799574025123
+        }
+      ]
+    },
+    {
+      "flat": {
+        "scenario": "feature-drift",
+        "method": "clusflot",
+        "seed": 42,
+        "r40_pre": 0.5142058225890561,
+        "r40_post": 0.45820101538664415,
+        "r40_drift_group_post": 0.4163694632756509,
+        "r20_post": 0.3845881809953666,
+        "r21_pre": 0.39938920956885027,
+        "r21_post": 0.3707015398632165,
+        "r21_all_triggered": 6,
+        "r21_all_migrated": 6,
+        "r21_shifted_triggered": 6,
+        "r21_shifted_migrated": 6,
+        "r21_control_triggered": 0,
+        "r21_control_migrated": 0,
+        "static_trigger_events": 2,
+        "static_client_rounds": 600,
+        "static_eligible_opportunities": 440,
+        "static_fpr_all_client_rounds": 0.0033333333333333335,
+        "static_fpr_eligible_opportunities": 0.004545454545454545,
+        "post_drift_control_flags": 1,
+        "post_drift_control_client_rounds": 420,
+        "post_drift_control_fpr": 0.002380952380952381,
+        "download_mb_per_client_round": 0.7680762666666666,
+        "upload_mb_per_client_round": 0.7680762666666666,
+        "mean_client_peak_model_params": 192019.06666666668,
+        "max_client_peak_model_params": 390986,
+        "conv_linear_train_mflops_per_client_round": 219327.4715904,
+        "mean_dispatch_s": 0.07910038501722738,
+        "mean_receive_s": 0.41429882500087845,
+        "mean_server_s": 0.4933992100181058,
+        "total_emd_solves": 1044,
+        "total_migration_events": 7,
+        "needs_cluster_change": 7,
+        "r21_reached_target_among_needs_change": 5,
+        "r21_departed_preexisting_correct_target": 0
+      },
+      "r40_by_rho": [
+        {
+          "scenario": "feature-drift",
+          "method": "clusflot",
+          "rho": 0.0,
+          "clients": 8,
+          "r40_pre": 0.56147277517038,
+          "r40_post": 0.49401534768301236,
+          "r40_local_gain_pp": -6.7457427487367605,
+          "r40_ce_loss": 1.0783179700374603,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "feature-drift",
+          "method": "clusflot",
+          "rho": 0.25,
+          "clients": 8,
+          "r40_pre": 0.5256963550376724,
+          "r40_post": 0.49193617269964574,
+          "r40_local_gain_pp": -3.376018233802669,
+          "r40_ce_loss": 1.222952887415886,
+          "r40_sar_loss": 0.0007118254034139682
+        },
+        {
+          "scenario": "feature-drift",
+          "method": "clusflot",
+          "rho": 0.5,
+          "clients": 7,
+          "r40_pre": 0.5298155298155298,
+          "r40_post": 0.4624624624624625,
+          "r40_local_gain_pp": -6.735306735306734,
+          "r40_ce_loss": 1.2892192431858607,
+          "r40_sar_loss": 0.0010934466679048324
+        },
+        {
+          "scenario": "feature-drift",
+          "method": "clusflot",
+          "rho": 0.75,
+          "clients": 7,
+          "r40_pre": 0.4314447038997937,
+          "r40_post": 0.3744544373286888,
+          "r40_local_gain_pp": -5.6990266571104895,
+          "r40_ce_loss": 1.6746219566890173,
+          "r40_sar_loss": 0.002541688270866871
+        }
+      ],
+      "static_events": {
+        "status": "measured",
+        "client_rounds": 600,
+        "trigger_events": 2,
+        "migration_events": 0,
+        "eligible_opportunities": 440,
+        "event_rate_all_client_rounds": 0.0033333333333333335,
+        "event_rate_eligible_opportunities": 0.004545454545454545
+      },
+      "post_drift_control_events": {
+        "status": "measured",
+        "client_rounds": 420,
+        "trigger_events": 1,
+        "migration_events": 1,
+        "eligible_opportunities": 415,
+        "event_rate_all_client_rounds": 0.002380952380952381,
+        "event_rate_eligible_opportunities": 0.0024096385542168677
+      },
+      "r21_shifted_events": {
+        "status": "measured",
+        "client_rounds": 9,
+        "trigger_events": 6,
+        "migration_events": 6,
+        "eligible_opportunities": 9,
+        "event_rate_all_client_rounds": 0.6666666666666666,
+        "event_rate_eligible_opportunities": 0.6666666666666666
+      },
+      "migration": {
+        "fixed_r20_mapping": {
+          "mapping_source_round": 20,
+          "cluster_by_rotation_counts": [
+            [
+              9,
+              0,
+              2
+            ],
+            [
+              1,
+              10,
+              1
+            ],
+            [
+              0,
+              0,
+              7
+            ]
+          ],
+          "hungarian_matched_clients": 26,
+          "number_of_optimal_assignments": 1,
+          "rotation_to_target_cluster": {
+            "0": 0,
+            "1": 1,
+            "2": 2
+          },
+          "target_candidates": {
+            "0": [
+              0
+            ],
+            "1": [
+              1
+            ],
+            "2": [
+              2
+            ]
+          },
+          "target_ambiguous": {
+            "0": false,
+            "1": false,
+            "2": false
+          },
+          "mapping_frozen_before_drift": true,
+          "algorithm": "Exhaustive 3! maximum assignment, lexicographic tie choice; tied or nonmodal targets excluded"
+        },
+        "clients": [
+          {
+            "client": "2",
+            "rho": 0.25,
+            "target_cluster_frozen_r20": 0,
+            "target_ambiguous": false,
+            "source_cluster": 1,
+            "r21_cluster": 1,
+            "needs_cluster_change": true,
+            "r21_triggered": false,
+            "r21_migrated": false,
+            "r21_target_reached": false,
+            "r21_departed_preexisting_correct_target": false,
+            "r40_target_reached": false
+          },
+          {
+            "client": "7",
+            "rho": 0.75,
+            "target_cluster_frozen_r20": 0,
+            "target_ambiguous": false,
+            "source_cluster": 0,
+            "r21_cluster": 0,
+            "needs_cluster_change": false,
+            "r21_triggered": false,
+            "r21_migrated": false,
+            "r21_target_reached": true,
+            "r21_departed_preexisting_correct_target": false,
+            "r40_target_reached": true
+          },
+          {
+            "client": "9",
+            "rho": 0.75,
+            "target_cluster_frozen_r20": 1,
+            "target_ambiguous": false,
+            "source_cluster": 0,
+            "r21_cluster": 1,
+            "needs_cluster_change": true,
+            "r21_triggered": true,
+            "r21_migrated": true,
+            "r21_target_reached": true,
+            "r21_departed_preexisting_correct_target": false,
+            "r40_target_reached": true
+          },
+          {
+            "client": "11",
+            "rho": 0.0,
+            "target_cluster_frozen_r20": 2,
+            "target_ambiguous": false,
+            "source_cluster": 1,
+            "r21_cluster": 2,
+            "needs_cluster_change": true,
+            "r21_triggered": true,
+            "r21_migrated": true,
+            "r21_target_reached": true,
+            "r21_departed_preexisting_correct_target": false,
+            "r40_target_reached": true
+          },
+          {
+            "client": "18",
+            "rho": 0.5,
+            "target_cluster_frozen_r20": 0,
+            "target_ambiguous": false,
+            "source_cluster": 2,
+            "r21_cluster": 0,
+            "needs_cluster_change": true,
+            "r21_triggered": true,
+            "r21_migrated": true,
+            "r21_target_reached": true,
+            "r21_departed_preexisting_correct_target": false,
+            "r40_target_reached": true
+          },
+          {
+            "client": "22",
+            "rho": 0.75,
+            "target_cluster_frozen_r20": 2,
+            "target_ambiguous": false,
+            "source_cluster": 1,
+            "r21_cluster": 0,
+            "needs_cluster_change": true,
+            "r21_triggered": true,
+            "r21_migrated": true,
+            "r21_target_reached": false,
+            "r21_departed_preexisting_correct_target": false,
+            "r40_target_reached": false
+          },
+          {
+            "client": "27",
+            "rho": 0.75,
+            "target_cluster_frozen_r20": 1,
+            "target_ambiguous": false,
+            "source_cluster": 1,
+            "r21_cluster": 1,
+            "needs_cluster_change": false,
+            "r21_triggered": false,
+            "r21_migrated": false,
+            "r21_target_reached": true,
+            "r21_departed_preexisting_correct_target": false,
+            "r40_target_reached": true
+          },
+          {
+            "client": "28",
+            "rho": 0.5,
+            "target_cluster_frozen_r20": 1,
+            "target_ambiguous": false,
+            "source_cluster": 0,
+            "r21_cluster": 1,
+            "needs_cluster_change": true,
+            "r21_triggered": true,
+            "r21_migrated": true,
+            "r21_target_reached": true,
+            "r21_departed_preexisting_correct_target": false,
+            "r40_target_reached": true
+          },
+          {
+            "client": "29",
+            "rho": 0.25,
+            "target_cluster_frozen_r20": 2,
+            "target_ambiguous": false,
+            "source_cluster": 1,
+            "r21_cluster": 2,
+            "needs_cluster_change": true,
+            "r21_triggered": true,
+            "r21_migrated": true,
+            "r21_target_reached": true,
+            "r21_departed_preexisting_correct_target": false,
+            "r40_target_reached": true
+          }
+        ],
+        "summary": {
+          "drift_clients": 9,
+          "ambiguous_targets": 0,
+          "needs_cluster_change": 7,
+          "r21_detected_all9": 6,
+          "r21_detected_among_needs_change": 6,
+          "r21_reached_target_among_needs_change": 5,
+          "r21_departed_preexisting_correct_target": 0,
+          "r40_reached_target_among_needs_change": 5
+        },
+        "limitation": "Frozen R20 cluster labels may change semantics after drift; this is identity tracking, not causal proof of recovery."
+      },
+      "checkpoints": [
+        {
+          "round": 20,
+          "all_pre": 0.43660966355577135,
+          "all_post": 0.3845881809953666,
+          "shift_pre": 0.3900727074379769,
+          "shift_post": 0.3670067272861684
+        },
+        {
+          "round": 21,
+          "all_pre": 0.39938920956885027,
+          "all_post": 0.3707015398632165,
+          "shift_pre": 0.25499151846457235,
+          "shift_post": 0.29401557245868626
+        },
+        {
+          "round": 22,
+          "all_pre": 0.42500134865404327,
+          "all_post": 0.3654855454256652,
+          "shift_pre": 0.35435335535135937,
+          "shift_post": 0.31434528340715967
+        },
+        {
+          "round": 25,
+          "all_pre": 0.45750241259223295,
+          "all_post": 0.3866833899768031,
+          "shift_pre": 0.4297181412949876,
+          "shift_post": 0.34802966639293986
+        },
+        {
+          "round": 30,
+          "all_pre": 0.4650929372486259,
+          "all_post": 0.40339890788992583,
+          "shift_pre": 0.4217091342839846,
+          "shift_post": 0.36136935338532145
+        },
+        {
+          "round": 40,
+          "all_pre": 0.5142058225890561,
+          "all_post": 0.45820101538664415,
+          "shift_pre": 0.49606692520864176,
+          "shift_post": 0.4163694632756509
+        }
+      ]
+    },
+    {
+      "flat": {
+        "scenario": "label-static",
+        "method": "heterofl",
+        "seed": 42,
+        "r40_pre": 0.544865728094215,
+        "r40_post": 0.7419807748078547,
+        "r40_drift_group_post": null,
+        "r20_post": 0.6893876940508197,
+        "r21_pre": 0.46979792639074547,
+        "r21_post": 0.6880061487196821,
+        "r21_all_triggered": null,
+        "r21_all_migrated": null,
+        "r21_shifted_triggered": null,
+        "r21_shifted_migrated": null,
+        "r21_control_triggered": null,
+        "r21_control_migrated": null,
+        "static_trigger_events": null,
+        "static_client_rounds": 1200,
+        "static_eligible_opportunities": null,
+        "static_fpr_all_client_rounds": null,
+        "static_fpr_eligible_opportunities": null,
+        "post_drift_control_flags": null,
+        "post_drift_control_client_rounds": null,
+        "post_drift_control_fpr": null,
+        "download_mb_per_client_round": 0.7680762666666666,
+        "upload_mb_per_client_round": 0.7680762666666666,
+        "mean_client_peak_model_params": 192019.06666666668,
+        "max_client_peak_model_params": 390986,
+        "conv_linear_train_mflops_per_client_round": 200516.0556288,
+        "mean_dispatch_s": 0.08872728501082747,
+        "mean_receive_s": 0.0910697799998161,
+        "mean_server_s": 0.17979706501064358,
+        "total_emd_solves": 0,
+        "total_migration_events": 0,
+        "needs_cluster_change": null,
+        "r21_reached_target_among_needs_change": null,
+        "r21_departed_preexisting_correct_target": null
+      },
+      "r40_by_rho": [
+        {
+          "scenario": "label-static",
+          "method": "heterofl",
+          "rho": 0.0,
+          "clients": 8,
+          "r40_pre": 0.57234305494989,
+          "r40_post": 0.7548785708663273,
+          "r40_local_gain_pp": 18.253551591643724,
+          "r40_ce_loss": 0.6868369057774544,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "label-static",
+          "method": "heterofl",
+          "rho": 0.25,
+          "clients": 8,
+          "r40_pre": 0.6059700569259285,
+          "r40_post": 0.7311537136810133,
+          "r40_local_gain_pp": 12.51836567550848,
+          "r40_ce_loss": 0.7338976860046387,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "label-static",
+          "method": "heterofl",
+          "rho": 0.5,
+          "clients": 7,
+          "r40_pre": 0.5195466729445193,
+          "r40_post": 0.7819331906893618,
+          "r40_local_gain_pp": 26.238651774484257,
+          "r40_ce_loss": 0.7246528949056353,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "label-static",
+          "method": "heterofl",
+          "rho": 0.75,
+          "clients": 7,
+          "r40_pre": 0.4689486053154668,
+          "r40_post": 0.6996618047187693,
+          "r40_local_gain_pp": 23.07131994033025,
+          "r40_ce_loss": 0.9510589071682521,
+          "r40_sar_loss": 0.0
+        }
+      ],
+      "static_events": {
+        "status": "not_applicable_no_detector",
+        "client_rounds": 1200,
+        "trigger_events": null,
+        "migration_events": null,
+        "eligible_opportunities": null,
+        "event_rate_all_client_rounds": null,
+        "event_rate_eligible_opportunities": null
+      },
+      "post_drift_control_events": null,
+      "r21_shifted_events": null,
+      "migration": null,
+      "checkpoints": [
+        {
+          "round": 20,
+          "all_pre": 0.46443715195503976,
+          "all_post": 0.6893876940508197,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 21,
+          "all_pre": 0.46979792639074547,
+          "all_post": 0.6880061487196821,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 22,
+          "all_pre": 0.4769971868497485,
+          "all_post": 0.6865896031174785,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 25,
+          "all_pre": 0.49401524673362013,
+          "all_post": 0.6982899408394337,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 30,
+          "all_pre": 0.508311923705271,
+          "all_post": 0.7089686682304814,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 40,
+          "all_pre": 0.544865728094215,
+          "all_post": 0.7419807748078547,
+          "shift_pre": null,
+          "shift_post": null
+        }
+      ]
+    },
+    {
+      "flat": {
+        "scenario": "label-static",
+        "method": "fedrolex",
+        "seed": 42,
+        "r40_pre": 0.4461096787102097,
+        "r40_post": 0.7029420210165068,
+        "r40_drift_group_post": null,
+        "r20_post": 0.6765042566075158,
+        "r21_pre": 0.35823175008412844,
+        "r21_post": 0.6732136187563771,
+        "r21_all_triggered": null,
+        "r21_all_migrated": null,
+        "r21_shifted_triggered": null,
+        "r21_shifted_migrated": null,
+        "r21_control_triggered": null,
+        "r21_control_migrated": null,
+        "static_trigger_events": null,
+        "static_client_rounds": 1200,
+        "static_eligible_opportunities": null,
+        "static_fpr_all_client_rounds": null,
+        "static_fpr_eligible_opportunities": null,
+        "post_drift_control_flags": null,
+        "post_drift_control_client_rounds": null,
+        "post_drift_control_fpr": null,
+        "download_mb_per_client_round": 0.7680762666666666,
+        "upload_mb_per_client_round": 0.7680762666666666,
+        "mean_client_peak_model_params": 192019.06666666668,
+        "max_client_peak_model_params": 390986,
+        "conv_linear_train_mflops_per_client_round": 200516.0556288,
+        "mean_dispatch_s": 0.08752478249225533,
+        "mean_receive_s": 0.08918140249952558,
+        "mean_server_s": 0.1767061849917809,
+        "total_emd_solves": 0,
+        "total_migration_events": 0,
+        "needs_cluster_change": null,
+        "r21_reached_target_among_needs_change": null,
+        "r21_departed_preexisting_correct_target": null
+      },
+      "r40_by_rho": [
+        {
+          "scenario": "label-static",
+          "method": "fedrolex",
+          "rho": 0.0,
+          "clients": 8,
+          "r40_pre": 0.5433211976472976,
+          "r40_post": 0.718344501321128,
+          "r40_local_gain_pp": 17.502330367383045,
+          "r40_ce_loss": 0.7814305424690247,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "label-static",
+          "method": "fedrolex",
+          "rho": 0.25,
+          "clients": 8,
+          "r40_pre": 0.4863593044637516,
+          "r40_post": 0.6910118859352633,
+          "r40_local_gain_pp": 20.46525814715117,
+          "r40_ce_loss": 0.8929502069950104,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "label-static",
+          "method": "fedrolex",
+          "rho": 0.5,
+          "clients": 7,
+          "r40_pre": 0.4037982500354779,
+          "r40_post": 0.7363659779200787,
+          "r40_local_gain_pp": 33.25677278846008,
+          "r40_ce_loss": 0.9152884313038417,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "label-static",
+          "method": "fedrolex",
+          "rho": 0.75,
+          "clients": 7,
+          "r40_pre": 0.33132265630993596,
+          "r40_post": 0.6655496695719316,
+          "r40_local_gain_pp": 33.422701326199565,
+          "r40_ce_loss": 1.0975124410220556,
+          "r40_sar_loss": 0.0
+        }
+      ],
+      "static_events": {
+        "status": "not_applicable_no_detector",
+        "client_rounds": 1200,
+        "trigger_events": null,
+        "migration_events": null,
+        "eligible_opportunities": null,
+        "event_rate_all_client_rounds": null,
+        "event_rate_eligible_opportunities": null
+      },
+      "post_drift_control_events": null,
+      "r21_shifted_events": null,
+      "migration": null,
+      "checkpoints": [
+        {
+          "round": 20,
+          "all_pre": 0.3669685981083384,
+          "all_post": 0.6765042566075158,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 21,
+          "all_pre": 0.35823175008412844,
+          "all_post": 0.6732136187563771,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 22,
+          "all_pre": 0.3402018142514141,
+          "all_post": 0.6678222029372906,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 25,
+          "all_pre": 0.37634160197511546,
+          "all_post": 0.6768278388564364,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 30,
+          "all_pre": 0.40348815201188765,
+          "all_post": 0.68375295753012,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 40,
+          "all_pre": 0.4461096787102097,
+          "all_post": 0.7029420210165068,
+          "shift_pre": null,
+          "shift_post": null
+        }
+      ]
+    },
+    {
+      "flat": {
+        "scenario": "label-static",
+        "method": "mscfl",
+        "seed": 42,
+        "r40_pre": 0.5555806343036488,
+        "r40_post": 0.708273831923181,
+        "r40_drift_group_post": null,
+        "r20_post": 0.6629415076551493,
+        "r21_pre": 0.46576138978746484,
+        "r21_post": 0.6617877150937742,
+        "r21_all_triggered": null,
+        "r21_all_migrated": null,
+        "r21_shifted_triggered": null,
+        "r21_shifted_migrated": null,
+        "r21_control_triggered": null,
+        "r21_control_migrated": null,
+        "static_trigger_events": 290,
+        "static_client_rounds": 1200,
+        "static_eligible_opportunities": 1140,
+        "static_fpr_all_client_rounds": 0.24166666666666667,
+        "static_fpr_eligible_opportunities": 0.2543859649122807,
+        "post_drift_control_flags": null,
+        "post_drift_control_client_rounds": null,
+        "post_drift_control_fpr": null,
+        "download_mb_per_client_round": 1.563944,
+        "upload_mb_per_client_round": 0.7681362666666667,
+        "mean_client_peak_model_params": 390986,
+        "max_client_peak_model_params": 390986,
+        "conv_linear_train_mflops_per_client_round": 281158.9704192,
+        "mean_dispatch_s": 0.03543035249676905,
+        "mean_receive_s": 0.14332136749726487,
+        "mean_server_s": 0.17875171999403391,
+        "total_emd_solves": 0,
+        "total_migration_events": 43,
+        "needs_cluster_change": null,
+        "r21_reached_target_among_needs_change": null,
+        "r21_departed_preexisting_correct_target": null
+      },
+      "r40_by_rho": [
+        {
+          "scenario": "label-static",
+          "method": "mscfl",
+          "rho": 0.0,
+          "clients": 8,
+          "r40_pre": 0.543102009520342,
+          "r40_post": 0.7077125345963146,
+          "r40_local_gain_pp": 16.461052507597252,
+          "r40_ce_loss": 0.7749956399202347,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "label-static",
+          "method": "mscfl",
+          "rho": 0.25,
+          "clients": 8,
+          "r40_pre": 0.5805206054526824,
+          "r40_post": 0.7001172895936977,
+          "r40_local_gain_pp": 11.959668414101532,
+          "r40_ce_loss": 0.7657227236777544,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "label-static",
+          "method": "mscfl",
+          "rho": 0.5,
+          "clients": 7,
+          "r40_pre": 0.5196898394912913,
+          "r40_post": 0.7353732526423113,
+          "r40_local_gain_pp": 21.568341315102003,
+          "r40_ce_loss": 0.7937071820100149,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "label-static",
+          "method": "mscfl",
+          "rho": 0.75,
+          "clients": 7,
+          "r40_pre": 0.5772298904123182,
+          "r40_post": 0.6911376565255936,
+          "r40_local_gain_pp": 11.390776611327535,
+          "r40_ce_loss": 0.9648256387029375,
+          "r40_sar_loss": 0.0
+        }
+      ],
+      "static_events": {
+        "status": "measured",
+        "client_rounds": 1200,
+        "trigger_events": 290,
+        "migration_events": 43,
+        "eligible_opportunities": 1140,
+        "event_rate_all_client_rounds": 0.24166666666666667,
+        "event_rate_eligible_opportunities": 0.2543859649122807
+      },
+      "post_drift_control_events": null,
+      "r21_shifted_events": null,
+      "migration": null,
+      "checkpoints": [
+        {
+          "round": 20,
+          "all_pre": 0.45450786424161743,
+          "all_post": 0.6629415076551493,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 21,
+          "all_pre": 0.46576138978746484,
+          "all_post": 0.6617877150937742,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 22,
+          "all_pre": 0.4839205292324311,
+          "all_post": 0.6761900187928988,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 25,
+          "all_pre": 0.4977194418171265,
+          "all_post": 0.6847961618665493,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 30,
+          "all_pre": 0.49943370163144235,
+          "all_post": 0.6861173147973247,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 40,
+          "all_pre": 0.5555806343036488,
+          "all_post": 0.708273831923181,
+          "shift_pre": null,
+          "shift_post": null
+        }
+      ]
+    },
+    {
+      "flat": {
+        "scenario": "label-static",
+        "method": "subflot",
+        "seed": 42,
+        "r40_pre": 0.7028003210258744,
+        "r40_post": 0.7128765516618492,
+        "r40_drift_group_post": null,
+        "r20_post": 0.6791425760855586,
+        "r21_pre": 0.6639632861166902,
+        "r21_post": 0.6748905493371,
+        "r21_all_triggered": null,
+        "r21_all_migrated": null,
+        "r21_shifted_triggered": null,
+        "r21_shifted_migrated": null,
+        "r21_control_triggered": null,
+        "r21_control_migrated": null,
+        "static_trigger_events": null,
+        "static_client_rounds": 1200,
+        "static_eligible_opportunities": null,
+        "static_fpr_all_client_rounds": null,
+        "static_fpr_eligible_opportunities": null,
+        "post_drift_control_flags": null,
+        "post_drift_control_client_rounds": null,
+        "post_drift_control_fpr": null,
+        "download_mb_per_client_round": 0.7680762666666666,
+        "upload_mb_per_client_round": 0.7680762666666666,
+        "mean_client_peak_model_params": 192019.06666666668,
+        "max_client_peak_model_params": 390986,
+        "conv_linear_train_mflops_per_client_round": 200516.0556288,
+        "mean_dispatch_s": 0.3631097975150624,
+        "mean_receive_s": 0.3436307300020417,
+        "mean_server_s": 0.706740527517104,
+        "total_emd_solves": 9600,
+        "total_migration_events": 0,
+        "needs_cluster_change": null,
+        "r21_reached_target_among_needs_change": null,
+        "r21_departed_preexisting_correct_target": null
+      },
+      "r40_by_rho": [
+        {
+          "scenario": "label-static",
+          "method": "subflot",
+          "rho": 0.0,
+          "clients": 8,
+          "r40_pre": 0.6834051494851799,
+          "r40_post": 0.7162840794639247,
+          "r40_local_gain_pp": 3.2878929978744753,
+          "r40_ce_loss": 0.719811387360096,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "label-static",
+          "method": "subflot",
+          "rho": 0.25,
+          "clients": 8,
+          "r40_pre": 0.6694476354765126,
+          "r40_post": 0.7036947254082703,
+          "r40_local_gain_pp": 3.4247089931757624,
+          "r40_ce_loss": 0.759663425385952,
+          "r40_sar_loss": 0.0003356075849296758
+        },
+        {
+          "scenario": "label-static",
+          "method": "subflot",
+          "rho": 0.5,
+          "clients": 7,
+          "r40_pre": 0.7611460686936664,
+          "r40_post": 0.7397376679814721,
+          "r40_local_gain_pp": -2.1408400712194298,
+          "r40_ce_loss": 0.610955400126321,
+          "r40_sar_loss": 0.0009876716378909936
+        },
+        {
+          "scenario": "label-static",
+          "method": "subflot",
+          "rho": 0.75,
+          "clients": 7,
+          "r40_pre": 0.7047378386038611,
+          "r40_post": 0.6926146335725156,
+          "r40_local_gain_pp": -1.2123205031345452,
+          "r40_ce_loss": 0.891951927116939,
+          "r40_sar_loss": 0.0015167733571226044
+        }
+      ],
+      "static_events": {
+        "status": "not_applicable_no_detector",
+        "client_rounds": 1200,
+        "trigger_events": null,
+        "migration_events": null,
+        "eligible_opportunities": null,
+        "event_rate_all_client_rounds": null,
+        "event_rate_eligible_opportunities": null
+      },
+      "post_drift_control_events": null,
+      "r21_shifted_events": null,
+      "migration": null,
+      "checkpoints": [
+        {
+          "round": 20,
+          "all_pre": 0.6510671428814814,
+          "all_post": 0.6791425760855586,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 21,
+          "all_pre": 0.6639632861166902,
+          "all_post": 0.6748905493371,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 22,
+          "all_pre": 0.6610645408246152,
+          "all_post": 0.6819944544340178,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 25,
+          "all_pre": 0.6569277079510158,
+          "all_post": 0.6878593013141207,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 30,
+          "all_pre": 0.6799076686504602,
+          "all_post": 0.6934309081229176,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 40,
+          "all_pre": 0.7028003210258744,
+          "all_post": 0.7128765516618492,
+          "shift_pre": null,
+          "shift_post": null
+        }
+      ]
+    },
+    {
+      "flat": {
+        "scenario": "label-static",
+        "method": "clusflot",
+        "seed": 42,
+        "r40_pre": 0.705608630648423,
+        "r40_post": 0.7222745172216427,
+        "r40_drift_group_post": null,
+        "r20_post": 0.6933276953073509,
+        "r21_pre": 0.6725067640212385,
+        "r21_post": 0.6832583915236288,
+        "r21_all_triggered": null,
+        "r21_all_migrated": null,
+        "r21_shifted_triggered": null,
+        "r21_shifted_migrated": null,
+        "r21_control_triggered": null,
+        "r21_control_migrated": null,
+        "static_trigger_events": 0,
+        "static_client_rounds": 1200,
+        "static_eligible_opportunities": 1050,
+        "static_fpr_all_client_rounds": 0.0,
+        "static_fpr_eligible_opportunities": 0.0,
+        "post_drift_control_flags": null,
+        "post_drift_control_client_rounds": null,
+        "post_drift_control_fpr": null,
+        "download_mb_per_client_round": 0.7680762666666666,
+        "upload_mb_per_client_round": 0.7680762666666666,
+        "mean_client_peak_model_params": 192019.06666666668,
+        "max_client_peak_model_params": 390986,
+        "conv_linear_train_mflops_per_client_round": 200516.0556288,
+        "mean_dispatch_s": 0.08054954501058091,
+        "mean_receive_s": 0.41252424750346106,
+        "mean_server_s": 0.493073792514042,
+        "total_emd_solves": 960,
+        "total_migration_events": 0,
+        "needs_cluster_change": null,
+        "r21_reached_target_among_needs_change": null,
+        "r21_departed_preexisting_correct_target": null
+      },
+      "r40_by_rho": [
+        {
+          "scenario": "label-static",
+          "method": "clusflot",
+          "rho": 0.0,
+          "clients": 8,
+          "r40_pre": 0.7092935467805306,
+          "r40_post": 0.7100886397973428,
+          "r40_local_gain_pp": 0.07950930168122428,
+          "r40_ce_loss": 0.48409060947597027,
+          "r40_sar_loss": 0.0
+        },
+        {
+          "scenario": "label-static",
+          "method": "clusflot",
+          "rho": 0.25,
+          "clients": 8,
+          "r40_pre": 0.7045360101296088,
+          "r40_post": 0.7144322932646452,
+          "r40_local_gain_pp": 0.9896283135036432,
+          "r40_ce_loss": 0.5870823301374912,
+          "r40_sar_loss": 0.00033554707079019863
+        },
+        {
+          "scenario": "label-static",
+          "method": "clusflot",
+          "rho": 0.5,
+          "clients": 7,
+          "r40_pre": 0.7814468417201202,
+          "r40_post": 0.7767463655512259,
+          "r40_local_gain_pp": -0.4700476168894352,
+          "r40_ce_loss": 0.464391114456313,
+          "r40_sar_loss": 0.0007909224036016635
+        },
+        {
+          "scenario": "label-static",
+          "method": "clusflot",
+          "rho": 0.75,
+          "clients": 7,
+          "r40_pre": 0.6267849388758194,
+          "r40_post": 0.6906919276135423,
+          "r40_local_gain_pp": 6.3906988737722825,
+          "r40_ce_loss": 0.8487038016319275,
+          "r40_sar_loss": 0.0011510942630203707
+        }
+      ],
+      "static_events": {
+        "status": "measured",
+        "client_rounds": 1200,
+        "trigger_events": 0,
+        "migration_events": 0,
+        "eligible_opportunities": 1050,
+        "event_rate_all_client_rounds": 0.0,
+        "event_rate_eligible_opportunities": 0.0
+      },
+      "post_drift_control_events": null,
+      "r21_shifted_events": null,
+      "migration": null,
+      "checkpoints": [
+        {
+          "round": 20,
+          "all_pre": 0.6683275090242804,
+          "all_post": 0.6933276953073509,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 21,
+          "all_pre": 0.6725067640212385,
+          "all_post": 0.6832583915236288,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 22,
+          "all_pre": 0.6658999593144739,
+          "all_post": 0.7003131040321227,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 25,
+          "all_pre": 0.6745347330778836,
+          "all_post": 0.7090211001358759,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 30,
+          "all_pre": 0.7059893663956697,
+          "all_post": 0.7238485670483145,
+          "shift_pre": null,
+          "shift_post": null
+        },
+        {
+          "round": 40,
+          "all_pre": 0.705608630648423,
+          "all_post": 0.7222745172216427,
+          "shift_pre": null,
+          "shift_post": null
+        }
+      ]
+    }
+  ],
+  "savings": [
+    {
+      "scenario": "feature-static",
+      "download_saving_vs_mscfl": 0.5088850581180231,
+      "mean_peak_params_saving_vs_mscfl": 0.5088850581180229,
+      "conv_linear_flops_saving_vs_mscfl": 0.25322596009861364,
+      "server_speedup_vs_subflot": 1.4710617702609186,
+      "emd_saving_vs_subflot": 0.8975
+    },
+    {
+      "scenario": "feature-drift",
+      "download_saving_vs_mscfl": 0.5088850581180231,
+      "mean_peak_params_saving_vs_mscfl": 0.5088850581180229,
+      "conv_linear_flops_saving_vs_mscfl": 0.25322596009861364,
+      "server_speedup_vs_subflot": 1.4417596249771216,
+      "emd_saving_vs_subflot": 0.89125
+    },
+    {
+      "scenario": "label-static",
+      "download_saving_vs_mscfl": 0.5088850581180231,
+      "mean_peak_params_saving_vs_mscfl": 0.5088850581180229,
+      "conv_linear_flops_saving_vs_mscfl": 0.2868231971050531,
+      "server_speedup_vs_subflot": 1.4333362231921445,
+      "emd_saving_vs_subflot": 0.9
+    }
+  ],
+  "units": {
+    "accuracy": "fraction",
+    "communication_mb": "decimal MB per client per round",
+    "flops": "analytical Conv/Linear only, excludes GroupNorm/loss/SAR/optimizer/evaluation",
+    "server_seconds": "dispatch plus receive, per round",
+    "peak_model_params": "model size, not measured memory"
+  }
+}
