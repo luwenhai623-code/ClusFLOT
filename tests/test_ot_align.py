@@ -4,7 +4,10 @@ from unittest import TestCase, mock
 import torch
 from torch import nn
 
+from clusflot.baselines.subflot import _align_to_global
+from clusflot.core import ot_align
 from clusflot.core.ot_align import PlanCache, _project_model, ot_align_upload, ot_prune_dispatch
+from clusflot.core.server import _aligned_update
 from clusflot.models.prunable_models import CIFAR10CNN, HARCNN, build_submodel
 
 
@@ -120,6 +123,43 @@ class TransportTest(TestCase):
         for result, history in zip(hard.local_norms, local.local_norms, strict=True):
             for name, value in history.state_dict().items():
                 torch.testing.assert_close(result.state_dict()[name], value, rtol=0.0, atol=0.0)
+
+    @torch.no_grad()
+    def test_cifar_ot_uses_fp32_through_both_methods_and_fp64_at_solver_boundary(self):
+        cluster = CIFAR10CNN(width=4, local_batchnorm=True)
+        local = build_submodel(cluster, rho=0.25)
+        with (mock.patch.object(torch, "cdist", wraps=torch.cdist) as cdist,
+              mock.patch.object(ot_align.ot, "emd", wraps=ot_align.ot.emd) as emd):
+            _, cache, _ = ot_align_upload(local, cluster)
+            ot_prune_dispatch(cluster, local, rho=0.25)
+            _align_to_global(local, cluster)
+        self.assertEqual(cdist.call_count, 12)
+        self.assertEqual(emd.call_count, 12)
+        for call in cdist.call_args_list:
+            self.assertEqual([tensor.dtype for tensor in call.args], [torch.float32, torch.float32])
+        for call in emd.call_args_list:
+            self.assertTrue(all(str(array.dtype) == "float64" and array.flags.c_contiguous for array in call.args))
+        self.assertTrue(all(plan.dtype == torch.float64 for plan in cache.plans))
+        self.assertIs(cache.geometry(torch.float32), cache.geometry(torch.float32))
+        self.assertTrue(all(mapping.dtype == torch.float32 for direction in cache.geometry(torch.float32)[:2]
+                            for mapping in direction))
+
+    @torch.no_grad()
+    def test_lightweight_uplink_delta_matches_full_projection(self):
+        cluster = CIFAR10CNN(width=4, local_batchnorm=True)
+        anchor = build_submodel(cluster, rho=0.25)
+        local = build_submodel(cluster, rho=0.25)
+        local.features[9].weight.add_(0.03)
+        local.classifier.bias.add_(0.1)
+        aligned, cache, _ = ot_align_upload(local, cluster)
+        full_anchor = _project_model(cluster, anchor, cache, downlink=False, alpha=1.0)
+        expected = _aligned_update(aligned, full_anchor)
+        with (mock.patch.object(ot_align, "deepcopy", side_effect=AssertionError("Anchor deepcopy")),
+              mock.patch.object(ot_align, "_project_layer", wraps=ot_align._project_layer) as project_layer):
+            result = ot_align._projected_uplink_delta(aligned, anchor, cache)
+        self.assertEqual([call.args[2] for call in project_layer.call_args_list], [3, 4])
+        for actual, baseline in zip(result, expected, strict=True):
+            torch.testing.assert_close(actual, baseline, rtol=0.0, atol=0.0)
 
     def test_distance_is_probability_weighted_and_frobenius_normalized(self):
         cluster = nn.Sequential(nn.Linear(1, 2, bias=False), nn.Linear(2, 2))

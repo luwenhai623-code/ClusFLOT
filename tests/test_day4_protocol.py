@@ -1,9 +1,13 @@
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import torch
 
 from clusflot.core.client import _loader
-from run_har_bench import _gradual_results
+from clusflot.core.server import Dispatch
+from clusflot.models.prunable_models import CIFAR10CNN
+from run_har_bench import _gradual_results, _one_client
 
 
 class Day4ProtocolTest(unittest.TestCase):
@@ -31,6 +35,19 @@ class Day4ProtocolTest(unittest.TestCase):
                 self.assertTrue(torch.all(selected[previous]))
                 self.assertIs(stages[stage][2][split][1], labels)
                 previous = selected
+
+    def test_shared_runner_passes_sgd_settings_to_every_local_training_phase(self):
+        arrays = torch.ones(4, 3, 32, 32), torch.arange(4)
+        packet = Dispatch(CIFAR10CNN(width=4, local_batchnorm=True), 0, 0.0, 0.5, 3)
+        for method in ("clusflot", "subflot", "heterofl", "mscfl"):
+            with self.subTest(method=method), patch("torch.optim.SGD", wraps=torch.optim.SGD) as optimizer:
+                args = SimpleNamespace(method=method, device="cpu", seed=42, batch_size=2,
+                                       local_epochs=3, mscfl_pre_epochs=1, lr=0.02,
+                                       sar_lambda=0.01, optimizer="sgd")
+                _one_client(packet, arrays, arrays, round_id=1, client_id=1, args=args)
+                self.assertEqual(optimizer.call_count, 2 if method == "mscfl" else 1)
+                for call in optimizer.call_args_list:
+                    self.assertEqual(call.kwargs, {"lr": 0.02, "momentum": 0.9, "weight_decay": 5e-4})
 
 
 if __name__ == "__main__":
