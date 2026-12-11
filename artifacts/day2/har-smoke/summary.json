@@ -1,0 +1,132 @@
+{
+  "rounds_completed": 20,
+  "alignment": {
+    "round": 1,
+    "ratio_by_prune_rate": {
+      "0.0": {
+        "min": 1.0186196520572999,
+        "max": 1.0537581185628133,
+        "mean": 1.029618028247775
+      },
+      "0.25": {
+        "min": 0.8535400455858376,
+        "max": 0.9440475910055989,
+        "mean": 0.9088801498293203
+      },
+      "0.75": {
+        "min": 0.9742930192007973,
+        "max": 1.1014301969060971,
+        "mean": 1.047267749122376
+      },
+      "0.5": {
+        "min": 0.9854082672186149,
+        "max": 1.06550088777161,
+        "mean": 1.0344106471823848
+      }
+    },
+    "ratio_by_layer": {
+      "features.0.weight": {
+        "min": 0.9408234960888029,
+        "max": 1.06614131084355,
+        "mean": 1.0182219948118247
+      },
+      "features.3.weight": {
+        "min": 0.8535400455858376,
+        "max": 1.1014301969060971,
+        "mean": 1.0055727118128026
+      },
+      "classifier.weight": {
+        "min": 0.920665444063821,
+        "max": 1.0537581185628133,
+        "mean": 0.9841787132503816
+      }
+    }
+  },
+  "server_timing": {
+    "full_refresh": {
+      "rounds": [
+        1,
+        6,
+        11,
+        16
+      ],
+      "mean_server_s": 0.5658918750050361,
+      "mean_emd_solves": 65
+    },
+    "cache_only": {
+      "rounds": [
+        2,
+        3,
+        4,
+        5,
+        17,
+        18,
+        19,
+        20
+      ],
+      "mean_server_s": 0.10024608749517938,
+      "mean_emd_solves": 0
+    },
+    "drift_refresh": {
+      "rounds": [
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15
+      ],
+      "mean_server_s": 0.12890199999310425,
+      "mean_emd_solves": 28.5
+    }
+  },
+  "drift": {
+    "first_shifted_round": 11,
+    "subjects": [
+      3,
+      7,
+      11,
+      15,
+      17,
+      18,
+      20,
+      28,
+      29
+    ],
+    "baseline_shift_group_accuracy": 0.6390964666703584,
+    "immediate_shift_group_pre_accuracy": 0.08535964706057947,
+    "immediate_shift_group_post_accuracy": 0.14833871271050575,
+    "final_shift_group_accuracy": 0.5798899937020123,
+    "baseline_shift_group_mean_cost": 0.025771673243985063,
+    "immediate_shift_group_mean_cost": 0.026203644317834097,
+    "first_trigger_by_subject": {
+      "3": 12,
+      "7": null,
+      "11": null,
+      "15": null,
+      "17": 12,
+      "18": 11,
+      "20": 11,
+      "28": 11,
+      "29": 13
+    },
+    "first_migration_by_subject": {
+      "3": null,
+      "7": null,
+      "11": null,
+      "15": null,
+      "17": null,
+      "18": null,
+      "20": null,
+      "28": null,
+      "29": null
+    },
+    "recovered_round_at_baseline": null,
+    "shift_group_triggers_first_round": 3,
+    "shift_group_migrations_first_round": 0,
+    "static_triggers": 14,
+    "control_triggers_after_shift": 15
+  }
+}
