@@ -18,7 +18,7 @@ _RETAINED_QUARTERS = {0.0: 4, 0.25: 3, 0.5: 2, 0.75: 1}
 class CIFAR10CNN(nn.Module):
     """Classify CIFAR-10 images with four width-scaled convolutional blocks."""
 
-    def __init__(self, width: int = 32) -> None:
+    def __init__(self, width: int = 32, *, local_batchnorm: bool = False) -> None:
         super().__init__()
         self.features = nn.Sequential(
             nn.Conv2d(3, width, kernel_size=3, padding=1),
@@ -35,13 +35,54 @@ class CIFAR10CNN(nn.Module):
             nn.AdaptiveAvgPool2d(1),
         )
         self.classifier = nn.Linear(8 * width, 10)
+        widths = (width, 2 * width, 4 * width, 8 * width) if local_batchnorm else ()
+        self.local_norms = nn.ModuleList(nn.BatchNorm2d(channels) for channels in widths)
 
     def forward(self, images: torch.Tensor) -> torch.Tensor:
-        return self.classifier(self.features(images).flatten(1))
+        if not self.local_norms:
+            return self.classifier(self.features(images).flatten(1))
+        norms = iter(self.local_norms)
+        for layer in self.features:
+            images = layer(images)
+            if isinstance(layer, nn.Conv2d):
+                images = next(norms)(images)
+        return self.classifier(images.flatten(1))
 
 
 PrunableCNN = HARCNN | CIFAR10CNN
 _Model = TypeVar("_Model", bound=PrunableCNN)
+
+
+def local_batchnorm_layers(model: nn.Module) -> nn.ModuleList | tuple[()]:
+    return model.local_norms if isinstance(model, CIFAR10CNN) else ()
+
+
+def shared_model_state(model: nn.Module) -> dict[str, torch.Tensor]:
+    """Return allocation-independent tensors eligible for the modeled wire payload."""
+    state = model.state_dict()
+    if not local_batchnorm_layers(model):
+        return state
+    return {name: value for name, value in state.items() if not name.startswith("local_norms.")}
+
+
+@torch.no_grad()
+def copy_local_batchnorm(
+    source: nn.ModuleList, target: nn.ModuleList, channel_indices: ChannelIndices | None = None,
+    *, scatter: bool = False,
+) -> None:
+    """Copy client-private affine parameters and statistics along retained channels."""
+    selections = (None,) * len(source) if channel_indices is None else channel_indices
+    for old, new, indices in zip(source, target, selections, strict=True):
+        destination = new.state_dict()
+        for name, value in old.state_dict().items():
+            output = destination[name]
+            value = value.to(output)
+            if indices is None or value.ndim == 0:
+                output.copy_(value)
+            elif scatter:
+                output.index_copy_(0, indices.to(output.device), value)
+            else:
+                output.copy_(value.index_select(0, indices.to(value.device)))
 
 
 def convolution_layers(model: PrunableCNN) -> tuple[tuple[str, nn.Conv1d | nn.Conv2d], ...]:
@@ -137,12 +178,18 @@ def build_submodel(
 
     # Every parameter is copied below, so skip random initialization on a real device.
     first_parameter = next(cluster_model.parameters())
+    source_norms = local_batchnorm_layers(cluster_model)
     with torch.device("meta"):
-        submodel = type(cluster_model)(width=widths[0])
+        if isinstance(cluster_model, CIFAR10CNN):
+            submodel = type(cluster_model)(width=widths[0], local_batchnorm=bool(source_norms))
+        else:
+            submodel = type(cluster_model)(width=widths[0])
     submodel.to_empty(device=first_parameter.device)
     submodel.to(dtype=first_parameter.dtype)
-    source = cluster_model.state_dict()
+    source = shared_model_state(cluster_model)
     positions = parameter_slices(cluster_model, indices)
-    for name, target in submodel.state_dict().items():
+    for name, target in shared_model_state(submodel).items():
         target.copy_(source[name][positions[name]])
+    if source_norms:
+        copy_local_batchnorm(source_norms, submodel.local_norms, indices)
     return submodel.train(cluster_model.training)
