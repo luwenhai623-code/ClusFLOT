@@ -70,5 +70,21 @@ class TransportTest(TestCase):
         with torch.no_grad():
             cluster[0].weight.copy_(torch.tensor([[1.0], [3.0]]))
             local[0].weight.fill_(1.0)
+            cluster[1].weight.copy_(torch.tensor([[1.0, 3.0], [2.0, 4.0]]))
+            local[1].weight.copy_(torch.tensor([[2.0], [1.0]]))
         _, _, cost = ot_align_upload(local, cluster)
-        self.assertAlmostEqual(cost, 1.0 / math.sqrt(10))
+        hidden_cost = 1.0 / math.sqrt(10)
+        classifier_residual = 2.0 / math.sqrt(30)
+        self.assertAlmostEqual(cost, (hidden_cost + classifier_residual) / 2)
+
+    def test_cached_distance_detects_classifier_only_change(self):
+        initial = build_submodel(self.cluster, rho=0.5)
+        local, cache, _ = ot_prune_dispatch(self.cluster, initial, rho=0.5, alpha=1.0)
+        with mock.patch("clusflot.core.ot_align.ot.emd", side_effect=AssertionError("Unexpected EMD solve")):
+            _, _, before = ot_align_upload(local, self.cluster, cache)
+            with torch.no_grad():
+                local.classifier.weight[0, 0] += 2.0
+            _, reused_cache, after = ot_align_upload(local, self.cluster, cache)
+        self.assertIs(reused_cache, cache)
+        cluster_head_norm = torch.linalg.vector_norm(self.cluster.classifier.weight.double()).item()
+        self.assertAlmostEqual(after - before, 1.0 / cluster_head_norm, places=6)
