@@ -108,6 +108,11 @@ def _solve(cost: torch.Tensor) -> torch.Tensor:
     return torch.from_numpy(ot.emd(source_mass.numpy(), target_mass.numpy(), cost.numpy()))
 
 
+def _pairwise_cost(source: torch.Tensor, target: torch.Tensor, *, wide: bool) -> torch.Tensor:
+    mode = "use_mm_for_euclid_dist_if_necessary" if wide else "donot_use_mm_for_euclid_dist"
+    return torch.cdist(source, target, compute_mode=mode)
+
+
 def _validate_plan(plan: torch.Tensor, shape: tuple[int, int]) -> None:
     if not isinstance(plan, torch.Tensor) or plan.shape != shape:
         raise ValueError(f"Expected a transport coupling of shape {shape}")
@@ -152,7 +157,7 @@ def _transport(layers: list, cache: PlanCache | None) -> tuple[PlanCache, float]
         scale = torch.linalg.vector_norm(cluster_weight).clamp_min(_NORM_EPSILON)
         shape = (len(cluster_rows), len(client_rows))
         if cache is None:
-            costs = torch.cdist(cluster_rows, client_rows, compute_mode="donot_use_mm_for_euclid_dist")
+            costs = _pairwise_cost(cluster_rows, client_rows, wide=isinstance(cluster_layer, nn.Conv2d))
             plan = _solve(costs)
             distance = (plan * costs).sum()
             plans.append(plan)

@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+from contextlib import nullcontext
 from copy import deepcopy
 import math
 
 import torch
 from torch import nn
-from torch.utils.data import DataLoader, TensorDataset
+from torch.utils.data import DataLoader, RandomSampler, TensorDataset
 
 from clusflot.har_split import Arrays
 
@@ -15,9 +16,10 @@ from clusflot.har_split import Arrays
 def _loader(
     arrays: Arrays, batch_size: int, seed: int | None = None,
     shuffle_generator: torch.Generator | None = None,
-) -> DataLoader:
-    windows = torch.as_tensor(arrays[0], dtype=torch.float32)
-    targets = torch.as_tensor(arrays[1], dtype=torch.long)
+    *, tensor_device: torch.device | None = None,
+) -> DataLoader | _TensorBatches:
+    windows = torch.as_tensor(arrays[0], dtype=torch.float32, device=tensor_device)
+    targets = torch.as_tensor(arrays[1], dtype=torch.long, device=tensor_device)
     if len(windows) == 0 or targets.shape != (len(windows),):
         raise ValueError("Expected nonempty client windows and one target per window")
     if batch_size < 1:
@@ -25,12 +27,45 @@ def _loader(
     generator = shuffle_generator
     if generator is None and seed is not None:
         generator = torch.Generator().manual_seed(seed)
+    if tensor_device is not None:
+        return _TensorBatches(windows.contiguous(memory_format=torch.channels_last), targets,
+                              batch_size, generator)
     return DataLoader(
         TensorDataset(windows, targets),
         batch_size=batch_size,
         shuffle=generator is not None,
         generator=generator,
     )
+
+
+class _TensorBatches:
+    """Index a client's GPU arrays once per epoch, with the DataLoader shuffle order."""
+
+    def __init__(self, windows: torch.Tensor, targets: torch.Tensor, batch_size: int,
+                 generator: torch.Generator | None) -> None:
+        self.dataset = TensorDataset(windows, targets)
+        self.batch_size = batch_size
+        self.generator = generator
+
+    def __len__(self) -> int:
+        return (len(self.dataset) + self.batch_size - 1) // self.batch_size
+
+    def __iter__(self):
+        windows, targets = self.dataset.tensors
+        if self.generator is not None:
+            # DataLoader draws one base seed before iterating its sampler.
+            torch.empty((), dtype=torch.int64).random_(generator=self.generator)
+            order = list(RandomSampler(self.dataset, generator=self.generator))
+            indices = torch.tensor(order, dtype=torch.long, device=targets.device)
+            windows = windows.index_select(0, indices).contiguous(memory_format=torch.channels_last)
+            targets = targets.index_select(0, indices)
+        for start in range(0, len(targets), self.batch_size):
+            yield windows[start:start + self.batch_size], targets[start:start + self.batch_size]
+
+
+def _vision_device(requested: bool, device: str | torch.device) -> torch.device | None:
+    device = torch.device(device)
+    return device if requested and device.type == "cuda" else None
 
 
 def train_client(
@@ -47,6 +82,7 @@ def train_client(
     sar_lambda: float = 1.0,
     optimizer: str = "adam",
     shuffle_generator: torch.Generator | None = None,
+    vision_fast_path: bool = False,
 ) -> tuple[nn.Module, dict[str, float | int]]:
     """Train a copy and return it on CPU, preserving the downloaded anchor model."""
     if not 0.0 <= rho <= 1.0:
@@ -63,19 +99,25 @@ def train_client(
 
     gamma_mig = min(1.0, migration_age / 3.0)
     sar_weight = sar_lambda * gamma_mig * rho
-    batches = _loader(train_arrays, batch_size, seed, shuffle_generator)
+    tensor_device = _vision_device(vision_fast_path, device)
+    batches = _loader(train_arrays, batch_size, seed, shuffle_generator, tensor_device=tensor_device)
     local_model = deepcopy(model).to(device).train()
+    if tensor_device is not None:
+        local_model.to(memory_format=torch.channels_last)
     weights = tuple(parameter for parameter in local_model.parameters() if parameter.requires_grad)
     anchors = tuple(parameter.detach().clone() for parameter in weights) if sar_weight else ()
-    stepper = optimizer_types[optimizer](weights, lr=lr)
+    options = {"fused": True} if tensor_device is not None and optimizer == "adam" else {}
+    stepper = optimizer_types[optimizer](weights, lr=lr, **options)
+    forward = torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False) if tensor_device else nullcontext()
 
     totals = torch.zeros(2, device=device)
     samples = len(batches.dataset)
     for _ in range(local_epochs):
         for windows, targets in batches:
             stepper.zero_grad(set_to_none=True)
-            logits = local_model(windows.to(device))
-            ce_loss = nn.functional.cross_entropy(logits, targets.to(device))
+            with forward:
+                logits = local_model(windows.to(device))
+                ce_loss = nn.functional.cross_entropy(logits, targets.to(device))
             sar_loss = ce_loss.new_zeros(())
             if anchors:
                 squared_distance = sum(
@@ -113,13 +155,18 @@ def evaluate_client(
     device: str | torch.device,
     *,
     batch_size: int = 128,
+    vision_fast_path: bool = False,
 ) -> dict[str, float | int]:
     """Evaluate a copy so the supplied model retains its device and training mode."""
-    batches = _loader(test_arrays, batch_size)
+    tensor_device = _vision_device(vision_fast_path, device)
+    batches = _loader(test_arrays, batch_size, tensor_device=tensor_device)
     inference_model = deepcopy(model).to(device).eval()
+    if tensor_device is not None:
+        inference_model.to(memory_format=torch.channels_last)
     total_loss = torch.zeros((), device=device)
     correct = torch.zeros((), dtype=torch.long, device=device)
-    with torch.inference_mode():
+    forward = torch.autocast("cuda", dtype=torch.bfloat16) if tensor_device else nullcontext()
+    with torch.inference_mode(), forward:
         for windows, targets in batches:
             targets = targets.to(device)
             logits = inference_model(windows.to(device))
