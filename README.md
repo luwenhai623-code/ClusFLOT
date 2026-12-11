@@ -167,6 +167,6 @@ python run_har_smoke.py --archive data/uci-har.zip --manifest artifacts/day2/har
 
 ## Day 4 优先结果
 
-Day 4 对比五种方法，覆盖 UCI-HAR 的静态、突变和渐进漂移，以及 CIFAR-10 的静态特征域、特征漂移和静态标签偏斜。本包收录 35/50 个完整核验的实验单元。按场景报告客户端训练后宏准确率、配对服务端耗时、EMD 求解次数和数据完整性。
+Day 4 对比五种方法，覆盖 UCI-HAR 的静态、突变和渐进漂移，以及 CIFAR-10 的静态特征域、特征漂移和静态标签偏斜。本包收录 45/50 个完整核验的实验单元。按场景报告客户端训练后宏准确率、配对服务端耗时、EMD 求解次数和数据完整性。
 
-[实验协议与结果](artifacts/day4/README.md) · [逐种子表](artifacts/day4/report/per_seed.csv) · [种子汇总](artifacts/day4/report/aggregate.csv) · [完整性记录](artifacts/day4/report/integrity.csv) · [发布包](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/day4-har)
+[实验协议与结果](artifacts/day4/README.md) · [逐种子表](artifacts/day4/report/per_seed.csv) · [种子汇总](artifacts/day4/report/aggregate.csv) · [完整性记录](artifacts/day4/report/integrity.csv) · [发布包](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/day4-priority)
