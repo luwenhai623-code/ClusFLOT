@@ -7,7 +7,7 @@ from copy import deepcopy
 import torch
 
 from clusflot.core.ot_align import (
-    PlanCache, _cpu_weight, _paired_layers, _pairwise_cost, _project_inputs, _project_model,
+    PlanCache, _arithmetic_dtype, _cpu_weight, _paired_layers, _pairwise_cost, _project_inputs, _project_model,
     _solve,
     ot_prune_dispatch,
 )
@@ -19,15 +19,18 @@ def _align_to_global(local: HARCNN, reference: HARCNN) -> tuple[HARCNN, int]:
     """Solve each hidden coupling after mapping client inputs into global coordinates."""
     plans = []
     input_map = None
-    for _, global_layer, client_layer in _paired_layers(reference, local)[:-1]:
-        source = _project_inputs(_cpu_weight(client_layer.weight), input_map)
-        target = _cpu_weight(global_layer.weight).flatten(1)
+    layers = _paired_layers(reference, local)
+    dtype = _arithmetic_dtype(layers)
+    for _, global_layer, client_layer in layers[:-1]:
+        source = _project_inputs(_cpu_weight(client_layer.weight, dtype), input_map)
+        target = _cpu_weight(global_layer.weight, dtype).flatten(1)
         cost = _pairwise_cost(source, target, wide=isinstance(global_layer, torch.nn.Conv2d))
         plan = _solve(cost)
-        input_map = plan * len(target)
+        input_map = plan.to(dtype) * len(target)
         # The common projector stores plans with global rows and client columns.
         plans.append(plan.T.contiguous())
-    aligned = _project_model(reference, local, PlanCache(tuple(plans)), downlink=False, alpha=1.0)
+    aligned = _project_model(reference, local, PlanCache(tuple(plans)), downlink=False,
+                             alpha=1.0, layers=layers)
     return aligned, len(plans)
 
 

@@ -127,11 +127,12 @@ def train_mscfl_client(
     batch_size: int,
     lr: float,
     seed: int,
+    optimizer: str = "adam",
     vision_fast_path: bool = False,
 ) -> tuple[MSCFLUpload, dict]:
     """Pretrain the downloaded full model, prune it locally, then train the submodel.
 
-    The shared Adam configuration and dataset passes match the other baselines.
+    The shared optimizer configuration and dataset passes match the other baselines.
     Restart the optimizer on the physically narrower parameters after pruning.
     """
     if not 1 <= pre_epochs < local_epochs:
@@ -139,14 +140,15 @@ def train_mscfl_client(
     generator = torch.Generator().manual_seed(seed)
     full_model, full_training = train_client(
         model, train_arrays, device, rho, migration_age=3, local_epochs=pre_epochs,
-        batch_size=batch_size, lr=lr, seed=seed, sar_lambda=0.0,
+        batch_size=batch_size, lr=lr, seed=seed, sar_lambda=0.0, optimizer=optimizer,
         shuffle_generator=generator, vision_fast_path=vision_fast_path,
     )
     pruned_model, channel_indices = _prune_trained_model(full_model, rho)
     trained, pruned_training = train_client(
         pruned_model, train_arrays, device, rho, migration_age=3,
         local_epochs=local_epochs - pre_epochs, batch_size=batch_size, lr=lr,
-        seed=seed, sar_lambda=0.0, shuffle_generator=generator, vision_fast_path=vision_fast_path,
+        seed=seed, sar_lambda=0.0, optimizer=optimizer, shuffle_generator=generator,
+        vision_fast_path=vision_fast_path,
     )
     full_norms = local_batchnorm_layers(full_model)
     if full_norms:
