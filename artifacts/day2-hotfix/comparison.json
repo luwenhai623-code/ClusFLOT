@@ -1,0 +1,214 @@
+{
+  "split_sha256": "4cdfca025a8e651bb985b44e26b3758b4f76c7898bd3ea3a9d504019bde5a958",
+  "identical_runner_sha256": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331",
+  "device": "NVIDIA GeForce RTX 5060 Ti",
+  "comparison": {
+    "legacy-multicluster": {
+      "round1_hungarian_cluster_accuracy": 0.9333333333333333,
+      "round10_hungarian_cluster_accuracy": 0.9333333333333333,
+      "shift_group_mean_score_r10": 0.04272619672024388,
+      "shift_group_mean_score_r11": 0.03857220502882873,
+      "shift_group_mean_score_change_r11": -0.09722353053359811,
+      "true_triggers_r11": 0,
+      "shifted_subjects_ever_triggered": 1,
+      "no_shift_phase_triggers": 1,
+      "control_triggers_after_shift": 0,
+      "global_reclustering_rounds": [],
+      "actual_move_events_after_shift": 0,
+      "wrong_shift_move_events": 0,
+      "control_move_events": 0,
+      "eligible_shifted_subjects": 8,
+      "eligible_reached_target": 0,
+      "shift_group_accuracy_r10": 0.4237589382546551,
+      "shift_group_accuracy_r11": 0.2129083404086123,
+      "shift_group_accuracy_r20": 0.3863193033249572,
+      "macro_accuracy_r20": 0.5404004078822638,
+      "round12_cluster_sizes": {
+        "0": 10,
+        "1": 12,
+        "2": 8
+      },
+      "round12_ari": 0.29684055841293167,
+      "timing": {
+        "full_refresh": {
+          "rounds": [
+            1,
+            6,
+            11,
+            16
+          ],
+          "mean_server_s": 1.0110445999889635,
+          "mean_emd_solves": 60
+        },
+        "cache_only": {
+          "rounds": [
+            2,
+            3,
+            4,
+            5,
+            8,
+            9,
+            10,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20
+          ],
+          "mean_server_s": 0.20412894613736382,
+          "mean_emd_solves": 0
+        },
+        "drift_refresh": {
+          "rounds": [
+            7,
+            12,
+            13
+          ],
+          "mean_server_s": 0.21134466662382087,
+          "mean_emd_solves": 6
+        }
+      }
+    },
+    "aligned-local-delta": {
+      "round1_hungarian_cluster_accuracy": 0.9333333333333333,
+      "round10_hungarian_cluster_accuracy": 0.9333333333333333,
+      "shift_group_mean_score_r10": 0.08904300122991295,
+      "shift_group_mean_score_r11": 0.07246659012260546,
+      "shift_group_mean_score_change_r11": -0.18616186424923453,
+      "true_triggers_r11": 0,
+      "shifted_subjects_ever_triggered": 6,
+      "no_shift_phase_triggers": 0,
+      "control_triggers_after_shift": 9,
+      "global_reclustering_rounds": [
+        12,
+        13
+      ],
+      "actual_move_events_after_shift": 26,
+      "wrong_shift_move_events": 5,
+      "control_move_events": 21,
+      "eligible_shifted_subjects": 8,
+      "eligible_reached_target": 0,
+      "shift_group_accuracy_r10": 0.4222368682394344,
+      "shift_group_accuracy_r11": 0.2111722292975012,
+      "shift_group_accuracy_r20": 0.5096549999676506,
+      "macro_accuracy_r20": 0.53208276655452,
+      "round12_cluster_sizes": {
+        "0": 1,
+        "1": 27,
+        "2": 2
+      },
+      "round12_ari": 0.005650443046102478,
+      "timing": {
+        "full_refresh": {
+          "rounds": [
+            1,
+            6,
+            11,
+            16
+          ],
+          "mean_server_s": 1.0245701750172884,
+          "mean_emd_solves": 61
+        },
+        "cache_only": {
+          "rounds": [
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            14,
+            15,
+            17,
+            18,
+            19,
+            20
+          ],
+          "mean_server_s": 0.21079635714704636,
+          "mean_emd_solves": 0
+        },
+        "drift_refresh": {
+          "rounds": [
+            12,
+            13
+          ],
+          "mean_server_s": 0.5228112500190036,
+          "mean_emd_solves": 89
+        }
+      }
+    },
+    "global-reference": {
+      "round1_hungarian_cluster_accuracy": 0.9333333333333333,
+      "round10_hungarian_cluster_accuracy": 0.9333333333333333,
+      "shift_group_mean_score_r10": 0.08908168885817942,
+      "shift_group_mean_score_r11": 0.07248451308650426,
+      "shift_group_mean_score_change_r11": -0.1863141121863814,
+      "true_triggers_r11": 0,
+      "shifted_subjects_ever_triggered": 4,
+      "no_shift_phase_triggers": 0,
+      "control_triggers_after_shift": 3,
+      "global_reclustering_rounds": [
+        12,
+        13
+      ],
+      "actual_move_events_after_shift": 0,
+      "wrong_shift_move_events": 0,
+      "control_move_events": 0,
+      "eligible_shifted_subjects": 8,
+      "eligible_reached_target": 0,
+      "shift_group_accuracy_r10": 0.4222368682394344,
+      "shift_group_accuracy_r11": 0.2111722292975012,
+      "shift_group_accuracy_r20": 0.3880554144360683,
+      "macro_accuracy_r20": 0.5425891038051542,
+      "round12_cluster_sizes": {
+        "0": 10,
+        "1": 12,
+        "2": 8
+      },
+      "round12_ari": 0.29684055841293167,
+      "timing": {
+        "full_refresh": {
+          "rounds": [
+            1,
+            6,
+            11,
+            16
+          ],
+          "mean_server_s": 1.0275684249791084,
+          "mean_emd_solves": 60
+        },
+        "cache_only": {
+          "rounds": [
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            15,
+            17,
+            18,
+            19,
+            20
+          ],
+          "mean_server_s": 0.20759305381439985,
+          "mean_emd_solves": 0
+        },
+        "drift_refresh": {
+          "rounds": [
+            12,
+            13,
+            14
+          ],
+          "mean_server_s": 0.34058796663885005,
+          "mean_emd_solves": 46
+        }
+      }
+    }
+  }
+}

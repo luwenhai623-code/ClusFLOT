@@ -1,0 +1,17 @@
+--- a/clusflot/core/server.py
++++ b/clusflot/core/server.py
+@@ -201,10 +201,11 @@
+                     reference = self.models[0]
+                     aligned, cache, _ = source_alignments[client_id]
+                     records[client_id]["norm_check"] = _layer_norms(aligned, reference)
+-                    initial, _, _ = ot_align_upload(anchor, reference, cache)
+                 else:
+-                    aligned, _, _ = fresh_alignment(client_id, None)
+-                    initial = self._clustering_reference
++                    anchor = dispatch.model
++                    reference = self._clustering_reference
++                    aligned, cache, _ = fresh_alignment(client_id, None)
++                initial, _, _ = ot_align_upload(anchor, reference, cache)
+                 embeddings.append(_aligned_update(aligned, initial))
+             labels = _cosine_clusters(embeddings, self.cluster_count)
+             if reclustered:
