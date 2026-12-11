@@ -9,9 +9,9 @@ from math import isfinite
 import numpy as np
 import torch
 from scipy.cluster.hierarchy import cut_tree, linkage
-from scipy.optimize import linear_sum_assignment
 from scipy.spatial.distance import squareform
 from torch import nn
+from torch.nn.functional import cosine_similarity
 
 from clusflot.core.ot_align import PlanCache, ot_align_upload, ot_prune_dispatch
 from clusflot.models.prunable_models import build_submodel
@@ -53,14 +53,6 @@ def _cosine_clusters(vectors: list[torch.Tensor], count: int) -> list[int]:
     np.fill_diagonal(distance, 0.0)
     tree = linkage(squareform(distance), method="average")
     return cut_tree(tree, n_clusters=count).ravel().tolist()
-
-
-def _match_cluster_labels(previous: list[int], labels: list[int], count: int) -> list[int]:
-    overlap = np.zeros((count, count), dtype=np.int64)
-    np.add.at(overlap, (previous, labels), 1)
-    old_ids, new_ids = linear_sum_assignment(overlap, maximize=True)
-    by_new_id = dict(zip(new_ids.tolist(), old_ids.tolist(), strict=True))
-    return [by_new_id[label] for label in labels]
 
 
 def _aligned_update(aligned: nn.Module, anchor: nn.Module) -> torch.Tensor:
@@ -158,12 +150,15 @@ class ClusFLOTServer:
         records = {}
         source_alignments = {}
         fresh_alignments = {}
+        destinations = {client_id: state.cluster for client_id, state in self.clients.items()}
+        directions = {label: _aligned_update(model, self._clustering_reference)
+                      for label, model in self.models.items()}
+        warmup_embeddings = []
 
-        def fresh_alignment(client_id: int, cluster: int | None):
+        def fresh_alignment(client_id: int, cluster: int):
             key = (client_id, cluster)
             if key not in fresh_alignments:
-                reference = self._clustering_reference if cluster is None else self.models[cluster]
-                fresh_alignments[key] = ot_align_upload(uploads[client_id].model, reference)
+                fresh_alignments[key] = ot_align_upload(uploads[client_id].model, self.models[cluster])
             return fresh_alignments[key]
 
         for client_id, state in self.clients.items():
@@ -172,52 +167,47 @@ class ClusFLOTServer:
             source = (fresh_alignment(client_id, state.cluster) if state.cache is None
                       else ot_align_upload(upload.model, reference, state.cache))
             source_alignments[client_id] = source
-            score = source[2]
+            aligned, cache, transport_cost = source
+            dispatch = dispatches[client_id]
+            download = dispatch.warmup_anchor if warmup else dispatch.model
+            if download is None:
+                raise ValueError("Warm-up aggregation requires the initial dispatched anchors")
+            anchor, _, _ = ot_align_upload(download, reference, cache)
+            delta = _aligned_update(aligned, anchor)
+            if warmup:
+                warmup_embeddings.append(delta)
+
+            def affinity(label: int) -> float:
+                return float(cosine_similarity(delta, directions[label], dim=0, eps=1e-12).clamp(-1, 1))
+
+            source_affinity = affinity(state.cluster)
+            score = 0.5 * (transport_cost + 1.0 - source_affinity)
             threshold = None
             if len(state.costs) == self.window:
                 mean = float(np.mean(state.costs))
                 noise = max(float(np.std(state.costs)), 0.08 * mean, 1e-6)
                 threshold = mean + self.kappa * noise
-            dispatch = dispatches[client_id]
             triggered = dispatch.migration_age >= 3 and threshold is not None and score > threshold
-            records[client_id] = {
+            candidates = {}
+            if triggered:
+                # Put the source first so an affinity tie keeps the current assignment.
+                candidates = {state.cluster: source_affinity}
+                candidates.update({label: affinity(label) for label in directions if label != state.cluster})
+                destinations[client_id] = max(candidates, key=candidates.__getitem__)
+
+            record = records[client_id] = {
                 "source_cluster": state.cluster, "rho": dispatch.rho,
                 "dispatch_alpha": dispatch.alpha, "migration_age": dispatch.migration_age,
                 "cost": score, "threshold": threshold, "triggered": triggered,
-                "candidate_costs": {},
+                "transport_cost": transport_cost, "direction_cosine": source_affinity,
+                "candidate_similarities": candidates,
             }
+            if warmup:
+                record["norm_check"] = _layer_norms(aligned, reference)
 
-        flagged = [client_id for client_id, record in records.items() if record["triggered"]]
-        reclustered = len(flagged) >= 2
-        destinations = {client_id: state.cluster for client_id, state in self.clients.items()}
-        if warmup or reclustered:
-            embeddings = []
-            for client_id in self.clients:
-                dispatch = dispatches[client_id]
-                if warmup:
-                    if dispatch.warmup_anchor is None:
-                        raise ValueError("Warm-up aggregation requires the initial dispatched anchors")
-                    anchor = dispatch.warmup_anchor
-                    reference = self.models[0]
-                    aligned, cache, _ = source_alignments[client_id]
-                    records[client_id]["norm_check"] = _layer_norms(aligned, reference)
-                    initial, _, _ = ot_align_upload(anchor, reference, cache)
-                else:
-                    aligned, _, _ = fresh_alignment(client_id, None)
-                    initial = self._clustering_reference
-                embeddings.append(_aligned_update(aligned, initial))
-            labels = _cosine_clusters(embeddings, self.cluster_count)
-            if reclustered:
-                prior_labels = [state.cluster for state in self.clients.values()]
-                labels = _match_cluster_labels(prior_labels, labels, self.cluster_count)
+        if warmup:
+            labels = _cosine_clusters(warmup_embeddings, self.cluster_count)
             destinations.update(zip(self.clients, labels, strict=True))
-        elif flagged:
-            client_id = flagged[0]
-            source_cluster = self.clients[client_id].cluster
-            candidates = (source_cluster, *(label for label in self.models if label != source_cluster))
-            costs = {label: fresh_alignment(client_id, label)[2] for label in candidates}
-            records[client_id]["candidate_costs"] = costs
-            destinations[client_id] = min(costs, key=costs.__getitem__)
 
         states = {}
         groups = {label: [] for label in range(self.cluster_count)}
@@ -238,9 +228,8 @@ class ClusFLOTServer:
             states[client_id] = ClientState(
                 destination, upload.model, cache, history, round_id + 1 if reset else state.reset_round
             )
-            record.update(cluster=destination, migrated=moved, migration_reason=None)
-            if moved:
-                record["migration_reason"] = "global_recluster" if reclustered else "single_drift"
+            record.update(cluster=destination, migrated=moved,
+                          migration_reason="directional_drift" if moved else None)
 
         models = {
             label: _weighted_aggregate(self.models[0] if warmup else self.models[label], members)
@@ -251,12 +240,12 @@ class ClusFLOTServer:
         self.completed_round = round_id
         solves = sum(len(cache.plans) for _, cache, _ in fresh_alignments.values())
         strategy = "drift_refresh" if solves else "cache_only"
-        if scheduled and not reclustered:
+        if scheduled:
             strategy = "full_refresh"
         return {
             "emd_solves": solves,
             "strategy": strategy,
-            "reclustered": reclustered,
+            "reclustered": False,
             "cluster_sizes": {label: len(group) for label, group in groups.items()},
             "clients": records,
         }
