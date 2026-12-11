@@ -152,3 +152,9 @@ Hotfix 共同参考版本的漂移组均值在第 11 轮从 0.08908 降到 0.072
 ```text
 python run_har_smoke.py --archive data/uci-har.zip --manifest artifacts/day2/har_split.json --device cuda --seed 42 --rounds 20 --drift-after 10 --local-epochs 2 --batch-size 64 --lr 0.002 --output artifacts/day2-directional/har-rerun
 ```
+
+## Day 3 UCI-HAR 基线对比
+
+在统一的 UCI-HAR 划分、HARCNN 初始权重、本地训练预算和漂移轨迹下，ClusFLOT、SubFLOT、MSCFL、HeteroFL 与 FedRolex 分别完成静态和突变漂移实验。每组训练 40 轮，30 位客户端全参与，使用训练种子 42。ClusFLOT 第 40 轮的静态宏准确率为 79.58%，漂移场景中的漂移组宏准确率为 52.07%。
+
+[实验协议与结果](artifacts/day3/README.md) · [准确率 CSV](artifacts/day3/comparison_seed42.csv) · [系统开销 CSV](artifacts/day3/system_seed42.csv) · [完整日志和可复现源码](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/day3-seed42)
