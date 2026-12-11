@@ -1,8 +1,11 @@
-"""Logical model payload and analytical HARCNN training work."""
+"""Logical model payload and analytical Conv/Linear training work."""
+
+from math import prod
 
 from torch import nn
 
 from clusflot.har import HARCNN, WINDOW_LENGTH
+from clusflot.models.prunable_models import CIFAR10_IMAGE_SIZE, PrunableCNN, channel_widths
 
 
 def model_payload_bytes(model: nn.Module) -> int:
@@ -14,23 +17,39 @@ def model_params(model: nn.Module) -> int:
     return sum(value.numel() for value in model.parameters())
 
 
-def conv_linear_training_flops(model: HARCNN) -> int:
+def channel_mask_payload_bytes(model: PrunableCNN) -> int:
+    """Count one byte-padded bitset for each convolution's retained channels."""
+    return sum((width + 7) // 8 for width in channel_widths(model))
+
+
+def _output_size(layer, spatial: tuple[int, ...]) -> tuple[int, ...]:
+    def axes(value):
+        return (value,) * len(spatial) if isinstance(value, int) else value
+
+    return tuple(
+        (size + 2 * padding - dilation * (kernel - 1) - 1) // stride + 1
+        for size, padding, dilation, kernel, stride in zip(
+            spatial, axes(layer.padding), axes(layer.dilation), axes(layer.kernel_size),
+            axes(layer.stride), strict=True,
+        )
+    )
+
+
+def conv_linear_training_flops(model: PrunableCNN) -> int:
     """Count Conv/Linear multiply-add FLOPs per training example.
 
     Two FLOPs per multiply-add, with forward and weight-gradient work for all
-    three layers and input-gradient work where the input requires gradients.
+    convolutional/linear layers and input-gradient work where the input
+    requires gradients.
     Counts nominal padded convolution and excludes bias, pooling, activations,
     loss, SAR, optimizer, mask selection, and evaluation.
     """
-    first, pool, second = model.features[0], model.features[2], model.features[3]
-
-    def conv_output_length(layer: nn.Conv1d, size: int) -> int:
-        field = (layer.kernel_size[0] - 1) * layer.dilation[0] + 1
-        return (size + 2 * layer.padding[0] - field) // layer.stride[0] + 1
-
-    first_length = conv_output_length(first, WINDOW_LENGTH)
-    pooled_length = (first_length - pool.kernel_size) // pool.stride + 1
-    second_length = conv_output_length(second, pooled_length)
-    return (4 * first_length * first.weight.numel()
-            + 6 * second_length * second.weight.numel()
-            + 6 * model.classifier.weight.numel())
+    spatial = (WINDOW_LENGTH,) if isinstance(model, HARCNN) else (CIFAR10_IMAGE_SIZE,) * 2
+    flops = 0
+    for index, layer in enumerate(model.features):
+        if isinstance(layer, (nn.Conv1d, nn.Conv2d)):
+            spatial = _output_size(layer, spatial)
+            flops += (4 if index == 0 else 6) * prod(spatial) * layer.weight.numel()
+        elif isinstance(layer, (nn.MaxPool1d, nn.MaxPool2d)):
+            spatial = _output_size(layer, spatial)
+    return flops + 6 * model.classifier.weight.numel()

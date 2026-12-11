@@ -7,7 +7,8 @@ from copy import deepcopy
 import torch
 
 from clusflot.core.ot_align import (
-    PlanCache, _cpu_weight, _paired_layers, _project_inputs, _project_model, _solve, _validate_plan,
+    PlanCache, _cpu_weight, _paired_layers, _pairwise_cost, _project_inputs, _project_model,
+    _solve,
     ot_prune_dispatch,
 )
 from clusflot.core.server import Dispatch, Upload, _weighted_aggregate
@@ -21,9 +22,8 @@ def _align_to_global(local: HARCNN, reference: HARCNN) -> tuple[HARCNN, int]:
     for _, global_layer, client_layer in _paired_layers(reference, local)[:-1]:
         source = _project_inputs(_cpu_weight(client_layer.weight), input_map)
         target = _cpu_weight(global_layer.weight).flatten(1)
-        cost = torch.cdist(source, target, compute_mode="donot_use_mm_for_euclid_dist")
+        cost = _pairwise_cost(source, target, wide=isinstance(global_layer, torch.nn.Conv2d))
         plan = _solve(cost)
-        _validate_plan(plan, (len(source), len(target)))
         input_map = plan * len(target)
         # The common projector stores plans with global rows and client columns.
         plans.append(plan.T.contiguous())

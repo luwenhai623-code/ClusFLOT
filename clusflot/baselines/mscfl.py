@@ -1,8 +1,8 @@
-"""MSCFL adapted to the shared HARCNN and per-client width budgets.
+"""MSCFL adapted to the common CNN architecture and per-client width budgets.
 
 The control loop follows MSCFL Algorithms 1–2. The released CNN code uses
 L1 filter pruning, complete-linkage HC, and coordinate-wise Sub-FedAvg.
-HARCNN uses structured channel masks for both clustering and drift detection
+The common CNN uses structured channel masks for both clustering and drift detection
 in place of the separate channel and unstructured FC masks in the release.
 """
 
@@ -21,7 +21,10 @@ import torch
 from clusflot.core.client import train_client
 from clusflot.core.server import Dispatch, Upload
 from clusflot.har_split import Arrays
-from clusflot.models.prunable_models import ChannelIndices, HARCNN, build_submodel
+from clusflot.models.prunable_models import (
+    ChannelIndices, PrunableCNN, build_submodel, channel_widths, convolution_layers,
+    parameter_slices, retained_channel_widths,
+)
 
 
 def _top_l1_filters(weight: torch.Tensor, count: int) -> torch.Tensor:
@@ -30,16 +33,15 @@ def _top_l1_filters(weight: torch.Tensor, count: int) -> torch.Tensor:
     return scores.argsort(descending=True, stable=True)[:count].sort().values
 
 
-def _prune_trained_model(model: HARCNN, rho: float) -> tuple[HARCNN, ChannelIndices]:
-    widths = (model.features[0].out_channels, model.features[3].out_channels)
-    indices = (
-        _top_l1_filters(model.features[0].weight, round(widths[0] * (1.0 - rho))),
-        _top_l1_filters(model.features[3].weight, round(widths[1] * (1.0 - rho))),
+def _prune_trained_model(model: PrunableCNN, rho: float) -> tuple[PrunableCNN, ChannelIndices]:
+    indices = tuple(
+        _top_l1_filters(layer.weight, count)
+        for (_, layer), count in zip(convolution_layers(model), retained_channel_widths(model, rho), strict=True)
     )
     return build_submodel(model, rho, channel_indices=indices), indices
 
 
-def _channel_mask(indices: ChannelIndices, widths: tuple[int, int]) -> torch.Tensor:
+def _channel_mask(indices: ChannelIndices, widths: tuple[int, ...]) -> torch.Tensor:
     masks = []
     for selected, width in zip(indices, widths, strict=True):
         mask = torch.zeros(width, dtype=torch.bool)
@@ -82,13 +84,13 @@ def _cluster_masks(
 
 @dataclass(frozen=True)
 class MSCFLUpload(Upload):
-    """Compact submodel and the two retained source-channel index vectors."""
+    """Compact submodel and all retained source-channel index vectors."""
 
-    model: HARCNN
+    model: PrunableCNN
     channel_indices: ChannelIndices
 
 
-def _masked_average(reference: HARCNN, uploads: list[MSCFLUpload]) -> HARCNN:
+def _masked_average(reference: PrunableCNN, uploads: list[MSCFLUpload]) -> PrunableCNN:
     new_model = deepcopy(reference)
     if not uploads:
         return new_model
@@ -97,15 +99,7 @@ def _masked_average(reference: HARCNN, uploads: list[MSCFLUpload]) -> HARCNN:
     sums = {name: torch.zeros_like(value, dtype=torch.float64) for name, value in output.items()}
     counts = {name: torch.zeros_like(value, dtype=torch.int64) for name, value in output.items()}
     for upload in uploads:
-        first, second = upload.channel_indices
-        selections = {
-            "features.0.weight": (first,),
-            "features.0.bias": (first,),
-            "features.3.weight": (second[:, None], first[None, :]),
-            "features.3.bias": (second,),
-            "classifier.weight": (slice(None), second),
-            "classifier.bias": (...,),
-        }
+        selections = parameter_slices(reference, upload.channel_indices)
         for name, value in upload.model.state_dict().items():
             selection = selections[name]
             value = value.to(sums[name])
@@ -121,7 +115,7 @@ def _masked_average(reference: HARCNN, uploads: list[MSCFLUpload]) -> HARCNN:
 
 
 def train_mscfl_client(
-    model: HARCNN,
+    model: PrunableCNN,
     train_arrays: Arrays,
     device: str | torch.device,
     rho: float,
@@ -131,6 +125,7 @@ def train_mscfl_client(
     batch_size: int,
     lr: float,
     seed: int,
+    vision_fast_path: bool = False,
 ) -> tuple[MSCFLUpload, dict]:
     """Pretrain the downloaded full model, prune it locally, then train the submodel.
 
@@ -143,13 +138,13 @@ def train_mscfl_client(
     full_model, full_training = train_client(
         model, train_arrays, device, rho, migration_age=3, local_epochs=pre_epochs,
         batch_size=batch_size, lr=lr, seed=seed, sar_lambda=0.0,
-        shuffle_generator=generator,
+        shuffle_generator=generator, vision_fast_path=vision_fast_path,
     )
     pruned_model, channel_indices = _prune_trained_model(full_model, rho)
     trained, pruned_training = train_client(
         pruned_model, train_arrays, device, rho, migration_age=3,
         local_epochs=local_epochs - pre_epochs, batch_size=batch_size, lr=lr,
-        seed=seed, sar_lambda=0.0, shuffle_generator=generator,
+        seed=seed, sar_lambda=0.0, shuffle_generator=generator, vision_fast_path=vision_fast_path,
     )
     full_examples = full_training["examples_seen"]
     pruned_examples = pruned_training["examples_seen"]
@@ -169,7 +164,7 @@ class MSCFLServer:
 
     def __init__(
         self,
-        reference: HARCNN,
+        reference: PrunableCNN,
         pruning_rates: dict[int, float],
         *,
         clusters: int = 3,
@@ -183,7 +178,7 @@ class MSCFLServer:
         self.cluster_count = clusters
         self.hamming_threshold = hamming_threshold
         self.models = {0: deepcopy(reference).cpu()}
-        self._channel_widths = (reference.features[0].out_channels, reference.features[3].out_channels)
+        self._channel_widths = channel_widths(reference)
         self._assignments = dict.fromkeys(self.pruning_rates, 0)
         self._masks: dict[int, torch.Tensor] = {}
         self._hamming: dict[int, int] = {}

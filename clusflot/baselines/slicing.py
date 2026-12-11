@@ -1,6 +1,6 @@
-"""HeteroFL and FedRolex channel slicing under the shared HARCNN protocol.
+"""HeteroFL and FedRolex channel slicing under the common CNN protocol.
 
-Both adaptations use HARCNN without activation scaling or static batch
+Both adaptations use the common model without activation scaling or static batch
 normalization and use the runner's shared cross-entropy and optimizer. The
 aggregation is sample-weighted, including for FedRolex, whose main protocol
 weights clients equally.
@@ -13,13 +13,16 @@ from copy import deepcopy
 import torch
 
 from clusflot.core.server import Dispatch, Upload
-from clusflot.models.prunable_models import ChannelIndices, HARCNN, _submodel_width, build_submodel
+from clusflot.models.prunable_models import (
+    ChannelIndices, PrunableCNN, build_submodel, channel_widths, parameter_slices,
+    retained_channel_widths,
+)
 
 
 class SlicingServer:
     """Dispatch a fixed prefix (HeteroFL) or rolling window (FedRolex)."""
 
-    def __init__(self, reference: HARCNN, pruning_rates: dict[int, float], *, rolling: bool) -> None:
+    def __init__(self, reference: PrunableCNN, pruning_rates: dict[int, float], *, rolling: bool) -> None:
         if not pruning_rates:
             raise ValueError("At least one client is required")
         self.model = deepcopy(reference).cpu()
@@ -28,12 +31,12 @@ class SlicingServer:
         self.completed_round = 0
 
     def _channel_indices(self, round_id: int, rho: float) -> ChannelIndices:
-        width = _submodel_width(self.model, rho)
-        full_width = self.model.features[0].out_channels
         offset = round_id - 1 if self.rolling else 0
-        first = (torch.arange(width, dtype=torch.long) + offset).remainder(full_width)
-        second = (torch.arange(2 * width, dtype=torch.long) + offset).remainder(2 * full_width)
-        return first, second
+        kept, full = retained_channel_widths(self.model, rho), channel_widths(self.model)
+        return tuple(
+            (torch.arange(count, dtype=torch.long) + offset).remainder(capacity)
+            for count, capacity in zip(kept, full, strict=True)
+        )
 
     @torch.no_grad()
     def dispatch(self, round_id: int, client_id: int) -> Dispatch:
@@ -60,15 +63,7 @@ class SlicingServer:
         samples = {name: torch.zeros_like(value, dtype=torch.long) for name, value in state.items()}
         records = {}
         for client_id, rho in self.pruning_rates.items():
-            first, second = self._channel_indices(round_id, rho)
-            positions = {
-                "features.0.weight": first,
-                "features.0.bias": first,
-                "features.3.weight": (second[:, None], first[None, :]),
-                "features.3.bias": second,
-                "classifier.weight": (slice(None), second),
-                "classifier.bias": slice(None),
-            }
+            positions = parameter_slices(self.model, self._channel_indices(round_id, rho))
             upload = uploads[client_id]
             local = upload.model.state_dict()
             for name, indices in positions.items():
