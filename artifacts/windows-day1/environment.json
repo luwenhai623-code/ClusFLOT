@@ -1,0 +1,26 @@
+{
+  "python": "3.11.16",
+  "torch": "2.9.1+cu128",
+  "torchvision": "0.24.1+cu128",
+  "cuda": "12.8",
+  "gpu_count": 1,
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "gpu_total_bytes": 8546484224,
+  "compute_capability": [
+    12,
+    0
+  ],
+  "cuda_backward": true,
+  "pot": "0.9.7.post1",
+  "emd_plan": [
+    [
+      0.25,
+      0.0
+    ],
+    [
+      0.25,
+      0.5
+    ]
+  ],
+  "emd_cost": 0.5
+}

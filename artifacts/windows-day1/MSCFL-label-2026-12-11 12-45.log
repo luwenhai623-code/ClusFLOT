@@ -1,0 +1,421 @@
+12-11 12:45 INFO     fmnist quantity_based_LDS
+12-11 12:45 INFO     ---------------Start Main Task--------------------
+12-11 12:45 INFO     prune_ratio:[0.33235305 0.45490568 0.5        0.23144691 0.2        0.2
+ 0.21503779 0.21489549 0.5        0.49574016]
+12-11 12:45 INFO     Getting raw data...
+12-11 12:45 INFO     Getting raw data succeeded!
+12-11 12:45 INFO     Partitioning data...
+12-11 12:45 INFO     ---->quantity_based_LDS_partition results: parties: [0 1], labels: [0 1]
+12-11 12:45 INFO     ---->quantity_based_LDS_partition results: parties: [2 3], labels: [2 3]
+12-11 12:45 INFO     ---->quantity_based_LDS_partition results: parties: [4 5], labels: [4 5]
+12-11 12:45 INFO     ---->quantity_based_LDS_partition results: parties: [6 7], labels: [6 7]
+12-11 12:45 INFO     ---->quantity_based_LDS_partition results: parties: [8 9], labels: [8 9]
+12-11 12:45 INFO     ---->quantity_based_LDS_partition results: parties: [0 1], labels: [0 1]
+12-11 12:45 INFO     ---->quantity_based_LDS_partition results: parties: [2 3], labels: [2 3]
+12-11 12:45 INFO     ---->quantity_based_LDS_partition results: parties: [4 5], labels: [4 5]
+12-11 12:45 INFO     ---->quantity_based_LDS_partition results: parties: [6 7], labels: [6 7]
+12-11 12:45 INFO     ---->quantity_based_LDS_partition results: parties: [8 9], labels: [8 9]
+12-11 12:45 INFO     Partitioning data succeeded!
+12-11 12:45 INFO     Getting dataloader...
+12-11 12:45 INFO     Getting dataloader succeeded!
+12-11 12:45 INFO     ---------------Data Partition Complete--------------------
+12-11 12:45 INFO     ---------------Mask Init Complete--------------------
+12-11 12:45 INFO     ---------------Clients Init Complete,Start to Train--------------------
+12-11 12:45 INFO     client0 starts to train
+12-11 12:45 INFO     ---------------training before the prune--------------- 
+12-11 12:45 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.6700000166893005
+12-11 12:45 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.6700000166893005
+12-11 12:45 INFO     ---------------training after the prune--------------- 
+12-11 12:45 INFO     client0 finishes training
+12-11 12:45 INFO     client1 starts to train
+12-11 12:45 INFO     ---------------training before the prune--------------- 
+12-11 12:45 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.550000011920929
+12-11 12:45 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.550000011920929
+12-11 12:45 INFO     ---------------training after the prune--------------- 
+12-11 12:45 INFO     client1 finishes training
+12-11 12:45 INFO     client2 starts to train
+12-11 12:45 INFO     ---------------training before the prune--------------- 
+12-11 12:45 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:45 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:45 INFO     ---------------training after the prune--------------- 
+12-11 12:45 INFO     client2 finishes training
+12-11 12:45 INFO     client3 starts to train
+12-11 12:45 INFO     ---------------training before the prune--------------- 
+12-11 12:46 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7699999809265137
+12-11 12:46 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7699999809265137
+12-11 12:46 INFO     ---------------training after the prune--------------- 
+12-11 12:46 INFO     client3 finishes training
+12-11 12:46 INFO     client4 starts to train
+12-11 12:46 INFO     ---------------training before the prune--------------- 
+12-11 12:46 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:46 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:46 INFO     ---------------training after the prune--------------- 
+12-11 12:46 INFO     client4 finishes training
+12-11 12:46 INFO     client5 starts to train
+12-11 12:46 INFO     ---------------training before the prune--------------- 
+12-11 12:46 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:46 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:46 INFO     ---------------training after the prune--------------- 
+12-11 12:46 INFO     client5 finishes training
+12-11 12:46 INFO     client6 starts to train
+12-11 12:46 INFO     ---------------training before the prune--------------- 
+12-11 12:46 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:46 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:46 INFO     ---------------training after the prune--------------- 
+12-11 12:46 INFO     client6 finishes training
+12-11 12:46 INFO     client7 starts to train
+12-11 12:46 INFO     ---------------training before the prune--------------- 
+12-11 12:46 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:46 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:46 INFO     ---------------training after the prune--------------- 
+12-11 12:46 INFO     client7 finishes training
+12-11 12:46 INFO     client8 starts to train
+12-11 12:46 INFO     ---------------training before the prune--------------- 
+12-11 12:46 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:46 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:46 INFO     ---------------training after the prune--------------- 
+12-11 12:46 INFO     client8 finishes training
+12-11 12:46 INFO     client9 starts to train
+12-11 12:46 INFO     ---------------training before the prune--------------- 
+12-11 12:46 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5099999904632568
+12-11 12:46 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5099999904632568
+12-11 12:46 INFO     ---------------training after the prune--------------- 
+12-11 12:46 INFO     client9 finishes training
+12-11 12:46 INFO     hamming_distance_matrix:[[], [], [], [], [], [], [], [], [], []]
+12-11 12:46 INFO     begin:1796964417.601104
+12-11 12:46 INFO     score_matrix_ch:[[1.         1.         0.57894737 0.61538464 0.5        0.58333331
+  0.5        0.5        0.57894737 0.57894737]
+ [1.         1.         0.51851851 0.76923078 0.5        0.58333331
+  0.5        0.5        0.5925926  0.55555558]
+ [0.57894737 0.51851851 1.         1.         0.66666669 0.66666669
+  0.75       0.75       0.60000002 0.5714286 ]
+ [0.61538464 0.76923078 1.         1.         0.41666666 0.33333334
+  0.5        0.5        0.61538464 0.53846157]
+ [0.5        0.5        0.66666669 0.41666666 1.         0.91666669
+  0.41666666 0.41666666 0.75       0.75      ]
+ [0.58333331 0.58333331 0.66666669 0.33333334 0.91666669 1.
+  0.41666666 0.41666666 0.75       0.75      ]
+ [0.5        0.5        0.75       0.5        0.41666666 0.41666666
+  1.         0.91666669 0.83333331 0.75      ]
+ [0.5        0.5        0.75       0.5        0.41666666 0.41666666
+  0.91666669 1.         0.75       0.66666669]
+ [0.57894737 0.5925926  0.60000002 0.61538464 0.75       0.75
+  0.83333331 0.75       1.         1.        ]
+ [0.57894737 0.55555558 0.5714286  0.53846157 0.75       0.75
+  0.75       0.66666669 1.         1.        ]]
+12-11 12:46 INFO     score_matrix_fc:[[1.         1.         0.70285302 0.80974674 0.79313904 0.79342967
+  0.79727799 0.79727912 0.74402851 0.75464559]
+ [1.         1.         0.58450192 0.90479028 0.81782943 0.81782943
+  0.81604058 0.81613994 0.67094475 0.63792145]
+ [0.70285302 0.58450192 1.         1.         0.80536753 0.80536753
+  0.89808995 0.89821082 0.51789171 0.52393615]
+ [0.80974674 0.90479028 1.         1.         0.62170064 0.62186104
+  0.72133076 0.72153175 0.80142605 0.76521641]
+ [0.79313904 0.81782943 0.80536753 0.62170064 1.         0.99527001
+  0.64792365 0.64843953 0.94818777 0.94992769]
+ [0.79342967 0.81782943 0.80536753 0.62186104 0.99527001 1.
+  0.6477468  0.6482628  0.94818777 0.94992769]
+ [0.79727799 0.81604058 0.89808995 0.72133076 0.64792365 0.6477468
+  1.         0.99680752 0.8943553  0.89829755]
+ [0.79727912 0.81613994 0.89821082 0.72153175 0.64843953 0.6482628
+  0.99680752 1.         0.89423651 0.89807498]
+ [0.74402851 0.67094475 0.51789171 0.80142605 0.94818777 0.94818777
+  0.8943553  0.89423651 1.         0.99928701]
+ [0.75464559 0.63792145 0.52393615 0.76521641 0.94992769 0.94992769
+  0.89829755 0.89807498 0.99928701 1.        ]]
+12-11 12:46 INFO     score_matrix_total:[[2.         2.         1.28180039 1.42513138 1.29313904 1.37676299
+  1.29727799 1.29727912 1.32297587 1.33359295]
+ [2.         2.         1.10302043 1.67402107 1.31782943 1.40116274
+  1.31604058 1.31613994 1.26353735 1.19347703]
+ [1.28180039 1.10302043 2.         2.         1.47203422 1.47203422
+  1.64808995 1.64821082 1.11789173 1.09536475]
+ [1.42513138 1.67402107 2.         2.         1.0383673  0.95519438
+  1.22133076 1.22153175 1.41681069 1.30367798]
+ [1.29313904 1.31782943 1.47203422 1.0383673  2.         1.9119367
+  1.06459031 1.06510618 1.69818777 1.69992769]
+ [1.37676299 1.40116274 1.47203422 0.95519438 1.9119367  2.
+  1.06441346 1.06492946 1.69818777 1.69992769]
+ [1.29727799 1.31604058 1.64808995 1.22133076 1.06459031 1.06441346
+  2.         1.9134742  1.72768861 1.64829755]
+ [1.29727912 1.31613994 1.64821082 1.22153175 1.06510618 1.06492946
+  1.9134742  2.         1.64423651 1.56474167]
+ [1.32297587 1.26353735 1.11789173 1.41681069 1.69818777 1.69818777
+  1.72768861 1.64423651 2.         1.99928701]
+ [1.33359295 1.19347703 1.09536475 1.30367798 1.69992769 1.69992769
+  1.64829755 1.56474167 1.99928701 2.        ]]
+12-11 12:46 INFO     client_selection_matrix:[array([0, 1]), array([0, 1]), array([2, 3]), array([2, 3]), array([4, 5]), array([4, 5]), array([6, 7]), array([6, 7]), array([8, 9]), array([8, 9])]
+12-11 12:46 INFO     total_clustering_time:0.0420989990234375
+12-11 12:46 INFO     total_round_time = 84.83784008026123
+12-11 12:46 INFO     client0 test_loss:0.11886210584640503,accuracy:98.4
+12-11 12:46 INFO     client1 test_loss:0.12329971241950989,accuracy:98.3
+12-11 12:46 INFO     client2 test_loss:0.12655117964744567,accuracy:97.2
+12-11 12:46 INFO     client3 test_loss:0.1320215470790863,accuracy:96.7
+12-11 12:46 INFO     client4 test_loss:0.031925227344036106,accuracy:99.7
+12-11 12:46 INFO     client5 test_loss:0.031476545386016366,accuracy:99.7
+12-11 12:46 INFO     client6 test_loss:0.02159317322075367,accuracy:100.0
+12-11 12:46 INFO     client7 test_loss:0.025253552109003066,accuracy:100.0
+12-11 12:47 INFO     client8 test_loss:0.28828465461730957,accuracy:99.8
+12-11 12:47 INFO     client9 test_loss:0.2992145800590515,accuracy:99.4
+12-11 12:47 INFO     acc_mean:98.91999999999999
+12-11 12:47 INFO     loss_mean:0.11984822777286172
+12-11 12:47 INFO     cluster accuracy:0.0
+12-11 12:47 INFO     client0 starts to train
+12-11 12:47 INFO     ---------------training before the prune--------------- 
+12-11 12:47 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.6700000166893005
+12-11 12:47 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.6700000166893005
+12-11 12:47 INFO     client0 finishes training
+12-11 12:47 INFO     client1 starts to train
+12-11 12:47 INFO     ---------------training before the prune--------------- 
+12-11 12:47 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.550000011920929
+12-11 12:47 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.550000011920929
+12-11 12:47 INFO     client1 finishes training
+12-11 12:47 INFO     client2 starts to train
+12-11 12:47 INFO     ---------------training before the prune--------------- 
+12-11 12:47 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:47 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:47 INFO     client2 finishes training
+12-11 12:47 INFO     client3 starts to train
+12-11 12:47 INFO     ---------------training before the prune--------------- 
+12-11 12:47 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7699999809265137
+12-11 12:47 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7699999809265137
+12-11 12:47 INFO     client3 finishes training
+12-11 12:47 INFO     client4 starts to train
+12-11 12:47 INFO     ---------------training before the prune--------------- 
+12-11 12:47 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:47 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:47 INFO     client4 finishes training
+12-11 12:47 INFO     client5 starts to train
+12-11 12:47 INFO     ---------------training before the prune--------------- 
+12-11 12:47 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:47 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:47 INFO     client5 finishes training
+12-11 12:47 INFO     client6 starts to train
+12-11 12:47 INFO     ---------------training before the prune--------------- 
+12-11 12:47 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:47 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:48 INFO     client6 finishes training
+12-11 12:48 INFO     client7 starts to train
+12-11 12:48 INFO     ---------------training before the prune--------------- 
+12-11 12:48 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:48 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:48 INFO     client7 finishes training
+12-11 12:48 INFO     client8 starts to train
+12-11 12:48 INFO     ---------------training before the prune--------------- 
+12-11 12:48 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:48 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:48 INFO     client8 finishes training
+12-11 12:48 INFO     client9 starts to train
+12-11 12:48 INFO     ---------------training before the prune--------------- 
+12-11 12:48 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5099999904632568
+12-11 12:48 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5099999904632568
+12-11 12:48 INFO     client9 finishes training
+12-11 12:48 INFO     hamming_distance_matrix:[[], [], [], [], [], [], [], [], [], []]
+12-11 12:48 INFO     total_round_time = 87.6219093799591
+12-11 12:48 INFO     client0 test_loss:0.03288460023701191,accuracy:98.9
+12-11 12:48 INFO     client1 test_loss:0.03869922961294651,accuracy:98.6
+12-11 12:48 INFO     client2 test_loss:0.07462939515709877,accuracy:97.4
+12-11 12:48 INFO     client3 test_loss:0.08055285534262657,accuracy:96.4
+12-11 12:48 INFO     client4 test_loss:0.008701368361711502,accuracy:99.8
+12-11 12:48 INFO     client5 test_loss:0.007649136658757925,accuracy:99.9
+12-11 12:48 INFO     client6 test_loss:0.004150126300752163,accuracy:100.0
+12-11 12:48 INFO     client7 test_loss:0.005649792254902423,accuracy:100.0
+12-11 12:48 INFO     client8 test_loss:0.01917577835917473,accuracy:100.0
+12-11 12:48 INFO     client9 test_loss:0.03331021208316088,accuracy:99.6
+12-11 12:48 INFO     acc_mean:99.06
+12-11 12:48 INFO     loss_mean:0.030540249436814337
+12-11 12:48 INFO     cluster accuracy:0.0
+12-11 12:48 INFO     client0 starts to train
+12-11 12:48 INFO     ---------------training before the prune--------------- 
+12-11 12:48 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.6700000166893005
+12-11 12:48 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.6700000166893005
+12-11 12:48 INFO     client0 finishes training
+12-11 12:48 INFO     client1 starts to train
+12-11 12:48 INFO     ---------------training before the prune--------------- 
+12-11 12:48 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.550000011920929
+12-11 12:48 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.550000011920929
+12-11 12:48 INFO     client1 finishes training
+12-11 12:48 INFO     client2 starts to train
+12-11 12:48 INFO     ---------------training before the prune--------------- 
+12-11 12:48 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:48 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:48 INFO     client2 finishes training
+12-11 12:48 INFO     client3 starts to train
+12-11 12:48 INFO     ---------------training before the prune--------------- 
+12-11 12:48 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7699999809265137
+12-11 12:48 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7699999809265137
+12-11 12:49 INFO     client3 finishes training
+12-11 12:49 INFO     client4 starts to train
+12-11 12:49 INFO     ---------------training before the prune--------------- 
+12-11 12:49 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:49 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:49 INFO     client4 finishes training
+12-11 12:49 INFO     client5 starts to train
+12-11 12:49 INFO     ---------------training before the prune--------------- 
+12-11 12:49 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:49 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:49 INFO     client5 finishes training
+12-11 12:49 INFO     client6 starts to train
+12-11 12:49 INFO     ---------------training before the prune--------------- 
+12-11 12:49 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:49 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:49 INFO     client6 finishes training
+12-11 12:49 INFO     client7 starts to train
+12-11 12:49 INFO     ---------------training before the prune--------------- 
+12-11 12:49 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:49 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:49 INFO     client7 finishes training
+12-11 12:49 INFO     client8 starts to train
+12-11 12:49 INFO     ---------------training before the prune--------------- 
+12-11 12:49 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:49 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:49 INFO     client8 finishes training
+12-11 12:49 INFO     client9 starts to train
+12-11 12:49 INFO     ---------------training before the prune--------------- 
+12-11 12:49 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5099999904632568
+12-11 12:49 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5099999904632568
+12-11 12:49 INFO     client9 finishes training
+12-11 12:49 INFO     hamming_distance_matrix:[[], [], [], [], [], [], [], [], [], []]
+12-11 12:49 INFO     total_round_time = 87.35534143447876
+12-11 12:49 INFO     client0 test_loss:0.030097754791378974,accuracy:98.9
+12-11 12:49 INFO     client1 test_loss:0.03338387817144394,accuracy:98.9
+12-11 12:49 INFO     client2 test_loss:0.06621164148300886,accuracy:98.0
+12-11 12:49 INFO     client3 test_loss:0.07193981704115868,accuracy:96.9
+12-11 12:49 INFO     client4 test_loss:0.005735216245055199,accuracy:99.9
+12-11 12:49 INFO     client5 test_loss:0.004434364430606365,accuracy:99.9
+12-11 12:49 INFO     client6 test_loss:0.0018402538411319256,accuracy:100.0
+12-11 12:49 INFO     client7 test_loss:0.002724723200313747,accuracy:100.0
+12-11 12:49 INFO     client8 test_loss:0.01106237630918622,accuracy:100.0
+12-11 12:49 INFO     client9 test_loss:0.026006611438468098,accuracy:99.6
+12-11 12:49 INFO     acc_mean:99.21000000000001
+12-11 12:49 INFO     loss_mean:0.0253436636951752
+12-11 12:49 INFO     cluster accuracy:0.0
+12-11 12:49 INFO     client0 starts to train
+12-11 12:49 INFO     ---------------training before the prune--------------- 
+12-11 12:50 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.6700000166893005
+12-11 12:50 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.6700000166893005
+12-11 12:50 INFO     client0 finishes training
+12-11 12:50 INFO     client1 starts to train
+12-11 12:50 INFO     ---------------training before the prune--------------- 
+12-11 12:50 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.550000011920929
+12-11 12:50 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.550000011920929
+12-11 12:50 INFO     client1 finishes training
+12-11 12:50 INFO     client2 starts to train
+12-11 12:50 INFO     ---------------training before the prune--------------- 
+12-11 12:50 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:50 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:50 INFO     client2 finishes training
+12-11 12:50 INFO     client3 starts to train
+12-11 12:50 INFO     ---------------training before the prune--------------- 
+12-11 12:50 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7699999809265137
+12-11 12:50 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7699999809265137
+12-11 12:50 INFO     client3 finishes training
+12-11 12:50 INFO     client4 starts to train
+12-11 12:50 INFO     ---------------training before the prune--------------- 
+12-11 12:50 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:50 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:50 INFO     client4 finishes training
+12-11 12:50 INFO     client5 starts to train
+12-11 12:50 INFO     ---------------training before the prune--------------- 
+12-11 12:50 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:50 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:50 INFO     client5 finishes training
+12-11 12:50 INFO     client6 starts to train
+12-11 12:50 INFO     ---------------training before the prune--------------- 
+12-11 12:50 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:50 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:50 INFO     client6 finishes training
+12-11 12:50 INFO     client7 starts to train
+12-11 12:50 INFO     ---------------training before the prune--------------- 
+12-11 12:51 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:51 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:51 INFO     client7 finishes training
+12-11 12:51 INFO     client8 starts to train
+12-11 12:51 INFO     ---------------training before the prune--------------- 
+12-11 12:51 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:51 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:51 INFO     client8 finishes training
+12-11 12:51 INFO     client9 starts to train
+12-11 12:51 INFO     ---------------training before the prune--------------- 
+12-11 12:51 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5099999904632568
+12-11 12:51 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5099999904632568
+12-11 12:51 INFO     client9 finishes training
+12-11 12:51 INFO     hamming_distance_matrix:[[], [], [], [], [], [], [], [], [], []]
+12-11 12:51 INFO     total_round_time = 93.49498224258423
+12-11 12:51 INFO     client0 test_loss:0.026869513977319,accuracy:99.0
+12-11 12:51 INFO     client1 test_loss:0.03032712921500206,accuracy:98.9
+12-11 12:51 INFO     client2 test_loss:0.07007014147937297,accuracy:97.5
+12-11 12:51 INFO     client3 test_loss:0.07381192398816347,accuracy:97.5
+12-11 12:51 INFO     client4 test_loss:0.004022816725075245,accuracy:99.9
+12-11 12:51 INFO     client5 test_loss:0.0032788821519352494,accuracy:99.9
+12-11 12:51 INFO     client6 test_loss:0.001350964562036097,accuracy:100.0
+12-11 12:51 INFO     client7 test_loss:0.002061457776464522,accuracy:100.0
+12-11 12:51 INFO     client8 test_loss:0.006019481398165226,accuracy:100.0
+12-11 12:51 INFO     client9 test_loss:0.020670456115156412,accuracy:99.6
+12-11 12:51 INFO     acc_mean:99.22999999999999
+12-11 12:51 INFO     loss_mean:0.023848276738869023
+12-11 12:51 INFO     cluster accuracy:0.0
+12-11 12:51 INFO     client0 starts to train
+12-11 12:51 INFO     ---------------training before the prune--------------- 
+12-11 12:51 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.6700000166893005
+12-11 12:51 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.6700000166893005
+12-11 12:51 INFO     client0 finishes training
+12-11 12:51 INFO     client1 starts to train
+12-11 12:51 INFO     ---------------training before the prune--------------- 
+12-11 12:51 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.550000011920929
+12-11 12:51 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.550000011920929
+12-11 12:51 INFO     client1 finishes training
+12-11 12:51 INFO     client2 starts to train
+12-11 12:51 INFO     ---------------training before the prune--------------- 
+12-11 12:51 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:51 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:51 INFO     client2 finishes training
+12-11 12:51 INFO     client3 starts to train
+12-11 12:51 INFO     ---------------training before the prune--------------- 
+12-11 12:51 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7699999809265137
+12-11 12:51 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7699999809265137
+12-11 12:52 INFO     client3 finishes training
+12-11 12:52 INFO     client4 starts to train
+12-11 12:52 INFO     ---------------training before the prune--------------- 
+12-11 12:52 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:52 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:52 INFO     client4 finishes training
+12-11 12:52 INFO     client5 starts to train
+12-11 12:52 INFO     ---------------training before the prune--------------- 
+12-11 12:52 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:52 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.800000011920929
+12-11 12:52 INFO     client5 finishes training
+12-11 12:52 INFO     client6 starts to train
+12-11 12:52 INFO     ---------------training before the prune--------------- 
+12-11 12:52 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:52 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:52 INFO     client6 finishes training
+12-11 12:52 INFO     client7 starts to train
+12-11 12:52 INFO     ---------------training before the prune--------------- 
+12-11 12:52 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:52 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.7900000214576721
+12-11 12:52 INFO     client7 finishes training
+12-11 12:52 INFO     client8 starts to train
+12-11 12:52 INFO     ---------------training before the prune--------------- 
+12-11 12:52 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:52 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5
+12-11 12:52 INFO     client8 finishes training
+12-11 12:52 INFO     client9 starts to train
+12-11 12:52 INFO     ---------------training before the prune--------------- 
+12-11 12:52 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5099999904632568
+12-11 12:52 INFO     np.sum(mask_fc[step])/len(mask_fc[step].flatten():0.5099999904632568
+12-11 12:52 INFO     client9 finishes training
+12-11 12:52 INFO     hamming_distance_matrix:[[], [], [], [], [], [], [], [], [], []]
+12-11 12:52 INFO     total_round_time = 84.77835035324097
+12-11 12:52 INFO     client0 test_loss:0.027385323893278836,accuracy:98.9
+12-11 12:52 INFO     client1 test_loss:0.03045368772558868,accuracy:98.9
+12-11 12:52 INFO     client2 test_loss:0.06292385002225638,accuracy:97.7
+12-11 12:52 INFO     client3 test_loss:0.06478783282637596,accuracy:97.7
+12-11 12:52 INFO     client4 test_loss:0.0033314280360937118,accuracy:100.0
+12-11 12:52 INFO     client5 test_loss:0.0022026449320837857,accuracy:100.0
+12-11 12:52 INFO     client6 test_loss:0.0008836054955609142,accuracy:100.0
+12-11 12:52 INFO     client7 test_loss:0.001388711750973016,accuracy:100.0
+12-11 12:52 INFO     client8 test_loss:0.0032897181417793036,accuracy:100.0
+12-11 12:52 INFO     client9 test_loss:0.01796245467616245,accuracy:99.6
+12-11 12:52 INFO     acc_mean:99.28
+12-11 12:52 INFO     loss_mean:0.021460925750015302
+12-11 12:52 INFO     cluster accuracy:0.0
