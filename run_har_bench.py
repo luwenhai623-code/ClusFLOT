@@ -50,7 +50,17 @@ def _model_digest(model: PrunableCNN, *, shared_only: bool = False) -> str:
     return digest.hexdigest()
 
 
-def _server(method, model, rates):
+def _server(method, model, rates, *, clusflot_alpha=0.5,
+            clusflot_warmup_rounds=1, clusflot_width_centering=False, clusflot_layerwise_centering=False,
+            clusflot_bias_rms_embedding=False, clusflot_embedding_panel=False, clusflot_embedding_c=False,
+            clusflot_embedding_classifier_only=False, clusflot_active_conv1_direction=False,
+            clusflot_cluster_mean_direction=False):
+    if clusflot_embedding_classifier_only and method != "clusflot":
+        raise ValueError("Classifier-only embedding requires ClusFLOT")
+    if clusflot_active_conv1_direction and method != "clusflot":
+        raise ValueError("Active conv1 direction requires ClusFLOT")
+    if clusflot_cluster_mean_direction and method != "clusflot":
+        raise ValueError("Cluster-mean direction requires ClusFLOT")
     if method in ("heterofl", "fedrolex"):
         rolling = method == "fedrolex"
         return SlicingServer(model, rates, rolling=rolling), {
@@ -64,8 +74,16 @@ def _server(method, model, rates):
     if method == "subflot":
         return SubFLOTServer(model, rates), {"clusters": 1, "alpha": 0.5, "sar_lambda": 1.0,
                                             "transport": "independent_full_otp_and_ota"}
-    return ClusFLOTServer(model, rates), {"clusters": 3, "alpha": 0.5, "alpha_reset": 0.9,
-                                         "sar_lambda": 1.0, "cache_period": 5, "window": 5, "kappa": 2.0}
+    return ClusFLOTServer(model, rates, alpha=clusflot_alpha, warmup_rounds=clusflot_warmup_rounds,
+                         width_centering=clusflot_width_centering, layerwise_centering=clusflot_layerwise_centering,
+                         bias_rms_embedding=clusflot_bias_rms_embedding, embedding_panel=clusflot_embedding_panel,
+                         embedding_c=clusflot_embedding_c,
+                         embedding_classifier_only=clusflot_embedding_classifier_only,
+                         active_conv1_direction=clusflot_active_conv1_direction,
+                         cluster_mean_direction=clusflot_cluster_mean_direction), {
+        "clusters": 3, "alpha": clusflot_alpha, "alpha_reset": 0.9,
+        "sar_lambda": 1.0, "cache_period": 5, "window": 5, "kappa": 2.0,
+    }
 
 
 def _one_client(packet, train, test, round_id, client_id, args):
@@ -91,6 +109,7 @@ def _one_client(packet, train, test, round_id, client_id, args):
             local_epochs=args.local_epochs, batch_size=args.batch_size, lr=args.lr, seed=seed,
             sar_lambda=sar_lambda, optimizer=optimizer,
             vision_fast_path=fast,
+            conv1_gradient_prefix=getattr(args, "conv1_gradient_prefix", None),
         )
         upload = Upload(trained, len(train[1]))
         train_flops = conv_linear_training_flops(upload.model) * training["examples_seen"]

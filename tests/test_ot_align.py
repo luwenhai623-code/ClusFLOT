@@ -1,3 +1,4 @@
+from copy import deepcopy
 import math
 from unittest import TestCase, mock
 
@@ -8,7 +9,7 @@ from clusflot.baselines.subflot import _align_to_global
 from clusflot.core import ot_align
 from clusflot.core.ot_align import PlanCache, _project_model, ot_align_upload, ot_prune_dispatch
 from clusflot.core.server import _aligned_update
-from clusflot.models.prunable_models import CIFAR10CNN, HARCNN, build_submodel
+from clusflot.models.prunable_models import CIFAR10CNN, HARCNN, build_submodel, parameter_slices
 
 
 class TransportTest(TestCase):
@@ -160,6 +161,54 @@ class TransportTest(TestCase):
         self.assertEqual([call.args[2] for call in project_layer.call_args_list], [3, 4])
         for actual, baseline in zip(result, expected, strict=True):
             torch.testing.assert_close(actual, baseline, rtol=0.0, atol=0.0)
+
+    @torch.no_grad()
+    def test_sparse_ota_uses_the_same_injective_coordinates_as_hard_downlink(self):
+        cluster = CIFAR10CNN(width=4, local_batchnorm=True)
+        history = build_submodel(cluster, rho=0.25)
+        # This feasible 4x3 coupling sends the largest mass in two columns from row 0.
+        block = torch.tensor([[1.5, 1.5, 0.0], [1, 1, 1], [1, 1, 1], [0.5, 0.5, 2]], dtype=torch.float64)
+        cache = PlanCache(tuple(torch.block_diag(*([block] * n)) / (12 * n) for n in (1, 2, 4, 8)))
+        self.assertEqual(cache.plans[0].argmax(dim=0).tolist(), [0, 0, 3])
+        selected = cache.selected
+        self.assertIs(selected, cache.selected)
+        self.assertAlmostEqual(float(cache.plans[0][selected[0], torch.arange(3)].sum()), 4.5 / 12)
+        for columns in selected:
+            self.assertEqual(columns.unique().numel(), columns.numel())
+
+        download = _project_model(cluster, history, cache, downlink=True, alpha=1.0, hard_downlink=True)
+        source = cluster.state_dict()
+        positions = parameter_slices(cluster, selected)
+        for name, selected_coordinates in positions.items():
+            torch.testing.assert_close(download.state_dict()[name], source[name][selected_coordinates])
+
+        local = deepcopy(download)
+        local.features[9].weight.add_(0.12)
+        local.features[9].bias.add_(0.23)
+        local.classifier.weight.add_(0.34)
+        local.classifier.bias.add_(0.45)
+        local.local_norms[0].running_mean.fill_(10.0)
+        with mock.patch("clusflot.core.ot_align.ot.emd", side_effect=AssertionError("Unexpected EMD solve")):
+            aligned, sparse_cache, sparse_cost = ot_align_upload(local, cluster, cache, sparse=True)
+            _, _, dense_cost = ot_align_upload(local, cluster, cache)
+            measured_delta = ot_align._projected_uplink_delta(aligned, download, cache, sparse=True)
+        self.assertIs(sparse_cache, cache)
+        self.assertEqual(sparse_cost, dense_cost)
+        lifted = aligned.state_dict()
+        for name, selected_coordinates in positions.items():
+            projected = source[name].clone()
+            projected[selected_coordinates] = local.state_dict()[name]
+            torch.testing.assert_close(lifted[name], projected, rtol=0.0, atol=0.0)
+        torch.testing.assert_close(lifted["local_norms.0.running_mean"], source["local_norms.0.running_mean"])
+
+        for prefix, measured in zip(("features.9", "classifier"), measured_delta, strict=True):
+            expected = []
+            for parameter in ("weight", "bias"):
+                name = f"{prefix}.{parameter}"
+                values = torch.zeros_like(source[name])
+                values[positions[name]] = local.state_dict()[name] - download.state_dict()[name]
+                expected.append(values.flatten())
+            torch.testing.assert_close(measured, torch.cat(expected), rtol=0.0, atol=0.0)
 
     def test_distance_is_probability_weighted_and_frobenius_normalized(self):
         cluster = nn.Sequential(nn.Linear(1, 2, bias=False), nn.Linear(2, 2))

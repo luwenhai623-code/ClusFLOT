@@ -7,10 +7,11 @@ from dataclasses import dataclass, field
 from functools import cached_property
 
 import ot
+from scipy.optimize import linear_sum_assignment
 import torch
 from torch import nn
 
-from clusflot.models.prunable_models import local_batchnorm_layers
+from clusflot.models.prunable_models import local_batchnorm_layers, parameter_slices
 
 
 _LAYER_TYPES = (nn.Conv1d, nn.Conv2d, nn.Linear)
@@ -62,6 +63,19 @@ class PlanCache:
         if dtype is torch.float32:
             return self._fp32_geometry
         return self.down_maps, self.up_maps, self.supports
+
+    @cached_property
+    def selected(self) -> tuple[torch.Tensor, ...]:
+        """Select distinct cluster channels maximizing transport mass, in client order."""
+        layers = []
+        for plan in self.plans:
+            if plan.shape[0] < plan.shape[1]:
+                raise ValueError("Injective projection requires at least as many cluster channels as client channels")
+            rows, columns = linear_sum_assignment(-plan.numpy())
+            selection = torch.empty(plan.shape[1], dtype=torch.long)
+            selection[torch.from_numpy(columns)] = torch.from_numpy(rows)
+            layers.append(selection)
+        return tuple(layers)
 
 
 def _paired_layers(cluster: nn.Module, client: nn.Module):
@@ -222,14 +236,48 @@ def _project_layer(source, maps, index: int, dtype: torch.dtype):
 
 def _projected_uplink_delta(
     aligned_upload: nn.Module, client_anchor: nn.Module, cache: PlanCache,
+    *, sparse: bool = False, layer_indices: tuple[int, ...] | None = None,
+    compact: bool = False,
 ) -> tuple[torch.Tensor, ...]:
-    """Subtract the lifted anchor on the final two trainable layers only."""
+    """Subtract the lifted anchor, optionally returning only supplied coordinates.
+
+    Compact sparse vectors follow the cache's client channel order. Zero-valued
+    supplied parameters remain included; coverage never depends on value.
+    """
     layers = _paired_layers(aligned_upload, client_anchor)
     _check_cache_layers(layers, cache)
+    indices = tuple(range(len(layers) - 2, len(layers))) if layer_indices is None else layer_indices
+    if not indices or len(set(indices)) != len(indices) or any(i < 0 or i >= len(layers) for i in indices):
+        raise ValueError("Expected distinct valid projection layer indices")
+    if compact and not sparse:
+        raise ValueError("Compact projection requires sparse coordinates")
+    if sparse:
+        positions = parameter_slices(aligned_upload, cache.selected)
+        result = []
+        for index in indices:
+            name, upload, anchor = layers[index]
+            parts = []
+            for parameter in ("weight", "bias"):
+                current = getattr(upload, parameter)
+                if current is None:
+                    continue
+                current = current.detach()
+                anchor_value = getattr(anchor, parameter).detach().to(current)
+                selection = positions[f"{name}.{parameter}"]
+                observed = current[selection] - anchor_value
+                if compact:
+                    delta = observed
+                else:
+                    delta = torch.zeros_like(current)
+                    delta[selection] = observed
+                parts.append(delta.flatten())
+            result.append(torch.cat(parts))
+        return tuple(result)
+
     dtype = _arithmetic_dtype(layers)
     _, maps, _ = cache.geometry(dtype)
     result = []
-    for index in range(len(layers) - 2, len(layers)):
+    for index in indices:
         _, upload, anchor = layers[index]
         weight, bias = _project_layer(anchor, maps, index, dtype)
         target_weight = upload.weight.detach().flatten(1)
@@ -257,9 +305,7 @@ def _project_model(
         layers = _paired_layers(cluster, client)
         _check_cache_layers(layers, cache)
     result = deepcopy(client if downlink else cluster)
-    # Each client channel selects one cluster channel. argmax keeps the first
-    # row when the coupling gives multiple cluster channels equal mass.
-    selected = tuple(plan.argmax(dim=0) for plan in cache.plans) if downlink and hard_downlink else None
+    selected = cache.selected if downlink and hard_downlink else None
     dtype = _arithmetic_dtype(layers)
     maps = None if selected is not None else cache.geometry(dtype)[0 if downlink else 1]
     for index, (name, cluster_layer, client_layer) in enumerate(layers):
@@ -319,10 +365,19 @@ def ot_prune_dispatch(
 
 @torch.no_grad()
 def ot_align_upload(
-    W_local: nn.Module, W_cluster: nn.Module, T_cached: PlanCache | None = None
+    W_local: nn.Module, W_cluster: nn.Module, T_cached: PlanCache | None = None,
+    *, sparse: bool = False,
 ) -> tuple[nn.Module, PlanCache, float]:
-    """Lift a client upload and score its hidden OT costs and classifier residual equally."""
+    """Align an upload while preserving unobserved reference weights with sparse lifting."""
     layers = _paired_layers(W_cluster, W_local)
     cache, distance = _transport(layers, T_cached)
-    aligned = _project_model(W_cluster, W_local, cache, downlink=False, alpha=1.0, layers=layers)
+    if sparse:
+        aligned = deepcopy(W_cluster)
+        reference_state = aligned.state_dict()
+        local_state = W_local.state_dict()
+        for name, selection in parameter_slices(aligned, cache.selected).items():
+            value = reference_state[name]
+            value[selection] = local_state[name].to(value)
+    else:
+        aligned = _project_model(W_cluster, W_local, cache, downlink=False, alpha=1.0, layers=layers)
     return aligned, cache, distance

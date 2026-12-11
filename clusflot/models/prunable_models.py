@@ -18,8 +18,11 @@ _RETAINED_QUARTERS = {0.0: 4, 0.25: 3, 0.5: 2, 0.75: 1}
 class CIFAR10CNN(nn.Module):
     """Classify CIFAR-10 images with four width-scaled convolutional blocks."""
 
-    def __init__(self, width: int = 32, *, local_batchnorm: bool = False) -> None:
+    def __init__(self, width: int = 32, *, local_batchnorm: bool = False,
+                 groupnorm: bool = False) -> None:
         super().__init__()
+        if local_batchnorm and groupnorm:
+            raise ValueError("Local BatchNorm and GroupNorm are mutually exclusive")
         self.features = nn.Sequential(
             nn.Conv2d(3, width, kernel_size=3, padding=1),
             nn.ReLU(),
@@ -35,13 +38,17 @@ class CIFAR10CNN(nn.Module):
             nn.AdaptiveAvgPool2d(1),
         )
         self.classifier = nn.Linear(8 * width, 10)
-        widths = (width, 2 * width, 4 * width, 8 * width) if local_batchnorm else ()
-        self.local_norms = nn.ModuleList(nn.BatchNorm2d(channels) for channels in widths)
+        widths = (width, 2 * width, 4 * width, 8 * width)
+        self.local_norms = nn.ModuleList(nn.BatchNorm2d(channels)
+                                         for channels in (widths if local_batchnorm else ()))
+        self.group_norms = nn.ModuleList(nn.GroupNorm(1, channels, affine=False)
+                                         for channels in (widths if groupnorm else ()))
 
     def forward(self, images: torch.Tensor) -> torch.Tensor:
-        if not self.local_norms:
+        normalizers = self.local_norms or self.group_norms
+        if not normalizers:
             return self.classifier(self.features(images).flatten(1))
-        norms = iter(self.local_norms)
+        norms = iter(normalizers)
         for layer in self.features:
             images = layer(images)
             if isinstance(layer, nn.Conv2d):
@@ -181,7 +188,8 @@ def build_submodel(
     source_norms = local_batchnorm_layers(cluster_model)
     with torch.device("meta"):
         if isinstance(cluster_model, CIFAR10CNN):
-            submodel = type(cluster_model)(width=widths[0], local_batchnorm=bool(source_norms))
+            submodel = type(cluster_model)(width=widths[0], local_batchnorm=bool(source_norms),
+                                           groupnorm=bool(cluster_model.group_norms))
         else:
             submodel = type(cluster_model)(width=widths[0])
     submodel.to_empty(device=first_parameter.device)

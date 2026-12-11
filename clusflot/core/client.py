@@ -88,7 +88,8 @@ def train_client(
     optimizer: str = "adam",
     shuffle_generator: torch.Generator | None = None,
     vision_fast_path: bool = False,
-) -> tuple[nn.Module, dict[str, float | int]]:
+    conv1_gradient_prefix: int | None = None,
+) -> tuple[nn.Module, dict]:
     """Train a copy and return it on CPU, preserving the downloaded anchor model."""
     if not 0.0 <= rho <= 1.0:
         raise ValueError("rho must be in [0, 1]")
@@ -109,6 +110,13 @@ def train_client(
     local_model = deepcopy(model).to(device).train()
     if tensor_device is not None:
         local_model.to(memory_format=torch.channels_last)
+    monitored_conv = None
+    if conv1_gradient_prefix is not None:
+        monitored_conv = next(layer for layer in local_model.modules() if isinstance(layer, (nn.Conv1d, nn.Conv2d)))
+        if not 1 <= conv1_gradient_prefix <= monitored_conv.out_channels:
+            raise ValueError("Gradient prefix must fit the first convolution")
+    gradient_totals = torch.zeros(3, dtype=torch.float64, device=device)
+    gradient_steps = 0
     weights = tuple(parameter for parameter in local_model.parameters() if parameter.requires_grad)
     private_ids = {id(parameter) for layer in local_batchnorm_layers(local_model)
                    for parameter in layer.parameters()}
@@ -137,6 +145,16 @@ def train_client(
                 )
                 sar_loss = sar_weight * squared_distance
             (ce_loss + sar_loss).backward()
+            if monitored_conv is not None:
+                gradients = [monitored_conv.weight.grad[:conv1_gradient_prefix].flatten()]
+                if monitored_conv.bias is not None:
+                    gradients.append(monitored_conv.bias.grad[:conv1_gradient_prefix].flatten())
+                grad_l2 = torch.linalg.vector_norm(torch.cat(gradients).to(torch.float64))
+                if gradient_steps == 0:
+                    gradient_totals[0].copy_(grad_l2)
+                gradient_totals[1] += grad_l2
+                gradient_totals[2] += grad_l2.square()
+                gradient_steps += 1
             stepper.step()
             totals += torch.stack((ce_loss.detach(), sar_loss.detach())) * len(windows)
 
@@ -157,6 +175,17 @@ def train_client(
         "examples_seen": examples_seen,
         "steps": len(batches) * local_epochs,
     }
+    if monitored_conv is not None:
+        first, total_l2, total_squared = gradient_totals.cpu().tolist()
+        elements = monitored_conv.weight[:conv1_gradient_prefix].numel()
+        if monitored_conv.bias is not None:
+            elements += conv1_gradient_prefix
+        metrics["conv1_gradients"] = {
+            "prefix_channels": conv1_gradient_prefix, "parameter_elements": elements,
+            "first_step_l2": first, "mean_step_l2": total_l2 / gradient_steps,
+            "rms_step_l2": math.sqrt(total_squared / gradient_steps), "steps": gradient_steps,
+            "scope": "loss_gradient_before_optimizer_step", "first_step_ce_equivalent": True,
+        }
     return local_model.cpu(), metrics
 
 
