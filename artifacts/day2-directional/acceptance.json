@@ -1,0 +1,81 @@
+{
+  "device": "NVIDIA GeForce RTX 5060 Ti",
+  "frozen_mapping_round": 10,
+  "frozen_regime_to_cluster": {
+    "0": 0,
+    "1": 2,
+    "2": 1
+  },
+  "static_no_flags": {
+    "passed": true,
+    "flag_count": 0,
+    "flag_events": []
+  },
+  "first_round_detection": {
+    "passed": true,
+    "round": 11,
+    "true_flags": 6,
+    "shifted_subjects": 9,
+    "triggered_subjects": [
+      2,
+      7,
+      11,
+      18,
+      28,
+      29
+    ]
+  },
+  "frozen_target_migration": {
+    "passed": true,
+    "eligible": 8,
+    "reached": 6,
+    "already_in_target_subjects": [
+      22
+    ],
+    "eligible_subjects": [
+      2,
+      7,
+      9,
+      11,
+      18,
+      27,
+      28,
+      29
+    ],
+    "reached_subjects": [
+      2,
+      7,
+      11,
+      18,
+      28,
+      29
+    ],
+    "first_correct_round_by_eligible_subject": {
+      "2": 11,
+      "7": 11,
+      "9": null,
+      "11": 11,
+      "18": 11,
+      "27": null,
+      "28": 11,
+      "29": 11
+    },
+    "still_in_target_at_round_20": [
+      2,
+      7,
+      11,
+      18,
+      28,
+      29
+    ],
+    "control_move_events": 0,
+    "control_move_event_details": []
+  },
+  "round20_shift_accuracy": {
+    "legacy": 0.3863193033249572,
+    "directional": 0.4902072116091059,
+    "gain_percentage_points": 10.388790828414873,
+    "numeric_acceptance_threshold": null
+  },
+  "split_sha256": "4cdfca025a8e651bb985b44e26b3758b4f76c7898bd3ea3a9d504019bde5a958"
+}
