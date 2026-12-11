@@ -1,27 +1,92 @@
-"""Construct physically narrower submodels from the server's HARCNN."""
+"""Width-scaled HAR and CIFAR-10 CNNs with position-preserving channel maps."""
 
 from __future__ import annotations
 
+from typing import TypeVar
+
 import torch
+from torch import nn
 
 from clusflot.har import HARCNN
 
 
-ChannelIndices = tuple[torch.Tensor, torch.Tensor]
+CIFAR10_IMAGE_SIZE = 32
+ChannelIndices = tuple[torch.Tensor, ...]
 _RETAINED_QUARTERS = {0.0: 4, 0.25: 3, 0.5: 2, 0.75: 1}
 
 
-def _submodel_width(cluster_model: HARCNN, rho: float) -> int:
-    if not isinstance(cluster_model, HARCNN):
-        raise TypeError("Expected a HARCNN cluster model")
+class CIFAR10CNN(nn.Module):
+    """Classify CIFAR-10 images with four width-scaled convolutional blocks."""
+
+    def __init__(self, width: int = 32) -> None:
+        super().__init__()
+        self.features = nn.Sequential(
+            nn.Conv2d(3, width, kernel_size=3, padding=1),
+            nn.ReLU(),
+            nn.MaxPool2d(2),
+            nn.Conv2d(width, 2 * width, kernel_size=3, padding=1),
+            nn.ReLU(),
+            nn.MaxPool2d(2),
+            nn.Conv2d(2 * width, 4 * width, kernel_size=3, padding=1),
+            nn.ReLU(),
+            nn.MaxPool2d(2),
+            nn.Conv2d(4 * width, 8 * width, kernel_size=3, padding=1),
+            nn.ReLU(),
+            nn.AdaptiveAvgPool2d(1),
+        )
+        self.classifier = nn.Linear(8 * width, 10)
+
+    def forward(self, images: torch.Tensor) -> torch.Tensor:
+        return self.classifier(self.features(images).flatten(1))
+
+
+PrunableCNN = HARCNN | CIFAR10CNN
+_Model = TypeVar("_Model", bound=PrunableCNN)
+
+
+def convolution_layers(model: PrunableCNN) -> tuple[tuple[str, nn.Conv1d | nn.Conv2d], ...]:
+    """Return hidden convolutions in order alongside their state-dictionary prefixes."""
+    if not isinstance(model, (HARCNN, CIFAR10CNN)):
+        raise TypeError("Expected a HARCNN or CIFAR10CNN model")
+    return tuple(
+        (f"features.{index}", layer)
+        for index, layer in model.features.named_children()
+        if isinstance(layer, (nn.Conv1d, nn.Conv2d))
+    )
+
+
+def channel_widths(model: PrunableCNN) -> tuple[int, ...]:
+    return tuple(layer.out_channels for _, layer in convolution_layers(model))
+
+
+def retained_channel_widths(model: PrunableCNN, rho: float) -> tuple[int, ...]:
     if rho not in _RETAINED_QUARTERS:
         raise ValueError(f"Unsupported pruning ratio {rho!r}. Use 0, 0.25, 0.5, or 0.75.")
+    retained = []
+    for full_width in channel_widths(model):
+        width, remainder = divmod(full_width * _RETAINED_QUARTERS[rho], 4)
+        if remainder or width < 1:
+            raise ValueError(f"Pruning ratio {rho} requires an integer hidden width from {full_width}")
+        retained.append(width)
+    return tuple(retained)
 
-    full_width = cluster_model.features[0].out_channels
-    width, remainder = divmod(full_width * _RETAINED_QUARTERS[rho], 4)
-    if remainder or width < 1:
-        raise ValueError(f"Pruning ratio {rho} requires an integer hidden width from {full_width}")
-    return width
+
+def parameter_slices(
+    model: PrunableCNN, channel_indices: ChannelIndices,
+) -> dict[str, tuple[torch.Tensor | slice, ...]]:
+    """Map each compact tensor to its original channels, including all class rows."""
+    positions = {}
+    previous = None
+    for (name, layer), selected in zip(convolution_layers(model), channel_indices, strict=True):
+        selected = selected.to(layer.weight.device)
+        positions[f"{name}.weight"] = (
+            (selected,) if previous is None else (selected[:, None], previous[None, :])
+        )
+        positions[f"{name}.bias"] = (selected,)
+        previous = selected
+    positions["classifier.weight"] = (slice(None), previous)
+    positions["classifier.bias"] = (slice(None),)
+    return positions
 
 
 def _largest_filters(weight: torch.Tensor, count: int) -> torch.Tensor:
@@ -32,18 +97,15 @@ def _largest_filters(weight: torch.Tensor, count: int) -> torch.Tensor:
     return scores.argsort(descending=True, stable=True)[:count].sort().values
 
 
-def select_channels(cluster_model: HARCNN, rho: float) -> ChannelIndices:
-    """Return the retained source indices for both convolutions as CPU long tensors.
-
-    Filters are ranked by L1 weight magnitude. The second convolution scores
-    only the input channels retained from the first convolution.
-    """
-    width = _submodel_width(cluster_model, rho)
-    first = _largest_filters(cluster_model.features[0].weight, width)
-    second_weight = cluster_model.features[3].weight.detach()
-    surviving_inputs = second_weight.index_select(1, first.to(second_weight.device))
-    second = _largest_filters(surviving_inputs, 2 * width)
-    return first, second
+def select_channels(model: PrunableCNN, rho: float) -> ChannelIndices:
+    """Select filters by L1 magnitude on the input channels retained so far."""
+    indices = []
+    for (_, layer), count in zip(convolution_layers(model), retained_channel_widths(model, rho), strict=True):
+        weight = layer.weight.detach()
+        if indices:
+            weight = weight.index_select(1, indices[-1].to(weight.device))
+        indices.append(_largest_filters(weight, count))
+    return tuple(indices)
 
 
 def _validated_indices(indices: torch.Tensor, count: int, capacity: int) -> torch.Tensor:
@@ -57,36 +119,30 @@ def _validated_indices(indices: torch.Tensor, count: int, capacity: int) -> torc
 
 @torch.no_grad()
 def build_submodel(
-    cluster_model: HARCNN,
+    cluster_model: _Model,
     rho: float,
     *,
     channel_indices: ChannelIndices | None = None,
-) -> HARCNN:
-    """Copy the chosen channels into an independent, narrower HARCNN.
-
-    Explicit ``channel_indices`` reuse an earlier selection. The model keeps
-    the server model's device, dtype, input dimension, and output class order.
-    """
-    width = _submodel_width(cluster_model, rho)
-    first_conv, second_conv = cluster_model.features[0], cluster_model.features[3]
+) -> _Model:
+    """Copy the chosen channels into an independent model of the same architecture."""
+    widths = retained_channel_widths(cluster_model, rho)
     if channel_indices is None:
         channel_indices = select_channels(cluster_model, rho)
-    first = _validated_indices(channel_indices[0], width, first_conv.out_channels)
-    second = _validated_indices(channel_indices[1], 2 * width, second_conv.out_channels)
-    first, second = first.to(first_conv.weight.device), second.to(second_conv.weight.device)
+    if len(channel_indices) != len(widths):
+        raise ValueError(f"Expected indices for {len(widths)} hidden layers")
+    indices = tuple(
+        _validated_indices(selected, count, capacity)
+        for selected, count, capacity in zip(channel_indices, widths, channel_widths(cluster_model), strict=True)
+    )
 
     # Every parameter is copied below, so skip random initialization on a real device.
+    first_parameter = next(cluster_model.parameters())
     with torch.device("meta"):
-        submodel = HARCNN(width=width)
-    submodel.to_empty(device=first_conv.weight.device)
-    submodel.to(dtype=first_conv.weight.dtype)
-
-    submodel.features[0].weight.copy_(first_conv.weight.index_select(0, first))
-    submodel.features[0].bias.copy_(first_conv.bias.index_select(0, first))
-    submodel.features[3].weight.copy_(
-        second_conv.weight.index_select(0, second).index_select(1, first)
-    )
-    submodel.features[3].bias.copy_(second_conv.bias.index_select(0, second))
-    submodel.classifier.weight.copy_(cluster_model.classifier.weight.index_select(1, second))
-    submodel.classifier.bias.copy_(cluster_model.classifier.bias)
+        submodel = type(cluster_model)(width=widths[0])
+    submodel.to_empty(device=first_parameter.device)
+    submodel.to(dtype=first_parameter.dtype)
+    source = cluster_model.state_dict()
+    positions = parameter_slices(cluster_model, indices)
+    for name, target in submodel.state_dict().items():
+        target.copy_(source[name][positions[name]])
     return submodel.train(cluster_model.training)
