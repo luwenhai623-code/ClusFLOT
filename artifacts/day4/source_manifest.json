@@ -1,8 +1,28 @@
 {
   "release_scope": "priority",
-  "complete_cells": 35,
+  "complete_cells": 45,
   "expected_cells": 50,
   "hardware_profiles": [
+    {
+      "dataset": "cifar",
+      "scenario": "feature-drift",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 5060 Ti",
+      "torch": "2.9.1+cu128",
+      "cuda": "12.8",
+      "client_precision": "bf16_autocast_fp32_parameters",
+      "included_cells": 5
+    },
+    {
+      "dataset": "cifar",
+      "scenario": "feature-static",
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 5060 Ti",
+      "torch": "2.9.1+cu128",
+      "cuda": "12.8",
+      "client_precision": "bf16_autocast_fp32_parameters",
+      "included_cells": 5
+    },
     {
       "dataset": "har",
       "scenario": "drift",
