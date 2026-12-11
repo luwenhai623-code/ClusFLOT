@@ -1,8 +1,8 @@
 # ClusFLOT Day 1
 
-## Tailscale Windows 运行环境
+## Windows GPU 运行环境
 
-验收设备为 `DESKTOP-NM27MV9`，使用独立项目目录 `C:\Users\10152\ClusFLOT-Day1`。在该目录中，`external/MSCFL` 保留上游提交 `66944d1d4fbe7a7b41cdc9396367538b3c1f325a`，`data/fashion` 和 `data/uci-har.zip` 保存公开数据，`.venv-gpu` 使用 Python 3.11、PyTorch 2.9.1 + CUDA 12.8、torchvision 0.24.1 和 POT 0.9.7.post1。
+在 Windows GPU 环境准备一个独立的 Day 1 项目目录。目录中的`external/MSCFL` 保留上游提交 `66944d1d4fbe7a7b41cdc9396367538b3c1f325a`，`data/fashion` 和 `data/uci-har.zip` 保存公开数据，`.venv-gpu` 使用 Python 3.11、PyTorch 2.9.1 + CUDA 12.8、torchvision 0.24.1 和 POT 0.9.7.post1。
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run-day1-windows.ps1
@@ -65,7 +65,7 @@ OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=4 \
 
 ### 复现
 
-在 Windows 的 Day 2 源码目录运行以下 PowerShell 命令。`--output` 要指向新的运行目录，既有划分清单会在校验后复用。
+复现本节的原始单域漂移验收时，请使用 [Day 2 归档源码](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/day2)。在 Windows 的 Day 2 源码目录运行以下 PowerShell 命令。`--output` 要指向新的运行目录，既有划分清单会在校验后复用。
 
 ```powershell
 $day1 = Join-Path $env:USERPROFILE 'ClusFLOT-Day1'
@@ -99,3 +99,33 @@ $day1 = Join-Path $env:USERPROFILE 'ClusFLOT-Day1'
 - `config.json` 保存设备、种子、剪枝率、漂移客户端和训练配置。
 
 可在 CPU 环境运行 `python -m unittest discover -s tests -v` 验证 OT 归一化、缓存复用及迁簇逻辑。
+
+## Day 2 修订与多簇漂移测试
+
+- 漂移分数取隐藏层平均 OT 代价与分类头残差的等权均值。分类头仅随上一隐藏层对齐输入通道，按参考分类头权重的 Frobenius 范数归一化，不新增分类头 EMD 求解。
+- 监测阈值用过去五个分数的均值加两倍噪声尺度。噪声尺度取标准差、均值的 8% 和 `1e-6` 中的最大值。触发重置或实际迁簇后清空窗口，迁移年龄 0–2 的轮次暂停判定。
+- 同轮只有一人触发时比较各现有簇的传输代价。两人及以上触发时，将所有上传模型对齐到共同参考空间，取对齐权重与同一参考模型之间的深层权重和分类头残差，再执行层次聚类。按成员最大重叠保留簇 ID，实际移动的客户端使用目标簇映射聚合。首轮热身仍用各客户端上传与起始模型的对齐差值。
+- 三个初始标签域各 10 人。第 10 轮结束后，每个域里 3 人切换到已有的下一个标签域。初始聚类用 Hungarian 匹配评分，迁簇目标使用第 10 轮冻结的映射。标签域只用于客户端构造与评估。
+
+```powershell
+$day1 = Join-Path $env:USERPROFILE 'ClusFLOT-Day1'
+& "$day1\.venv-gpu\Scripts\python.exe" run_har_smoke.py `
+  --archive "$day1\data\uci-har.zip" --device cuda `
+  --manifest artifacts/day2/har_split.json --output artifacts/day2-hotfix/har-rerun
+```
+
+在 RTX 5060 Ti 上，用同一份索引清单、实验入口、种子和三域切换轨迹分别运行了 20 轮。三个版本的初始聚类 Hungarian 匹配准确率均为 28/30（93.33%，ARI 0.8082）。第 10 轮冻结各域对应的目标簇。漂移时有一人已在目标簇，因此迁移成功率的分母为 8。
+
+| 实测指标 | 原算法 | 对齐本地更新重聚类 | 共同参考残差重聚类（当前） |
+| --- | ---: | ---: | ---: |
+| 第 11 轮检测到的漂移客户端 | 0/9 | 0/9 | 0/9 |
+| 截至第 20 轮检测到的漂移客户端 | 1/9 | 6/9 | 4/9 |
+| 静态阶段触发次数 | 1 | 0 | 0 |
+| 注入后对照组触发次数 | 0 | 9 | 3 |
+| 注入后对照组迁移次数 | 0 | 21 | 0 |
+| 正确迁入冻结目标簇的客户端 | 0/8 | 0/8 | 0/8 |
+| 第 20 轮漂移组宏平均准确率 | 38.63% | 50.97% | 38.81% |
+
+当前版本的漂移组均值在第 11 轮从 0.08908 降到 0.07248，未出现预期尖峰。对齐本地更新的版本在第 12 轮把簇规模从 10/12/8 重分成 1/27/2。当前版本同轮保留 10/12/8，在第 12、13 轮均执行了重聚类。两种热修版本在冷却年龄小于 3 的轮次均无重复检测。首次检测和正确迁簇仍未达到验收预期。
+
+`artifacts/day2-hotfix/` 保存三个版本的原始 `rounds.csv`、`clients.jsonl`、配置、汇总及 `comparison.json`。`aligned-local-delta.patch` 在当前源码上复现诊断变体。原算法对照使用原始 Day 2 的 `clusflot/` 配合当前 `run_har_smoke.py`。
