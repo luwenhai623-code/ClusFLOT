@@ -17,6 +17,7 @@ from run_har_smoke import DriftScenario, _assign_clients
 
 
 SCENARIOS = ("feature-static", "feature-drift", "label-static", "feature-pair")
+LOCAL_BN_SAR_LAMBDA = 0.01
 
 
 def _args():
@@ -33,7 +34,8 @@ def _args():
     parser.add_argument("--mscfl-pre-epochs", type=int, default=1)
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--lr", type=float, default=0.002)
-    parser.add_argument("--sar-lambda", type=float, default=1.0)
+    parser.add_argument("--sar-lambda", type=float)
+    parser.add_argument("--local-batchnorm", action="store_true")
     parser.add_argument("--beta", type=float, default=0.3)
     args = parser.parse_args()
     if args.rounds < 1:
@@ -42,10 +44,15 @@ def _args():
         parser.error("Drift scenarios require 1 <= drift-after < rounds")
     if args.seed < 0 or not 1 <= args.mscfl_pre_epochs < args.local_epochs or args.batch_size < 1:
         parser.error("Require a nonnegative seed, a positive batch size and two nonempty MSCFL phases")
+    uses_sar = args.method in ("clusflot", "subflot")
+    if args.sar_lambda is None:
+        args.sar_lambda = LOCAL_BN_SAR_LAMBDA if args.local_batchnorm and uses_sar else 1.0
     if not math.isfinite(args.sar_lambda) or args.sar_lambda < 0.0:
         parser.error("SAR lambda must be finite and nonnegative")
-    if args.method not in ("clusflot", "subflot") and args.sar_lambda != 1.0:
+    if not uses_sar and args.sar_lambda != 1.0:
         parser.error("Only ClusFLOT and SubFLOT support SAR")
+    if args.local_batchnorm and uses_sar and args.sar_lambda != LOCAL_BN_SAR_LAMBDA:
+        parser.error("The Local BatchNorm protocol fixes SAR lambda at 0.01 for both OT methods")
     if not args.archive.is_file():
         parser.error("The official CIFAR-10 Python archive must exist")
     return args
@@ -70,7 +77,7 @@ def main() -> None:
     pruning, domain = _assign_clients(list(clients), PROTOCOL_SEED)
     if label:
         domain = DriftScenario(dict.fromkeys(clients, 0), set())
-    initial_model = CIFAR10CNN()
+    initial_model = CIFAR10CNN(local_batchnorm=args.local_batchnorm)
     reference_hash = _model_digest(initial_model)
     server, method_settings = _server(args.method, initial_model, pruning)
     if args.method in ("clusflot", "subflot"):
@@ -105,6 +112,10 @@ def main() -> None:
         "client_batching": "device_indexed_channels_last_fused_adam" if args.vision_fast_path else "data_loader",
         "paired_feature_prefix_rounds": args.drift_after if paired else 0,
     }
+    if args.local_batchnorm:
+        config["architecture"] = "CIFAR10CNN+LocalBatchNorm"
+        config["batchnorm_policy"] = "client_local_affine_and_running_statistics"
+        config["initial_shared_model_sha256"] = _model_digest(initial_model, shared_only=True)
     if paired:
         static = copy(args)
         static.scenario = "feature-static"

@@ -24,6 +24,7 @@ from clusflot.core.client import evaluate_client, train_client
 from clusflot.core.server import ClusFLOTServer, Upload
 from clusflot.har import HARCNN
 from clusflot.har_split import load_har_clients
+from clusflot.models.prunable_models import PrunableCNN, shared_model_state
 from run_har_smoke import _assign_clients
 
 
@@ -40,9 +41,10 @@ def _digest(path: Path) -> str:
         return file_digest(stream, "sha256").hexdigest()
 
 
-def _model_digest(model: HARCNN) -> str:
+def _model_digest(model: PrunableCNN, *, shared_only: bool = False) -> str:
     digest = sha256()
-    for name, tensor in model.state_dict().items():
+    state = shared_model_state(model) if shared_only else model.state_dict()
+    for name, tensor in state.items():
         digest.update(name.encode())
         digest.update(tensor.detach().contiguous().numpy().tobytes())
     return digest.hexdigest()
