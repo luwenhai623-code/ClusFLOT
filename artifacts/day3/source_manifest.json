@@ -1,0 +1,74 @@
+{
+  "initial_gpu_source_archive_sha256": "c2d6141eae7696b84d0f3a1cfe63d28248f7f6c60a9e038c0b097799e938a446",
+  "training_seed": 42,
+  "source_files": {
+    "clusflot/baselines/__init__.py": {
+      "sha256": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3",
+      "origin": "Initial GPU training source archive"
+    },
+    "clusflot/baselines/accounting.py": {
+      "sha256": "83f353825c6c9a87dc99cf8f73bd96e59d41948cf1b5a94444979599f2cbfa38",
+      "origin": "Initial GPU training source archive"
+    },
+    "clusflot/baselines/mscfl.py": {
+      "sha256": "db982b93784db4b5ac891fcee0c001e41bf4441df5e721ab93a9fd2da4b17777",
+      "origin": "Initial GPU training source archive"
+    },
+    "clusflot/baselines/report.py": {
+      "sha256": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98",
+      "origin": "Final reporting source updated after training launch"
+    },
+    "clusflot/baselines/slicing.py": {
+      "sha256": "c034fd8b25105bd943cf338610d5d575be7421edefa04d2c4207b443882a7dc5",
+      "origin": "Initial GPU training source archive"
+    },
+    "clusflot/baselines/subflot.py": {
+      "sha256": "b4ba4c2b283635604dea88c59fcfd6f5d4e1fd23ee55de2a01b12b4c9bc62464",
+      "origin": "Transferred update before both SubFLOT training processes"
+    },
+    "clusflot/core/client.py": {
+      "sha256": "ff5a84116a748a3990b93a72a0dd9051881fe776b8647ac85ebfaf81473d8379",
+      "origin": "Initial GPU training source archive"
+    },
+    "clusflot/core/ot_align.py": {
+      "sha256": "46d4c439d95d6568be1cf8c07872c4d51e745afc63e10479c45eae03dd06b521",
+      "origin": "Initial GPU training source archive"
+    },
+    "clusflot/core/server.py": {
+      "sha256": "ff28e7b87101e7e92094d39746e2f4f6c7b8e7d336442468e0113b5b43b07d72",
+      "origin": "Initial GPU training source archive"
+    },
+    "clusflot/har.py": {
+      "sha256": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5",
+      "origin": "Initial GPU training source archive"
+    },
+    "clusflot/har_split.py": {
+      "sha256": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01",
+      "origin": "Initial GPU training source archive"
+    },
+    "clusflot/models/prunable_models.py": {
+      "sha256": "867276acfcf2a7ae0cc99345e19189c29a6a46f35c3b0a4493e571000f332c3a",
+      "origin": "Initial GPU training source archive"
+    },
+    "run_har_bench.py": {
+      "sha256": "49466eb00b6ca61bb97ee15cf862e6a99e1773433ada61e3009854d8455cc7e1",
+      "origin": "Initial GPU training source archive"
+    },
+    "run_har_smoke.py": {
+      "sha256": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331",
+      "origin": "Initial GPU training source archive"
+    },
+    "tests/test_federated_server.py": {
+      "sha256": "3479e9fc40de95219853d13a36f878f311202990de50e2a014ef686b61fe6449",
+      "origin": "Publication QA tests"
+    },
+    "tests/test_har_baselines.py": {
+      "sha256": "770787c2c37da54533bf3a3ab56e9242b9bee293e587f62dd055f9ead7620977",
+      "origin": "Publication QA tests"
+    },
+    "tests/test_ot_align.py": {
+      "sha256": "750f84b4ab196c336cb761cc29bbcb89b9ad9e5cf453d37e4b71b482e1a446f5",
+      "origin": "Publication QA tests"
+    }
+  }
+}

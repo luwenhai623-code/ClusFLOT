@@ -1,0 +1,130 @@
+{
+  "runs": 10,
+  "rounds_verified": 400,
+  "client_observations_verified": 12000,
+  "training_seed": 42,
+  "protocol_seed": 42,
+  "device": "NVIDIA GeForce RTX 5060 Ti",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "shared_protocol_hashes": {
+    "archive_sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+    "manifest_sha256": "e19464278860fa5ae3ed53b2e1a97c305a6798dce18d5edb3e98d7f478a46c7a",
+    "split_sha256": "4cdfca025a8e651bb985b44e26b3758b4f76c7898bd3ea3a9d504019bde5a958",
+    "initial_model_sha256": "948276c9397174abc9a96df041ba16211796be7907e5170c07beb2b11f150ef4"
+  },
+  "full_preshift_logs_identical": {
+    "heterofl": true,
+    "fedrolex": true,
+    "mscfl": true,
+    "subflot": true,
+    "clusflot": true
+  },
+  "pruned_model_parameter_counts": {
+    "0.0": 8070,
+    "0.25": 4902,
+    "0.5": 2502,
+    "0.75": 870
+  },
+  "accuracy_and_system_recomputed": true,
+  "clusflot_frozen_drift_readout": {
+    "frozen_round": 20,
+    "true_regime_to_cluster": {
+      "0": 0,
+      "1": 2,
+      "2": 1
+    },
+    "hungarian_matches_at_r20": 28,
+    "shifted_subjects": 9,
+    "eligible_subjects": [
+      2,
+      7,
+      9,
+      11,
+      18,
+      27,
+      28,
+      29
+    ],
+    "already_in_target_subjects": [
+      22
+    ],
+    "already_in_target_stayed_through_r40": [
+      22
+    ],
+    "first_shifted_round_true_flags": 8,
+    "first_shifted_round_eligible_moves": 8,
+    "first_shifted_round_correct_subjects": [
+      11,
+      29
+    ],
+    "first_shifted_round_wrong_subjects": [
+      2,
+      7,
+      9,
+      18,
+      27,
+      28
+    ],
+    "wrong_first_moves_outside_target_at_r40": [
+      2,
+      7,
+      9,
+      18,
+      27,
+      28
+    ],
+    "wrong_first_moves_stayed_in_chosen_cluster": [
+      2,
+      7,
+      9,
+      18,
+      27,
+      28
+    ],
+    "wrong_first_move_rank_and_gap": {
+      "2": {
+        "target_rank": 2,
+        "chosen_minus_target_cosine": 0.023236725479364395
+      },
+      "7": {
+        "target_rank": 2,
+        "chosen_minus_target_cosine": 0.005344271659851074
+      },
+      "9": {
+        "target_rank": 2,
+        "chosen_minus_target_cosine": 0.00649629719555378
+      },
+      "18": {
+        "target_rank": 2,
+        "chosen_minus_target_cosine": 0.02945336326956749
+      },
+      "27": {
+        "target_rank": 2,
+        "chosen_minus_target_cosine": 0.027050375938415527
+      },
+      "28": {
+        "target_rank": 2,
+        "chosen_minus_target_cosine": 0.02179761230945587
+      }
+    },
+    "control_flags_after_shift": 24,
+    "control_moves_after_shift": 0
+  },
+  "total_emd_solves": {
+    "static": {
+      "heterofl": 0,
+      "fedrolex": 0,
+      "mscfl": 0,
+      "subflot": 4800,
+      "clusflot": 524
+    },
+    "drift": {
+      "heterofl": 0,
+      "fedrolex": 0,
+      "mscfl": 0,
+      "subflot": 4800,
+      "clusflot": 532
+    }
+  }
+}
