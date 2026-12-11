@@ -29,7 +29,7 @@
 
 系统表按客户端轮次报告上下行模型载荷（十进制 MB）、估算的训练卷积与线性层 MFLOPs、最大和平均峰值模型参数数目。MSCFL 的训练 FLOPs 按两阶段分别累加，上传计入打包通道掩码。服务端计时是 CPU 计算阶段的墙钟时间，即 `dispatch_s + receive_s`，涵盖准备模型、接收更新后的检测、对齐与聚合。客户端 GPU 训练、评估和实际网络耗时处于该计时边界之外。汇总同时报告包含与排除首轮的均值。EMD 计数记录隐藏层实际求解次数，墙钟比值按同一数据集、场景、种子的 SubFLOT 或其他基线服务端耗时除以 ClusFLOT 耗时。HAR 渐进与 CUDA 运行的客户端路径和硬件条件分别解读。`report.json` 的 `criteria` 记录预设比较口径。HAR 静态比较三种子的第 40 轮全体宏准确率，突变漂移比较三种子的第 40 轮漂移组宏准确率。CIFAR-10 按场景核对 SubFLOT 与 ClusFLOT 的平均服务端耗时比是否达到 2.5。
 
-[Day 4 汇总](https://github.com/luwenhai623-code/ClusFLOT/tree/day4-priority/artifacts/day4/report) 包含上述 CSV 及 `report.json`。[Day 4 发布页](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/day4-priority) 的 `ClusFLOT-Day4-Priority.zip` 提供原始运行文件，路径为 `artifacts/day4/<dataset>/<scenario>/<method>/seed-<seed>/`。每个单元保存 `config.json`、`rounds.csv`、`clients.jsonl` 和 `summary.json`。渐进漂移的 `clients.jsonl` 还记录逐轮 `shift_fraction`。
+[Day 4 汇总](https://github.com/luwenhai623-code/ClusFLOT/tree/day4/artifacts/day4/report) 包含上述 CSV 及 `report.json`。[Day 4 发布页](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/day4) 的 `ClusFLOT-Day4.zip` 提供原始运行文件，路径为 `artifacts/day4/<dataset>/<scenario>/<method>/seed-<seed>/`。每个单元保存 `config.json`、`rounds.csv`、`clients.jsonl` 和 `summary.json`。渐进漂移的 `clients.jsonl` 还记录逐轮 `shift_fraction`。
 
 ## 复现命令
 
@@ -82,12 +82,13 @@ python -m clusflot.baselines.day4_report --root artifacts/day4-reproduction --st
 
 ## 实测快照
 
-当前归档收录 45/50 个完整核验的实验单元。优先发布中的待采结果在完整性表中保留状态。多种子验收在三个配对种子齐备后判定。
+当前归档收录 50/50 个完整核验的实验单元。
 
 | 数据集 | 场景 | 设备 | PyTorch / CUDA | 训练精度 | 已收录单元 |
 | --- | --- | --- | --- | --- | ---: |
 | cifar | feature-drift | NVIDIA GeForce RTX 5060 Ti | 2.9.1+cu128 / 12.8 | bf16_autocast_fp32_parameters | 5 |
 | cifar | feature-static | NVIDIA GeForce RTX 5060 Ti | 2.9.1+cu128 / 12.8 | bf16_autocast_fp32_parameters | 5 |
+| cifar | label-static | NVIDIA GeForce RTX 5060 Ti | 2.9.1+cu128 / 12.8 | bf16_autocast_fp32_parameters | 5 |
 | har | drift | NVIDIA GeForce RTX 5060 Ti | 2.9.1+cu128 / 12.8 | fp32 | 15 |
 | har | gradual | cpu | 2.11.0 / CPU 路径 | fp32 | 5 |
 | har | static | NVIDIA GeForce RTX 5060 Ti | 2.9.1+cu128 / 12.8 | fp32 | 15 |
@@ -121,6 +122,11 @@ HAR 渐进漂移采用同一台 Mac 的 CPU。HAR 静态和突变漂移及 CIFAR
 | cifar / feature-drift | mscfl | 1/1 | 52.72% | 49.64% |
 | cifar / feature-drift | subflot | 1/1 | 31.65% | 27.94% |
 | cifar / feature-drift | clusflot | 1/1 | 28.18% | 24.00% |
+| cifar / label-static | heterofl | 1/1 | 76.58% | 无漂移组 |
+| cifar / label-static | fedrolex | 1/1 | 74.19% | 无漂移组 |
+| cifar / label-static | mscfl | 1/1 | 74.97% | 无漂移组 |
+| cifar / label-static | subflot | 1/1 | 58.28% | 无漂移组 |
+| cifar / label-static | clusflot | 1/1 | 58.63% | 无漂移组 |
 
 准确率表以单元内的客户端等权宏平均为基础。均值与样本标准差只使用已完成的种子。
 
@@ -153,7 +159,7 @@ HAR 渐进漂移采用同一台 Mac 的 CPU。HAR 静态和突变漂移及 CIFAR
 | --- | ---: | ---: | --- |
 | feature-static | 1.216× | 9.412× | 未达到 |
 | feature-drift | 1.179× | 9.266× | 未达到 |
-| label-static | 待定 | 待定 | 待定 |
+| label-static | 1.283× | 9.412× | 未达到 |
 
 ### CIFAR-10 首轮对齐核验
 
@@ -161,6 +167,7 @@ HAR 渐进漂移采用同一台 Mac 的 CPU。HAR 静态和突变漂移及 CIFAR
 | --- | ---: | ---: | ---: |
 | feature-static | 150 | 0.839454 | 1.259044 |
 | feature-drift | 150 | 0.839454 | 1.259044 |
+| label-static | 150 | 0.841434 | 1.238103 |
 
 逐层、逐剪枝率与交叉分组的实际范围见 [对齐核验表](report/cifar_alignment.csv)。该核验校对首轮的形状、范数和比值。
 
