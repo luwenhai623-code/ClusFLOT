@@ -12,18 +12,23 @@ from torch.utils.data import DataLoader, TensorDataset
 from clusflot.har_split import Arrays
 
 
-def _loader(arrays: Arrays, batch_size: int, seed: int | None = None) -> DataLoader:
+def _loader(
+    arrays: Arrays, batch_size: int, seed: int | None = None,
+    shuffle_generator: torch.Generator | None = None,
+) -> DataLoader:
     windows = torch.as_tensor(arrays[0], dtype=torch.float32)
     targets = torch.as_tensor(arrays[1], dtype=torch.long)
     if len(windows) == 0 or targets.shape != (len(windows),):
         raise ValueError("Expected nonempty client windows and one target per window")
     if batch_size < 1:
         raise ValueError("batch_size must be positive")
-    generator = None if seed is None else torch.Generator().manual_seed(seed)
+    generator = shuffle_generator
+    if generator is None and seed is not None:
+        generator = torch.Generator().manual_seed(seed)
     return DataLoader(
         TensorDataset(windows, targets),
         batch_size=batch_size,
-        shuffle=seed is not None,
+        shuffle=generator is not None,
         generator=generator,
     )
 
@@ -41,6 +46,7 @@ def train_client(
     seed: int = 0,
     sar_lambda: float = 1.0,
     optimizer: str = "adam",
+    shuffle_generator: torch.Generator | None = None,
 ) -> tuple[nn.Module, dict[str, float | int]]:
     """Train a copy and return it on CPU, preserving the downloaded anchor model."""
     if not 0.0 <= rho <= 1.0:
@@ -57,7 +63,7 @@ def train_client(
 
     gamma_mig = min(1.0, migration_age / 3.0)
     sar_weight = sar_lambda * gamma_mig * rho
-    batches = _loader(train_arrays, batch_size, seed)
+    batches = _loader(train_arrays, batch_size, seed, shuffle_generator)
     local_model = deepcopy(model).to(device).train()
     weights = tuple(parameter for parameter in local_model.parameters() if parameter.requires_grad)
     anchors = tuple(parameter.detach().clone() for parameter in weights) if sar_weight else ()
