@@ -105,7 +105,7 @@ def _validate_plan(plan: torch.Tensor, shape: tuple[int, int]) -> None:
 
 
 def _transport(cluster: nn.Module, client: nn.Module, cache: PlanCache | None) -> tuple[PlanCache, float]:
-    hidden_layers = _paired_layers(cluster, client)[:-1]
+    *hidden_layers, (_, cluster_classifier, client_classifier) = _paired_layers(cluster, client)
     if cache is not None and len(cache.plans) != len(hidden_layers):
         raise ValueError("Cached transport plan count does not match the number of hidden layers")
 
@@ -135,7 +135,16 @@ def _transport(cluster: nn.Module, client: nn.Module, cache: PlanCache | None) -
         distances.append(float(distance / scale))
         input_map = plan.to(torch.float64) * shape[1]
 
-    return (PlanCache(tuple(plans)) if cache is None else cache), sum(distances) / len(distances)
+    cluster_head = _cpu_weight(cluster_classifier.weight)
+    projected_head = _project_inputs(cluster_head, input_map)
+    client_head = _cpu_weight(client_classifier.weight)
+    if projected_head.shape != client_head.shape:
+        raise ValueError("Aligned cluster classifier and client classifier have different dimensions")
+    # Rows already identify the same classes. Only hidden input channels need alignment.
+    head_scale = torch.linalg.vector_norm(cluster_head).clamp_min(_NORM_EPSILON)
+    head_residual = float(torch.linalg.vector_norm(projected_head - client_head) / head_scale)
+    hidden_cost = sum(distances) / len(distances)
+    return (PlanCache(tuple(plans)) if cache is None else cache), (hidden_cost + head_residual) / 2
 
 
 def _project_model(
@@ -200,7 +209,7 @@ def ot_prune_dispatch(
 def ot_align_upload(
     W_local: nn.Module, W_cluster: nn.Module, T_cached: PlanCache | None = None
 ) -> tuple[nn.Module, PlanCache, float]:
-    """Lift a client upload to cluster shape and measure its current alignment cost."""
+    """Lift a client upload and score its hidden OT costs and classifier residual equally."""
     cache, distance = _transport(W_cluster, W_local, T_cached)
     aligned = _project_model(W_cluster, W_local, cache, downlink=False, alpha=1.0)
     return aligned, cache, distance

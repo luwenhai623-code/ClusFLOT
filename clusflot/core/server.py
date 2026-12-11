@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from math import isfinite
 
 import numpy as np
 import torch
 from scipy.cluster.hierarchy import cut_tree, linkage
+from scipy.optimize import linear_sum_assignment
 from scipy.spatial.distance import squareform
 from torch import nn
 
@@ -52,6 +53,14 @@ def _cosine_clusters(vectors: list[torch.Tensor], count: int) -> list[int]:
     np.fill_diagonal(distance, 0.0)
     tree = linkage(squareform(distance), method="average")
     return cut_tree(tree, n_clusters=count).ravel().tolist()
+
+
+def _match_cluster_labels(previous: list[int], labels: list[int], count: int) -> list[int]:
+    overlap = np.zeros((count, count), dtype=np.int64)
+    np.add.at(overlap, (previous, labels), 1)
+    old_ids, new_ids = linear_sum_assignment(overlap, maximize=True)
+    by_new_id = dict(zip(new_ids.tolist(), old_ids.tolist(), strict=True))
+    return [by_new_id[label] for label in labels]
 
 
 def _aligned_update(aligned: nn.Module, anchor: nn.Module) -> torch.Tensor:
@@ -109,7 +118,8 @@ class ClusFLOTServer:
                  kappa: float = 2.0) -> None:
         if not 1 <= clusters <= len(pruning_rates) or cache_period < 1 or window < 2:
             raise ValueError("Invalid cluster, cache period, or monitoring window configuration")
-        self.models = {0: deepcopy(reference).cpu()}
+        self._clustering_reference = deepcopy(reference).cpu()
+        self.models = {0: deepcopy(self._clustering_reference)}
         self.pruning_rates = dict(sorted(pruning_rates.items()))
         self.clients = {client_id: ClientState() for client_id in self.pruning_rates}
         self.cluster_count = clusters
@@ -143,78 +153,110 @@ class ClusFLOTServer:
         if any(upload.samples < 1 for upload in uploads.values()):
             raise ValueError("Every upload must contain at least one training example")
 
+        warmup = round_id == 1
         scheduled = (round_id - 1) % self.cache_period == 0
-        states, records, aligned_uploads = {}, {}, {}
-        warmup_embeddings = []
-        solves = 0
+        records = {}
+        source_alignments = {}
+        fresh_alignments = {}
+
+        def fresh_alignment(client_id: int, cluster: int | None):
+            key = (client_id, cluster)
+            if key not in fresh_alignments:
+                reference = self._clustering_reference if cluster is None else self.models[cluster]
+                fresh_alignments[key] = ot_align_upload(uploads[client_id].model, reference)
+            return fresh_alignments[key]
+
         for client_id, state in self.clients.items():
             upload = uploads[client_id]
             reference = self.models[state.cluster]
-            aligned, cache, score = ot_align_upload(upload.model, reference, state.cache)
-            if state.cache is None:
-                solves += len(cache.plans)
-
+            source = (fresh_alignment(client_id, state.cluster) if state.cache is None
+                      else ot_align_upload(upload.model, reference, state.cache))
+            source_alignments[client_id] = source
+            score = source[2]
             threshold = None
             if len(state.costs) == self.window:
-                threshold = float(np.mean(state.costs) + self.kappa * max(np.std(state.costs), 1e-6))
-            triggered = threshold is not None and score > threshold
-            cluster = state.cluster
-            reset_round = state.reset_round
-            next_cost = score
-            candidate_costs = {}
-            if triggered:
-                best_cost = float("inf")
-                for candidate in (state.cluster, *(c for c in self.models if c != state.cluster)):
-                    fresh, fresh_cache, cost = ot_align_upload(upload.model, self.models[candidate])
-                    solves += len(fresh_cache.plans)
-                    candidate_costs[candidate] = cost
-                    if cost < best_cost:
-                        cluster, aligned, cache, best_cost = candidate, fresh, fresh_cache, cost
-                reset_round = round_id + 1
-                if cluster != state.cluster:
-                    next_cost = best_cost
-            elif scheduled and state.cache is not None:
-                aligned, cache, _ = ot_align_upload(upload.model, reference)
-                solves += len(cache.plans)
-
-            monitoring_costs = state.costs if cluster == state.cluster else ()
-            states[client_id] = ClientState(
-                cluster, upload.model, cache, (*monitoring_costs, next_cost)[-self.window:], reset_round
-            )
-            aligned_uploads[client_id] = Upload(aligned, upload.samples)
+                mean = float(np.mean(state.costs))
+                noise = max(float(np.std(state.costs)), 0.08 * mean, 1e-6)
+                threshold = mean + self.kappa * noise
             dispatch = dispatches[client_id]
+            triggered = dispatch.migration_age >= 3 and threshold is not None and score > threshold
             records[client_id] = {
-                "source_cluster": state.cluster, "cluster": cluster, "rho": dispatch.rho,
+                "source_cluster": state.cluster, "rho": dispatch.rho,
                 "dispatch_alpha": dispatch.alpha, "migration_age": dispatch.migration_age,
                 "cost": score, "threshold": threshold, "triggered": triggered,
-                "migrated": cluster != state.cluster, "candidate_costs": candidate_costs,
+                "candidate_costs": {},
             }
-            if round_id == 1:
-                if dispatch.warmup_anchor is None:
-                    raise ValueError("Warm-up aggregation requires the initial dispatched anchors")
-                initial, _, _ = ot_align_upload(dispatch.warmup_anchor, reference, cache)
-                warmup_embeddings.append(_aligned_update(aligned, initial))
-                records[client_id]["norm_check"] = _layer_norms(aligned, reference)
 
-        if round_id == 1:
-            labels = _cosine_clusters(warmup_embeddings, self.cluster_count)
-            for client_id, label in zip(states, labels, strict=True):
-                states[client_id] = replace(states[client_id], cluster=label)
-                records[client_id]["cluster"] = label
+        flagged = [client_id for client_id, record in records.items() if record["triggered"]]
+        reclustered = len(flagged) >= 2
+        destinations = {client_id: state.cluster for client_id, state in self.clients.items()}
+        if warmup or reclustered:
+            embeddings = []
+            for client_id in self.clients:
+                dispatch = dispatches[client_id]
+                if warmup:
+                    if dispatch.warmup_anchor is None:
+                        raise ValueError("Warm-up aggregation requires the initial dispatched anchors")
+                    anchor = dispatch.warmup_anchor
+                    reference = self.models[0]
+                    aligned, cache, _ = source_alignments[client_id]
+                    records[client_id]["norm_check"] = _layer_norms(aligned, reference)
+                    initial, _, _ = ot_align_upload(anchor, reference, cache)
+                else:
+                    aligned, _, _ = fresh_alignment(client_id, None)
+                    initial = self._clustering_reference
+                embeddings.append(_aligned_update(aligned, initial))
+            labels = _cosine_clusters(embeddings, self.cluster_count)
+            if reclustered:
+                prior_labels = [state.cluster for state in self.clients.values()]
+                labels = _match_cluster_labels(prior_labels, labels, self.cluster_count)
+            destinations.update(zip(self.clients, labels, strict=True))
+        elif flagged:
+            client_id = flagged[0]
+            source_cluster = self.clients[client_id].cluster
+            candidates = (source_cluster, *(label for label in self.models if label != source_cluster))
+            costs = {label: fresh_alignment(client_id, label)[2] for label in candidates}
+            records[client_id]["candidate_costs"] = costs
+            destinations[client_id] = min(costs, key=costs.__getitem__)
 
+        states = {}
         groups = {label: [] for label in range(self.cluster_count)}
-        for client_id, state in states.items():
-            groups[state.cluster].append(aligned_uploads[client_id])
+        for client_id, state in self.clients.items():
+            record = records[client_id]
+            destination = destinations[client_id]
+            moved = not warmup and destination != state.cluster
+            reset = record["triggered"] or moved
+            if not warmup and (scheduled or reset):
+                aligned, cache, _ = fresh_alignment(client_id, destination)
+            else:
+                aligned, cache, _ = source_alignments[client_id]
+
+            upload = uploads[client_id]
+            groups[destination].append(Upload(aligned, upload.samples))
+            # Collect the new epoch only after the reset. This upload was scored in the old regime.
+            history = () if reset else (*state.costs, record["cost"])[-self.window:]
+            states[client_id] = ClientState(
+                destination, upload.model, cache, history, round_id + 1 if reset else state.reset_round
+            )
+            record.update(cluster=destination, migrated=moved, migration_reason=None)
+            if moved:
+                record["migration_reason"] = "global_recluster" if reclustered else "single_drift"
+
         models = {
-            label: _weighted_aggregate(self.models[0] if round_id == 1 else self.models[label], members)
+            label: _weighted_aggregate(self.models[0] if warmup else self.models[label], members)
             for label, members in groups.items()
         }
         self.models = models
         self.clients = states
         self.completed_round = round_id
+        solves = sum(len(cache.plans) for _, cache, _ in fresh_alignments.values())
+        strategy = "drift_refresh" if solves else "cache_only"
+        if scheduled and not reclustered:
+            strategy = "full_refresh"
         return {
             "emd_solves": solves,
-            "strategy": "full_refresh" if scheduled else "drift_refresh" if solves else "cache_only",
+            "strategy": strategy,
+            "reclustered": reclustered,
             "cluster_sizes": {label: len(group) for label, group in groups.items()},
             "clients": records,
         }
