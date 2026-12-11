@@ -4,7 +4,7 @@ from unittest import TestCase, mock
 import torch
 from torch import nn
 
-from clusflot.core.ot_align import PlanCache, ot_align_upload, ot_prune_dispatch
+from clusflot.core.ot_align import PlanCache, _project_model, ot_align_upload, ot_prune_dispatch
 from clusflot.models.prunable_models import HARCNN, build_submodel
 
 
@@ -63,6 +63,19 @@ class TransportTest(TestCase):
         plans = (torch.zeros((4, 2), dtype=torch.float64), torch.zeros((8, 4), dtype=torch.float64))
         with self.assertRaisesRegex(ValueError, "uniform probability marginals"):
             ot_align_upload(local, self.cluster, PlanCache(plans))
+
+    @torch.no_grad()
+    def test_cached_projection_skips_scoring_and_validation(self):
+        local = build_submodel(self.cluster, rho=0.5)
+        expected, initial, _ = ot_prune_dispatch(self.cluster, local, rho=0.5)
+        input_plans = tuple(plan.clone() for plan in initial.plans)
+        cache = PlanCache(input_plans)
+        input_plans[0].zero_()
+        with (mock.patch("clusflot.core.ot_align._transport", side_effect=AssertionError("Scoring")),
+              mock.patch("clusflot.core.ot_align._validate_plan", side_effect=AssertionError("Validation"))):
+            actual = _project_model(self.cluster, local, cache, downlink=True, alpha=0.5)
+        for actual_parameter, expected_parameter in zip(actual.parameters(), expected.parameters(), strict=True):
+            torch.testing.assert_close(actual_parameter, expected_parameter, rtol=0.0, atol=0.0)
 
     def test_distance_is_probability_weighted_and_frobenius_normalized(self):
         cluster = nn.Sequential(nn.Linear(1, 2, bias=False), nn.Linear(2, 2))

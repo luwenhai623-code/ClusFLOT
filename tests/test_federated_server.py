@@ -5,8 +5,8 @@ from unittest.mock import patch
 
 import torch
 
-from clusflot.core.ot_align import ot_align_upload
-from clusflot.core.server import ClusFLOTServer, Upload
+from clusflot.core.ot_align import _project_model, ot_align_upload
+from clusflot.core.server import ClusFLOTServer, Upload, _layer_cosine
 from clusflot.models.prunable_models import HARCNN
 
 
@@ -54,7 +54,12 @@ class FederatedServerTest(unittest.TestCase):
             self.assertEqual(cooling["dispatch_alpha"], 0.9 if age == 0 else 0.5)
         self.assertTrue(finish_at_score(7, 1.20)["triggered"])
 
-    def test_directional_drift_refreshes_only_flagged_destinations(self):
+    def test_layer_cosine_gives_equal_weight_to_unequal_layers(self):
+        update = (torch.tensor([100.0, 0.0]), torch.tensor([0.1, 0.0]))
+        cluster = (torch.tensor([-100.0, 0.0]), torch.tensor([0.1, 0.0]))
+        self.assertAlmostEqual(_layer_cosine(update, cluster), 0.0)
+
+    def test_directional_drift_scores_each_candidate_only_for_flagged_clients(self):
         torch.manual_seed(0)
         server = ClusFLOTServer(HARCNN(width=4), {i: 0.0 for i in range(1, 7)}, clusters=3)
         packets = {i: server.dispatch(1, i) for i in server.clients}
@@ -77,14 +82,23 @@ class FederatedServerTest(unittest.TestCase):
             uploads[1].model.classifier.bias[0].sub_(1.0)
             uploads[3].model.classifier.bias[0].add_(1.0)
 
-        with patch("clusflot.core.server._cosine_clusters") as hc:
-            with patch("clusflot.core.server.ot_align_upload", wraps=ot_align_upload) as align:
-                result = server.finish_round(2, packets, uploads)
+        fresh_cache = {}
+
+        def align_with_plans(local, reference, cache=None):
+            aligned, plan, distance = ot_align_upload(local, reference, cache)
+            if cache is None:
+                fresh_cache[(local, reference)] = plan
+            return aligned, plan, distance
+
+        with (patch("clusflot.core.server._cosine_clusters") as hc,
+              patch("clusflot.core.server.ot_align_upload", side_effect=align_with_plans) as align,
+              patch("clusflot.core.server._project_model", wraps=_project_model) as project):
+            result = server.finish_round(2, packets, uploads)
 
         hc.assert_not_called()
         self.assertFalse(result["reclustered"])
         self.assertEqual(result["strategy"], "drift_refresh")
-        self.assertEqual(result["emd_solves"], 6)
+        self.assertEqual(result["emd_solves"], 18)
         events = result["clients"]
         self.assertEqual([i for i, event in events.items() if event["triggered"]], [1, 3, 6])
         self.assertEqual([i for i, event in events.items() if event["migrated"]], [1, 3])
@@ -93,23 +107,25 @@ class FederatedServerTest(unittest.TestCase):
             self.assertEqual(record["cluster"], destination)
             self.assertEqual(record["migration_reason"], "directional_drift" if i != 6 else None)
             self.assertAlmostEqual(record["transport_cost"], 0.0, places=6)
-            self.assertAlmostEqual(record["direction_cosine"], -1.0 if i != 6 else 0.0)
-            self.assertAlmostEqual(record["cost"], 1.0 if i != 6 else 0.5)
+            self.assertAlmostEqual(record["direction_cosine"], -0.5 if i != 6 else 0.0)
+            self.assertAlmostEqual(record["cost"], 0.75 if i != 6 else 0.5)
             self.assertEqual(len(record["candidate_similarities"]), 3)
             self.assertEqual(server.clients[i].costs, ())
+            self.assertIs(server.clients[i].cache, fresh_cache[(uploads[i].model, previous_models[destination])])
             self.assertEqual(server.dispatch(3, i).migration_age, 0)
             self.assertEqual(server.dispatch(3, i).alpha, 0.9)
 
+        projected = {tuple(map(id, call.args)): call.kwargs for call in project.call_args_list}
         for i, state in previous_states.items():
-            # The upload and the downloaded anchor must use the same map.
-            for model in (uploads[i].model, packets[i].model):
-                self.assertTrue(any(
-                    len(call.args) == 3 and call.args[0] is model
-                    and call.args[1] is previous_models[state.cluster] and call.args[2] is state.cache
-                    for call in align.call_args_list
-                ))
-        fresh = [call.args for call in align.call_args_list if len(call.args) == 2]
-        self.assertEqual(fresh, [(uploads[i].model, previous_models[k]) for i, k in ((1, 1), (3, 0), (6, 2))])
+            align.assert_any_call(uploads[i].model, previous_models[state.cluster], state.cache)
+            key = tuple(map(id, (previous_models[state.cluster], packets[i].model, state.cache)))
+            self.assertEqual(projected[key], {"downlink": False, "alpha": 1.0})
+        self.assertEqual(set(fresh_cache), {(uploads[i].model, model) for i in (1, 3, 6)
+                                           for model in previous_models.values()})
+        for i in (1, 3, 6):
+            for model in previous_models.values():
+                key = tuple(map(id, (model, packets[i].model, fresh_cache[(uploads[i].model, model)])))
+                self.assertEqual(projected[key], {"downlink": False, "alpha": 1.0})
         expected = (2 * uploads[2].model.classifier.bias + 3 * uploads[3].model.classifier.bias) / 5
         torch.testing.assert_close(server.models[0].classifier.bias, expected)
 
