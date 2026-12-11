@@ -1,0 +1,46 @@
+{
+  "dataset": "cifar10",
+  "scenario": "feature-static",
+  "round": 15,
+  "seed": 42,
+  "accuracy_unit": "fraction",
+  "accuracy_scope": "unweighted client macro, after local training",
+  "test_a": {
+    "sar_lambda": 0.01,
+    "r15_accuracy": 0.37918637200074323,
+    "original_sar_lambda": 1.0,
+    "original_r15_accuracy": 0.20703787619955286,
+    "improvement_pp": 17.214849580119036,
+    "target_accuracy": 0.45,
+    "reached_target": false,
+    "accuracy_by_pruning_rate": {
+      "0.0": 0.4411593479707252,
+      "0.25": 0.4143267519016022,
+      "0.5": 0.34491634491634493,
+      "0.75": 0.30246970666132345
+    },
+    "original_accuracy_by_pruning_rate": {
+      "0.0": 0.3897868677060294,
+      "0.25": 0.2099168779558001,
+      "0.5": 0.1021021021021021,
+      "0.75": 0.0998273722824621
+    },
+    "unchanged_training": {
+      "optimizer": "adam",
+      "learning_rate": 0.002,
+      "batch_size": 128,
+      "local_epochs": 3,
+      "initial_model_sha256": "4954ad7f2edd861592ad8f3831f9a0aad22caf5e4076d5bc418770cd94260ed8",
+      "split_sha256": "3f6f27637a51b4fd22dceafdc8f1aa6165151342fe1dcf556b287ebd08abec04",
+      "device": "NVIDIA GeForce RTX 5060 Ti"
+    }
+  },
+  "test_b": {
+    "gate_accuracy_below": 0.35,
+    "status": "not_run"
+  },
+  "archived_baselines_r15": {
+    "heterofl": 0.42009854165542787,
+    "mscfl": 0.4402932872992753
+  }
+}
