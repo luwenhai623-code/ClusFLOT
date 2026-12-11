@@ -1,0 +1,53 @@
+{
+  "scenario": "feature-static",
+  "round": 15,
+  "seed": 42,
+  "accuracy_unit": "fraction",
+  "accuracy_scope": "unweighted client macro, after local training",
+  "results": {
+    "clusflot": {
+      "r15_accuracy": 0.4004771238304172,
+      "accuracy_by_pruning_rate": {
+        "0.0": 0.453173607739476,
+        "0.25": 0.38013837190483896,
+        "0.5": 0.38052338052338053,
+        "0.75": 0.38345060201347625
+      }
+    },
+    "mscfl": {
+      "r15_accuracy": 0.4675705645765526,
+      "accuracy_by_pruning_rate": {
+        "0.0": 0.49435026343708977,
+        "0.25": 0.48403643164122206,
+        "0.5": 0.45002145002145,
+        "0.75": 0.43569617521713333
+      }
+    },
+    "heterofl": {
+      "r15_accuracy": 0.4846148543753334,
+      "accuracy_by_pruning_rate": {
+        "0.0": 0.5074861538184892,
+        "0.25": 0.47392602183021343,
+        "0.5": 0.5023595023595023,
+        "0.75": 0.4529473870791236
+      }
+    }
+  },
+  "clusflot_delta_vs_matched_no_bn_pp": 2.1290751829673993,
+  "clusflot_delta_vs_peer_pp": {
+    "mscfl": -6.709344074613538,
+    "heterofl": -8.41377305449162
+  },
+  "clustering_accuracy_gate_met": false,
+  "clusflot_above_50_percent": false,
+  "config": {
+    "optimizer": "adam",
+    "lr": 0.002,
+    "batch_size": 128,
+    "local_epochs": 3,
+    "device_name": "NVIDIA GeForce RTX 5060 Ti",
+    "split_sha256": "3f6f27637a51b4fd22dceafdc8f1aa6165151342fe1dcf556b287ebd08abec04"
+  },
+  "initial_shared_model_sha256": "4954ad7f2edd861592ad8f3831f9a0aad22caf5e4076d5bc418770cd94260ed8",
+  "source_sha256": "93b5fad9eac901fc43dfca96fa94935aee1336af6bd454d8785cdd83d1b75dc5"
+}
