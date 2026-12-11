@@ -13,7 +13,7 @@ from scipy.spatial.distance import squareform
 from torch import nn
 from torch.nn.functional import cosine_similarity, normalize
 
-from clusflot.core.ot_align import PlanCache, _project_model, ot_align_upload
+from clusflot.core.ot_align import PlanCache, _project_model, _projected_uplink_delta, ot_align_upload
 from clusflot.models.prunable_models import build_submodel, local_batchnorm_layers, shared_model_state
 
 
@@ -124,6 +124,14 @@ class ClusFLOTServer:
         self.kappa = kappa
         self.completed_round = 0
         self._vision_routing = bool(local_batchnorm_layers(reference))
+        self._vision_transport = any(isinstance(layer, nn.Conv2d) for layer in reference.modules())
+
+    def _anchor_delta(self, aligned: nn.Module, download: nn.Module,
+                      reference: nn.Module, cache: PlanCache) -> tuple[torch.Tensor, ...]:
+        if self._vision_transport:
+            return _projected_uplink_delta(aligned, download, cache)
+        anchor = _project_model(reference, download, cache, downlink=False, alpha=1.0)
+        return _aligned_update(aligned, anchor)
 
     @torch.no_grad()
     def dispatch(self, round_id: int, client_id: int) -> Dispatch:
@@ -180,8 +188,7 @@ class ClusFLOTServer:
             download = dispatch.warmup_anchor if warmup else dispatch.model
             if download is None:
                 raise ValueError("Warm-up aggregation requires the initial dispatched anchors")
-            anchor = _project_model(reference, download, cache, downlink=False, alpha=1.0)
-            delta = _aligned_update(aligned, anchor)
+            delta = self._anchor_delta(aligned, download, reference, cache)
             if warmup:
                 layers = tuple(normalize(layer, dim=0) for layer in delta) if self._vision_routing else delta
                 warmup_embeddings.append(torch.cat(layers))
@@ -200,8 +207,8 @@ class ClusFLOTServer:
                 labels = (state.cluster, *(label for label in directions if label != state.cluster))
                 for label in labels:
                     aligned_k, cache_k, _ = fresh_alignment(client_id, label)
-                    anchor_k = _project_model(self.models[label], download, cache_k, downlink=False, alpha=1.0)
-                    candidates[label] = _layer_cosine(_aligned_update(aligned_k, anchor_k), directions[label])
+                    delta_k = self._anchor_delta(aligned_k, download, self.models[label], cache_k)
+                    candidates[label] = _layer_cosine(delta_k, directions[label])
                 destinations[client_id] = max(candidates, key=candidates.__getitem__)
 
             record = records[client_id] = {

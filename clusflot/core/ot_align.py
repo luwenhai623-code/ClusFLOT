@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 from dataclasses import dataclass, field
+from functools import cached_property
 
 import ot
 import torch
@@ -49,6 +50,19 @@ class PlanCache:
         object.__setattr__(self, "up_maps", tuple(up))
         object.__setattr__(self, "supports", tuple(supports))
 
+    @cached_property
+    def _fp32_geometry(self):
+        return (
+            tuple(matrix.float() for matrix in self.down_maps),
+            tuple(matrix.float() for matrix in self.up_maps),
+            tuple((rows, columns, masses.float()) for rows, columns, masses in self.supports),
+        )
+
+    def geometry(self, dtype: torch.dtype):
+        if dtype is torch.float32:
+            return self._fp32_geometry
+        return self.down_maps, self.up_maps, self.supports
+
 
 def _paired_layers(cluster: nn.Module, client: nn.Module):
     cluster_layers = {
@@ -92,8 +106,12 @@ def _paired_layers(cluster: nn.Module, client: nn.Module):
     return pairs
 
 
-def _cpu_weight(weight: torch.Tensor) -> torch.Tensor:
-    return weight.detach().to(device="cpu", dtype=torch.float64)
+def _arithmetic_dtype(layers: list) -> torch.dtype:
+    return torch.float32 if any(isinstance(cluster, nn.Conv2d) for _, cluster, _ in layers) else torch.float64
+
+
+def _cpu_weight(weight: torch.Tensor, dtype: torch.dtype = torch.float64) -> torch.Tensor:
+    return weight.detach().to(device="cpu", dtype=dtype)
 
 
 def _project_inputs(weight: torch.Tensor, input_map: torch.Tensor | None) -> torch.Tensor:
@@ -110,7 +128,8 @@ def _solve(cost: torch.Tensor) -> torch.Tensor:
     rows, cols = cost.shape
     source_mass = torch.full((rows,), 1.0 / rows, dtype=torch.float64)
     target_mass = torch.full((cols,), 1.0 / cols, dtype=torch.float64)
-    return torch.from_numpy(ot.emd(source_mass.numpy(), target_mass.numpy(), cost.numpy()))
+    solver_cost = cost.to(dtype=torch.float64).contiguous()
+    return torch.from_numpy(ot.emd(source_mass.numpy(), target_mass.numpy(), solver_cost.numpy()))
 
 
 def _pairwise_cost(source: torch.Tensor, target: torch.Tensor, *, wide: bool) -> torch.Tensor:
@@ -147,16 +166,18 @@ def _check_cache_layers(layers: list, cache: PlanCache) -> None:
 
 def _transport(layers: list, cache: PlanCache | None) -> tuple[PlanCache, float]:
     *hidden_layers, (_, cluster_classifier, client_classifier) = layers
+    dtype = _arithmetic_dtype(layers)
     if cache is not None:
         _check_cache_layers(layers, cache)
+        down_maps, _, supports = cache.geometry(dtype)
 
     plans = []
     distances = []
     input_map = None
     for index, (_, cluster_layer, client_layer) in enumerate(hidden_layers):
-        cluster_weight = _cpu_weight(cluster_layer.weight)
+        cluster_weight = _cpu_weight(cluster_layer.weight, dtype)
         cluster_rows = _project_inputs(cluster_weight, input_map)
-        client_rows = _cpu_weight(client_layer.weight).flatten(1)
+        client_rows = _cpu_weight(client_layer.weight, dtype).flatten(1)
         if cluster_rows.shape[1] != client_rows.shape[1]:
             raise ValueError("Aligned cluster filters and client filters have different dimensions")
         scale = torch.linalg.vector_norm(cluster_weight).clamp_min(_NORM_EPSILON)
@@ -164,19 +185,20 @@ def _transport(layers: list, cache: PlanCache | None) -> tuple[PlanCache, float]
         if cache is None:
             costs = _pairwise_cost(cluster_rows, client_rows, wide=isinstance(cluster_layer, nn.Conv2d))
             plan = _solve(costs)
-            distance = (plan * costs).sum()
+            work_plan = plan.to(dtype)
+            distance = (work_plan * costs).sum()
             plans.append(plan)
-            input_map = plan * shape[1]
+            input_map = work_plan * shape[1]
         else:
-            row_indices, col_indices, masses = cache.supports[index]
+            row_indices, col_indices, masses = supports[index]
             paired_rows = cluster_rows[row_indices] - client_rows[col_indices]
             distance = (masses * torch.linalg.vector_norm(paired_rows, dim=1)).sum()
-            input_map = cache.down_maps[index]
+            input_map = down_maps[index]
         distances.append(float(distance / scale))
 
-    cluster_head = _cpu_weight(cluster_classifier.weight)
+    cluster_head = _cpu_weight(cluster_classifier.weight, dtype)
     projected_head = _project_inputs(cluster_head, input_map)
-    client_head = _cpu_weight(client_classifier.weight)
+    client_head = _cpu_weight(client_classifier.weight, dtype)
     if projected_head.shape != client_head.shape:
         raise ValueError("Aligned cluster classifier and client classifier have different dimensions")
     # Rows already identify the same classes. Only hidden input channels need alignment.
@@ -184,6 +206,41 @@ def _transport(layers: list, cache: PlanCache | None) -> tuple[PlanCache, float]
     head_residual = float(torch.linalg.vector_norm(projected_head - client_head) / head_scale)
     hidden_cost = sum(distances) / len(distances)
     return (PlanCache(tuple(plans)) if cache is None else cache), (hidden_cost + head_residual) / 2
+
+
+def _project_layer(source, maps, index: int, dtype: torch.dtype):
+    input_map = maps[index - 1] if index else None
+    weight = _project_inputs(_cpu_weight(source.weight, dtype), input_map)
+    bias = _cpu_weight(source.bias, dtype) if source.bias is not None else None
+    if index < len(maps):
+        output_map = maps[index].T
+        weight = output_map @ weight
+        if bias is not None:
+            bias = output_map @ bias
+    return weight, bias
+
+
+def _projected_uplink_delta(
+    aligned_upload: nn.Module, client_anchor: nn.Module, cache: PlanCache,
+) -> tuple[torch.Tensor, ...]:
+    """Subtract the lifted anchor on the final two trainable layers only."""
+    layers = _paired_layers(aligned_upload, client_anchor)
+    _check_cache_layers(layers, cache)
+    dtype = _arithmetic_dtype(layers)
+    _, maps, _ = cache.geometry(dtype)
+    result = []
+    for index in range(len(layers) - 2, len(layers)):
+        _, upload, anchor = layers[index]
+        weight, bias = _project_layer(anchor, maps, index, dtype)
+        target_weight = upload.weight.detach().flatten(1)
+        if target_weight.shape != weight.shape:
+            raise ValueError("Projected anchor weight dimensions do not match the aligned upload")
+        parts = [(target_weight - weight.to(target_weight)).flatten()]
+        if bias is not None:
+            target_bias = upload.bias.detach()
+            parts.append(target_bias - bias.to(target_bias))
+        result.append(torch.cat(parts))
+    return tuple(result)
 
 
 def _project_model(
@@ -200,11 +257,11 @@ def _project_model(
         layers = _paired_layers(cluster, client)
         _check_cache_layers(layers, cache)
     result = deepcopy(client if downlink else cluster)
-    maps = cache.down_maps if downlink else cache.up_maps
     # Each client channel selects one cluster channel. argmax keeps the first
     # row when the coupling gives multiple cluster channels equal mass.
     selected = tuple(plan.argmax(dim=0) for plan in cache.plans) if downlink and hard_downlink else None
-    input_map = None
+    dtype = _arithmetic_dtype(layers)
+    maps = None if selected is not None else cache.geometry(dtype)[0 if downlink else 1]
     for index, (name, cluster_layer, client_layer) in enumerate(layers):
         source = cluster_layer if downlink else client_layer
         target = result.get_submodule(name)
@@ -224,14 +281,7 @@ def _project_model(
                     bias = bias.index_select(0, channels)
             weight = weight.flatten(1)
         else:
-            weight = _project_inputs(_cpu_weight(source.weight), input_map)
-            bias = _cpu_weight(source.bias) if source.bias is not None else None
-            if index < len(maps):
-                output_map = maps[index]
-                weight = output_map.T @ weight
-                if bias is not None:
-                    bias = output_map.T @ bias
-                input_map = output_map
+            weight, bias = _project_layer(source, maps, index, dtype)
         if weight.shape != (target.weight.shape[0], target.weight[0].numel()):
             raise ValueError(f"Projected weight dimensions do not match layer {name!r}")
         target.weight.lerp_(weight.reshape(target.weight.shape).to(target.weight), alpha)

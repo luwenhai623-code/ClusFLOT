@@ -14,6 +14,10 @@ from clusflot.har_split import Arrays
 from clusflot.models.prunable_models import local_batchnorm_layers
 
 
+SGD_MOMENTUM = 0.9
+SGD_WEIGHT_DECAY = 5e-4
+
+
 def _loader(
     arrays: Arrays, batch_size: int, seed: int | None = None,
     shuffle_generator: torch.Generator | None = None,
@@ -110,7 +114,10 @@ def train_client(
                    for parameter in layer.parameters()}
     regularized = tuple(parameter for parameter in weights if id(parameter) not in private_ids)
     anchors = tuple(parameter.detach().clone() for parameter in regularized) if sar_weight else ()
-    options = {"fused": True} if tensor_device is not None and optimizer == "adam" else {}
+    if optimizer == "sgd":
+        options = {"momentum": SGD_MOMENTUM, "weight_decay": SGD_WEIGHT_DECAY}
+    else:
+        options = {"fused": True} if tensor_device is not None else {}
     stepper = optimizer_types[optimizer](weights, lr=lr, **options)
     forward = torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False) if tensor_device else nullcontext()
 
