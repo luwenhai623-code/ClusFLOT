@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import ot
 import torch
@@ -19,11 +19,33 @@ _MARGINAL_TOLERANCE = 1e-8
 class PlanCache:
     """Raw probability couplings, with cluster rows and client columns.
 
-    Keeping the raw couplings preserves their probability marginals. Each
-    direction normalizes its target marginal only when projecting weights.
+    The cache owns read-only snapshots of the raw plans, normalized maps,
+    and sparse supports. Probability marginals are checked at construction.
     """
 
     plans: tuple[torch.Tensor, ...]
+    down_maps: tuple[torch.Tensor, ...] = field(init=False, repr=False, compare=False)
+    up_maps: tuple[torch.Tensor, ...] = field(init=False, repr=False, compare=False)
+    supports: tuple[tuple[torch.Tensor, torch.Tensor, torch.Tensor], ...] = field(
+        init=False, repr=False, compare=False,
+    )
+
+    def __post_init__(self) -> None:
+        plans, down, up, supports = [], [], [], []
+        for plan in self.plans:
+            if not isinstance(plan, torch.Tensor) or plan.ndim != 2 or not plan.numel():
+                raise ValueError("Expected a nonempty matrix for each transport coupling")
+            _validate_plan(plan, tuple(plan.shape))
+            plan = plan.detach().to(torch.float64, copy=True)
+            rows, columns = torch.nonzero(plan, as_tuple=True)
+            plans.append(plan)
+            down.append(plan * plan.shape[1])
+            up.append(plan.T * plan.shape[0])
+            supports.append((rows, columns, plan[rows, columns]))
+        object.__setattr__(self, "plans", tuple(plans))
+        object.__setattr__(self, "down_maps", tuple(down))
+        object.__setattr__(self, "up_maps", tuple(up))
+        object.__setattr__(self, "supports", tuple(supports))
 
 
 def _paired_layers(cluster: nn.Module, client: nn.Module):
@@ -104,10 +126,19 @@ def _validate_plan(plan: torch.Tensor, shape: tuple[int, int]) -> None:
             raise ValueError("Transport coupling does not have uniform probability marginals")
 
 
-def _transport(cluster: nn.Module, client: nn.Module, cache: PlanCache | None) -> tuple[PlanCache, float]:
-    *hidden_layers, (_, cluster_classifier, client_classifier) = _paired_layers(cluster, client)
-    if cache is not None and len(cache.plans) != len(hidden_layers):
+def _check_cache_layers(layers: list, cache: PlanCache) -> None:
+    if len(cache.plans) != len(layers) - 1:
         raise ValueError("Cached transport plan count does not match the number of hidden layers")
+    for (_, cluster, client), plan in zip(layers[:-1], cache.plans, strict=True):
+        shape = (cluster.weight.shape[0], client.weight.shape[0])
+        if plan.shape != shape:
+            raise ValueError(f"Expected a transport coupling of shape {shape}")
+
+
+def _transport(layers: list, cache: PlanCache | None) -> tuple[PlanCache, float]:
+    *hidden_layers, (_, cluster_classifier, client_classifier) = layers
+    if cache is not None:
+        _check_cache_layers(layers, cache)
 
     plans = []
     distances = []
@@ -123,17 +154,15 @@ def _transport(cluster: nn.Module, client: nn.Module, cache: PlanCache | None) -
         if cache is None:
             costs = torch.cdist(cluster_rows, client_rows, compute_mode="donot_use_mm_for_euclid_dist")
             plan = _solve(costs)
-            _validate_plan(plan, shape)
             distance = (plan * costs).sum()
+            plans.append(plan)
+            input_map = plan * shape[1]
         else:
-            plan = cache.plans[index]
-            _validate_plan(plan, shape)
-            row_indices, col_indices = torch.nonzero(plan, as_tuple=True)
+            row_indices, col_indices, masses = cache.supports[index]
             paired_rows = cluster_rows[row_indices] - client_rows[col_indices]
-            distance = (plan[row_indices, col_indices] * torch.linalg.vector_norm(paired_rows, dim=1)).sum()
-        plans.append(plan)
+            distance = (masses * torch.linalg.vector_norm(paired_rows, dim=1)).sum()
+            input_map = cache.down_maps[index]
         distances.append(float(distance / scale))
-        input_map = plan.to(torch.float64) * shape[1]
 
     cluster_head = _cpu_weight(cluster_classifier.weight)
     projected_head = _project_inputs(cluster_head, input_map)
@@ -154,19 +183,21 @@ def _project_model(
     *,
     downlink: bool,
     alpha: float,
+    layers: list | None = None,
 ) -> nn.Module:
+    if layers is None:
+        layers = _paired_layers(cluster, client)
+        _check_cache_layers(layers, cache)
     result = deepcopy(client if downlink else cluster)
-    layers = _paired_layers(cluster, client)
+    maps = cache.down_maps if downlink else cache.up_maps
     input_map = None
     for index, (name, cluster_layer, client_layer) in enumerate(layers):
         source = cluster_layer if downlink else client_layer
         target = result.get_submodule(name)
         weight = _project_inputs(_cpu_weight(source.weight), input_map)
         bias = _cpu_weight(source.bias) if source.bias is not None else None
-        if index < len(cache.plans):
-            coupling = cache.plans[index].to(torch.float64)
-            output_map = coupling if downlink else coupling.T
-            output_map = output_map * output_map.shape[1]
+        if index < len(maps):
+            output_map = maps[index]
             weight = output_map.T @ weight
             if bias is not None:
                 bias = output_map.T @ bias
@@ -200,8 +231,9 @@ def ot_prune_dispatch(
         from clusflot.models.prunable_models import build_submodel
 
         W_hist = build_submodel(W_cluster, rho)
-    cache, distance = _transport(W_cluster, W_hist, T_cached)
-    aligned = _project_model(W_cluster, W_hist, cache, downlink=True, alpha=alpha)
+    layers = _paired_layers(W_cluster, W_hist)
+    cache, distance = _transport(layers, T_cached)
+    aligned = _project_model(W_cluster, W_hist, cache, downlink=True, alpha=alpha, layers=layers)
     return aligned, cache, distance
 
 
@@ -210,6 +242,7 @@ def ot_align_upload(
     W_local: nn.Module, W_cluster: nn.Module, T_cached: PlanCache | None = None
 ) -> tuple[nn.Module, PlanCache, float]:
     """Lift a client upload and score its hidden OT costs and classifier residual equally."""
-    cache, distance = _transport(W_cluster, W_local, T_cached)
-    aligned = _project_model(W_cluster, W_local, cache, downlink=False, alpha=1.0)
+    layers = _paired_layers(W_cluster, W_local)
+    cache, distance = _transport(layers, T_cached)
+    aligned = _project_model(W_cluster, W_local, cache, downlink=False, alpha=1.0, layers=layers)
     return aligned, cache, distance

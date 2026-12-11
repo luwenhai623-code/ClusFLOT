@@ -13,7 +13,7 @@ from scipy.spatial.distance import squareform
 from torch import nn
 from torch.nn.functional import cosine_similarity
 
-from clusflot.core.ot_align import PlanCache, ot_align_upload, ot_prune_dispatch
+from clusflot.core.ot_align import PlanCache, _project_model, ot_align_upload
 from clusflot.models.prunable_models import build_submodel
 
 
@@ -55,17 +55,19 @@ def _cosine_clusters(vectors: list[torch.Tensor], count: int) -> list[int]:
     return cut_tree(tree, n_clusters=count).ravel().tolist()
 
 
-def _aligned_update(aligned: nn.Module, anchor: nn.Module) -> torch.Tensor:
+def _aligned_update(aligned: nn.Module, anchor: nn.Module) -> tuple[torch.Tensor, ...]:
     layers = [name for name, layer in aligned.named_modules()
               if isinstance(layer, (nn.Conv1d, nn.Conv2d, nn.Linear))]
     current, initial = aligned.state_dict(), anchor.state_dict()
-    parts = []
-    for name in layers[-2:]:
-        for parameter in ("weight", "bias"):
-            key = f"{name}.{parameter}"
-            if key in current:
-                parts.append((current[key] - initial[key]).flatten())
-    return torch.cat(parts)
+    return tuple(torch.cat([(current[key] - initial[key]).flatten()
+                            for key in (f"{name}.weight", f"{name}.bias") if key in current])
+                 for name in layers[-2:])
+
+
+def _layer_cosine(update: tuple[torch.Tensor, ...], direction: tuple[torch.Tensor, ...]) -> float:
+    scores = [cosine_similarity(delta, reference, dim=0, eps=1e-12)
+              for delta, reference in zip(update, direction, strict=True)]
+    return float(torch.stack(scores).mean().clamp(-1, 1))
 
 
 def _weighted_aggregate(reference: nn.Module, members: list[Upload]) -> nn.Module:
@@ -132,7 +134,9 @@ class ClusFLOTServer:
         if state.proxy is None:
             model = build_submodel(reference, rho)
             return Dispatch(model, state.cluster, rho, alpha, age, deepcopy(model))
-        model, _, _ = ot_prune_dispatch(reference, state.proxy, rho, state.cache, alpha)
+        if state.cache is None:
+            raise RuntimeError("A trained client proxy requires a transport cache")
+        model = _project_model(reference, state.proxy, state.cache, downlink=True, alpha=alpha)
         return Dispatch(model, state.cluster, rho, alpha, age)
 
     @torch.no_grad()
@@ -172,15 +176,12 @@ class ClusFLOTServer:
             download = dispatch.warmup_anchor if warmup else dispatch.model
             if download is None:
                 raise ValueError("Warm-up aggregation requires the initial dispatched anchors")
-            anchor, _, _ = ot_align_upload(download, reference, cache)
+            anchor = _project_model(reference, download, cache, downlink=False, alpha=1.0)
             delta = _aligned_update(aligned, anchor)
             if warmup:
-                warmup_embeddings.append(delta)
+                warmup_embeddings.append(torch.cat(delta))
 
-            def affinity(label: int) -> float:
-                return float(cosine_similarity(delta, directions[label], dim=0, eps=1e-12).clamp(-1, 1))
-
-            source_affinity = affinity(state.cluster)
+            source_affinity = _layer_cosine(delta, directions[state.cluster])
             score = 0.5 * (transport_cost + 1.0 - source_affinity)
             threshold = None
             if len(state.costs) == self.window:
@@ -191,8 +192,11 @@ class ClusFLOTServer:
             candidates = {}
             if triggered:
                 # Put the source first so an affinity tie keeps the current assignment.
-                candidates = {state.cluster: source_affinity}
-                candidates.update({label: affinity(label) for label in directions if label != state.cluster})
+                labels = (state.cluster, *(label for label in directions if label != state.cluster))
+                for label in labels:
+                    aligned_k, cache_k, _ = fresh_alignment(client_id, label)
+                    anchor_k = _project_model(self.models[label], download, cache_k, downlink=False, alpha=1.0)
+                    candidates[label] = _layer_cosine(_aligned_update(aligned_k, anchor_k), directions[label])
                 destinations[client_id] = max(candidates, key=candidates.__getitem__)
 
             record = records[client_id] = {
