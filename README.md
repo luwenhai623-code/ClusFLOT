@@ -158,3 +158,9 @@ python run_har_smoke.py --archive data/uci-har.zip --manifest artifacts/day2/har
 在统一的 UCI-HAR 划分、HARCNN 初始权重、本地训练预算和漂移轨迹下，ClusFLOT、SubFLOT、MSCFL、HeteroFL 与 FedRolex 分别完成静态和突变漂移实验。每组训练 40 轮，30 位客户端全参与，使用训练种子 42。ClusFLOT 第 40 轮的静态宏准确率为 79.58%，漂移场景中的漂移组宏准确率为 52.07%。
 
 [实验协议与结果](artifacts/day3/README.md) · [准确率 CSV](artifacts/day3/comparison_seed42.csv) · [系统开销 CSV](artifacts/day3/system_seed42.csv) · [完整日志和可复现源码](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/day3-seed42)
+
+## Day 3 修订版复核
+
+本次在同一块 RTX 5060 Ti 上复跑 ClusFLOT 静态与突变漂移各 40 轮，训练种子为 42。沿用 Day 3 的数据划分、初始模型、剪枝率和本地训练预算。原始五方法对照仍可从 [Day 3 Seed42 Release](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/day3-seed42) 获取。
+
+修订版第 21 轮正确迁入目标簇的人数为 8/8。漂移组第 40 轮宏准确率为 75.83%，原 ClusFLOT 为 52.07%。详细验收、原始对照和系统耗时见 [修订版记录](artifacts/day3-hotfix/README.md)。[下载完整源码和日志](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/day3-hotfix-seed42)。
