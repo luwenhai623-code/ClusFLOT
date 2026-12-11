@@ -1,0 +1,127 @@
+"""Client-local optimization and evaluation for a downloaded submodel."""
+
+from __future__ import annotations
+
+from copy import deepcopy
+import math
+
+import torch
+from torch import nn
+from torch.utils.data import DataLoader, TensorDataset
+
+from clusflot.har_split import Arrays
+
+
+def _loader(arrays: Arrays, batch_size: int, seed: int | None = None) -> DataLoader:
+    windows = torch.as_tensor(arrays[0], dtype=torch.float32)
+    targets = torch.as_tensor(arrays[1], dtype=torch.long)
+    if len(windows) == 0 or targets.shape != (len(windows),):
+        raise ValueError("Expected nonempty client windows and one target per window")
+    if batch_size < 1:
+        raise ValueError("batch_size must be positive")
+    generator = None if seed is None else torch.Generator().manual_seed(seed)
+    return DataLoader(
+        TensorDataset(windows, targets),
+        batch_size=batch_size,
+        shuffle=seed is not None,
+        generator=generator,
+    )
+
+
+def train_client(
+    model: nn.Module,
+    train_arrays: Arrays,
+    device: str | torch.device,
+    rho: float,
+    migration_age: int,
+    *,
+    local_epochs: int = 1,
+    batch_size: int = 32,
+    lr: float = 1e-3,
+    seed: int = 0,
+    sar_lambda: float = 1.0,
+    optimizer: str = "adam",
+) -> tuple[nn.Module, dict[str, float | int]]:
+    """Train a copy and return it on CPU, preserving the downloaded anchor model."""
+    if not 0.0 <= rho <= 1.0:
+        raise ValueError("rho must be in [0, 1]")
+    if migration_age < 0:
+        raise ValueError("migration_age must be nonnegative")
+    if not math.isfinite(sar_lambda) or sar_lambda < 0.0:
+        raise ValueError("sar_lambda must be finite and nonnegative")
+    if local_epochs < 1 or not math.isfinite(lr) or lr <= 0.0:
+        raise ValueError("local_epochs and lr must be positive")
+    optimizer_types = {"adam": torch.optim.Adam, "sgd": torch.optim.SGD}
+    if optimizer not in optimizer_types:
+        raise ValueError(f"Unknown client optimizer {optimizer!r}")
+
+    gamma_mig = min(1.0, migration_age / 3.0)
+    sar_weight = sar_lambda * gamma_mig * rho
+    batches = _loader(train_arrays, batch_size, seed)
+    local_model = deepcopy(model).to(device).train()
+    weights = tuple(parameter for parameter in local_model.parameters() if parameter.requires_grad)
+    anchors = tuple(parameter.detach().clone() for parameter in weights) if sar_weight else ()
+    stepper = optimizer_types[optimizer](weights, lr=lr)
+
+    totals = torch.zeros(2, device=device)
+    samples = len(batches.dataset)
+    for _ in range(local_epochs):
+        for windows, targets in batches:
+            stepper.zero_grad(set_to_none=True)
+            logits = local_model(windows.to(device))
+            ce_loss = nn.functional.cross_entropy(logits, targets.to(device))
+            sar_loss = ce_loss.new_zeros(())
+            if anchors:
+                squared_distance = sum(
+                    (parameter - anchor).square().sum()
+                    for parameter, anchor in zip(weights, anchors)
+                )
+                sar_loss = sar_weight * squared_distance
+            (ce_loss + sar_loss).backward()
+            stepper.step()
+            totals += torch.stack((ce_loss.detach(), sar_loss.detach())) * len(windows)
+
+    examples_seen = samples * local_epochs
+    ce_average, sar_average = (totals.cpu() / examples_seen).tolist()
+    if not math.isfinite(ce_average + sar_average):
+        raise RuntimeError("Client training produced a non-finite loss")
+    local_model.zero_grad(set_to_none=True)
+    metrics = {
+        "loss": ce_average + sar_average,
+        "ce_loss": ce_average,
+        "sar_loss": sar_average,
+        "sar_weight": sar_weight,
+        "gamma_mig": gamma_mig,
+        "rho": rho,
+        "migration_age": migration_age,
+        "samples": samples,
+        "examples_seen": examples_seen,
+        "steps": len(batches) * local_epochs,
+    }
+    return local_model.cpu(), metrics
+
+
+def evaluate_client(
+    model: nn.Module,
+    test_arrays: Arrays,
+    device: str | torch.device,
+    *,
+    batch_size: int = 128,
+) -> dict[str, float | int]:
+    """Evaluate a copy so the supplied model retains its device and training mode."""
+    batches = _loader(test_arrays, batch_size)
+    inference_model = deepcopy(model).to(device).eval()
+    total_loss = torch.zeros((), device=device)
+    correct = torch.zeros((), dtype=torch.long, device=device)
+    with torch.inference_mode():
+        for windows, targets in batches:
+            targets = targets.to(device)
+            logits = inference_model(windows.to(device))
+            total_loss += nn.functional.cross_entropy(logits, targets, reduction="sum")
+            correct += (logits.argmax(dim=1) == targets).sum()
+    samples = len(batches.dataset)
+    correct_count = int(correct.item())
+    loss = total_loss.item() / samples
+    if not math.isfinite(loss):
+        raise RuntimeError("Client evaluation produced a non-finite loss")
+    return {"accuracy": correct_count / samples, "correct": correct_count, "samples": samples, "loss": loss}
