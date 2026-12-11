@@ -11,10 +11,10 @@ import torch
 from scipy.cluster.hierarchy import cut_tree, linkage
 from scipy.spatial.distance import squareform
 from torch import nn
-from torch.nn.functional import cosine_similarity
+from torch.nn.functional import cosine_similarity, normalize
 
 from clusflot.core.ot_align import PlanCache, _project_model, ot_align_upload
-from clusflot.models.prunable_models import build_submodel, shared_model_state
+from clusflot.models.prunable_models import build_submodel, local_batchnorm_layers, shared_model_state
 
 
 @dataclass(frozen=True)
@@ -42,16 +42,19 @@ class ClientState:
     reset_round: int | None = None
 
 
-def _cosine_clusters(vectors: list[torch.Tensor], count: int) -> list[int]:
+def _cosine_clusters(vectors: list[torch.Tensor], count: int, *, ward: bool = False) -> list[int]:
     if count == 1:
         return [0] * len(vectors)
     features = torch.stack(vectors).detach().numpy().astype(np.float64)
-    lengths = np.linalg.norm(features, axis=1, keepdims=True)
-    directions = features / np.maximum(lengths, 1e-12)
-    similarity = directions @ directions.T
-    distance = np.clip(1.0 - (similarity + similarity.T) / 2.0, 0.0, 2.0)
-    np.fill_diagonal(distance, 0.0)
-    tree = linkage(squareform(distance), method="average")
+    if ward:
+        tree = linkage(features, method="ward")
+    else:
+        lengths = np.linalg.norm(features, axis=1, keepdims=True)
+        directions = features / np.maximum(lengths, 1e-12)
+        similarity = directions @ directions.T
+        distance = np.clip(1.0 - (similarity + similarity.T) / 2.0, 0.0, 2.0)
+        np.fill_diagonal(distance, 0.0)
+        tree = linkage(squareform(distance), method="average")
     return cut_tree(tree, n_clusters=count).ravel().tolist()
 
 
@@ -120,6 +123,7 @@ class ClusFLOTServer:
         self.window = window
         self.kappa = kappa
         self.completed_round = 0
+        self._vision_routing = bool(local_batchnorm_layers(reference))
 
     @torch.no_grad()
     def dispatch(self, round_id: int, client_id: int) -> Dispatch:
@@ -135,7 +139,8 @@ class ClusFLOTServer:
             return Dispatch(model, state.cluster, rho, alpha, age, deepcopy(model))
         if state.cache is None:
             raise RuntimeError("A trained client proxy requires a transport cache")
-        model = _project_model(reference, state.proxy, state.cache, downlink=True, alpha=alpha)
+        model = _project_model(reference, state.proxy, state.cache, downlink=True, alpha=alpha,
+                               hard_downlink=self._vision_routing)
         return Dispatch(model, state.cluster, rho, alpha, age)
 
     @torch.no_grad()
@@ -178,7 +183,8 @@ class ClusFLOTServer:
             anchor = _project_model(reference, download, cache, downlink=False, alpha=1.0)
             delta = _aligned_update(aligned, anchor)
             if warmup:
-                warmup_embeddings.append(torch.cat(delta))
+                layers = tuple(normalize(layer, dim=0) for layer in delta) if self._vision_routing else delta
+                warmup_embeddings.append(torch.cat(layers))
 
             source_affinity = _layer_cosine(delta, directions[state.cluster])
             score = 0.5 * (transport_cost + 1.0 - source_affinity)
@@ -209,7 +215,7 @@ class ClusFLOTServer:
                 record["norm_check"] = _layer_norms(aligned, reference)
 
         if warmup:
-            labels = _cosine_clusters(warmup_embeddings, self.cluster_count)
+            labels = _cosine_clusters(warmup_embeddings, self.cluster_count, ward=self._vision_routing)
             destinations.update(zip(self.clients, labels, strict=True))
 
         states = {}

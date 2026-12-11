@@ -194,24 +194,44 @@ def _project_model(
     downlink: bool,
     alpha: float,
     layers: list | None = None,
+    hard_downlink: bool = False,
 ) -> nn.Module:
     if layers is None:
         layers = _paired_layers(cluster, client)
         _check_cache_layers(layers, cache)
     result = deepcopy(client if downlink else cluster)
     maps = cache.down_maps if downlink else cache.up_maps
+    # Each client channel selects one cluster channel. argmax keeps the first
+    # row when the coupling gives multiple cluster channels equal mass.
+    selected = tuple(plan.argmax(dim=0) for plan in cache.plans) if downlink and hard_downlink else None
     input_map = None
     for index, (name, cluster_layer, client_layer) in enumerate(layers):
         source = cluster_layer if downlink else client_layer
         target = result.get_submodule(name)
-        weight = _project_inputs(_cpu_weight(source.weight), input_map)
-        bias = _cpu_weight(source.bias) if source.bias is not None else None
-        if index < len(maps):
-            output_map = maps[index]
-            weight = output_map.T @ weight
-            if bias is not None:
-                bias = output_map.T @ bias
-            input_map = output_map
+        if selected is not None:
+            weight = source.weight.detach()
+            bias = source.bias.detach() if source.bias is not None else None
+            if index:
+                in_channels = cache.plans[index - 1].shape[0]
+                if weight.shape[1] % in_channels != 0:
+                    raise ValueError("Transport plan does not match the layer's input channel dimensions")
+                weight = weight.reshape(weight.shape[0], in_channels, -1)
+                weight = weight.index_select(1, selected[index - 1].to(weight.device))
+            if index < len(selected):
+                channels = selected[index].to(weight.device)
+                weight = weight.index_select(0, channels)
+                if bias is not None:
+                    bias = bias.index_select(0, channels)
+            weight = weight.flatten(1)
+        else:
+            weight = _project_inputs(_cpu_weight(source.weight), input_map)
+            bias = _cpu_weight(source.bias) if source.bias is not None else None
+            if index < len(maps):
+                output_map = maps[index]
+                weight = output_map.T @ weight
+                if bias is not None:
+                    bias = output_map.T @ bias
+                input_map = output_map
         if weight.shape != (target.weight.shape[0], target.weight[0].numel()):
             raise ValueError(f"Projected weight dimensions do not match layer {name!r}")
         target.weight.lerp_(weight.reshape(target.weight.shape).to(target.weight), alpha)
