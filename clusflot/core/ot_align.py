@@ -9,6 +9,8 @@ import ot
 import torch
 from torch import nn
 
+from clusflot.models.prunable_models import local_batchnorm_layers
+
 
 _LAYER_TYPES = (nn.Conv1d, nn.Conv2d, nn.Linear)
 _NORM_EPSILON = 1e-12
@@ -82,8 +84,11 @@ def _paired_layers(cluster: nn.Module, client: nn.Module):
             for layer in layers.values()
             for parameter in layer.parameters(recurse=False)
         }
+        layer_parameter_ids.update(
+            id(parameter) for layer in local_batchnorm_layers(model) for parameter in layer.parameters()
+        )
         if any(id(parameter) not in layer_parameter_ids for parameter in model.parameters()):
-            raise ValueError("All model parameters must belong to the supported linear or convolutional layers")
+            raise ValueError("Expected only Conv/Linear and registered local BatchNorm parameters")
     return pairs
 
 

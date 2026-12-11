@@ -11,6 +11,7 @@ from torch import nn
 from torch.utils.data import DataLoader, RandomSampler, TensorDataset
 
 from clusflot.har_split import Arrays
+from clusflot.models.prunable_models import local_batchnorm_layers
 
 
 def _loader(
@@ -105,7 +106,10 @@ def train_client(
     if tensor_device is not None:
         local_model.to(memory_format=torch.channels_last)
     weights = tuple(parameter for parameter in local_model.parameters() if parameter.requires_grad)
-    anchors = tuple(parameter.detach().clone() for parameter in weights) if sar_weight else ()
+    private_ids = {id(parameter) for layer in local_batchnorm_layers(local_model)
+                   for parameter in layer.parameters()}
+    regularized = tuple(parameter for parameter in weights if id(parameter) not in private_ids)
+    anchors = tuple(parameter.detach().clone() for parameter in regularized) if sar_weight else ()
     options = {"fused": True} if tensor_device is not None and optimizer == "adam" else {}
     stepper = optimizer_types[optimizer](weights, lr=lr, **options)
     forward = torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False) if tensor_device else nullcontext()
@@ -122,7 +126,7 @@ def train_client(
             if anchors:
                 squared_distance = sum(
                     (parameter - anchor).square().sum()
-                    for parameter, anchor in zip(weights, anchors)
+                    for parameter, anchor in zip(regularized, anchors, strict=True)
                 )
                 sar_loss = sar_weight * squared_distance
             (ce_loss + sar_loss).backward()

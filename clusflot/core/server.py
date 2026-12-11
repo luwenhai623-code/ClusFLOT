@@ -14,7 +14,7 @@ from torch import nn
 from torch.nn.functional import cosine_similarity
 
 from clusflot.core.ot_align import PlanCache, _project_model, ot_align_upload
-from clusflot.models.prunable_models import build_submodel
+from clusflot.models.prunable_models import build_submodel, shared_model_state
 
 
 @dataclass(frozen=True)
@@ -75,21 +75,20 @@ def _weighted_aggregate(reference: nn.Module, members: list[Upload]) -> nn.Modul
     if not members:
         return model
     total = sum(update.samples for update in members)
-    states = [(update.model.state_dict(), update.samples / total) for update in members]
-    result = model.state_dict()
+    states = [(shared_model_state(update.model), update.samples / total) for update in members]
+    result = shared_model_state(model)
     for name, value in result.items():
         if value.is_floating_point():
             value.zero_()
             for state, fraction in states:
                 value.add_(state[name], alpha=fraction)
-    model.load_state_dict(result)
     return model
 
 
 def _layer_norms(aligned: nn.Module, reference: nn.Module) -> dict[str, dict[str, float | list[int]]]:
-    expected = dict(reference.named_parameters())
+    expected = shared_model_state(reference)
     result = {}
-    for name, parameter in aligned.named_parameters():
+    for name, parameter in shared_model_state(aligned).items():
         if not name.endswith(".weight"):
             continue
         baseline = expected[name].detach()
