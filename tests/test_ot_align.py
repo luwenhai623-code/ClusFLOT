@@ -5,7 +5,7 @@ import torch
 from torch import nn
 
 from clusflot.core.ot_align import PlanCache, _project_model, ot_align_upload, ot_prune_dispatch
-from clusflot.models.prunable_models import HARCNN, build_submodel
+from clusflot.models.prunable_models import CIFAR10CNN, HARCNN, build_submodel
 
 
 class TransportTest(TestCase):
@@ -76,6 +76,50 @@ class TransportTest(TestCase):
             actual = _project_model(self.cluster, local, cache, downlink=True, alpha=0.5)
         for actual_parameter, expected_parameter in zip(actual.parameters(), expected.parameters(), strict=True):
             torch.testing.assert_close(actual_parameter, expected_parameter, rtol=0.0, atol=0.0)
+
+    @torch.no_grad()
+    def test_hard_downlink_selects_coherent_channels_without_changing_uplink(self):
+        local = build_submodel(self.cluster, rho=0.5)
+        first_plan = torch.tensor([[0, .25], [.25, 0], [.25, 0], [0, .25]], dtype=torch.float64)
+        second_plan = torch.zeros((8, 4), dtype=torch.float64)
+        second_plan[torch.arange(8), torch.tensor([2, 0, 1, 3, 1, 2, 3, 0])] = 0.125
+        cache = PlanCache((first_plan, second_plan))
+        first = torch.tensor([1, 0])
+        second = torch.tensor([1, 2, 0, 3])
+        expected = (
+            self.cluster.features[0].weight[first], self.cluster.features[0].bias[first],
+            self.cluster.features[3].weight[second][:, first], self.cluster.features[3].bias[second],
+            self.cluster.classifier.weight[:, second], self.cluster.classifier.bias,
+        )
+        with mock.patch("clusflot.core.ot_align.ot.emd", side_effect=AssertionError("Unexpected EMD solve")):
+            aligned, _, cost = ot_align_upload(local, self.cluster, cache)
+            hard = _project_model(self.cluster, local, cache, downlink=True, alpha=0.7, hard_downlink=True)
+            soft, _, _ = ot_prune_dispatch(self.cluster, local, 0.5, cache, alpha=0.7)
+            repeated, repeated_cache, repeated_cost = ot_align_upload(local, self.cluster, cache)
+
+        for result, history, selected in zip(hard.parameters(), local.parameters(), expected, strict=True):
+            torch.testing.assert_close(result, torch.lerp(history, selected, 0.7))
+        self.assertFalse(torch.equal(hard.features[0].weight, soft.features[0].weight))
+        self.assertIs(repeated_cache, cache)
+        self.assertEqual(repeated_cost, cost)
+        for result, baseline in zip(repeated.parameters(), aligned.parameters(), strict=True):
+            torch.testing.assert_close(result, baseline, rtol=0.0, atol=0.0)
+
+    @torch.no_grad()
+    def test_hard_downlink_preserves_cifar_local_batchnorm(self):
+        cluster = CIFAR10CNN(width=4, local_batchnorm=True)
+        local = build_submodel(cluster, rho=0.5)
+        for norm in local.local_norms:
+            norm.weight.fill_(2)
+            norm.bias.fill_(3)
+            norm.running_mean.fill_(4)
+            norm.running_var.fill_(5)
+            norm.num_batches_tracked.fill_(6)
+        _, cache, _ = ot_align_upload(local, cluster)
+        hard = _project_model(cluster, local, cache, downlink=True, alpha=1.0, hard_downlink=True)
+        for result, history in zip(hard.local_norms, local.local_norms, strict=True):
+            for name, value in history.state_dict().items():
+                torch.testing.assert_close(result.state_dict()[name], value, rtol=0.0, atol=0.0)
 
     def test_distance_is_probability_weighted_and_frobenius_normalized(self):
         cluster = nn.Sequential(nn.Linear(1, 2, bias=False), nn.Linear(2, 2))

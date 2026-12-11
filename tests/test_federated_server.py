@@ -6,8 +6,8 @@ from unittest.mock import patch
 import torch
 
 from clusflot.core.ot_align import _project_model, ot_align_upload
-from clusflot.core.server import ClusFLOTServer, Upload, _layer_cosine
-from clusflot.models.prunable_models import HARCNN
+from clusflot.core.server import ClusFLOTServer, Upload, _cosine_clusters, _layer_cosine
+from clusflot.models.prunable_models import CIFAR10CNN, HARCNN
 
 
 class FederatedServerTest(unittest.TestCase):
@@ -58,6 +58,30 @@ class FederatedServerTest(unittest.TestCase):
         update = (torch.tensor([100.0, 0.0]), torch.tensor([0.1, 0.0]))
         cluster = (torch.tensor([-100.0, 0.0]), torch.tensor([0.1, 0.0]))
         self.assertAlmostEqual(_layer_cosine(update, cluster), 0.0)
+
+    def test_local_bn_ward_warmup_normalizes_each_layer(self):
+        reference = CIFAR10CNN(width=4, local_batchnorm=True)
+        rates = dict.fromkeys(range(1, 5), 0.0)
+        server = ClusFLOTServer(reference, rates, clusters=2)
+        packets = {client: server.dispatch(1, client) for client in rates}
+        uploads = {}
+        with torch.no_grad():
+            for client, packet in packets.items():
+                local = deepcopy(packet.model)
+                local.features[9].bias.add_(10.0)
+                local.classifier.bias[0].add_(0.01 if client <= 2 else -0.01)
+                uploads[client] = Upload(local, 1)
+        with patch("clusflot.core.server._cosine_clusters", wraps=_cosine_clusters) as cluster:
+            result = server.finish_round(1, packets, uploads)
+        self.assertTrue(cluster.call_args.kwargs["ward"])
+        conv_size = sum(p.numel() for p in reference.features[9].parameters())
+        for vector in cluster.call_args.args[0]:
+            self.assertAlmostEqual(float(vector[:conv_size].norm()), 1.0, places=6)
+            self.assertAlmostEqual(float(vector[conv_size:].norm()), 1.0, places=6)
+        assignments = result["clients"]
+        self.assertEqual(assignments[1]["cluster"], assignments[2]["cluster"])
+        self.assertEqual(assignments[3]["cluster"], assignments[4]["cluster"])
+        self.assertNotEqual(assignments[1]["cluster"], assignments[3]["cluster"])
 
     def test_directional_drift_scores_each_candidate_only_for_flagged_clients(self):
         torch.manual_seed(0)
