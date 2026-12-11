@@ -44,8 +44,8 @@ cifar,feature-drift,fedrolex,42,cifar/feature-drift/fedrolex/seed-42,complete,
 cifar,feature-drift,mscfl,42,cifar/feature-drift/mscfl/seed-42,complete,
 cifar,feature-drift,subflot,42,cifar/feature-drift/subflot/seed-42,complete,
 cifar,feature-drift,clusflot,42,cifar/feature-drift/clusflot/seed-42,complete,
-cifar,label-static,heterofl,42,cifar/label-static/heterofl/seed-42,missing,"config.json, rounds.csv, clients.jsonl, summary.json"
-cifar,label-static,fedrolex,42,cifar/label-static/fedrolex/seed-42,missing,"config.json, rounds.csv, clients.jsonl, summary.json"
-cifar,label-static,mscfl,42,cifar/label-static/mscfl/seed-42,missing,"config.json, rounds.csv, clients.jsonl, summary.json"
-cifar,label-static,subflot,42,cifar/label-static/subflot/seed-42,missing,"config.json, rounds.csv, clients.jsonl, summary.json"
-cifar,label-static,clusflot,42,cifar/label-static/clusflot/seed-42,missing,"config.json, rounds.csv, clients.jsonl, summary.json"
+cifar,label-static,heterofl,42,cifar/label-static/heterofl/seed-42,complete,
+cifar,label-static,fedrolex,42,cifar/label-static/fedrolex/seed-42,complete,
+cifar,label-static,mscfl,42,cifar/label-static/mscfl/seed-42,complete,
+cifar,label-static,subflot,42,cifar/label-static/subflot/seed-42,complete,
+cifar,label-static,clusflot,42,cifar/label-static/clusflot/seed-42,complete,
