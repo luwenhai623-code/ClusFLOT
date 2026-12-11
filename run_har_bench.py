@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 import csv
 from hashlib import file_digest, sha256
 import json
@@ -10,9 +11,12 @@ from pathlib import Path
 from statistics import mean
 from time import perf_counter
 
+import numpy as np
 import torch
 
-from clusflot.baselines.accounting import conv_linear_training_flops, model_params, model_payload_bytes
+from clusflot.baselines.accounting import (
+    channel_mask_payload_bytes, conv_linear_training_flops, model_params, model_payload_bytes,
+)
 from clusflot.baselines.mscfl import MSCFLServer, train_mscfl_client
 from clusflot.baselines.slicing import SlicingServer
 from clusflot.baselines.subflot import SubFLOTServer
@@ -24,10 +28,11 @@ from run_har_smoke import _assign_clients
 
 
 METHODS = ("heterofl", "fedrolex", "mscfl", "subflot", "clusflot")
-SCENARIOS = ("static", "drift")
+SCENARIOS = ("static", "drift", "gradual")
 PROTOCOL_SEED = 42
 ADAM = "adam"
 MSCFL_HAMMING_THRESHOLD = 1.1
+GRADUAL_LEVELS = {16: 1, 18: 2, 20: 3, 22: 4, 24: 5}
 
 
 def _digest(path: Path) -> str:
@@ -63,30 +68,32 @@ def _server(method, model, rates):
 
 def _one_client(packet, train, test, round_id, client_id, args):
     seed = args.seed + 100 * round_id + client_id
-    pre = evaluate_client(packet.model, test, args.device)
+    fast = getattr(args, "vision_fast_path", False)
+    pre = evaluate_client(packet.model, test, args.device, vision_fast_path=fast)
     is_mscfl = args.method == "mscfl"
     if is_mscfl:
         upload, training = train_mscfl_client(
             packet.model, train, args.device, packet.rho, pre_epochs=args.mscfl_pre_epochs,
             local_epochs=args.local_epochs, batch_size=args.batch_size, lr=args.lr, seed=seed,
+            vision_fast_path=fast,
         )
         phase_examples = training["phase_examples"]
         train_flops = (conv_linear_training_flops(packet.model) * phase_examples["full"]
                        + conv_linear_training_flops(upload.model) * phase_examples["pruned"])
-        # Two channel bitsets of known widths, each padded to a byte boundary.
-        mask_bytes = sum((packet.model.features[i].out_channels + 7) // 8 for i in (0, 3))
+        mask_bytes = channel_mask_payload_bytes(packet.model)
     else:
         trained, training = train_client(
             packet.model, train, args.device, packet.rho, packet.migration_age,
             local_epochs=args.local_epochs, batch_size=args.batch_size, lr=args.lr, seed=seed,
             sar_lambda=1.0 if args.method in ("clusflot", "subflot") else 0.0, optimizer=ADAM,
+            vision_fast_path=fast,
         )
         upload = Upload(trained, len(train[1]))
         train_flops = conv_linear_training_flops(upload.model) * training["examples_seen"]
         mask_bytes = 0
     if is_mscfl and sum(training["phase_examples"].values()) != args.local_epochs * upload.samples:
         raise RuntimeError("MSCFL local phases did not use the common number of training examples")
-    post = evaluate_client(upload.model, test, args.device)
+    post = evaluate_client(upload.model, test, args.device, vision_fast_path=fast)
     return upload, {
         "pre": pre, "post": post, "training": training, "rho": packet.rho,
         "download_bytes": model_payload_bytes(packet.model),
@@ -98,20 +105,27 @@ def _one_client(packet, train, test, round_id, client_id, args):
 
 
 def _round(server, clients, scenario, round_id, args, results):
-    after_shift = args.scenario == "drift" and round_id > args.drift_after
+    gradual = args.scenario == "gradual"
+    if gradual:
+        phase = max((level for start, level in GRADUAL_LEVELS.items() if start <= round_id), default=0)
+    else:
+        phase = args.scenario in ("drift", "feature-drift") and round_id > args.drift_after
+    after_shift = bool(phase)
     dispatches, uploads, details = {}, {}, {}
     dispatch_seconds = 0.0
     start = perf_counter()
-    for client_id, data in clients.items():
+    for client_id in clients:
         begin = perf_counter()
         packet = server.dispatch(round_id, client_id)
         dispatch_seconds += perf_counter() - begin
         dispatches[client_id] = packet
-        train, test, offset, is_shifted = results[after_shift][client_id]
+        train, test, offset, is_shifted = results[phase][client_id]
         upload, row = _one_client(packet, train, test, round_id, client_id, args)
         uploads[client_id] = upload
         row.update(label_offset=offset, in_shift_group=client_id in scenario.shifted_subjects,
                    shifted=is_shifted)
+        if gradual:
+            row["shift_fraction"] = phase / 5 if is_shifted else 0.0
         details[client_id] = row
     client_seconds = perf_counter() - start - dispatch_seconds
     begin = perf_counter()
@@ -127,8 +141,8 @@ def _round(server, clients, scenario, round_id, args, results):
         "clients": len(values),
         "macro_accuracy_pre": mean(row["pre"]["accuracy"] for row in values),
         "macro_accuracy": mean(row["post"]["accuracy"] for row in values),
-        "shift_group_accuracy_pre": mean(row["pre"]["accuracy"] for row in shifted_group),
-        "shift_group_accuracy": mean(row["post"]["accuracy"] for row in shifted_group),
+        "shift_group_accuracy_pre": mean(row["pre"]["accuracy"] for row in shifted_group) if shifted_group else None,
+        "shift_group_accuracy": mean(row["post"]["accuracy"] for row in shifted_group) if shifted_group else None,
         "control_accuracy": mean(row["post"]["accuracy"] for row in values if not row["in_shift_group"]),
         "triggered": sum(bool(row.get("triggered")) for row in values),
         "migrated": sum(bool(row.get("migrated")) for row in values),
@@ -168,6 +182,8 @@ def _args():
     args = parser.parse_args()
     if args.rounds <= args.drift_after or args.drift_after < 1:
         parser.error("Require 1 <= drift-after < rounds")
+    if args.scenario == "gradual" and args.rounds < 25:
+        parser.error("The five-stage gradual protocol requires at least 25 rounds")
     if not 1 <= args.mscfl_pre_epochs < args.local_epochs or args.batch_size < 1 or args.seed < 0:
         parser.error("Require positive batch size, nonnegative seed, and 0 < MSCFL pre epochs < local epochs")
     if not args.manifest.is_file() or not args.archive.is_file():
@@ -202,6 +218,8 @@ def main() -> None:
                 offsets[i], after_shift and i in scenario.shifted_subjects)
             for i, data in clients.items()
         }
+    if args.scenario == "gradual":
+        results = _gradual_results(results[False], results[True], scenario.shifted_subjects)
 
     destination = args.output / args.scenario / args.method / f"seed-{args.seed}"
     destination.mkdir(parents=True, exist_ok=False)
@@ -217,13 +235,50 @@ def main() -> None:
         "post_shift_label_offsets": scenario.post_shift_offsets, "shifted_subjects": sorted(scenario.shifted_subjects),
         "method_settings": method_settings,
     }
+    if args.scenario == "gradual":
+        config.update(gradual_started_at=16, gradual_transition_through=25,
+                      gradual_schedule={start: level / 5 for start, level in GRADUAL_LEVELS.items()},
+                      gradual_partition="nested seeded window remapping within each participant and split")
+    _write_run(server, clients, scenario, args, results, config, destination)
+
+
+def _gradual_results(original, shifted, moved):
+    """Apply a nested fraction of the final label remap to each client's windows."""
+    stages = {0: original, 5: shifted}
+    stages.update({level: dict(original) for level in range(1, 5)})
+    for client in sorted(moved):
+        partial = {level: [] for level in range(1, 5)}
+        for split, ((windows, old), (_, new)) in enumerate(zip(original[client][:2], shifted[client][:2], strict=True)):
+            generator = np.random.default_rng(np.random.SeedSequence([PROTOCOL_SEED, client, split]))
+            order = torch.from_numpy(generator.permutation(len(old)))
+            for level in range(1, 5):
+                indices = order[:round(len(old) * level / 5)]
+                labels = old.clone()
+                labels[indices] = new[indices]
+                partial[level].append((windows, labels))
+        for level, (train, test) in partial.items():
+            stages[level][client] = (train, test, None, True)
+    return stages
+
+
+def _write_run(server, clients, scenario, args, results, config, destination, *, prefix=(), fork_at=None):
+    """Persist every complete round and optionally fork a deterministic shared prefix."""
     _write_json(destination / "config.json", config)
     metrics = []
+    checkpoint = None
+    recorded_prefix = []
     with (destination / "rounds.csv").open("w", newline="", encoding="utf-8") as rows, \
             (destination / "clients.jsonl").open("w", encoding="utf-8") as client_rows:
         writer = None
         for round_id in range(1, args.rounds + 1):
-            row, details = _round(server, clients, scenario, round_id, args, results)
+            if round_id <= len(prefix):
+                row, details = prefix[round_id - 1]
+            else:
+                row, details = _round(server, clients, scenario, round_id, args, results)
+            if fork_at is not None and round_id <= fork_at:
+                recorded_prefix.append((row, details))
+                if round_id == fork_at:
+                    checkpoint = deepcopy(server)
             if writer is None:
                 writer = csv.DictWriter(rows, fieldnames=list(row))
                 writer.writeheader()
@@ -232,13 +287,15 @@ def main() -> None:
             writer.writerow(row)
             rows.flush()
             metrics.append(row)
+            shifted = row["shift_group_accuracy"]
             print(f"{args.scenario}/{args.method}/{args.seed} r{round_id:02d} "
-                  f"acc={row['macro_accuracy']:.4f} shift={row['shift_group_accuracy']:.4f} "
+                  f"acc={row['macro_accuracy']:.4f} shift={f'{shifted:.4f}' if shifted is not None else 'n/a'} "
                   f"flags={row['triggered']} moved={row['migrated']} "
                   f"server={row['server_s']:.3f}s EMD={row['emd_solves']}", flush=True)
     _write_json(destination / "summary.json", {"rounds_completed": len(metrics),
                                                 "last_round": metrics[-1],
                                                 "total_emd_solves": sum(r["emd_solves"] for r in metrics)})
+    return checkpoint, recorded_prefix
 
 
 def _write_json(path: Path, value: dict) -> None:

@@ -164,3 +164,9 @@ python run_har_smoke.py --archive data/uci-har.zip --manifest artifacts/day2/har
 本次在同一块 RTX 5060 Ti 上复跑 ClusFLOT 静态与突变漂移各 40 轮，训练种子为 42。沿用 Day 3 的数据划分、初始模型、剪枝率和本地训练预算。原始五方法对照仍可从 [Day 3 Seed42 Release](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/day3-seed42) 获取。
 
 修订版第 21 轮正确迁入目标簇的人数为 8/8。漂移组第 40 轮宏准确率为 75.83%，原 ClusFLOT 为 52.07%。详细验收、原始对照和系统耗时见 [修订版记录](artifacts/day3-hotfix/README.md)。[下载完整源码和日志](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/day3-hotfix-seed42)。
+
+## Day 4 优先结果
+
+Day 4 对比五种方法，覆盖 UCI-HAR 的静态、突变和渐进漂移，以及 CIFAR-10 的静态特征域、特征漂移和静态标签偏斜。本包收录 35/50 个完整核验的实验单元。按场景报告客户端训练后宏准确率、配对服务端耗时、EMD 求解次数和数据完整性。
+
+[实验协议与结果](artifacts/day4/README.md) · [逐种子表](artifacts/day4/report/per_seed.csv) · [种子汇总](artifacts/day4/report/aggregate.csv) · [完整性记录](artifacts/day4/report/integrity.csv) · [发布包](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/day4-har)

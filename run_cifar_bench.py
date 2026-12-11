@@ -1,0 +1,118 @@
+"""Run matched CIFAR-10 feature-shift or label-skew cells."""
+
+from __future__ import annotations
+
+import argparse
+from copy import copy
+from pathlib import Path
+
+import torch
+
+from clusflot.baselines.accounting import model_params
+from clusflot.cifar_split import load_cifar10_clients
+from clusflot.models.prunable_models import CIFAR10CNN
+from run_har_bench import ADAM, METHODS, PROTOCOL_SEED, _digest, _model_digest, _server, _write_run
+from run_har_smoke import DriftScenario, _assign_clients
+
+
+SCENARIOS = ("feature-static", "feature-drift", "label-static", "feature-pair")
+
+
+def _args():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--method", choices=METHODS, required=True)
+    parser.add_argument("--scenario", choices=SCENARIOS, required=True)
+    parser.add_argument("--archive", type=Path, default=Path("data/cifar-10-python.tar.gz"))
+    parser.add_argument("--output", type=Path, default=Path("artifacts/day4/cifar"))
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--rounds", type=int, default=40)
+    parser.add_argument("--drift-after", type=int, default=20)
+    parser.add_argument("--local-epochs", type=int, default=3)
+    parser.add_argument("--mscfl-pre-epochs", type=int, default=1)
+    parser.add_argument("--batch-size", type=int, default=128)
+    parser.add_argument("--lr", type=float, default=0.002)
+    parser.add_argument("--beta", type=float, default=0.3)
+    args = parser.parse_args()
+    if not 1 <= args.drift_after < args.rounds:
+        parser.error("Require 1 <= drift-after < rounds")
+    if args.seed < 0 or not 1 <= args.mscfl_pre_epochs < args.local_epochs or args.batch_size < 1:
+        parser.error("Require a nonnegative seed, a positive batch size and two nonempty MSCFL phases")
+    if not args.archive.is_file():
+        parser.error("The official CIFAR-10 Python archive must exist")
+    return args
+
+
+def main() -> None:
+    args = _args()
+    torch.set_num_threads(1)
+    torch.manual_seed(args.seed)
+    args.vision_fast_path = args.device == "cuda"
+    if args.vision_fast_path:
+        if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
+            raise RuntimeError("The CIFAR CUDA mode requires a BF16-capable GPU")
+        torch.backends.cudnn.deterministic = True
+        torch.cuda.init()
+
+    label = args.scenario == "label-static"
+    paired = args.scenario == "feature-pair"
+    clients, partition = load_cifar10_clients(args.archive, scenario="label" if label else "feature",
+                                              seed=PROTOCOL_SEED, beta=args.beta)
+    clients = dict(sorted(clients.items()))
+    pruning, domain = _assign_clients(list(clients), PROTOCOL_SEED)
+    if label:
+        domain = DriftScenario(dict.fromkeys(clients, 0), set())
+    initial_model = CIFAR10CNN()
+    reference_hash = _model_digest(initial_model)
+    server, method_settings = _server(args.method, initial_model, pruning)
+    if args.method == "mscfl":
+        method_settings.update(pre_epochs=args.mscfl_pre_epochs,
+                               post_epochs=args.local_epochs - args.mscfl_pre_epochs)
+    results = {}
+    for after_shift, rotations in ((False, domain.initial_offsets), (True, domain.post_shift_offsets)):
+        results[after_shift] = {
+            i: (data.arrays("train", rotation_quarters=rotations[i]),
+                data.arrays("test", rotation_quarters=rotations[i]),
+                rotations[i], after_shift and i in domain.shifted_subjects)
+            for i, data in clients.items()
+        }
+
+    config = {
+        "dataset": "cifar10", "dataset_protocol": partition["partition"], "architecture": "CIFAR10CNN",
+        "method": args.method, "seed": args.seed, "protocol_seed": PROTOCOL_SEED,
+        "rounds": args.rounds, "drift_after": args.drift_after, "local_epochs": args.local_epochs,
+        "batch_size": args.batch_size, "lr": args.lr, "optimizer": ADAM, "device": args.device,
+        "device_name": torch.cuda.get_device_name(0) if args.vision_fast_path else "cpu",
+        "torch": str(torch.__version__), "cuda": torch.version.cuda if args.vision_fast_path else None,
+        "archive_sha256": _digest(args.archive), "manifest_sha256": partition["assignment_sha256"],
+        "split_sha256": partition["assignment_sha256"], "partition": partition,
+        "initial_model_sha256": reference_hash, "initial_model_params": model_params(initial_model),
+        "pruning_rates": pruning, "initial_label_offsets": domain.initial_offsets,
+        "post_shift_label_offsets": domain.post_shift_offsets, "shifted_subjects": sorted(domain.shifted_subjects),
+        "offset_unit": "quarter_turns_counterclockwise", "method_settings": method_settings,
+        "server_torch_threads": torch.get_num_threads(),
+        "client_precision": "bf16_autocast_fp32_parameters" if args.vision_fast_path else "fp32",
+        "client_batching": "device_indexed_channels_last_fused_adam" if args.vision_fast_path else "data_loader",
+        "paired_feature_prefix_rounds": args.drift_after if paired else 0,
+    }
+    if paired:
+        static = copy(args)
+        static.scenario = "feature-static"
+        checkpoint, prefix = _run(server, clients, domain, static, results, config, fork_at=args.drift_after)
+        if checkpoint is None:
+            raise RuntimeError("Cannot start the drift branch without its static checkpoint")
+        args.scenario = "feature-drift"
+        _run(checkpoint, clients, domain, args, results, config, prefix=prefix)
+    else:
+        _run(server, clients, domain, args, results, config)
+
+
+def _run(server, clients, domain, args, results, config, **options):
+    destination = args.output / args.scenario / args.method / f"seed-{args.seed}"
+    destination.mkdir(parents=True, exist_ok=False)
+    return _write_run(server, clients, domain, args, results,
+                      {**config, "scenario": args.scenario}, destination, **options)
+
+
+if __name__ == "__main__":
+    main()
