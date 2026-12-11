@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from copy import copy
+import math
 from pathlib import Path
 
 import torch
@@ -32,12 +33,19 @@ def _args():
     parser.add_argument("--mscfl-pre-epochs", type=int, default=1)
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--lr", type=float, default=0.002)
+    parser.add_argument("--sar-lambda", type=float, default=1.0)
     parser.add_argument("--beta", type=float, default=0.3)
     args = parser.parse_args()
-    if not 1 <= args.drift_after < args.rounds:
-        parser.error("Require 1 <= drift-after < rounds")
+    if args.rounds < 1:
+        parser.error("Require at least one round")
+    if args.scenario in ("feature-drift", "feature-pair") and not 1 <= args.drift_after < args.rounds:
+        parser.error("Drift scenarios require 1 <= drift-after < rounds")
     if args.seed < 0 or not 1 <= args.mscfl_pre_epochs < args.local_epochs or args.batch_size < 1:
         parser.error("Require a nonnegative seed, a positive batch size and two nonempty MSCFL phases")
+    if not math.isfinite(args.sar_lambda) or args.sar_lambda < 0.0:
+        parser.error("SAR lambda must be finite and nonnegative")
+    if args.method not in ("clusflot", "subflot") and args.sar_lambda != 1.0:
+        parser.error("Only ClusFLOT and SubFLOT support SAR")
     if not args.archive.is_file():
         parser.error("The official CIFAR-10 Python archive must exist")
     return args
@@ -65,6 +73,8 @@ def main() -> None:
     initial_model = CIFAR10CNN()
     reference_hash = _model_digest(initial_model)
     server, method_settings = _server(args.method, initial_model, pruning)
+    if args.method in ("clusflot", "subflot"):
+        method_settings["sar_lambda"] = args.sar_lambda
     if args.method == "mscfl":
         method_settings.update(pre_epochs=args.mscfl_pre_epochs,
                                post_epochs=args.local_epochs - args.mscfl_pre_epochs)

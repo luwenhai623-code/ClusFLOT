@@ -82,10 +82,11 @@ def _one_client(packet, train, test, round_id, client_id, args):
                        + conv_linear_training_flops(upload.model) * phase_examples["pruned"])
         mask_bytes = channel_mask_payload_bytes(packet.model)
     else:
+        sar_lambda = getattr(args, "sar_lambda", 1.0) if args.method in ("clusflot", "subflot") else 0.0
         trained, training = train_client(
             packet.model, train, args.device, packet.rho, packet.migration_age,
             local_epochs=args.local_epochs, batch_size=args.batch_size, lr=args.lr, seed=seed,
-            sar_lambda=1.0 if args.method in ("clusflot", "subflot") else 0.0, optimizer=ADAM,
+            sar_lambda=sar_lambda, optimizer=ADAM,
             vision_fast_path=fast,
         )
         upload = Upload(trained, len(train[1]))
