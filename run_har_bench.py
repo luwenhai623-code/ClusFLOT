@@ -71,13 +71,14 @@ def _server(method, model, rates):
 def _one_client(packet, train, test, round_id, client_id, args):
     seed = args.seed + 100 * round_id + client_id
     fast = getattr(args, "vision_fast_path", False)
+    optimizer = getattr(args, "optimizer", ADAM)
     pre = evaluate_client(packet.model, test, args.device, vision_fast_path=fast)
     is_mscfl = args.method == "mscfl"
     if is_mscfl:
         upload, training = train_mscfl_client(
             packet.model, train, args.device, packet.rho, pre_epochs=args.mscfl_pre_epochs,
             local_epochs=args.local_epochs, batch_size=args.batch_size, lr=args.lr, seed=seed,
-            vision_fast_path=fast,
+            optimizer=optimizer, vision_fast_path=fast,
         )
         phase_examples = training["phase_examples"]
         train_flops = (conv_linear_training_flops(packet.model) * phase_examples["full"]
@@ -88,7 +89,7 @@ def _one_client(packet, train, test, round_id, client_id, args):
         trained, training = train_client(
             packet.model, train, args.device, packet.rho, packet.migration_age,
             local_epochs=args.local_epochs, batch_size=args.batch_size, lr=args.lr, seed=seed,
-            sar_lambda=sar_lambda, optimizer=ADAM,
+            sar_lambda=sar_lambda, optimizer=optimizer,
             vision_fast_path=fast,
         )
         upload = Upload(trained, len(train[1]))

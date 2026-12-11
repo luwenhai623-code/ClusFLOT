@@ -11,6 +11,7 @@ import torch
 
 from clusflot.baselines.accounting import model_params
 from clusflot.cifar_split import load_cifar10_clients
+from clusflot.core.client import SGD_MOMENTUM, SGD_WEIGHT_DECAY
 from clusflot.models.prunable_models import CIFAR10CNN
 from run_har_bench import ADAM, METHODS, PROTOCOL_SEED, _digest, _model_digest, _server, _write_run
 from run_har_smoke import DriftScenario, _assign_clients
@@ -33,11 +34,16 @@ def _args():
     parser.add_argument("--local-epochs", type=int, default=3)
     parser.add_argument("--mscfl-pre-epochs", type=int, default=1)
     parser.add_argument("--batch-size", type=int, default=128)
-    parser.add_argument("--lr", type=float, default=0.002)
+    parser.add_argument("--optimizer", choices=(ADAM, "sgd"), default=ADAM)
+    parser.add_argument("--lr", type=float)
     parser.add_argument("--sar-lambda", type=float)
     parser.add_argument("--local-batchnorm", action="store_true")
     parser.add_argument("--beta", type=float, default=0.3)
     args = parser.parse_args()
+    if args.lr is None:
+        args.lr = 0.02 if args.optimizer == "sgd" else 0.002
+    if not math.isfinite(args.lr) or args.lr <= 0.0:
+        parser.error("Learning rate must be finite and positive")
     if args.rounds < 1:
         parser.error("Require at least one round")
     if args.scenario in ("feature-drift", "feature-pair") and not 1 <= args.drift_after < args.rounds:
@@ -81,10 +87,18 @@ def main() -> None:
     reference_hash = _model_digest(initial_model)
     server, method_settings = _server(args.method, initial_model, pruning)
     if args.method in ("clusflot", "subflot"):
-        method_settings["sar_lambda"] = args.sar_lambda
+        method_settings.update(sar_lambda=args.sar_lambda, ot_projection_dtype="float32",
+                               emd_cost_dtype="float64")
+    if args.method == "clusflot":
+        method_settings["anchor_projection_layers"] = 2
     if args.method == "mscfl":
         method_settings.update(pre_epochs=args.mscfl_pre_epochs,
                                post_epochs=args.local_epochs - args.mscfl_pre_epochs)
+    client_batching = "data_loader"
+    if args.vision_fast_path:
+        client_batching = "device_indexed_channels_last"
+        if args.optimizer == ADAM:
+            client_batching += "_fused_adam"
     results = {}
     for after_shift, rotations in ((False, domain.initial_offsets), (True, domain.post_shift_offsets)):
         results[after_shift] = {
@@ -98,7 +112,7 @@ def main() -> None:
         "dataset": "cifar10", "dataset_protocol": partition["partition"], "architecture": "CIFAR10CNN",
         "method": args.method, "seed": args.seed, "protocol_seed": PROTOCOL_SEED,
         "rounds": args.rounds, "drift_after": args.drift_after, "local_epochs": args.local_epochs,
-        "batch_size": args.batch_size, "lr": args.lr, "optimizer": ADAM, "device": args.device,
+        "batch_size": args.batch_size, "lr": args.lr, "optimizer": args.optimizer, "device": args.device,
         "device_name": torch.cuda.get_device_name(0) if args.vision_fast_path else "cpu",
         "torch": str(torch.__version__), "cuda": torch.version.cuda if args.vision_fast_path else None,
         "archive_sha256": _digest(args.archive), "manifest_sha256": partition["assignment_sha256"],
@@ -109,9 +123,11 @@ def main() -> None:
         "offset_unit": "quarter_turns_counterclockwise", "method_settings": method_settings,
         "server_torch_threads": torch.get_num_threads(),
         "client_precision": "bf16_autocast_fp32_parameters" if args.vision_fast_path else "fp32",
-        "client_batching": "device_indexed_channels_last_fused_adam" if args.vision_fast_path else "data_loader",
+        "client_batching": client_batching,
         "paired_feature_prefix_rounds": args.drift_after if paired else 0,
     }
+    if args.optimizer == "sgd":
+        config["optimizer_options"] = {"momentum": SGD_MOMENTUM, "weight_decay": SGD_WEIGHT_DECAY}
     if args.local_batchnorm:
         config["architecture"] = "CIFAR10CNN+LocalBatchNorm"
         config["batchnorm_policy"] = "client_local_affine_and_running_statistics"
