@@ -2,7 +2,10 @@
 
 ## 最新实验与审计
 
+- [Step 19 · CIFAR-10 旋转域漂移三组配对重复](artifacts/step19/report.md) · [审计汇总](artifacts/step19/summary.csv) · [原始日志](artifacts/step19/results) · [Release 与 ZIP](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/step19-cifar10-paired)
 - [Step 18b · UCI-HAR 的 SAR 强度消融](artifacts/step18b/report.md) · [审计汇总](artifacts/step18b/summary.csv) · [原始日志](artifacts/step18b/results) · [Release 与 ZIP](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/step18b-har-sar)
+
+[下载 Step 18b 与 Step 19 合并审计工作簿](https://github.com/luwenhai623-code/ClusFLOT/releases/download/step19-cifar10-paired/ClusFLOT-Audit.xlsx) · [逐次配对差](artifacts/step19/paired_differences.csv) · [R21 客户端去向](artifacts/step19/r21_destinations.csv)
 
 ## UCI-HAR 时间块划分与消融实验
 

@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "checks": 1648,
+  "units": 18,
+  "contrasts": 64,
+  "protocol": "Count matrix from clients.jsonl / reconstructed test denominators in rep*.u8; linear p95; paired sample SD."
+}

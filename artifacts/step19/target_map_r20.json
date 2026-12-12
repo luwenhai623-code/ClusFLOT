@@ -1,0 +1,409 @@
+{
+  "rep0-mscfl": {
+    "mapping_source_round": 20,
+    "cluster_by_rotation_counts": [
+      [
+        6,
+        5,
+        7
+      ],
+      [
+        4,
+        2,
+        3
+      ],
+      [
+        0,
+        3,
+        0
+      ]
+    ],
+    "hungarian_matched_clients": 14,
+    "number_of_optimal_assignments": 1,
+    "rotation_to_target_cluster": {
+      "0": 1,
+      "1": 2,
+      "2": 0
+    },
+    "target_candidates": {
+      "0": [
+        1
+      ],
+      "1": [
+        2
+      ],
+      "2": [
+        0
+      ]
+    },
+    "target_ambiguous": {
+      "0": false,
+      "1": false,
+      "2": false
+    },
+    "mapping_frozen_before_drift": true,
+    "algorithm": "Exhaustive 3! maximum assignment, lexicographic tie choice. Strict counts exclude non-unique and nonmodal targets."
+  },
+  "rep0-prefix": {
+    "mapping_source_round": 20,
+    "cluster_by_rotation_counts": [
+      [
+        9,
+        0,
+        2
+      ],
+      [
+        1,
+        10,
+        1
+      ],
+      [
+        0,
+        0,
+        7
+      ]
+    ],
+    "hungarian_matched_clients": 26,
+    "number_of_optimal_assignments": 1,
+    "rotation_to_target_cluster": {
+      "0": 0,
+      "1": 1,
+      "2": 2
+    },
+    "target_candidates": {
+      "0": [
+        0
+      ],
+      "1": [
+        1
+      ],
+      "2": [
+        2
+      ]
+    },
+    "target_ambiguous": {
+      "0": false,
+      "1": false,
+      "2": false
+    },
+    "mapping_frozen_before_drift": true,
+    "algorithm": "Exhaustive 3! maximum assignment, lexicographic tie choice. Strict counts exclude non-unique and nonmodal targets."
+  },
+  "rep0-clusflot": {
+    "mapping_source_round": 20,
+    "cluster_by_rotation_counts": [
+      [
+        9,
+        0,
+        2
+      ],
+      [
+        1,
+        10,
+        1
+      ],
+      [
+        0,
+        0,
+        7
+      ]
+    ],
+    "hungarian_matched_clients": 26,
+    "number_of_optimal_assignments": 1,
+    "rotation_to_target_cluster": {
+      "0": 0,
+      "1": 1,
+      "2": 2
+    },
+    "target_candidates": {
+      "0": [
+        0
+      ],
+      "1": [
+        1
+      ],
+      "2": [
+        2
+      ]
+    },
+    "target_ambiguous": {
+      "0": false,
+      "1": false,
+      "2": false
+    },
+    "mapping_frozen_before_drift": true,
+    "algorithm": "Exhaustive 3! maximum assignment, lexicographic tie choice. Strict counts exclude non-unique and nonmodal targets."
+  },
+  "rep1-mscfl": {
+    "mapping_source_round": 20,
+    "cluster_by_rotation_counts": [
+      [
+        8,
+        8,
+        7
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ]
+    ],
+    "hungarian_matched_clients": 12,
+    "number_of_optimal_assignments": 1,
+    "rotation_to_target_cluster": {
+      "0": 0,
+      "1": 1,
+      "2": 2
+    },
+    "target_candidates": {
+      "0": [
+        0
+      ],
+      "1": [
+        1
+      ],
+      "2": [
+        2
+      ]
+    },
+    "target_ambiguous": {
+      "0": true,
+      "1": false,
+      "2": false
+    },
+    "mapping_frozen_before_drift": true,
+    "algorithm": "Exhaustive 3! maximum assignment, lexicographic tie choice. Strict counts exclude non-unique and nonmodal targets."
+  },
+  "rep1-prefix": {
+    "mapping_source_round": 20,
+    "cluster_by_rotation_counts": [
+      [
+        0,
+        0,
+        9
+      ],
+      [
+        10,
+        0,
+        1
+      ],
+      [
+        0,
+        10,
+        0
+      ]
+    ],
+    "hungarian_matched_clients": 29,
+    "number_of_optimal_assignments": 1,
+    "rotation_to_target_cluster": {
+      "0": 1,
+      "1": 2,
+      "2": 0
+    },
+    "target_candidates": {
+      "0": [
+        1
+      ],
+      "1": [
+        2
+      ],
+      "2": [
+        0
+      ]
+    },
+    "target_ambiguous": {
+      "0": false,
+      "1": false,
+      "2": false
+    },
+    "mapping_frozen_before_drift": true,
+    "algorithm": "Exhaustive 3! maximum assignment, lexicographic tie choice. Strict counts exclude non-unique and nonmodal targets."
+  },
+  "rep1-clusflot": {
+    "mapping_source_round": 20,
+    "cluster_by_rotation_counts": [
+      [
+        0,
+        0,
+        9
+      ],
+      [
+        10,
+        0,
+        1
+      ],
+      [
+        0,
+        10,
+        0
+      ]
+    ],
+    "hungarian_matched_clients": 29,
+    "number_of_optimal_assignments": 1,
+    "rotation_to_target_cluster": {
+      "0": 1,
+      "1": 2,
+      "2": 0
+    },
+    "target_candidates": {
+      "0": [
+        1
+      ],
+      "1": [
+        2
+      ],
+      "2": [
+        0
+      ]
+    },
+    "target_ambiguous": {
+      "0": false,
+      "1": false,
+      "2": false
+    },
+    "mapping_frozen_before_drift": true,
+    "algorithm": "Exhaustive 3! maximum assignment, lexicographic tie choice. Strict counts exclude non-unique and nonmodal targets."
+  },
+  "rep2-mscfl": {
+    "mapping_source_round": 20,
+    "cluster_by_rotation_counts": [
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        8,
+        6,
+        9
+      ],
+      [
+        1,
+        2,
+        0
+      ]
+    ],
+    "hungarian_matched_clients": 12,
+    "number_of_optimal_assignments": 2,
+    "rotation_to_target_cluster": {
+      "0": 0,
+      "1": 2,
+      "2": 1
+    },
+    "target_candidates": {
+      "0": [
+        0,
+        2
+      ],
+      "1": [
+        0,
+        2
+      ],
+      "2": [
+        1
+      ]
+    },
+    "target_ambiguous": {
+      "0": true,
+      "1": true,
+      "2": false
+    },
+    "mapping_frozen_before_drift": true,
+    "algorithm": "Exhaustive 3! maximum assignment, lexicographic tie choice. Strict counts exclude non-unique and nonmodal targets."
+  },
+  "rep2-prefix": {
+    "mapping_source_round": 20,
+    "cluster_by_rotation_counts": [
+      [
+        9,
+        3,
+        0
+      ],
+      [
+        1,
+        3,
+        10
+      ],
+      [
+        0,
+        4,
+        0
+      ]
+    ],
+    "hungarian_matched_clients": 23,
+    "number_of_optimal_assignments": 1,
+    "rotation_to_target_cluster": {
+      "0": 0,
+      "1": 2,
+      "2": 1
+    },
+    "target_candidates": {
+      "0": [
+        0
+      ],
+      "1": [
+        2
+      ],
+      "2": [
+        1
+      ]
+    },
+    "target_ambiguous": {
+      "0": false,
+      "1": false,
+      "2": false
+    },
+    "mapping_frozen_before_drift": true,
+    "algorithm": "Exhaustive 3! maximum assignment, lexicographic tie choice. Strict counts exclude non-unique and nonmodal targets."
+  },
+  "rep2-clusflot": {
+    "mapping_source_round": 20,
+    "cluster_by_rotation_counts": [
+      [
+        9,
+        3,
+        0
+      ],
+      [
+        1,
+        3,
+        10
+      ],
+      [
+        0,
+        4,
+        0
+      ]
+    ],
+    "hungarian_matched_clients": 23,
+    "number_of_optimal_assignments": 1,
+    "rotation_to_target_cluster": {
+      "0": 0,
+      "1": 2,
+      "2": 1
+    },
+    "target_candidates": {
+      "0": [
+        0
+      ],
+      "1": [
+        2
+      ],
+      "2": [
+        1
+      ]
+    },
+    "target_ambiguous": {
+      "0": false,
+      "1": false,
+      "2": false
+    },
+    "mapping_frozen_before_drift": true,
+    "algorithm": "Exhaustive 3! maximum assignment, lexicographic tie choice. Strict counts exclude non-unique and nonmodal targets."
+  }
+}

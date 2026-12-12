@@ -1,0 +1,32 @@
+{
+  "heterofl": {
+    "path": "artifacts/day4/final-cifar/feature-drift/heterofl/seed-42/clients.jsonl",
+    "sha256": "0dd0acac44cc90082674d087e07f9610bd55a8d522572f5c19f576cf6cfbe2cb",
+    "counts_sha256": "98cde3ff47f8e684e09c0b6e7947cad2eeaf48005876758f9252aa0b28b83e59"
+  },
+  "fedrolex": {
+    "path": "artifacts/day4/final-cifar/feature-drift/fedrolex/seed-42/clients.jsonl",
+    "sha256": "9ee97d829fc03759fdc1359dfbcbedb15e4fde8fe96f42bebafed3df5df1ff58",
+    "counts_sha256": "0f5e2958d57e99dae6bbcffe29bf71a91eda948198bc330e7cd22df87b61b6e3"
+  },
+  "mscfl": {
+    "path": "artifacts/day4/final-cifar/feature-drift/mscfl/seed-42/clients.jsonl",
+    "sha256": "241e572346412a57cf3a96498a43691af0e45256b7e0a1b7a4799cc8d8e34780",
+    "counts_sha256": "781c00f15e2e70cad7ce1def0eb97ec085bd159e0a7b53653e918172bf01125b"
+  },
+  "subflot": {
+    "path": "artifacts/day4/final-cifar/feature-drift/subflot/seed-42/clients.jsonl",
+    "sha256": "4ad7784847cbbcf084286e832b858f0f11ca5c0ba6162949b446b974d81c6570",
+    "counts_sha256": "6f2cf96e81610f62019c42ce82dd438addf19b3089722e40bc2337c29bc65576"
+  },
+  "prefix": {
+    "path": "artifacts/step18/results/cifar-prefix/clients.jsonl",
+    "sha256": "22147b56caaf0c6a4086c52103588bc1634add3d80842c3ca6f70c7ce72809b5",
+    "counts_sha256": "8c75aeb0afc40cbf47628b89d2351d7b51f015d2afc40addc69ef19cc8c115e8"
+  },
+  "clusflot": {
+    "path": "artifacts/day4/final-cifar/feature-drift/clusflot/seed-42/clients.jsonl",
+    "sha256": "d86bce9062481c0ed6ea3661326cec1e4d74c081ca175bd370b49cfd0769a43d",
+    "counts_sha256": "7d5c77e68a064df149e14c5b22ffbc01ae4e1cf630f98721c97df09e1aed0e07"
+  }
+}
