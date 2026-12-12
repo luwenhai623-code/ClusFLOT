@@ -1,0 +1,1336 @@
+{
+  "audit": {
+    "archive_sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+    "clients": {
+      "1": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            74,
+            2,
+            19
+          ],
+          [
+            41,
+            2,
+            10
+          ],
+          [
+            38,
+            2,
+            9
+          ],
+          [
+            36,
+            2,
+            9
+          ],
+          [
+            41,
+            2,
+            10
+          ],
+          [
+            38,
+            2,
+            10
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 17956,
+        "test": 67,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 268
+      },
+      "10": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            41,
+            2,
+            10
+          ],
+          [
+            36,
+            2,
+            9
+          ],
+          [
+            29,
+            2,
+            7
+          ],
+          [
+            42,
+            2,
+            10
+          ],
+          [
+            34,
+            2,
+            8
+          ],
+          [
+            45,
+            2,
+            11
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 12485,
+        "test": 55,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 227
+      },
+      "11": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            46,
+            2,
+            11
+          ],
+          [
+            42,
+            2,
+            10
+          ],
+          [
+            35,
+            2,
+            9
+          ],
+          [
+            41,
+            2,
+            10
+          ],
+          [
+            36,
+            2,
+            9
+          ],
+          [
+            44,
+            2,
+            11
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 14640,
+        "test": 60,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 244
+      },
+      "12": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            38,
+            2,
+            10
+          ],
+          [
+            40,
+            2,
+            10
+          ],
+          [
+            35,
+            2,
+            9
+          ],
+          [
+            39,
+            2,
+            10
+          ],
+          [
+            47,
+            2,
+            12
+          ],
+          [
+            46,
+            2,
+            12
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 15435,
+        "test": 63,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 245
+      },
+      "13": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            44,
+            2,
+            11
+          ],
+          [
+            42,
+            2,
+            11
+          ],
+          [
+            36,
+            2,
+            9
+          ],
+          [
+            38,
+            2,
+            9
+          ],
+          [
+            44,
+            2,
+            11
+          ],
+          [
+            48,
+            2,
+            12
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 15876,
+        "test": 63,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 252
+      },
+      "14": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            46,
+            2,
+            11
+          ],
+          [
+            42,
+            2,
+            10
+          ],
+          [
+            34,
+            2,
+            9
+          ],
+          [
+            42,
+            2,
+            10
+          ],
+          [
+            46,
+            2,
+            12
+          ],
+          [
+            39,
+            2,
+            10
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 15438,
+        "test": 62,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 249
+      },
+      "15": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            42,
+            2,
+            10
+          ],
+          [
+            37,
+            2,
+            9
+          ],
+          [
+            32,
+            2,
+            8
+          ],
+          [
+            46,
+            2,
+            11
+          ],
+          [
+            41,
+            2,
+            10
+          ],
+          [
+            56,
+            2,
+            14
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 15748,
+        "test": 62,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 254
+      },
+      "16": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            39,
+            2,
+            10
+          ],
+          [
+            39,
+            2,
+            10
+          ],
+          [
+            36,
+            2,
+            9
+          ],
+          [
+            54,
+            2,
+            13
+          ],
+          [
+            61,
+            2,
+            15
+          ],
+          [
+            54,
+            2,
+            14
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 20093,
+        "test": 71,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 283
+      },
+      "17": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            47,
+            2,
+            12
+          ],
+          [
+            37,
+            2,
+            9
+          ],
+          [
+            35,
+            2,
+            9
+          ],
+          [
+            50,
+            2,
+            12
+          ],
+          [
+            61,
+            2,
+            15
+          ],
+          [
+            55,
+            2,
+            14
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 20235,
+        "test": 71,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 285
+      },
+      "18": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            43,
+            2,
+            11
+          ],
+          [
+            45,
+            2,
+            11
+          ],
+          [
+            42,
+            2,
+            11
+          ],
+          [
+            44,
+            2,
+            11
+          ],
+          [
+            57,
+            2,
+            14
+          ],
+          [
+            50,
+            2,
+            13
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 19951,
+        "test": 71,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 281
+      },
+      "19": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            40,
+            2,
+            10
+          ],
+          [
+            30,
+            2,
+            8
+          ],
+          [
+            30,
+            2,
+            7
+          ],
+          [
+            57,
+            2,
+            14
+          ],
+          [
+            57,
+            2,
+            14
+          ],
+          [
+            65,
+            2,
+            16
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 19251,
+        "test": 69,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 279
+      },
+      "2": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            46,
+            2,
+            11
+          ],
+          [
+            37,
+            2,
+            9
+          ],
+          [
+            36,
+            2,
+            9
+          ],
+          [
+            35,
+            2,
+            9
+          ],
+          [
+            42,
+            2,
+            10
+          ],
+          [
+            37,
+            2,
+            9
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 13281,
+        "test": 57,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 233
+      },
+      "20": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            39,
+            2,
+            10
+          ],
+          [
+            39,
+            2,
+            10
+          ],
+          [
+            34,
+            2,
+            9
+          ],
+          [
+            51,
+            2,
+            13
+          ],
+          [
+            57,
+            2,
+            14
+          ],
+          [
+            53,
+            2,
+            13
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 18837,
+        "test": 69,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 273
+      },
+      "21": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            40,
+            2,
+            10
+          ],
+          [
+            36,
+            2,
+            9
+          ],
+          [
+            34,
+            2,
+            9
+          ],
+          [
+            66,
+            2,
+            17
+          ],
+          [
+            70,
+            2,
+            17
+          ],
+          [
+            70,
+            2,
+            18
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 25280,
+        "test": 80,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 316
+      },
+      "22": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            35,
+            2,
+            9
+          ],
+          [
+            32,
+            2,
+            8
+          ],
+          [
+            27,
+            2,
+            7
+          ],
+          [
+            48,
+            2,
+            12
+          ],
+          [
+            49,
+            2,
+            12
+          ],
+          [
+            56,
+            2,
+            14
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 15314,
+        "test": 62,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 247
+      },
+      "23": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            46,
+            2,
+            11
+          ],
+          [
+            39,
+            2,
+            10
+          ],
+          [
+            42,
+            2,
+            10
+          ],
+          [
+            53,
+            2,
+            13
+          ],
+          [
+            53,
+            2,
+            13
+          ],
+          [
+            56,
+            2,
+            14
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 20519,
+        "test": 71,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 289
+      },
+      "24": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            45,
+            2,
+            11
+          ],
+          [
+            46,
+            2,
+            11
+          ],
+          [
+            42,
+            2,
+            11
+          ],
+          [
+            53,
+            2,
+            13
+          ],
+          [
+            54,
+            2,
+            13
+          ],
+          [
+            56,
+            2,
+            14
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 21608,
+        "test": 73,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 296
+      },
+      "25": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            58,
+            2,
+            14
+          ],
+          [
+            50,
+            2,
+            13
+          ],
+          [
+            45,
+            2,
+            11
+          ],
+          [
+            50,
+            2,
+            13
+          ],
+          [
+            58,
+            2,
+            14
+          ],
+          [
+            57,
+            2,
+            14
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 25122,
+        "test": 79,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 318
+      },
+      "26": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            46,
+            2,
+            11
+          ],
+          [
+            42,
+            2,
+            11
+          ],
+          [
+            38,
+            2,
+            10
+          ],
+          [
+            61,
+            2,
+            15
+          ],
+          [
+            58,
+            2,
+            14
+          ],
+          [
+            59,
+            2,
+            15
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 23104,
+        "test": 76,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 304
+      },
+      "27": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            44,
+            2,
+            11
+          ],
+          [
+            39,
+            2,
+            10
+          ],
+          [
+            34,
+            2,
+            8
+          ],
+          [
+            54,
+            2,
+            14
+          ],
+          [
+            62,
+            2,
+            16
+          ],
+          [
+            58,
+            2,
+            14
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 21243,
+        "test": 73,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 291
+      },
+      "28": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            42,
+            2,
+            10
+          ],
+          [
+            39,
+            2,
+            10
+          ],
+          [
+            35,
+            2,
+            9
+          ],
+          [
+            56,
+            2,
+            14
+          ],
+          [
+            62,
+            2,
+            15
+          ],
+          [
+            62,
+            2,
+            16
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 21904,
+        "test": 74,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 296
+      },
+      "29": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            41,
+            2,
+            10
+          ],
+          [
+            38,
+            2,
+            9
+          ],
+          [
+            37,
+            2,
+            9
+          ],
+          [
+            46,
+            2,
+            12
+          ],
+          [
+            50,
+            2,
+            13
+          ],
+          [
+            54,
+            2,
+            13
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 17556,
+        "test": 66,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 266
+      },
+      "3": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            45,
+            2,
+            11
+          ],
+          [
+            46,
+            2,
+            11
+          ],
+          [
+            38,
+            2,
+            9
+          ],
+          [
+            40,
+            2,
+            10
+          ],
+          [
+            47,
+            2,
+            12
+          ],
+          [
+            48,
+            2,
+            12
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 17160,
+        "test": 65,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 264
+      },
+      "30": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            50,
+            2,
+            13
+          ],
+          [
+            50,
+            2,
+            13
+          ],
+          [
+            48,
+            2,
+            12
+          ],
+          [
+            48,
+            2,
+            12
+          ],
+          [
+            46,
+            2,
+            11
+          ],
+          [
+            54,
+            2,
+            14
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 22200,
+        "test": 75,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 296
+      },
+      "4": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            46,
+            2,
+            12
+          ],
+          [
+            40,
+            2,
+            10
+          ],
+          [
+            34,
+            2,
+            9
+          ],
+          [
+            38,
+            2,
+            10
+          ],
+          [
+            43,
+            2,
+            11
+          ],
+          [
+            42,
+            2,
+            10
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 15066,
+        "test": 62,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 243
+      },
+      "5": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            43,
+            2,
+            11
+          ],
+          [
+            36,
+            2,
+            9
+          ],
+          [
+            36,
+            2,
+            9
+          ],
+          [
+            34,
+            2,
+            8
+          ],
+          [
+            43,
+            2,
+            11
+          ],
+          [
+            40,
+            2,
+            10
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 13456,
+        "test": 58,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 232
+      },
+      "6": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            44,
+            2,
+            11
+          ],
+          [
+            39,
+            2,
+            10
+          ],
+          [
+            37,
+            2,
+            9
+          ],
+          [
+            42,
+            2,
+            11
+          ],
+          [
+            44,
+            2,
+            11
+          ],
+          [
+            44,
+            2,
+            11
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 15750,
+        "test": 63,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 250
+      },
+      "7": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            44,
+            2,
+            11
+          ],
+          [
+            39,
+            2,
+            10
+          ],
+          [
+            36,
+            2,
+            9
+          ],
+          [
+            37,
+            2,
+            9
+          ],
+          [
+            41,
+            2,
+            10
+          ],
+          [
+            40,
+            2,
+            10
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 13983,
+        "test": 59,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 237
+      },
+      "8": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            37,
+            2,
+            9
+          ],
+          [
+            31,
+            2,
+            8
+          ],
+          [
+            29,
+            2,
+            7
+          ],
+          [
+            35,
+            2,
+            9
+          ],
+          [
+            42,
+            2,
+            10
+          ],
+          [
+            42,
+            2,
+            10
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 11448,
+        "test": 53,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 216
+      },
+      "9": {
+        "affected_tests": 0,
+        "by_activity_train_gap_test": [
+          [
+            40,
+            2,
+            10
+          ],
+          [
+            38,
+            2,
+            9
+          ],
+          [
+            32,
+            2,
+            8
+          ],
+          [
+            38,
+            2,
+            10
+          ],
+          [
+            34,
+            2,
+            9
+          ],
+          [
+            38,
+            2,
+            10
+          ]
+        ],
+        "discarded": 12,
+        "full_matches": 0,
+        "pairs": 12320,
+        "test": 56,
+        "test_back_train_front": 0,
+        "test_front_train_back": 0,
+        "train": 220
+      }
+    },
+    "comparison": "within subject across all activities, C-order little-endian float32 bytes, nine signals",
+    "exact_contiguous_chains": 857,
+    "manifest_sha256": "634a02ad6637be1aa72c0980a21512c2099b9b92a85da31c5576791096656e46",
+    "passed": true,
+    "pool_sha256": "2f08b876df78f9c19d7cbdf7f2d0426c5a547ba11736f1d6ca9adecda3b013b8",
+    "ranges": {
+      "original": [
+        281,
+        409
+      ],
+      "retained": [
+        269,
+        397
+      ],
+      "test": [
+        53,
+        80
+      ],
+      "train": [
+        216,
+        318
+      ]
+    },
+    "subjects_all_six_both": 30,
+    "totals": {
+      "affected_tests": 0,
+      "discarded": 360,
+      "full_matches": 0,
+      "pairs": 532259,
+      "test": 1985,
+      "test_back_train_front": 0,
+      "test_front_train_back": 0,
+      "train": 7954
+    }
+  },
+  "env": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "pot": "0.9.7.post1",
+    "threads": 1,
+    "torch": "2.9.1+cu128"
+  },
+  "files": {
+    "ablate18.py": "de32859b1c5ad8385be6f583a7dbff2f9fb45e6c9b38edcb6dff6b0bbb9e327f",
+    "locks.json": "3aa61130e4f57b753c3dc8c859de1b514a0f6f63d0cafa3ddb83a8763e119cea",
+    "matrix18.py": "ffc567afc5ba287e28f09025661565ddfcda7777439c5c1f7ec5f734a3636106",
+    "run18.py": "0254ff47bf0a05ddf6c781b337c9ecd719767531e651d7a6720964165327b72b",
+    "runtime/clean.py": "0e7380c406892ac0c33dcad77d4892da2b3731b893785128e0398d3f15717228",
+    "runtime/clusflot/baselines/__init__.py": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3",
+    "runtime/clusflot/baselines/accounting.py": "8df0dbec9ddc48d7ba54790e5f7e6861c5667d69ab43b80cbd0f02f9d3d5119f",
+    "runtime/clusflot/baselines/day4_report.py": "8892587d4dd033ef223f8a96cca3063de3380577b3a3821be0caf47d65e030df",
+    "runtime/clusflot/baselines/mscfl.py": "c720c94f529f12caaa6429bbf9d756ad1701be893b4fca8a063f431f174c2a56",
+    "runtime/clusflot/baselines/report.py": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98",
+    "runtime/clusflot/baselines/slicing.py": "f8a38b303e557c578310c494c07e5582979ea07842fe897b933e28968b14d2d3",
+    "runtime/clusflot/baselines/subflot.py": "513d436976286f1bef8e0ba5603cd813f8cc66cc2fa9a3f54ff00521ff8348fb",
+    "runtime/clusflot/cifar_split.py": "7351de3e3f01dbcc9114d851f13d8d5bf72700763db6a1a36c11e05b075e2a34",
+    "runtime/clusflot/core/client.py": "61281af437ec6d3b69a7bfb1af8103acd5180567dbfc0532d134fc20e12a3c1a",
+    "runtime/clusflot/core/ot_align.py": "bdfcde656a8e687402fdea7d6256c8e2464a4b2039d0b088ef9b14e8cb1494eb",
+    "runtime/clusflot/core/server.py": "82208ed4d3ebd4227b47bc5c869fa9f7385db8acf2b4fbcb23a7ccf99383c2dd",
+    "runtime/clusflot/har.py": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5",
+    "runtime/clusflot/har_split.py": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01",
+    "runtime/clusflot/models/prunable_models.py": "d2f33b33119994bd0d989914d227a44b340d4761aa536cdb6ab20c092bd086b1",
+    "runtime/day4_final_cifar_report.py": "3d138661a159927b67b1c364e528b731ff9d1877a3299f6028880a0eb0126d42",
+    "runtime/prefix.py": "53a1baa6c4355c54ab0f1d06e4f45e0ac167b24242ad6fd7f0d051584c1fe6d4",
+    "runtime/run.py": "57940524c073d86141d7eca6bf54057d6eb8c2e601ecd4791934ae2ddc40cd43",
+    "runtime/run_cifar_bench.py": "e3f2066c168e7f68bfd05f5827230e1ac5cd18318333b30a5633cd50c52634ce",
+    "runtime/run_har_bench.py": "920cfd4ab6fd6e015c369a5ce805bfd73c382d56677f4c1ff9e461e5046c3ea7",
+    "runtime/run_har_smoke.py": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331",
+    "runtime/step16_server.py": "a5de971c6cd0ac059553803bffe7f33869d5fa22fddabeedc42acd8221ffb2dc"
+  }
+}

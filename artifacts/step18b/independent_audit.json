@@ -1,0 +1,17 @@
+{
+  "clean": {
+    "test_front_train_back": 0,
+    "test_back_train_front": 0,
+    "full_matches": 0,
+    "affected_tests": 0,
+    "pairs": 532259
+  },
+  "legacy_positive_control": {
+    "test_front_train_back": 1535,
+    "test_back_train_front": 1533,
+    "full_matches": 0,
+    "affected_tests": 1940,
+    "pairs": 574531
+  },
+  "manifest_sha256": "634a02ad6637be1aa72c0980a21512c2099b9b92a85da31c5576791096656e46"
+}

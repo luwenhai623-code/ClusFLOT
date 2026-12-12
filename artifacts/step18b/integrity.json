@@ -1,0 +1,154 @@
+{
+  "lock_sha256": "3aa61130e4f57b753c3dc8c859de1b514a0f6f63d0cafa3ddb83a8763e119cea",
+  "har_sha256": "634a02ad6637be1aa72c0980a21512c2099b9b92a85da31c5576791096656e46",
+  "initial_model_sha256": "948276c9397174abc9a96df041ba16211796be7907e5170c07beb2b11f150ef4",
+  "shifted_subjects": [
+    2,
+    7,
+    9,
+    11,
+    18,
+    22,
+    27,
+    28,
+    29
+  ],
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "pot": "0.9.7.post1",
+    "threads": 1
+  },
+  "training_code_diff_from_step18": [
+    "matrix18.py"
+  ],
+  "cells": 5,
+  "rounds": 200,
+  "client_rounds": 6000,
+  "worker_sha256": "a202789abcb686ec4d5f40a5f60320e811e7b42abbcee97ef37bc2974fc94945",
+  "checks": {
+    "har-prefix": {
+      "files": {
+        "rounds.csv": "ec164f59e5bece1bc4fc8dccc1df1a13beb31e2954f2d8213decd3f8af2983a1",
+        "summary.json": "d7a6b5ad93e3966b43ef8e8e04f0f4fa101cc1f3c7806a07f7797b0e511f169a",
+        "config.json": "b0226e481b2cf792211f6b69735eca8aca6deb132d7b6391ae5b2cccbba3f566",
+        "clients.jsonl": "678376d6f6b1966e4bd64cdb289d5c22470e7eeccafe14aae1cb1dd7e9171622"
+      },
+      "source": "reused",
+      "settings": {
+        "mapping": "prefix",
+        "alpha": 0.5,
+        "sar_lambda": 1.0,
+        "migration": true,
+        "reset": true,
+        "gated": true,
+        "detector": true
+      },
+      "participant_rounds": 1200,
+      "alarms": 18,
+      "moves": 8,
+      "r1_pre_counts_and_clusters_equal": 30,
+      "r1_same_treatment_upload_hashes_equal": 30,
+      "r1_upload_comparator": "har-full"
+    },
+    "har-prefix-zero": {
+      "files": {
+        "rounds.csv": "0d3228947fd453e2ae108b28c14dc8c71e3a60cb62b336161ec019eefd4e16a6",
+        "summary.json": "f383f4e75035dc06b44bbb647f1d7d8839e79fb6d5a7adf2e811e9904eaa78ef",
+        "config.json": "1a4b4859dae1fa8abfa83a83665662e23ee246c082a80a19bbcea5166adc3b81",
+        "clients.jsonl": "eb4cf6d1c27c0ee4e9eaa608fb1b51613f7e3bc05f7cf6cd5ffa6ce5f77d6dd2"
+      },
+      "source": "new",
+      "settings": {
+        "mapping": "prefix",
+        "alpha": 0.5,
+        "sar_lambda": 0.0,
+        "migration": true,
+        "reset": true,
+        "gated": true,
+        "detector": true
+      },
+      "participant_rounds": 1200,
+      "alarms": 18,
+      "moves": 9,
+      "r1_pre_counts_and_clusters_equal": 30,
+      "r1_same_treatment_upload_hashes_equal": 30,
+      "r1_upload_comparator": "har-no-sar"
+    },
+    "har-full": {
+      "files": {
+        "rounds.csv": "aebbac2bcd01353444ed7eda22765506a11cb70664fe8b4a9946067bc561eb8c",
+        "summary.json": "64b189686786210b4002f801132df4d46e31dc351c88c0d57851a7d1f5f1ee42",
+        "config.json": "d283c986e5193fbe2fd0e0e0ad27229104d0d52a9d166354d26912e09b41e220",
+        "clients.jsonl": "09eab6aa7b8f4c7d6b8d3c07fe1564a0be9bbd92107d789171a374e2d6f2baba"
+      },
+      "source": "reused",
+      "settings": {
+        "mapping": "injective",
+        "alpha": 0.5,
+        "sar_lambda": 1.0,
+        "migration": true,
+        "reset": true,
+        "gated": true,
+        "detector": true
+      },
+      "participant_rounds": 1200,
+      "alarms": 11,
+      "moves": 6,
+      "r1_pre_counts_and_clusters_equal": 30,
+      "r1_same_treatment_upload_hashes_equal": 30,
+      "r1_upload_comparator": "har-full"
+    },
+    "har-mild": {
+      "files": {
+        "rounds.csv": "fed168b7bca2a45eaa5c9879f49644f0756bd3c8e198ab327ebd0e7d23681a49",
+        "summary.json": "c0d1cd9f6015b5149b93796d3c324a4cecf94f8cdf6c20dd2f58175a2cbb35f2",
+        "config.json": "ac076b21b0a2968df9c3916f1b556c043e8b1e939ab5698b6d693a7b8dea353a",
+        "clients.jsonl": "3c24c9af284291b12caca3cd6d40706758c2afda3551a8aa8b77b9f5a25fa633"
+      },
+      "source": "new",
+      "settings": {
+        "mapping": "injective",
+        "alpha": 0.5,
+        "sar_lambda": 0.01,
+        "migration": true,
+        "reset": true,
+        "gated": true,
+        "detector": true
+      },
+      "participant_rounds": 1200,
+      "alarms": 16,
+      "moves": 9,
+      "r1_pre_counts_and_clusters_equal": 30,
+      "r1_same_treatment_upload_hashes_equal": 8,
+      "r1_upload_comparator": "har-full"
+    },
+    "har-no-sar": {
+      "files": {
+        "rounds.csv": "f7ca5259e029e11d34a024bae0f1f3c8e33cb27b57025f5ceaba94bfb4aed0e1",
+        "summary.json": "e6e39b096963fb801d834ddef822b49453561fbbcf97c792d1f2214820098ffd",
+        "config.json": "d7247357b5a27ecf194ca7bd55a30dc0a9186feb2fc59751d6c049d698be4ca6",
+        "clients.jsonl": "b5cc150c6cf4d2b9d687098333a505cccd46b39f79f2d294bad412efc970cf95"
+      },
+      "source": "reused",
+      "settings": {
+        "mapping": "injective",
+        "alpha": 0.5,
+        "sar_lambda": 0.0,
+        "migration": true,
+        "reset": true,
+        "gated": true,
+        "detector": true
+      },
+      "participant_rounds": 1200,
+      "alarms": 15,
+      "moves": 9,
+      "r1_pre_counts_and_clusters_equal": 30,
+      "r1_same_treatment_upload_hashes_equal": 30,
+      "r1_upload_comparator": "har-no-sar"
+    }
+  },
+  "reused": 3,
+  "new": 2
+}

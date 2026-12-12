@@ -1,0 +1,56 @@
+{
+  "cifar-full": {
+    "files": {
+      "clients.jsonl": "d86bce9062481c0ed6ea3661326cec1e4d74c081ca175bd370b49cfd0769a43d",
+      "config.json": "a2851fa9e593c962e0f1b61047d3177a0e139cabaf89bdcdc1dc1e3d98d1c093",
+      "rounds.csv": "a274c64c75c84625207fc29c51d4d032b692f75abee030aa22bee2954daac4af",
+      "summary.json": "55b71d71687e5b395bfa8682e5e536f329a5d0edebdefdc7c162af73b71be370"
+    },
+    "source": "Day 4 final / seed-42"
+  },
+  "cifar-no-sar": {
+    "files": {
+      "clients.jsonl": "b557347c77d8e2592fee870a51af8718db8813f8460bb126aa1302e673823929",
+      "config.json": "850867836ae12a014b545413e8e38995ddbbcda0a9d046dd8679792866e5c7b0",
+      "rounds.csv": "ef8b9f71a25f9d1ab0fa91b89b4f7149335e8e93f35764b757f8b4e416453250",
+      "summary.json": "f0fcb3e25f0adf59931df624e92a872b0fff31a03ebc69e4661b1e8a01271e31"
+    },
+    "source": "Day 5 / cifar-no-sar"
+  },
+  "cifar-prefix": {
+    "files": {
+      "clients.jsonl": "22147b56caaf0c6a4086c52103588bc1634add3d80842c3ca6f70c7ce72809b5",
+      "config.json": "ddf1e92db84af2d3d3ea3809c7bb05099d271b9f9e2dc2133c35c0d4782a68a3",
+      "rounds.csv": "d87ce50e1b36337fee02ba8fa5f22949ffd651bea3862271c2494385f7beae2e",
+      "summary.json": "5dc07dc1cf10edf5a7ffaab228227290b0784517e7a3edc52a12422db2b3e226"
+    },
+    "source": "Day 5 / cifar-prefix"
+  },
+  "har-dense": {
+    "files": {
+      "clients.jsonl": "2691151e9d40e4b09b5fa7596cd2d88ac5fd781e205e846d1e3ced792a6898df",
+      "config.json": "dc55bc851166c0e1310968c6dbc97743090db468817abd5ccd2d8139184830d4",
+      "rounds.csv": "acdd3626450d1524da32fe5c45dd4f5ac5238ddd22d94a4eda42cee4086115e5",
+      "summary.json": "df41b3bb59ac41eae1fb0fd378ef8225ff7da04d11239d105a9888eeda34d423"
+    },
+    "source": "Step 16 / ClusFLOT-DenseOT-ClusterMean"
+  },
+  "har-full": {
+    "files": {
+      "clients.jsonl": "09eab6aa7b8f4c7d6b8d3c07fe1564a0be9bbd92107d789171a374e2d6f2baba",
+      "config.json": "d283c986e5193fbe2fd0e0e0ad27229104d0d52a9d166354d26912e09b41e220",
+      "rounds.csv": "aebbac2bcd01353444ed7eda22765506a11cb70664fe8b4a9946067bc561eb8c",
+      "summary.json": "64b189686786210b4002f801132df4d46e31dc351c88c0d57851a7d1f5f1ee42"
+    },
+    "source": "Step 16 / ClusFLOT-Unified"
+  },
+  "har-prefix": {
+    "files": {
+      "clients.jsonl": "678376d6f6b1966e4bd64cdb289d5c22470e7eeccafe14aae1cb1dd7e9171622",
+      "config.json": "b0226e481b2cf792211f6b69735eca8aca6deb132d7b6391ae5b2cccbba3f566",
+      "rounds.csv": "ec164f59e5bece1bc4fc8dccc1df1a13beb31e2954f2d8213decd3f8af2983a1",
+      "summary.json": "d7a6b5ad93e3966b43ef8e8e04f0f4fa101cc1f3c7806a07f7797b0e511f169a"
+    },
+    "source": "Step 16 / Clustered-Prefix"
+  }
+}

@@ -1,5 +1,9 @@
 # ClusFLOT
 
+## 最新实验与审计
+
+- [Step 18b · UCI-HAR 的 SAR 强度消融](artifacts/step18b/report.md) · [审计汇总](artifacts/step18b/summary.csv) · [原始日志](artifacts/step18b/results) · [Release 与 ZIP](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/step18b-har-sar)
+
 ## UCI-HAR 时间块划分与消融实验
 
 后续 HAR 实验统一使用 [Step 16 冻结清单](artifacts/step16/har_split_clean.json)。旧随机划分存在大量相邻窗口重叠，保留历史结果仅供追溯。新实验请使用下列各阶段目录中的运行入口与核验脚本。
