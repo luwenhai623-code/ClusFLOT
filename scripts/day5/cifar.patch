@@ -1,0 +1,219 @@
+--- a/clusflot/core/server.py
++++ b/clusflot/core/server.py
+@@ -14,6 +14,7 @@
+ from torch import nn
+ from torch.nn.functional import cosine_similarity, normalize
+ 
++from clusflot.core import prefix
+ from clusflot.core.ot_align import PlanCache, _project_model, _projected_uplink_delta, ot_align_upload
+ from clusflot.models.prunable_models import (
+     build_submodel, convolution_layers, copy_local_batchnorm, local_batchnorm_layers,
+@@ -382,6 +383,8 @@
+         self.window = window
+         self.kappa = kappa
+         self.alpha = alpha
++        self.prefix_alignment = False
++        self.detect_drift = True
+         self.completed_round = 0
+         self._vision = any(isinstance(layer, nn.Conv2d) for layer in reference.modules())
+         if not isinstance(warmup_rounds, int) or warmup_rounds < 1:
+@@ -460,7 +463,8 @@
+             return Dispatch(model, state.cluster, rho, alpha, age, deepcopy(model))
+         if state.cache is None:
+             raise RuntimeError("A trained client proxy requires a transport cache")
+-        model = _project_model(reference, state.proxy, state.cache, downlink=True, alpha=alpha,
++        project = prefix.project if self.prefix_alignment else _project_model
++        model = project(reference, state.proxy, state.cache, downlink=True, alpha=alpha,
+                                hard_downlink=self._vision)
+         return Dispatch(model, state.cluster, rho, alpha, age)
+ 
+@@ -584,10 +588,12 @@
+                               for upload in uploads.values())
+             last_width = min(upload.model.classifier.in_features for upload in uploads.values())
+ 
++        align = prefix.align if self.prefix_alignment else ot_align_upload
++
+         def fresh_alignment(client_id: int, cluster: int):
+             key = (client_id, cluster)
+             if key not in fresh_alignments:
+-                fresh_alignments[key] = ot_align_upload(
++                fresh_alignments[key] = align(
+                     uploads[client_id].model, self.models[cluster], **alignment_options,
+                 )
+             return fresh_alignments[key]
+@@ -596,7 +602,7 @@
+             upload = uploads[client_id]
+             reference = self.models[state.cluster]
+             source = (fresh_alignment(client_id, state.cluster) if state.cache is None
+-                      else ot_align_upload(upload.model, reference, state.cache, **alignment_options))
++                      else align(upload.model, reference, state.cache, **alignment_options))
+             source_alignments[client_id] = source
+             aligned, cache, transport_cost = source
+             dispatch = dispatches[client_id]
+@@ -623,7 +629,7 @@
+             source_affinity = _layer_cosine(delta, direction)
+             score = 0.5 * (transport_cost + 1.0 - source_affinity)
+             threshold = None
+-            if len(state.costs) == self.window:
++            if self.detect_drift and len(state.costs) == self.window:
+                 mean = float(np.mean(state.costs))
+                 noise = max(float(np.std(state.costs)), 0.08 * mean, 1e-6)
+                 threshold = mean + self.kappa * noise
+--- a/clusflot/core/ot_align.py
++++ b/clusflot/core/ot_align.py
+@@ -245,7 +245,8 @@
+     supplied parameters remain included; coverage never depends on value.
+     """
+     layers = _paired_layers(aligned_upload, client_anchor)
+-    _check_cache_layers(layers, cache)
++    if not sparse or cache.plans:
++        _check_cache_layers(layers, cache)
+     indices = tuple(range(len(layers) - 2, len(layers))) if layer_indices is None else layer_indices
+     if not indices or len(set(indices)) != len(indices) or any(i < 0 or i >= len(layers) for i in indices):
+         raise ValueError("Expected distinct valid projection layer indices")
+--- a/clusflot/cifar_split.py
++++ b/clusflot/cifar_split.py
+@@ -89,9 +89,9 @@
+ 
+ 
+ def _class_counts(
+-    labels: np.ndarray, class_probabilities: np.ndarray | None
++    labels: np.ndarray, class_probabilities: np.ndarray | None, client_ids=CLIENT_IDS
+ ) -> tuple[np.ndarray, list[dict]]:
+-    client_count = len(CLIENT_IDS)
++    client_count = len(client_ids)
+     class_totals = np.bincount(labels, minlength=CLASS_COUNT)
+     counts = np.zeros((CLASS_COUNT, client_count), dtype=np.int64)
+     next_extra = 0
+@@ -125,15 +125,15 @@
+         counts[class_id, empty] += 1
+         client_totals[donor] -= 1
+         client_totals[empty] += 1
+-        repairs.append({"class": class_id, "donor": CLIENT_IDS[donor], "recipient": CLIENT_IDS[empty]})
++        repairs.append({"class": class_id, "donor": client_ids[donor], "recipient": client_ids[empty]})
+     return counts, repairs
+ 
+ 
+ def _assign_split(
+-    labels: np.ndarray, counts: np.ndarray, rng: np.random.Generator
++    labels: np.ndarray, counts: np.ndarray, rng: np.random.Generator, client_ids=CLIENT_IDS
+ ) -> np.ndarray:
+     assignment = np.empty(len(labels), dtype=np.uint8)
+-    client_ids = np.asarray(CLIENT_IDS, dtype=np.uint8)
++    client_ids = np.asarray(client_ids, dtype=np.uint8)
+     for class_id, class_counts in enumerate(counts):
+         indices = np.flatnonzero(labels == class_id)
+         rng.shuffle(indices)
+@@ -176,6 +176,7 @@
+     archive: str | Path,
+     *,
+     scenario: str,
++    client_count: int = 30,
+     seed: int = 42,
+     beta: float = 0.3,
+ ) -> tuple[dict[int, CIFARClientData], dict]:
+@@ -194,12 +195,13 @@
+     if mode == "label" and (not isfinite(beta) or beta <= 0.0):
+         raise ValueError("Expected a finite positive CIFAR-10 Dirichlet concentration")
+ 
++    client_ids = tuple(range(1, client_count + 1))
+     release = _read_archive(Path(archive))
+     proportions_seed, train_seed, test_seed = np.random.SeedSequence(seed).spawn(3)
+     probabilities = None
+     if mode == "label":
+         probabilities = np.random.default_rng(proportions_seed).dirichlet(
+-            np.full(len(CLIENT_IDS), beta), size=CLASS_COUNT
++            np.full(len(client_ids), beta), size=CLASS_COUNT
+         )
+ 
+     assignments = {}
+@@ -208,9 +210,9 @@
+     digest = sha256(b"cifar10-client-assignment-v1\0")
+     for split, split_seed in (("train", train_seed), ("test", test_seed)):
+         labels = release[split][1]
+-        allocation, repairs[split] = _class_counts(labels, probabilities)
+-        counts[split] = {client: allocation[:, i].tolist() for i, client in enumerate(CLIENT_IDS)}
+-        assignment = _assign_split(labels, allocation, np.random.default_rng(split_seed))
++        allocation, repairs[split] = _class_counts(labels, probabilities, client_ids)
++        counts[split] = {client: allocation[:, i].tolist() for i, client in enumerate(client_ids)}
++        assignment = _assign_split(labels, allocation, np.random.default_rng(split_seed), client_ids)
+         assignments[split] = assignment
+         digest.update(split.encode("ascii") + b"\0")
+         digest.update(assignment.tobytes())
+@@ -218,7 +220,7 @@
+         client: CIFARClientData(release, {
+             split: np.flatnonzero(assignment == client) for split, assignment in assignments.items()
+         })
+-        for client in CLIENT_IDS
++        for client in client_ids
+     }
+     metadata = {
+         "archive_md5": ARCHIVE_MD5,
+--- a/run_har_smoke.py
++++ b/run_har_smoke.py
+@@ -36,17 +36,17 @@
+ 
+ def _assign_clients(client_ids: list[int], seed: int) -> tuple[dict[int, float], DriftScenario]:
+     client_ids = sorted(client_ids)
+-    if len(client_ids) != 30 or len(set(client_ids)) != 30:
+-        raise ValueError("Expected 30 distinct UCI-HAR participant IDs")
++    if len(client_ids) < 10 or len(set(client_ids)) != len(client_ids):
++        raise ValueError("Expected at least ten distinct client IDs")
+     slots = np.random.default_rng(seed + 1).permutation(client_ids).tolist()
+     rates = (0.0, 0.25, 0.5, 0.75)
+     pruning = {client: rates[i % len(rates)] for i, client in enumerate(slots)}
+-    regime_order = np.random.default_rng(seed + 2).permutation(client_ids).reshape(3, 10)
++    regime_order = np.array_split(np.random.default_rng(seed + 2).permutation(client_ids), 3)
+     rng = np.random.default_rng(seed + 3)
+     initial_offsets, drifted = {}, set()
+     for offset, subjects in enumerate(regime_order):
+         initial_offsets.update(dict.fromkeys(subjects.tolist(), offset))
+-        drifted.update(rng.choice(subjects, size=3, replace=False).tolist())
++        drifted.update(rng.choice(subjects, size=round(0.3 * len(subjects)), replace=False).tolist())
+     return pruning, DriftScenario(initial_offsets, drifted)
+ 
+ 
+--- a/run_cifar_bench.py
++++ b/run_cifar_bench.py
+@@ -54,6 +54,10 @@
+     parser.add_argument("--record-conv1-gradients", action="store_true")
+     parser.add_argument("--local-batchnorm", action="store_true")
+     parser.add_argument("--beta", type=float, default=0.3)
++    parser.add_argument("--ablation", choices=("full","no-clustering","no-drift","prefix","no-sar"), default="full")
++    parser.add_argument("--cache-period", type=int, default=5)
++    parser.add_argument("--kappa", type=float, default=2.)
++    parser.add_argument("--clients", type=int, choices=(20,30,50,100), default=30)
+     args = parser.parse_args()
+     if args.lr is None:
+         args.lr = 0.02 if args.optimizer == "sgd" else 0.002
+@@ -125,7 +129,7 @@
+     label = args.scenario == "label-static"
+     paired = args.scenario == "feature-pair"
+     clients, partition = load_cifar10_clients(args.archive, scenario="label" if label else "feature",
+-                                              seed=PROTOCOL_SEED, beta=args.beta)
++                                              seed=PROTOCOL_SEED, beta=args.beta, client_count=args.clients)
+     clients = dict(sorted(clients.items()))
+     pruning, domain = _assign_clients(list(clients), PROTOCOL_SEED)
+     if label:
+@@ -247,6 +251,21 @@
+     if args.method == "mscfl":
+         method_settings.update(pre_epochs=args.mscfl_pre_epochs,
+                                post_epochs=args.local_epochs - args.mscfl_pre_epochs)
++    if args.method == "clusflot":
++        server.cluster_count = 1 if args.ablation == "no-clustering" else 3
++        server.detect_drift = args.ablation != "no-drift"
++        server.prefix_alignment = args.ablation == "prefix"
++        server.cache_period = args.cache_period
++        server.kappa = args.kappa
++        method_settings.update(ablation=args.ablation, clusters=server.cluster_count, online_detection=server.detect_drift,
++                               cache_period=server.cache_period, kappa=server.kappa)
++        if server.prefix_alignment:
++            method_settings.update(downlink_projection="prefix", uplink_projection="prefix",
++                                   aggregation="coordinate_sample_average", channel_assignment="fixed_prefix",
++                                   transport="prefix_residual_no_emd")
++        if args.ablation == "no-sar":
++            args.sar_lambda = 0.
++            method_settings["sar_lambda"] = 0.
+     client_batching = "data_loader"
+     if args.vision_fast_path:
+         client_batching = "device_indexed_channels_last"

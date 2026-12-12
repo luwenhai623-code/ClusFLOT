@@ -1,0 +1,147 @@
+--- a/clusflot/core/server.py
++++ b/clusflot/core/server.py
+@@ -13,6 +13,7 @@
+ from torch import nn
+ from torch.nn.functional import cosine_similarity
+ 
++from clusflot.core import prefix
+ from clusflot.core.ot_align import PlanCache, _project_model, ot_align_upload
+ from clusflot.models.prunable_models import build_submodel
+ 
+@@ -120,6 +121,8 @@
+         self.cache_period = cache_period
+         self.window = window
+         self.kappa = kappa
++        self.prefix_alignment = False
++        self.detect_drift = True
+         self.completed_round = 0
+ 
+     @torch.no_grad()
+@@ -132,11 +135,12 @@
+         age = 3 if state.reset_round is None else round_id - state.reset_round
+         alpha = 0.9 if age == 0 else 0.5
+         if state.proxy is None:
+-            model = build_submodel(reference, rho)
++            model = build_submodel(reference, rho, channel_indices=prefix.indices(reference, rho) if self.prefix_alignment else None)
+             return Dispatch(model, state.cluster, rho, alpha, age, deepcopy(model))
+         if state.cache is None:
+             raise RuntimeError("A trained client proxy requires a transport cache")
+-        model = _project_model(reference, state.proxy, state.cache, downlink=True, alpha=alpha)
++        project = prefix.project if self.prefix_alignment else _project_model
++        model = project(reference, state.proxy, state.cache, downlink=True, alpha=alpha)
+         return Dispatch(model, state.cluster, rho, alpha, age)
+ 
+     @torch.no_grad()
+@@ -158,25 +162,28 @@
+         directions = {label: _aligned_update(model, self._clustering_reference)
+                       for label, model in self.models.items()}
+         warmup_embeddings = []
++        project = prefix.project if self.prefix_alignment else _project_model
++
++        align = prefix.align if self.prefix_alignment else ot_align_upload
+ 
+         def fresh_alignment(client_id: int, cluster: int):
+             key = (client_id, cluster)
+             if key not in fresh_alignments:
+-                fresh_alignments[key] = ot_align_upload(uploads[client_id].model, self.models[cluster])
++                fresh_alignments[key] = align(uploads[client_id].model, self.models[cluster])
+             return fresh_alignments[key]
+ 
+         for client_id, state in self.clients.items():
+             upload = uploads[client_id]
+             reference = self.models[state.cluster]
+             source = (fresh_alignment(client_id, state.cluster) if state.cache is None
+-                      else ot_align_upload(upload.model, reference, state.cache))
++                      else align(upload.model, reference, state.cache))
+             source_alignments[client_id] = source
+             aligned, cache, transport_cost = source
+             dispatch = dispatches[client_id]
+             download = dispatch.warmup_anchor if warmup else dispatch.model
+             if download is None:
+                 raise ValueError("Warm-up aggregation requires the initial dispatched anchors")
+-            anchor = _project_model(reference, download, cache, downlink=False, alpha=1.0)
++            anchor = project(reference, download, cache, downlink=False, alpha=1.0)
+             delta = _aligned_update(aligned, anchor)
+             if warmup:
+                 warmup_embeddings.append(torch.cat(delta))
+@@ -184,7 +191,7 @@
+             source_affinity = _layer_cosine(delta, directions[state.cluster])
+             score = 0.5 * (transport_cost + 1.0 - source_affinity)
+             threshold = None
+-            if len(state.costs) == self.window:
++            if self.detect_drift and len(state.costs) == self.window:
+                 mean = float(np.mean(state.costs))
+                 noise = max(float(np.std(state.costs)), 0.08 * mean, 1e-6)
+                 threshold = mean + self.kappa * noise
+@@ -195,7 +202,7 @@
+                 labels = (state.cluster, *(label for label in directions if label != state.cluster))
+                 for label in labels:
+                     aligned_k, cache_k, _ = fresh_alignment(client_id, label)
+-                    anchor_k = _project_model(self.models[label], download, cache_k, downlink=False, alpha=1.0)
++                    anchor_k = project(self.models[label], download, cache_k, downlink=False, alpha=1.0)
+                     candidates[label] = _layer_cosine(_aligned_update(aligned_k, anchor_k), directions[label])
+                 destinations[client_id] = max(candidates, key=candidates.__getitem__)
+ 
+@@ -226,7 +233,7 @@
+                 aligned, cache, _ = source_alignments[client_id]
+ 
+             upload = uploads[client_id]
+-            groups[destination].append(Upload(aligned, upload.samples))
++            groups[destination].append(upload if self.prefix_alignment else Upload(aligned, upload.samples))
+             # Collect the new epoch only after the reset. This upload was scored in the old regime.
+             history = () if reset else (*state.costs, record["cost"])[-self.window:]
+             states[client_id] = ClientState(
+@@ -235,8 +242,9 @@
+             record.update(cluster=destination, migrated=moved,
+                           migration_reason="directional_drift" if moved else None)
+ 
++        aggregate = prefix.aggregate if self.prefix_alignment else _weighted_aggregate
+         models = {
+-            label: _weighted_aggregate(self.models[0] if warmup else self.models[label], members)
++            label: aggregate(self.models[0] if warmup else self.models[label], members)
+             for label, members in groups.items()
+         }
+         self.models = models
+--- a/run_har_bench.py
++++ b/run_har_bench.py
+@@ -79,7 +79,7 @@
+         trained, training = train_client(
+             packet.model, train, args.device, packet.rho, packet.migration_age,
+             local_epochs=args.local_epochs, batch_size=args.batch_size, lr=args.lr, seed=seed,
+-            sar_lambda=1.0 if args.method in ("clusflot", "subflot") else 0.0, optimizer=ADAM,
++            sar_lambda=getattr(args, "sar_lambda", 1.0) if args.method in ("clusflot", "subflot") else 0.0, optimizer=ADAM,
+         )
+         upload = Upload(trained, len(train[1]))
+         train_flops = conv_linear_training_flops(upload.model) * training["examples_seen"]
+@@ -165,6 +165,9 @@
+     parser.add_argument("--mscfl-pre-epochs", type=int, default=1)
+     parser.add_argument("--batch-size", type=int, default=64)
+     parser.add_argument("--lr", type=float, default=0.002)
++    parser.add_argument("--ablation", choices=("full","no-clustering","no-drift","prefix","no-sar"), default="full")
++    parser.add_argument("--cache-period", type=int, default=5)
++    parser.add_argument("--kappa", type=float, default=2.)
+     args = parser.parse_args()
+     if args.rounds <= args.drift_after or args.drift_after < 1:
+         parser.error("Require 1 <= drift-after < rounds")
+@@ -192,6 +195,21 @@
+     initial = HARCNN()
+     reference_hash = _model_digest(initial)
+     server, method_settings = _server(args.method, initial, pruning)
++    if args.method == "clusflot":
++        server.cluster_count = 1 if args.ablation == "no-clustering" else 3
++        server.detect_drift = args.ablation != "no-drift"
++        server.prefix_alignment = args.ablation == "prefix"
++        server.cache_period = args.cache_period
++        server.kappa = args.kappa
++        method_settings.update(ablation=args.ablation, clusters=server.cluster_count, online_detection=server.detect_drift,
++                               cache_period=server.cache_period, kappa=server.kappa)
++        if server.prefix_alignment:
++            method_settings.update(downlink_projection="prefix", uplink_projection="prefix",
++                                   aggregation="coordinate_sample_average", channel_assignment="fixed_prefix",
++                                   transport="prefix_residual_no_emd")
++        if args.ablation == "no-sar":
++            args.sar_lambda = 0.
++            method_settings["sar_lambda"] = 0.
+     if args.method == "mscfl":
+         method_settings.update(pre_epochs=args.mscfl_pre_epochs,
+                                post_epochs=args.local_epochs - args.mscfl_pre_epochs)
