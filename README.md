@@ -1,7 +1,10 @@
 # ClusFLOT
 
-## 历史实验补档
+## UCI-HAR 时间块划分与消融实验
 
+后续 HAR 实验统一使用 [Step 16 冻结清单](artifacts/step16/har_split_clean.json)。旧随机划分存在大量相邻窗口重叠，保留历史结果仅供追溯。新实验请使用下列各阶段目录中的运行入口与核验脚本。
+
+- [Step 16 · HAR 时间块划分与四组对照](artifacts/step16/report.md) · [下载归档](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/step16-har-clean)
 - [Day 4 · Step 3–15 历史诊断](artifacts/day4/hotfix/README.md) · [下载归档](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/day4-diagnostics-steps3-15)
 
 ## Day 4 与 Day 5 历史基准

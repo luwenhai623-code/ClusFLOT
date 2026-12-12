@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="486" viewBox="0 0 1000 486" role="img" aria-labelledby="title desc">
+<title id="title">UCI-HAR · Post-training accuracy of the nine shifted clients</title>
+<desc id="desc">The label regime changes in round 21. Each line tracks the same nine participants across forty rounds, with equal weight per client.</desc>
+<rect width="1000" height="486" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#1C3348">
+<text x="25" y="33" text-anchor="start" font-size="22" font-weight="700" fill="#1C3348">UCI-HAR    /    Post-training accuracy of the nine shifted clients</text>
+<text x="25" y="58" text-anchor="start" font-size="14" font-weight="400" fill="#536577">Temporal split    •    Seed 42    •    Equal weight per client    •    Local train and test labels change together in R21</text>
+<rect x="400.5" y="101" width="331.5" height="320" fill="#F1F5F9"/>
+<line x1="69" y1="421.0" x2="732" y2="421.0" stroke="#D7E0E9"/>
+<text x="57" y="426.0" text-anchor="end" font-size="14" font-weight="400" fill="#536577">0%</text>
+<line x1="69" y1="357.0" x2="732" y2="357.0" stroke="#D7E0E9"/>
+<text x="57" y="362.0" text-anchor="end" font-size="14" font-weight="400" fill="#536577">20%</text>
+<line x1="69" y1="293.0" x2="732" y2="293.0" stroke="#D7E0E9"/>
+<text x="57" y="298.0" text-anchor="end" font-size="14" font-weight="400" fill="#536577">40%</text>
+<line x1="69" y1="229.0" x2="732" y2="229.0" stroke="#D7E0E9"/>
+<text x="57" y="234.0" text-anchor="end" font-size="14" font-weight="400" fill="#536577">60%</text>
+<line x1="69" y1="165.0" x2="732" y2="165.0" stroke="#D7E0E9"/>
+<text x="57" y="170.0" text-anchor="end" font-size="14" font-weight="400" fill="#536577">80%</text>
+<line x1="69" y1="101.0" x2="732" y2="101.0" stroke="#D7E0E9"/>
+<text x="57" y="106.0" text-anchor="end" font-size="14" font-weight="400" fill="#536577">100%</text>
+<text x="409.5" y="91" text-anchor="start" font-size="13" font-weight="700" fill="#1C3348">R21 label shift</text>
+<path stroke="#5B6F81" stroke-dasharray="4 4" d="M400.5 101V421"/>
+<text x="69" y="445" text-anchor="middle" font-size="14" font-weight="400" fill="#536577">1</text>
+<text x="137" y="445" text-anchor="middle" font-size="14" font-weight="400" fill="#536577">5</text>
+<text x="222" y="445" text-anchor="middle" font-size="14" font-weight="400" fill="#536577">10</text>
+<text x="307" y="445" text-anchor="middle" font-size="14" font-weight="400" fill="#536577">15</text>
+<text x="392" y="445" text-anchor="middle" font-size="14" font-weight="400" fill="#536577">20</text>
+<text x="477" y="445" text-anchor="middle" font-size="14" font-weight="400" fill="#536577">25</text>
+<text x="562" y="445" text-anchor="middle" font-size="14" font-weight="400" fill="#536577">30</text>
+<text x="647" y="445" text-anchor="middle" font-size="14" font-weight="400" fill="#536577">35</text>
+<text x="732" y="445" text-anchor="middle" font-size="14" font-weight="400" fill="#536577">40</text>
+<text x="400" y="471" text-anchor="middle" font-size="14" font-weight="700" fill="#1C3348">Round</text>
+<polyline fill="none" points="69,334.76 86,322.98 103,313.11 120,303.65 137,276.32 154,283.21 171,259.99 188,245.04 205,243.22 222,244.87 239,227.40 256,221.89 273,215.31 290,215.81 307,216.39 324,214.32 341,220.78 358,216.17 375,210.00 392,214.24 409,378.04 426,275.63 443,257.49 460,231.24 477,230.10 494,213.53 511,209.39 528,221.22 545,219.88 562,216.95 579,216.59 596,221.03 613,217.63 630,212.05 647,207.47 664,208.92 681,207.19 698,208.92 715,214.43 732,212.43" stroke="#116AA2" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray=""/>
+<circle cx="69" cy="334.76" r="1.7" fill="#116AA2"><title>Unified · R1 · 26.95%</title></circle>
+<circle cx="86" cy="322.98" r="1.7" fill="#116AA2"><title>Unified · R2 · 30.63%</title></circle>
+<circle cx="103" cy="313.11" r="1.7" fill="#116AA2"><title>Unified · R3 · 33.72%</title></circle>
+<circle cx="120" cy="303.65" r="1.7" fill="#116AA2"><title>Unified · R4 · 36.67%</title></circle>
+<circle cx="137" cy="276.32" r="1.7" fill="#116AA2"><title>Unified · R5 · 45.21%</title></circle>
+<circle cx="154" cy="283.21" r="1.7" fill="#116AA2"><title>Unified · R6 · 43.06%</title></circle>
+<circle cx="171" cy="259.99" r="1.7" fill="#116AA2"><title>Unified · R7 · 50.32%</title></circle>
+<circle cx="188" cy="245.04" r="1.7" fill="#116AA2"><title>Unified · R8 · 54.99%</title></circle>
+<circle cx="205" cy="243.22" r="1.7" fill="#116AA2"><title>Unified · R9 · 55.56%</title></circle>
+<circle cx="222" cy="244.87" r="1.7" fill="#116AA2"><title>Unified · R10 · 55.04%</title></circle>
+<circle cx="239" cy="227.40" r="1.7" fill="#116AA2"><title>Unified · R11 · 60.50%</title></circle>
+<circle cx="256" cy="221.89" r="1.7" fill="#116AA2"><title>Unified · R12 · 62.22%</title></circle>
+<circle cx="273" cy="215.31" r="1.7" fill="#116AA2"><title>Unified · R13 · 64.28%</title></circle>
+<circle cx="290" cy="215.81" r="1.7" fill="#116AA2"><title>Unified · R14 · 64.12%</title></circle>
+<circle cx="307" cy="216.39" r="1.7" fill="#116AA2"><title>Unified · R15 · 63.94%</title></circle>
+<circle cx="324" cy="214.32" r="1.7" fill="#116AA2"><title>Unified · R16 · 64.59%</title></circle>
+<circle cx="341" cy="220.78" r="1.7" fill="#116AA2"><title>Unified · R17 · 62.57%</title></circle>
+<circle cx="358" cy="216.17" r="1.7" fill="#116AA2"><title>Unified · R18 · 64.01%</title></circle>
+<circle cx="375" cy="210.00" r="1.7" fill="#116AA2"><title>Unified · R19 · 65.94%</title></circle>
+<circle cx="392" cy="214.24" r="3.4" fill="#116AA2"><title>Unified · R20 · 64.61%</title></circle>
+<circle cx="409" cy="378.04" r="3.4" fill="#116AA2"><title>Unified · R21 · 13.43%</title></circle>
+<circle cx="426" cy="275.63" r="1.7" fill="#116AA2"><title>Unified · R22 · 45.43%</title></circle>
+<circle cx="443" cy="257.49" r="1.7" fill="#116AA2"><title>Unified · R23 · 51.10%</title></circle>
+<circle cx="460" cy="231.24" r="1.7" fill="#116AA2"><title>Unified · R24 · 59.30%</title></circle>
+<circle cx="477" cy="230.10" r="1.7" fill="#116AA2"><title>Unified · R25 · 59.66%</title></circle>
+<circle cx="494" cy="213.53" r="1.7" fill="#116AA2"><title>Unified · R26 · 64.83%</title></circle>
+<circle cx="511" cy="209.39" r="1.7" fill="#116AA2"><title>Unified · R27 · 66.13%</title></circle>
+<circle cx="528" cy="221.22" r="1.7" fill="#116AA2"><title>Unified · R28 · 62.43%</title></circle>
+<circle cx="545" cy="219.88" r="1.7" fill="#116AA2"><title>Unified · R29 · 62.85%</title></circle>
+<circle cx="562" cy="216.95" r="1.7" fill="#116AA2"><title>Unified · R30 · 63.77%</title></circle>
+<circle cx="579" cy="216.59" r="1.7" fill="#116AA2"><title>Unified · R31 · 63.88%</title></circle>
+<circle cx="596" cy="221.03" r="1.7" fill="#116AA2"><title>Unified · R32 · 62.49%</title></circle>
+<circle cx="613" cy="217.63" r="1.7" fill="#116AA2"><title>Unified · R33 · 63.55%</title></circle>
+<circle cx="630" cy="212.05" r="1.7" fill="#116AA2"><title>Unified · R34 · 65.30%</title></circle>
+<circle cx="647" cy="207.47" r="1.7" fill="#116AA2"><title>Unified · R35 · 66.73%</title></circle>
+<circle cx="664" cy="208.92" r="1.7" fill="#116AA2"><title>Unified · R36 · 66.27%</title></circle>
+<circle cx="681" cy="207.19" r="1.7" fill="#116AA2"><title>Unified · R37 · 66.82%</title></circle>
+<circle cx="698" cy="208.92" r="1.7" fill="#116AA2"><title>Unified · R38 · 66.28%</title></circle>
+<circle cx="715" cy="214.43" r="1.7" fill="#116AA2"><title>Unified · R39 · 64.55%</title></circle>
+<circle cx="732" cy="212.43" r="3.4" fill="#116AA2"><title>Unified · R40 · 65.18%</title></circle>
+<polyline fill="none" points="69,334.76 86,328.93 103,320.95 120,319.70 137,301.16 154,300.40 171,305.63 188,283.66 205,288.70 222,294.20 239,284.63 256,280.27 273,275.18 290,273.03 307,270.32 324,256.68 341,264.16 358,265.29 375,262.59 392,263.50 409,352.74 426,328.90 443,313.76 460,307.24 477,298.93 494,280.38 511,290.56 528,300.45 545,288.04 562,297.17 579,290.01 596,284.25 613,273.29 630,272.64 647,291.03 664,290.50 681,288.89 698,296.91 715,292.37 732,286.71" stroke="#A94A26" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<circle cx="69" cy="334.76" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R1 · 26.95%</title></circle>
+<circle cx="86" cy="328.93" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R2 · 28.77%</title></circle>
+<circle cx="103" cy="320.95" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R3 · 31.26%</title></circle>
+<circle cx="120" cy="319.70" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R4 · 31.66%</title></circle>
+<circle cx="137" cy="301.16" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R5 · 37.45%</title></circle>
+<circle cx="154" cy="300.40" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R6 · 37.69%</title></circle>
+<circle cx="171" cy="305.63" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R7 · 36.05%</title></circle>
+<circle cx="188" cy="283.66" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R8 · 42.92%</title></circle>
+<circle cx="205" cy="288.70" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R9 · 41.34%</title></circle>
+<circle cx="222" cy="294.20" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R10 · 39.63%</title></circle>
+<circle cx="239" cy="284.63" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R11 · 42.62%</title></circle>
+<circle cx="256" cy="280.27" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R12 · 43.98%</title></circle>
+<circle cx="273" cy="275.18" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R13 · 45.57%</title></circle>
+<circle cx="290" cy="273.03" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R14 · 46.24%</title></circle>
+<circle cx="307" cy="270.32" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R15 · 47.09%</title></circle>
+<circle cx="324" cy="256.68" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R16 · 51.35%</title></circle>
+<circle cx="341" cy="264.16" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R17 · 49.01%</title></circle>
+<circle cx="358" cy="265.29" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R18 · 48.66%</title></circle>
+<circle cx="375" cy="262.59" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R19 · 49.50%</title></circle>
+<circle cx="392" cy="263.50" r="3.4" fill="#A94A26"><title>DenseOT-ClusterMean · R20 · 49.22%</title></circle>
+<circle cx="409" cy="352.74" r="3.4" fill="#A94A26"><title>DenseOT-ClusterMean · R21 · 21.33%</title></circle>
+<circle cx="426" cy="328.90" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R22 · 28.78%</title></circle>
+<circle cx="443" cy="313.76" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R23 · 33.51%</title></circle>
+<circle cx="460" cy="307.24" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R24 · 35.55%</title></circle>
+<circle cx="477" cy="298.93" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R25 · 38.15%</title></circle>
+<circle cx="494" cy="280.38" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R26 · 43.94%</title></circle>
+<circle cx="511" cy="290.56" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R27 · 40.76%</title></circle>
+<circle cx="528" cy="300.45" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R28 · 37.67%</title></circle>
+<circle cx="545" cy="288.04" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R29 · 41.55%</title></circle>
+<circle cx="562" cy="297.17" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R30 · 38.70%</title></circle>
+<circle cx="579" cy="290.01" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R31 · 40.94%</title></circle>
+<circle cx="596" cy="284.25" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R32 · 42.73%</title></circle>
+<circle cx="613" cy="273.29" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R33 · 46.16%</title></circle>
+<circle cx="630" cy="272.64" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R34 · 46.36%</title></circle>
+<circle cx="647" cy="291.03" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R35 · 40.62%</title></circle>
+<circle cx="664" cy="290.50" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R36 · 40.78%</title></circle>
+<circle cx="681" cy="288.89" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R37 · 41.28%</title></circle>
+<circle cx="698" cy="296.91" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R38 · 38.78%</title></circle>
+<circle cx="715" cy="292.37" r="1.7" fill="#A94A26"><title>DenseOT-ClusterMean · R39 · 40.20%</title></circle>
+<circle cx="732" cy="286.71" r="3.4" fill="#A94A26"><title>DenseOT-ClusterMean · R40 · 41.97%</title></circle>
+<polyline fill="none" points="69,334.76 86,328.93 103,320.95 120,319.70 137,301.16 154,300.40 171,305.63 188,283.66 205,288.70 222,294.20 239,284.63 256,280.27 273,275.18 290,273.03 307,270.32 324,256.68 341,264.16 358,265.29 375,262.59 392,263.50 409,352.74 426,328.90 443,307.14 460,295.81 477,295.19 494,277.65 511,289.15 528,282.36 545,281.12 562,281.66 579,271.40 596,281.60 613,282.02 630,282.33 647,289.93 664,293.09 681,294.34 698,301.07 715,287.72 732,272.90" stroke="#7953A1" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="10 4 2 4"/>
+<circle cx="69" cy="334.76" r="1.7" fill="#7953A1"><title>Legacy · R1 · 26.95%</title></circle>
+<circle cx="86" cy="328.93" r="1.7" fill="#7953A1"><title>Legacy · R2 · 28.77%</title></circle>
+<circle cx="103" cy="320.95" r="1.7" fill="#7953A1"><title>Legacy · R3 · 31.26%</title></circle>
+<circle cx="120" cy="319.70" r="1.7" fill="#7953A1"><title>Legacy · R4 · 31.66%</title></circle>
+<circle cx="137" cy="301.16" r="1.7" fill="#7953A1"><title>Legacy · R5 · 37.45%</title></circle>
+<circle cx="154" cy="300.40" r="1.7" fill="#7953A1"><title>Legacy · R6 · 37.69%</title></circle>
+<circle cx="171" cy="305.63" r="1.7" fill="#7953A1"><title>Legacy · R7 · 36.05%</title></circle>
+<circle cx="188" cy="283.66" r="1.7" fill="#7953A1"><title>Legacy · R8 · 42.92%</title></circle>
+<circle cx="205" cy="288.70" r="1.7" fill="#7953A1"><title>Legacy · R9 · 41.34%</title></circle>
+<circle cx="222" cy="294.20" r="1.7" fill="#7953A1"><title>Legacy · R10 · 39.63%</title></circle>
+<circle cx="239" cy="284.63" r="1.7" fill="#7953A1"><title>Legacy · R11 · 42.62%</title></circle>
+<circle cx="256" cy="280.27" r="1.7" fill="#7953A1"><title>Legacy · R12 · 43.98%</title></circle>
+<circle cx="273" cy="275.18" r="1.7" fill="#7953A1"><title>Legacy · R13 · 45.57%</title></circle>
+<circle cx="290" cy="273.03" r="1.7" fill="#7953A1"><title>Legacy · R14 · 46.24%</title></circle>
+<circle cx="307" cy="270.32" r="1.7" fill="#7953A1"><title>Legacy · R15 · 47.09%</title></circle>
+<circle cx="324" cy="256.68" r="1.7" fill="#7953A1"><title>Legacy · R16 · 51.35%</title></circle>
+<circle cx="341" cy="264.16" r="1.7" fill="#7953A1"><title>Legacy · R17 · 49.01%</title></circle>
+<circle cx="358" cy="265.29" r="1.7" fill="#7953A1"><title>Legacy · R18 · 48.66%</title></circle>
+<circle cx="375" cy="262.59" r="1.7" fill="#7953A1"><title>Legacy · R19 · 49.50%</title></circle>
+<circle cx="392" cy="263.50" r="3.4" fill="#7953A1"><title>Legacy · R20 · 49.22%</title></circle>
+<circle cx="409" cy="352.74" r="3.4" fill="#7953A1"><title>Legacy · R21 · 21.33%</title></circle>
+<circle cx="426" cy="328.90" r="1.7" fill="#7953A1"><title>Legacy · R22 · 28.78%</title></circle>
+<circle cx="443" cy="307.14" r="1.7" fill="#7953A1"><title>Legacy · R23 · 35.58%</title></circle>
+<circle cx="460" cy="295.81" r="1.7" fill="#7953A1"><title>Legacy · R24 · 39.12%</title></circle>
+<circle cx="477" cy="295.19" r="1.7" fill="#7953A1"><title>Legacy · R25 · 39.32%</title></circle>
+<circle cx="494" cy="277.65" r="1.7" fill="#7953A1"><title>Legacy · R26 · 44.80%</title></circle>
+<circle cx="511" cy="289.15" r="1.7" fill="#7953A1"><title>Legacy · R27 · 41.20%</title></circle>
+<circle cx="528" cy="282.36" r="1.7" fill="#7953A1"><title>Legacy · R28 · 43.33%</title></circle>
+<circle cx="545" cy="281.12" r="1.7" fill="#7953A1"><title>Legacy · R29 · 43.71%</title></circle>
+<circle cx="562" cy="281.66" r="1.7" fill="#7953A1"><title>Legacy · R30 · 43.54%</title></circle>
+<circle cx="579" cy="271.40" r="1.7" fill="#7953A1"><title>Legacy · R31 · 46.75%</title></circle>
+<circle cx="596" cy="281.60" r="1.7" fill="#7953A1"><title>Legacy · R32 · 43.56%</title></circle>
+<circle cx="613" cy="282.02" r="1.7" fill="#7953A1"><title>Legacy · R33 · 43.43%</title></circle>
+<circle cx="630" cy="282.33" r="1.7" fill="#7953A1"><title>Legacy · R34 · 43.33%</title></circle>
+<circle cx="647" cy="289.93" r="1.7" fill="#7953A1"><title>Legacy · R35 · 40.96%</title></circle>
+<circle cx="664" cy="293.09" r="1.7" fill="#7953A1"><title>Legacy · R36 · 39.97%</title></circle>
+<circle cx="681" cy="294.34" r="1.7" fill="#7953A1"><title>Legacy · R37 · 39.58%</title></circle>
+<circle cx="698" cy="301.07" r="1.7" fill="#7953A1"><title>Legacy · R38 · 37.48%</title></circle>
+<circle cx="715" cy="287.72" r="1.7" fill="#7953A1"><title>Legacy · R39 · 41.65%</title></circle>
+<circle cx="732" cy="272.90" r="3.4" fill="#7953A1"><title>Legacy · R40 · 46.28%</title></circle>
+<polyline fill="none" points="69,334.76 86,321.86 103,321.69 120,303.65 137,276.32 154,275.75 171,250.15 188,238.25 205,235.79 222,236.84 239,222.26 256,219.24 273,215.41 290,215.21 307,210.53 324,199.73 341,202.69 358,199.17 375,195.41 392,195.66 409,356.06 426,279.10 443,221.70 460,213.62 477,200.37 494,204.34 511,192.98 528,202.43 545,197.74 562,200.07 579,192.35 596,194.59 613,195.85 630,199.59 647,189.34 664,187.10 681,181.01 698,176.05 715,181.67 732,179.39" stroke="#007664" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray=""/>
+<circle cx="69" cy="334.76" r="1.7" fill="#007664"><title>Clustered-Prefix · R1 · 26.95%</title></circle>
+<circle cx="86" cy="321.86" r="1.7" fill="#007664"><title>Clustered-Prefix · R2 · 30.98%</title></circle>
+<circle cx="103" cy="321.69" r="1.7" fill="#007664"><title>Clustered-Prefix · R3 · 31.03%</title></circle>
+<circle cx="120" cy="303.65" r="1.7" fill="#007664"><title>Clustered-Prefix · R4 · 36.67%</title></circle>
+<circle cx="137" cy="276.32" r="1.7" fill="#007664"><title>Clustered-Prefix · R5 · 45.21%</title></circle>
+<circle cx="154" cy="275.75" r="1.7" fill="#007664"><title>Clustered-Prefix · R6 · 45.39%</title></circle>
+<circle cx="171" cy="250.15" r="1.7" fill="#007664"><title>Clustered-Prefix · R7 · 53.39%</title></circle>
+<circle cx="188" cy="238.25" r="1.7" fill="#007664"><title>Clustered-Prefix · R8 · 57.11%</title></circle>
+<circle cx="205" cy="235.79" r="1.7" fill="#007664"><title>Clustered-Prefix · R9 · 57.88%</title></circle>
+<circle cx="222" cy="236.84" r="1.7" fill="#007664"><title>Clustered-Prefix · R10 · 57.55%</title></circle>
+<circle cx="239" cy="222.26" r="1.7" fill="#007664"><title>Clustered-Prefix · R11 · 62.11%</title></circle>
+<circle cx="256" cy="219.24" r="1.7" fill="#007664"><title>Clustered-Prefix · R12 · 63.05%</title></circle>
+<circle cx="273" cy="215.41" r="1.7" fill="#007664"><title>Clustered-Prefix · R13 · 64.25%</title></circle>
+<circle cx="290" cy="215.21" r="1.7" fill="#007664"><title>Clustered-Prefix · R14 · 64.31%</title></circle>
+<circle cx="307" cy="210.53" r="1.7" fill="#007664"><title>Clustered-Prefix · R15 · 65.77%</title></circle>
+<circle cx="324" cy="199.73" r="1.7" fill="#007664"><title>Clustered-Prefix · R16 · 69.15%</title></circle>
+<circle cx="341" cy="202.69" r="1.7" fill="#007664"><title>Clustered-Prefix · R17 · 68.22%</title></circle>
+<circle cx="358" cy="199.17" r="1.7" fill="#007664"><title>Clustered-Prefix · R18 · 69.32%</title></circle>
+<circle cx="375" cy="195.41" r="1.7" fill="#007664"><title>Clustered-Prefix · R19 · 70.50%</title></circle>
+<circle cx="392" cy="195.66" r="3.4" fill="#007664"><title>Clustered-Prefix · R20 · 70.42%</title></circle>
+<circle cx="409" cy="356.06" r="3.4" fill="#007664"><title>Clustered-Prefix · R21 · 20.29%</title></circle>
+<circle cx="426" cy="279.10" r="1.7" fill="#007664"><title>Clustered-Prefix · R22 · 44.34%</title></circle>
+<circle cx="443" cy="221.70" r="1.7" fill="#007664"><title>Clustered-Prefix · R23 · 62.28%</title></circle>
+<circle cx="460" cy="213.62" r="1.7" fill="#007664"><title>Clustered-Prefix · R24 · 64.81%</title></circle>
+<circle cx="477" cy="200.37" r="1.7" fill="#007664"><title>Clustered-Prefix · R25 · 68.95%</title></circle>
+<circle cx="494" cy="204.34" r="1.7" fill="#007664"><title>Clustered-Prefix · R26 · 67.71%</title></circle>
+<circle cx="511" cy="192.98" r="1.7" fill="#007664"><title>Clustered-Prefix · R27 · 71.26%</title></circle>
+<circle cx="528" cy="202.43" r="1.7" fill="#007664"><title>Clustered-Prefix · R28 · 68.30%</title></circle>
+<circle cx="545" cy="197.74" r="1.7" fill="#007664"><title>Clustered-Prefix · R29 · 69.77%</title></circle>
+<circle cx="562" cy="200.07" r="1.7" fill="#007664"><title>Clustered-Prefix · R30 · 69.04%</title></circle>
+<circle cx="579" cy="192.35" r="1.7" fill="#007664"><title>Clustered-Prefix · R31 · 71.45%</title></circle>
+<circle cx="596" cy="194.59" r="1.7" fill="#007664"><title>Clustered-Prefix · R32 · 70.75%</title></circle>
+<circle cx="613" cy="195.85" r="1.7" fill="#007664"><title>Clustered-Prefix · R33 · 70.36%</title></circle>
+<circle cx="630" cy="199.59" r="1.7" fill="#007664"><title>Clustered-Prefix · R34 · 69.19%</title></circle>
+<circle cx="647" cy="189.34" r="1.7" fill="#007664"><title>Clustered-Prefix · R35 · 72.39%</title></circle>
+<circle cx="664" cy="187.10" r="1.7" fill="#007664"><title>Clustered-Prefix · R36 · 73.09%</title></circle>
+<circle cx="681" cy="181.01" r="1.7" fill="#007664"><title>Clustered-Prefix · R37 · 75.00%</title></circle>
+<circle cx="698" cy="176.05" r="1.7" fill="#007664"><title>Clustered-Prefix · R38 · 76.55%</title></circle>
+<circle cx="715" cy="181.67" r="1.7" fill="#007664"><title>Clustered-Prefix · R39 · 74.79%</title></circle>
+<circle cx="732" cy="179.39" r="3.4" fill="#007664"><title>Clustered-Prefix · R40 · 75.50%</title></circle>
+<path d="M738 179.394842471906 L752 179.394842471906" fill="none" stroke="#007664"/>
+<text x="759" y="184.394842471906" text-anchor="start" font-size="14" font-weight="700" fill="#007664">Clustered-Prefix</text>
+<text x="981" y="184.394842471906" text-anchor="end" font-size="14" font-weight="700" fill="#007664">75.50%</text>
+<path d="M738 212.43153879085418 L752 212.43153879085418" fill="none" stroke="#116AA2"/>
+<text x="759" y="217.43153879085418" text-anchor="start" font-size="14" font-weight="700" fill="#116AA2">Unified</text>
+<text x="981" y="217.43153879085418" text-anchor="end" font-size="14" font-weight="700" fill="#116AA2">65.18%</text>
+<path d="M738 272.9019698159278 L752 272.9019698159278" fill="none" stroke="#7953A1"/>
+<text x="759" y="277.9019698159278" text-anchor="start" font-size="14" font-weight="700" fill="#7953A1">Legacy</text>
+<text x="981" y="277.9019698159278" text-anchor="end" font-size="14" font-weight="700" fill="#7953A1">46.28%</text>
+<path d="M738 286.70604399950184 L752 298.9019698159278" fill="none" stroke="#A94A26"/>
+<text x="759" y="303.9019698159278" text-anchor="start" font-size="14" font-weight="700" fill="#A94A26">DenseOT-ClusterMean</text>
+<text x="981" y="303.9019698159278" text-anchor="end" font-size="14" font-weight="700" fill="#A94A26">41.97%</text>
+</g></svg>
