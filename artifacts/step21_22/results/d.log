@@ -1,0 +1,62 @@
+SUPPLEMENT {'gpu': 'NVIDIA GeForce RTX 5060 Ti', 'torch': '2.9.1+cu128', 'cuda': '12.8', 'pot': '0.9.7.post1', 'threads': 1, 'gpu_uuid_sha256': '07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2'}
+ROUND har 0 clusflot sgd01 1 0.169177 60 0.7964
+ROUND har 0 clusflot sgd01 5 0.215028 0 0.0855
+ROUND har 0 clusflot sgd01 10 0.231813 0 0.0869
+ROUND har 0 clusflot sgd01 15 0.263531 0 0.082
+ROUND har 0 clusflot sgd01 20 0.300698 0 0.0945
+ROUND har 0 clusflot sgd01 21 0.251087 96 0.2087
+ROUND har 0 clusflot sgd01 22 0.254889 12 0.1155
+ROUND har 0 clusflot sgd01 25 0.281946 0 0.0856
+ROUND har 0 clusflot sgd01 30 0.305608 0 0.0819
+ROUND har 0 clusflot sgd01 35 0.324617 0 0.0809
+ROUND har 0 clusflot sgd01 40 0.352663 0 0.0984
+DONE har-r0-clusflot-sgd01 3bb333e85baa17c82c349ff68728ab0c224d58735b75e2911e45e3e4f9d38d5b
+ROUND har 0 clusflot sgd100 1 0.169177 60 0.1406
+ROUND har 0 clusflot sgd100 5 0.215028 0 0.0997
+ROUND har 0 clusflot sgd100 10 0.231088 0 0.0935
+ROUND har 0 clusflot sgd100 15 0.263531 0 0.0998
+ROUND har 0 clusflot sgd100 20 0.300698 0 0.0764
+ROUND har 0 clusflot sgd100 21 0.250274 96 0.2163
+ROUND har 0 clusflot sgd100 22 0.254076 12 0.0993
+ROUND har 0 clusflot sgd100 25 0.275707 0 0.0884
+ROUND har 0 clusflot sgd100 30 0.304199 0 0.09
+ROUND har 0 clusflot sgd100 35 0.323936 0 0.1014
+ROUND har 0 clusflot sgd100 40 0.351148 0 0.0866
+DONE har-r0-clusflot-sgd100 b5f12bda0c2ec3653a6e5f7f6e2245c6478908d0b450c0dd4209e3bae08b3236
+ROUND har 0 prefix sgd01 1 0.169177 0 0.1112
+ROUND har 0 prefix sgd01 5 0.208202 0 0.0768
+ROUND har 0 prefix sgd01 10 0.22953 0 0.0933
+ROUND har 0 prefix sgd01 15 0.261001 0 0.1044
+ROUND har 0 prefix sgd01 20 0.29982 0 0.0873
+ROUND har 0 prefix sgd01 21 0.245155 0 0.2103
+ROUND har 0 prefix sgd01 22 0.260745 0 0.0931
+ROUND har 0 prefix sgd01 25 0.291372 0 0.0909
+ROUND har 0 prefix sgd01 30 0.322248 0 0.0955
+ROUND har 0 prefix sgd01 35 0.338057 0 0.085
+ROUND har 0 prefix sgd01 40 0.352448 0 0.0789
+DONE har-r0-prefix-sgd01 7179b8daca5a40668bba549bdfaab58a3f33f551b63a70bc7105858aecc70d8e
+ROUND har 0 prefix sgd100 1 0.169177 0 0.1137
+ROUND har 0 prefix sgd100 5 0.208202 0 0.0797
+ROUND har 0 prefix sgd100 10 0.22953 0 0.0911
+ROUND har 0 prefix sgd100 15 0.258953 0 0.0955
+ROUND har 0 prefix sgd100 20 0.29982 0 0.0835
+ROUND har 0 prefix sgd100 21 0.244342 0 0.1375
+ROUND har 0 prefix sgd100 22 0.25984 0 0.0954
+ROUND har 0 prefix sgd100 25 0.289835 0 0.0887
+ROUND har 0 prefix sgd100 30 0.322248 0 0.0906
+ROUND har 0 prefix sgd100 35 0.338057 0 0.0887
+ROUND har 0 prefix sgd100 40 0.350252 0 0.0961
+DONE har-r0-prefix-sgd100 151f2a7759c8c959a7afd9364bcb8fed35443f71f8b66b5049a3169153bcfd68
+ROUND cifar 0 clusflot two 1 0.186089 120 0.7137
+ROUND cifar 0 clusflot two 5 0.261595 0 0.4073
+ROUND cifar 0 clusflot two 10 0.325802 12 0.4038
+ROUND cifar 0 clusflot two 15 0.352593 0 0.3543
+ROUND cifar 0 clusflot two 20 0.374088 0 0.3721
+ROUND cifar 0 clusflot two 21 0.383997 120 0.8435
+ROUND cifar 0 clusflot two 22 0.384 0 0.4029
+ROUND cifar 0 clusflot two 25 0.385788 0 0.5012
+ROUND cifar 0 clusflot two 30 0.405299 0 0.3758
+ROUND cifar 0 clusflot two 35 0.437616 0 0.3638
+ROUND cifar 0 clusflot two 40 0.461699 0 0.3653
+DONE cifar-r0-clusflot-two bd7451f13b635507d6e79326163da40da104c7083c5de1dd3b6d486b6ef0c5c1
+FINISHED supplement

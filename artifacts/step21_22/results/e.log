@@ -1,0 +1,88 @@
+WAIT d
+MATCH {'gpu': 'NVIDIA GeForce RTX 5060 Ti', 'torch': '2.9.1+cu128', 'cuda': '12.8', 'pot': '0.9.7.post1', 'threads': 1, 'gpu_uuid_sha256': '07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2'}
+CALIBRATION 0 5
+CALIBRATION 0 10
+CALIBRATION 0 15
+CALIBRATION 0 20
+DONE probe0 7e6c52358494f189134f6094e709efefacfa5047caa366bc0d377b5c1b927b75
+JOINT {'har': [1, 2], 'cifar': [1]}
+DONE operating 7733a6990c61c3e79cf001e608fe77b077bba2fab1d39eb3a0260d748b6e09b1
+ROUND har 0 clusflot eqcomposite 1 0.385576 60 0.1541
+ROUND har 0 clusflot eqcomposite 5 0.679388 0 0.0759
+ROUND har 0 clusflot eqcomposite 10 0.839483 0 0.0943
+ROUND har 0 clusflot eqcomposite 15 0.89519 0 0.0828
+ROUND har 0 clusflot eqcomposite 20 0.933701 0 0.0849
+ROUND har 0 clusflot eqcomposite 21 0.684432 68 0.1673
+ROUND har 0 clusflot eqcomposite 22 0.741092 0 0.0849
+ROUND har 0 clusflot eqcomposite 25 0.812548 0 0.0831
+ROUND har 0 clusflot eqcomposite 30 0.835173 0 0.0962
+ROUND har 0 clusflot eqcomposite 35 0.864352 0 0.0891
+ROUND har 0 clusflot eqcomposite 40 0.870043 0 0.0771
+MATCHED har-r0-clusflot-eqcomposite True True 2
+DONE har-r0-clusflot-eqcomposite 90bb3ecd168ac6f2d5c42cdf9ba0fe4b159eeaaf27ffe395a9f145c33f7f9083
+ROUND har 0 clusflot eqdirection 1 0.385576 60 0.1553
+ROUND har 0 clusflot eqdirection 5 0.679388 0 0.0848
+ROUND har 0 clusflot eqdirection 10 0.839483 0 0.0819
+ROUND har 0 clusflot eqdirection 15 0.89519 0 0.0867
+ROUND har 0 clusflot eqdirection 20 0.933701 0 0.0945
+ROUND har 0 clusflot eqdirection 21 0.684432 68 0.164
+ROUND har 0 clusflot eqdirection 22 0.749629 0 0.0799
+ROUND har 0 clusflot eqdirection 25 0.813882 0 0.0929
+ROUND har 0 clusflot eqdirection 30 0.836313 0 0.0914
+ROUND har 0 clusflot eqdirection 35 0.862819 0 0.101
+ROUND har 0 clusflot eqdirection 40 0.875642 0 0.0758
+MATCHED har-r0-clusflot-eqdirection True True 2
+DONE har-r0-clusflot-eqdirection 69d8d9ec3e28cccc9a804d62e386299c770b09a0cec1575a98310a6addb1467b
+ROUND har 0 clusflot eqresidual 1 0.385576 60 0.1783
+ROUND har 0 clusflot eqresidual 5 0.679388 0 0.1029
+ROUND har 0 clusflot eqresidual 10 0.839483 0 0.0959
+ROUND har 0 clusflot eqresidual 15 0.89519 0 0.087
+ROUND har 0 clusflot eqresidual 20 0.933701 0 0.091
+ROUND har 0 clusflot eqresidual 21 0.684432 68 0.1851
+ROUND har 0 clusflot eqresidual 22 0.739536 96 0.2414
+ROUND har 0 clusflot eqresidual 25 0.834695 0 0.075
+ROUND har 0 clusflot eqresidual 30 0.859466 0 0.0882
+ROUND har 0 clusflot eqresidual 35 0.871002 0 0.0881
+ROUND har 0 clusflot eqresidual 40 0.877 0 0.1018
+MATCHED har-r0-clusflot-eqresidual True True 2
+DONE har-r0-clusflot-eqresidual 1b215b5001903363e21ff8f651942505267d6726bef95dade8fd4eee7c46cb1b
+ROUND cifar 0 clusflot eqcomposite 1 0.186089 120 0.6933
+ROUND cifar 0 clusflot eqcomposite 5 0.261595 0 0.3889
+ROUND cifar 0 clusflot eqcomposite 10 0.324702 0 0.3736
+ROUND cifar 0 clusflot eqcomposite 15 0.354291 0 0.3766
+ROUND cifar 0 clusflot eqcomposite 20 0.384989 0 0.4236
+ROUND cifar 0 clusflot eqcomposite 21 0.3719 128 0.7625
+ROUND cifar 0 clusflot eqcomposite 22 0.371483 0 0.4031
+ROUND cifar 0 clusflot eqcomposite 25 0.381178 0 0.3871
+ROUND cifar 0 clusflot eqcomposite 30 0.399692 0 0.4071
+ROUND cifar 0 clusflot eqcomposite 35 0.414902 0 0.4268
+ROUND cifar 0 clusflot eqcomposite 40 0.439492 0 0.3669
+MATCHED cifar-r0-clusflot-eqcomposite True True 1
+DONE cifar-r0-clusflot-eqcomposite 2d7d7c9c979573d031b5789e038fed204fd87420688c8b0bb14d046e67524360
+ROUND cifar 0 clusflot eqdirection 1 0.186089 120 0.7666
+ROUND cifar 0 clusflot eqdirection 5 0.261595 0 0.4019
+ROUND cifar 0 clusflot eqdirection 10 0.324702 0 0.357
+ROUND cifar 0 clusflot eqdirection 15 0.354291 0 0.4022
+ROUND cifar 0 clusflot eqdirection 20 0.384989 0 0.3863
+ROUND cifar 0 clusflot eqdirection 21 0.3719 128 0.7582
+ROUND cifar 0 clusflot eqdirection 22 0.371483 0 0.4583
+ROUND cifar 0 clusflot eqdirection 25 0.381178 0 0.3613
+ROUND cifar 0 clusflot eqdirection 30 0.399692 0 0.4541
+ROUND cifar 0 clusflot eqdirection 35 0.414902 0 0.4051
+ROUND cifar 0 clusflot eqdirection 40 0.439492 0 0.3915
+MATCHED cifar-r0-clusflot-eqdirection True True 1
+DONE cifar-r0-clusflot-eqdirection b93425a0385318514baba8c7885b0043722b5f7666867250a079d828c40fcc76
+ROUND cifar 0 clusflot eqresidual 1 0.186089 120 0.7261
+ROUND cifar 0 clusflot eqresidual 5 0.261595 0 0.3727
+ROUND cifar 0 clusflot eqresidual 10 0.325301 0 0.3834
+ROUND cifar 0 clusflot eqresidual 15 0.353892 0 0.3814
+ROUND cifar 0 clusflot eqresidual 20 0.384886 12 0.4295
+ROUND cifar 0 clusflot eqresidual 21 0.371203 128 0.8409
+ROUND cifar 0 clusflot eqresidual 22 0.376284 0 0.3727
+ROUND cifar 0 clusflot eqresidual 25 0.379074 12 0.4399
+ROUND cifar 0 clusflot eqresidual 30 0.402702 12 0.4472
+ROUND cifar 0 clusflot eqresidual 35 0.420308 0 0.3692
+ROUND cifar 0 clusflot eqresidual 40 0.420891 0 0.3616
+MATCHED cifar-r0-clusflot-eqresidual True True 1
+DONE cifar-r0-clusflot-eqresidual 633a4c196f32b1e5c7ac6b66dd0a64691dbb726001cae6fe7d1a4a764478286f
+FINISHED matched

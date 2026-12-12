@@ -1,0 +1,86 @@
+{
+  "grid": {
+    "val00": 0.0,
+    "val01": 0.01,
+    "val10": 0.1,
+    "val100": 1.0
+  },
+  "policy": "Max mean of three R21-40 all-client macro validation Post means; tie smaller lambda.",
+  "selected": {
+    "clusflot": 0.0,
+    "prefix": 0.0
+  },
+  "validation_hashes": {
+    "har-r0-clusflot-val00": "e2628cb8728f53f996ab1f678b069cadddaec3bf3ab55019dadff7bced78f3db",
+    "har-r0-clusflot-val01": "fe003df4dc3ca3d7705324cb5a1c9ef1b5d37b42f70785f6e5fe964f8fb69cde",
+    "har-r0-clusflot-val10": "f5ab9e82b490095e2be3393bfe5c19dc67055ba9191870562048056936694cd5",
+    "har-r0-clusflot-val100": "4d02be67a104098c7e3e37fbc02bf0352a54351a194c37784207a9c254065615",
+    "har-r0-prefix-val00": "7f077838771e994434fa391874e3f210e378f2220cd38577f4082bfeb3022be6",
+    "har-r0-prefix-val01": "cb6357c972803d7a6828df67c362aa42580546c722e354078f0ff479a302d3ca",
+    "har-r0-prefix-val10": "6d72a6eb73d8471fab782037b5171a1247d1f5825ffb971722ea1bb417e82b88",
+    "har-r0-prefix-val100": "c74ad6727c74877625fd472d90f941d8302cdb3c1dfcfe5365c98b1badd83846",
+    "har-r1-clusflot-val00": "3b31a53e0c3f46b9f79ec0105c7deb75ad0a7049e4753b16854f223c30cd8b0f",
+    "har-r1-clusflot-val01": "6063ec2bab8e84e9e5307c2dbf7b1d17d81af00da505e937f4ad930d91e15100",
+    "har-r1-clusflot-val10": "b352a6f969e90a2f8957112da8bd76520ec806156cbe726c9df59e6aa01f7bb9",
+    "har-r1-clusflot-val100": "b32ceed8fa8a98ea502338a7ba088f1c8cb2b9045eac143285abf2791c86306f",
+    "har-r1-prefix-val00": "6a71be8ab864af212cf9ca9171af28c75117070d73daada14fba597df07c719b",
+    "har-r1-prefix-val01": "3679103ed7bb2105a57c36ebdd24ccb345d9168bf0ab877fa9edb71d866772fb",
+    "har-r1-prefix-val10": "7f4c16a69553eee74fac0d1e62c2a1b05f4736285bd55ad4ee973ae847ab950a",
+    "har-r1-prefix-val100": "03b3f0857d14c3378de389ca3d7b7849d3f167e46976406697842a682137cfbc",
+    "har-r2-clusflot-val00": "2a5f6f499a7760aea9855d05d6ebcaf99a159a95b460787e78812dc1cbe6dc0e",
+    "har-r2-clusflot-val01": "022b1362aa3ac989e36be1fc7516e1d19cfa46b612abddeefce5e440c652af42",
+    "har-r2-clusflot-val10": "090abe7e18e1282d1890512394e96f9cd939577ce57bb916f584f0377e4724ce",
+    "har-r2-clusflot-val100": "56ffcc3f12e9966f9154ce5f3f9354224aea1daf32828ef9d3d49ff332baf439",
+    "har-r2-prefix-val00": "e2be0e4b8ce269d2bca22ed7a524d6e88316c7fedf66710156fa37e4ccc86ffe",
+    "har-r2-prefix-val01": "a26d253c64e53e54ebd2a77ceb3959248ebfea9fe363f1f1c1c7dcd297c8f6d5",
+    "har-r2-prefix-val10": "f4c0f3989fbf9c41fefa7c57f9c48365122866f624c6a1855f5d4a33caefe390",
+    "har-r2-prefix-val100": "f788aca046f90469a956c38e5fa6876800469db998dbe03faf1b95fd3e6adaed"
+  },
+  "validation_scores": {
+    "clusflot": {
+      "val00": [
+        0.812445044230091,
+        0.8554224328403923,
+        0.8100997665183349
+      ],
+      "val01": [
+        0.7957335636881085,
+        0.8352717716307998,
+        0.8199117017484129
+      ],
+      "val10": [
+        0.7654728002769713,
+        0.8542671335666289,
+        0.82016387484889
+      ],
+      "val100": [
+        0.7807554814782185,
+        0.8236575192635417,
+        0.78063309125616
+      ]
+    },
+    "prefix": {
+      "val00": [
+        0.8566558258746924,
+        0.8329746819528641,
+        0.8206450331427732
+      ],
+      "val01": [
+        0.8545701316030064,
+        0.8310224532045114,
+        0.8198603121937976
+      ],
+      "val10": [
+        0.8238926366847067,
+        0.8259327501347293,
+        0.8227143161667243
+      ],
+      "val100": [
+        0.7948602910265173,
+        0.7997865878951076,
+        0.7791745313673323
+      ]
+    }
+  },
+  "validation_sha256": "9229cf4864c84187e7421494c1284ba6baa448417449d020c2735e97e406366d"
+}

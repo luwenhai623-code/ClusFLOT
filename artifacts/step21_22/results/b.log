@@ -1,0 +1,292 @@
+VALIDATION {'gpu': 'NVIDIA GeForce RTX 5060 Ti', 'torch': '2.9.1+cu128', 'cuda': '12.8', 'pot': '0.9.7.post1', 'threads': 1, 'gpu_uuid_sha256': '07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2'}
+ROUND har 0 clusflot val00 1 0.356733 60 0.7496
+ROUND har 0 clusflot val00 5 0.643036 0 0.0858
+ROUND har 0 clusflot val00 10 0.791318 0 0.0851
+ROUND har 0 clusflot val00 15 0.832936 0 0.0891
+ROUND har 0 clusflot val00 20 0.880793 0 0.0793
+ROUND har 0 clusflot val00 21 0.623976 96 0.1992
+ROUND har 0 clusflot val00 22 0.786522 102 0.2121
+ROUND har 0 clusflot val00 25 0.802385 0 0.0811
+ROUND har 0 clusflot val00 30 0.828664 0 0.0807
+ROUND har 0 clusflot val00 35 0.839601 0 0.0805
+ROUND har 0 clusflot val00 40 0.860362 0 0.1038
+DONE har-r0-clusflot-val00 89265c76265413a39c77c98f8b77b5b4f2bda06883fa2c1c38c06109109f446a
+ROUND har 0 prefix val00 1 0.356733 0 0.1162
+ROUND har 0 prefix val00 5 0.646964 0 0.0828
+ROUND har 0 prefix val00 10 0.788929 0 0.091
+ROUND har 0 prefix val00 15 0.833479 0 0.0771
+ROUND har 0 prefix val00 20 0.886022 0 0.0976
+ROUND har 0 prefix val00 21 0.620897 0 0.1441
+ROUND har 0 prefix val00 22 0.817367 0 0.124
+ROUND har 0 prefix val00 25 0.847067 0 0.0871
+ROUND har 0 prefix val00 30 0.867802 0 0.0893
+ROUND har 0 prefix val00 35 0.887137 0 0.079
+ROUND har 0 prefix val00 40 0.898762 0 0.079
+DONE har-r0-prefix-val00 bd5d37bd160b81098ac7e4629680bc7183e77f39bd8c49bd86a6d578d4e30406
+ROUND har 0 clusflot val01 1 0.354036 60 0.1601
+ROUND har 0 clusflot val01 5 0.629491 0 0.0853
+ROUND har 0 clusflot val01 10 0.778958 0 0.0794
+ROUND har 0 clusflot val01 15 0.840695 0 0.0782
+ROUND har 0 clusflot val01 20 0.887974 0 0.087
+ROUND har 0 clusflot val01 21 0.61976 96 0.2186
+ROUND har 0 clusflot val01 22 0.780548 96 0.2285
+ROUND har 0 clusflot val01 25 0.786903 0 0.0823
+ROUND har 0 clusflot val01 30 0.805027 0 0.0903
+ROUND har 0 clusflot val01 35 0.817123 0 0.0944
+ROUND har 0 clusflot val01 40 0.826016 0 0.0767
+DONE har-r0-clusflot-val01 bf440121cfa8604ac655cb5ac50507da447547a097fe5115b84697be0c0714fc
+ROUND har 0 prefix val01 1 0.354036 0 0.1175
+ROUND har 0 prefix val01 5 0.642846 0 0.086
+ROUND har 0 prefix val01 10 0.787135 0 0.0925
+ROUND har 0 prefix val01 15 0.832867 0 0.0932
+ROUND har 0 prefix val01 20 0.880403 0 0.0813
+ROUND har 0 prefix val01 21 0.618576 0 0.1519
+ROUND har 0 prefix val01 22 0.815533 0 0.114
+ROUND har 0 prefix val01 25 0.849329 0 0.0758
+ROUND har 0 prefix val01 30 0.865546 0 0.0934
+ROUND har 0 prefix val01 35 0.884527 0 0.0815
+ROUND har 0 prefix val01 40 0.898706 0 0.0774
+DONE har-r0-prefix-val01 cd2af5915731ddd1895e412c9e2506ac4dcca015eedcef1551b20b2bcf9220ad
+ROUND har 0 clusflot val10 1 0.347069 60 0.1622
+ROUND har 0 clusflot val10 5 0.626504 0 0.0836
+ROUND har 0 clusflot val10 10 0.748041 0 0.0862
+ROUND har 0 clusflot val10 15 0.781935 0 0.0888
+ROUND har 0 clusflot val10 20 0.810707 0 0.0829
+ROUND har 0 clusflot val10 21 0.576969 92 0.2119
+ROUND har 0 clusflot val10 22 0.751652 84 0.2393
+ROUND har 0 clusflot val10 25 0.745743 0 0.0859
+ROUND har 0 clusflot val10 30 0.769557 0 0.1026
+ROUND har 0 clusflot val10 35 0.791833 0 0.1028
+ROUND har 0 clusflot val10 40 0.816228 0 0.0839
+DONE har-r0-clusflot-val10 52977ff1aa890cc6750e2cbd46c6e4ce214dd7d9e7c314b75c2a82c978e65b22
+ROUND har 0 prefix val10 1 0.347069 0 0.114
+ROUND har 0 prefix val10 5 0.613232 0 0.082
+ROUND har 0 prefix val10 10 0.766624 0 0.09
+ROUND har 0 prefix val10 15 0.78952 0 0.0849
+ROUND har 0 prefix val10 20 0.821827 0 0.088
+ROUND har 0 prefix val10 21 0.580798 0 0.143
+ROUND har 0 prefix val10 22 0.776928 0 0.0916
+ROUND har 0 prefix val10 25 0.806718 0 0.0942
+ROUND har 0 prefix val10 30 0.833084 0 0.0914
+ROUND har 0 prefix val10 35 0.862691 0 0.0828
+ROUND har 0 prefix val10 40 0.873581 0 0.0848
+DONE har-r0-prefix-val10 043759ec45c31dd16eee2d1abe8cdee55d541150c124cf4fa61027fe159cf9a0
+ROUND har 0 clusflot val100 1 0.287115 60 0.1716
+ROUND har 0 clusflot val100 5 0.537429 0 0.0791
+ROUND har 0 clusflot val100 10 0.687271 0 0.0898
+ROUND har 0 clusflot val100 15 0.719652 6 0.0977
+ROUND har 0 clusflot val100 20 0.784258 0 0.0945
+ROUND har 0 clusflot val100 21 0.556733 92 0.2222
+ROUND har 0 clusflot val100 22 0.703514 48 0.1676
+ROUND har 0 clusflot val100 25 0.774868 0 0.1089
+ROUND har 0 clusflot val100 30 0.795739 0 0.0922
+ROUND har 0 clusflot val100 35 0.814502 0 0.0874
+ROUND har 0 clusflot val100 40 0.82001 0 0.0841
+DONE har-r0-clusflot-val100 49de47f25e458119f359e4fbf3302a47978b70129bdc3d4e127235fdc3251354
+ROUND har 0 prefix val100 1 0.287115 0 0.109
+ROUND har 0 prefix val100 5 0.55528 0 0.09
+ROUND har 0 prefix val100 10 0.664291 0 0.083
+ROUND har 0 prefix val100 15 0.72533 0 0.0824
+ROUND har 0 prefix val100 20 0.780782 0 0.0875
+ROUND har 0 prefix val100 21 0.561399 0 0.1367
+ROUND har 0 prefix val100 22 0.726208 0 0.099
+ROUND har 0 prefix val100 25 0.780772 0 0.0877
+ROUND har 0 prefix val100 30 0.812073 0 0.0845
+ROUND har 0 prefix val100 35 0.820124 0 0.0788
+ROUND har 0 prefix val100 40 0.838035 0 0.0951
+DONE har-r0-prefix-val100 9608f84b6d429cb752c6c8b1f24e384c10086ce670a46611260e4f6e0f9c6830
+ROUND har 1 clusflot val00 1 0.379062 60 0.1783
+ROUND har 1 clusflot val00 5 0.63536 0 0.0763
+ROUND har 1 clusflot val00 10 0.759338 0 0.0848
+ROUND har 1 clusflot val00 15 0.802743 0 0.0829
+ROUND har 1 clusflot val00 20 0.834008 0 0.0902
+ROUND har 1 clusflot val00 21 0.62237 96 0.1885
+ROUND har 1 clusflot val00 22 0.764196 66 0.165
+ROUND har 1 clusflot val00 25 0.851459 0 0.0758
+ROUND har 1 clusflot val00 30 0.871071 0 0.0822
+ROUND har 1 clusflot val00 35 0.886172 0 0.0869
+ROUND har 1 clusflot val00 40 0.916336 0 0.0838
+DONE har-r1-clusflot-val00 e932aa50a422174218f217df0e46ba09bae3f993db8c4f0c68e623ad58e8677f
+ROUND har 1 prefix val00 1 0.379062 0 0.1222
+ROUND har 1 prefix val00 5 0.646574 0 0.0884
+ROUND har 1 prefix val00 10 0.76074 0 0.0937
+ROUND har 1 prefix val00 15 0.804868 0 0.0776
+ROUND har 1 prefix val00 20 0.833926 0 0.0875
+ROUND har 1 prefix val00 21 0.62548 0 0.1374
+ROUND har 1 prefix val00 22 0.761313 0 0.1032
+ROUND har 1 prefix val00 25 0.799182 0 0.0836
+ROUND har 1 prefix val00 30 0.861627 0 0.0794
+ROUND har 1 prefix val00 35 0.871807 0 0.088
+ROUND har 1 prefix val00 40 0.886356 0 0.1058
+DONE har-r1-prefix-val00 b87a7fdb9c5f42f698cbecfac0d40c288ed20d596823f601e7d3f215593a6597
+ROUND har 1 clusflot val01 1 0.379062 60 0.1739
+ROUND har 1 clusflot val01 5 0.634366 0 0.0808
+ROUND har 1 clusflot val01 10 0.757458 0 0.0919
+ROUND har 1 clusflot val01 15 0.802686 0 0.1021
+ROUND har 1 clusflot val01 20 0.835145 0 0.0839
+ROUND har 1 clusflot val01 21 0.625697 96 0.2036
+ROUND har 1 clusflot val01 22 0.786279 66 0.1863
+ROUND har 1 clusflot val01 25 0.829527 0 0.0829
+ROUND har 1 clusflot val01 30 0.850202 0 0.0894
+ROUND har 1 clusflot val01 35 0.870222 0 0.0863
+ROUND har 1 clusflot val01 40 0.882435 0 0.0776
+DONE har-r1-clusflot-val01 b2667f8e650919b99b73d57c47473ac2073dd44fa1c868d1a201655ca92b258b
+ROUND har 1 prefix val01 1 0.379062 0 0.1323
+ROUND har 1 prefix val01 5 0.645224 0 0.0857
+ROUND har 1 prefix val01 10 0.757875 0 0.0828
+ROUND har 1 prefix val01 15 0.80166 0 0.0829
+ROUND har 1 prefix val01 20 0.835588 0 0.0813
+ROUND har 1 prefix val01 21 0.623555 0 0.1533
+ROUND har 1 prefix val01 22 0.755275 0 0.1199
+ROUND har 1 prefix val01 25 0.797703 0 0.0938
+ROUND har 1 prefix val01 30 0.861026 0 0.0964
+ROUND har 1 prefix val01 35 0.870198 0 0.0778
+ROUND har 1 prefix val01 40 0.885434 0 0.0874
+DONE har-r1-prefix-val01 515e8b66163ee2038916d428cf093f2fe79a052ac93eee571942bac2d1d8ddb8
+ROUND har 1 clusflot val10 1 0.34853 60 0.1496
+ROUND har 1 clusflot val10 5 0.61767 0 0.0802
+ROUND har 1 clusflot val10 10 0.753705 0 0.0993
+ROUND har 1 clusflot val10 15 0.788237 0 0.0743
+ROUND har 1 clusflot val10 20 0.830591 0 0.0777
+ROUND har 1 clusflot val10 21 0.613023 96 0.2149
+ROUND har 1 clusflot val10 22 0.797314 60 0.1665
+ROUND har 1 clusflot val10 25 0.84933 0 0.0874
+ROUND har 1 clusflot val10 30 0.87354 0 0.0872
+ROUND har 1 clusflot val10 35 0.886216 0 0.0913
+ROUND har 1 clusflot val10 40 0.906045 0 0.1006
+DONE har-r1-clusflot-val10 bf404d32b84b93b395721e0846e2e9a5c589d8d0836d3296be091b57d198925b
+ROUND har 1 prefix val10 1 0.34853 0 0.1309
+ROUND har 1 prefix val10 5 0.623536 0 0.0861
+ROUND har 1 prefix val10 10 0.753815 0 0.0924
+ROUND har 1 prefix val10 15 0.794232 0 0.0806
+ROUND har 1 prefix val10 20 0.828507 0 0.0889
+ROUND har 1 prefix val10 21 0.609232 0 0.1597
+ROUND har 1 prefix val10 22 0.745304 0 0.1278
+ROUND har 1 prefix val10 25 0.792722 0 0.1113
+ROUND har 1 prefix val10 30 0.850943 0 0.0894
+ROUND har 1 prefix val10 35 0.863359 0 0.0868
+ROUND har 1 prefix val10 40 0.889153 0 0.0866
+DONE har-r1-prefix-val10 b08d2e2bdf33220a36f86d70bea0ee9843919172c6bee8b675d8fc4b16f8cc75
+ROUND har 1 clusflot val100 1 0.286875 60 0.1722
+ROUND har 1 clusflot val100 5 0.552411 0 0.0846
+ROUND har 1 clusflot val100 10 0.697763 0 0.0749
+ROUND har 1 clusflot val100 15 0.757213 0 0.0819
+ROUND har 1 clusflot val100 20 0.788794 0 0.0851
+ROUND har 1 clusflot val100 21 0.594338 96 0.2281
+ROUND har 1 clusflot val100 22 0.754979 42 0.1569
+ROUND har 1 clusflot val100 25 0.815129 0 0.0816
+ROUND har 1 clusflot val100 30 0.845947 0 0.0774
+ROUND har 1 clusflot val100 35 0.848482 0 0.0851
+ROUND har 1 clusflot val100 40 0.876749 0 0.0983
+DONE har-r1-clusflot-val100 3be405095c730746653542e61a348511c365e12e7580c555dd1aed6c8d8651e2
+ROUND har 1 prefix val100 1 0.286875 0 0.1107
+ROUND har 1 prefix val100 5 0.544229 0 0.0798
+ROUND har 1 prefix val100 10 0.705568 0 0.0879
+ROUND har 1 prefix val100 15 0.756859 0 0.0774
+ROUND har 1 prefix val100 20 0.796412 0 0.0813
+ROUND har 1 prefix val100 21 0.589731 0 0.1573
+ROUND har 1 prefix val100 22 0.7428 0 0.1029
+ROUND har 1 prefix val100 25 0.793477 0 0.0916
+ROUND har 1 prefix val100 30 0.815132 0 0.0858
+ROUND har 1 prefix val100 35 0.813498 0 0.0935
+ROUND har 1 prefix val100 40 0.855653 0 0.0789
+DONE har-r1-prefix-val100 45dcd55bccf855c6d345b016aa75a4805e598696fead1202df1d5ebf7dde47e9
+ROUND har 2 clusflot val00 1 0.323729 60 0.1862
+ROUND har 2 clusflot val00 5 0.63723 0 0.0889
+ROUND har 2 clusflot val00 10 0.740816 0 0.0789
+ROUND har 2 clusflot val00 15 0.792615 0 0.0878
+ROUND har 2 clusflot val00 20 0.819473 0 0.0837
+ROUND har 2 clusflot val00 21 0.601421 96 0.2202
+ROUND har 2 clusflot val00 22 0.7533 48 0.1748
+ROUND har 2 clusflot val00 25 0.801461 0 0.0832
+ROUND har 2 clusflot val00 30 0.822544 0 0.0799
+ROUND har 2 clusflot val00 35 0.836111 0 0.0895
+ROUND har 2 clusflot val00 40 0.847793 0 0.0905
+DONE har-r2-clusflot-val00 4cedab90efc92ee71ab1f097aff9a04c03907ba136edbb5a33503d5cef6f16bc
+ROUND har 2 prefix val00 1 0.323729 0 0.1308
+ROUND har 2 prefix val00 5 0.637286 0 0.0837
+ROUND har 2 prefix val00 10 0.750375 0 0.0934
+ROUND har 2 prefix val00 15 0.785518 0 0.0852
+ROUND har 2 prefix val00 20 0.822414 0 0.0942
+ROUND har 2 prefix val00 21 0.596088 0 0.1448
+ROUND har 2 prefix val00 22 0.76952 0 0.0822
+ROUND har 2 prefix val00 25 0.817898 0 0.0868
+ROUND har 2 prefix val00 30 0.831869 0 0.0861
+ROUND har 2 prefix val00 35 0.840373 0 0.0911
+ROUND har 2 prefix val00 40 0.849034 0 0.0837
+DONE har-r2-prefix-val00 a7241727c45c136b46318081784308fbacd99d2f7a9b3cb9f6731454861b84ae
+ROUND har 2 clusflot val01 1 0.323699 60 0.1606
+ROUND har 2 clusflot val01 5 0.630222 0 0.0926
+ROUND har 2 clusflot val01 10 0.738283 0 0.0775
+ROUND har 2 clusflot val01 15 0.79066 0 0.0952
+ROUND har 2 clusflot val01 20 0.825177 0 0.0946
+ROUND har 2 clusflot val01 21 0.602368 96 0.1901
+ROUND har 2 clusflot val01 22 0.766132 54 0.1864
+ROUND har 2 clusflot val01 25 0.81568 0 0.0881
+ROUND har 2 clusflot val01 30 0.838305 0 0.086
+ROUND har 2 clusflot val01 35 0.847506 0 0.0829
+ROUND har 2 clusflot val01 40 0.846196 0 0.1094
+DONE har-r2-clusflot-val01 a252c670bfcad268ded26977036ca097642298d51329fc417dcb35e5afc27b27
+ROUND har 2 prefix val01 1 0.323699 0 0.125
+ROUND har 2 prefix val01 5 0.628368 0 0.0759
+ROUND har 2 prefix val01 10 0.751436 0 0.0843
+ROUND har 2 prefix val01 15 0.782571 0 0.0861
+ROUND har 2 prefix val01 20 0.82188 0 0.0903
+ROUND har 2 prefix val01 21 0.595101 0 0.1403
+ROUND har 2 prefix val01 22 0.765982 0 0.0821
+ROUND har 2 prefix val01 25 0.821797 0 0.087
+ROUND har 2 prefix val01 30 0.834813 0 0.0824
+ROUND har 2 prefix val01 35 0.841006 0 0.0841
+ROUND har 2 prefix val01 40 0.844836 0 0.092
+DONE har-r2-prefix-val01 f03a8b38b33f8bc397d3c16274aba56f94d419012d3e39e5545238b6cd7c462d
+ROUND har 2 clusflot val10 1 0.316738 60 0.1486
+ROUND har 2 clusflot val10 5 0.632952 0 0.0845
+ROUND har 2 clusflot val10 10 0.73075 0 0.0841
+ROUND har 2 clusflot val10 15 0.783338 0 0.1064
+ROUND har 2 clusflot val10 20 0.813582 0 0.0962
+ROUND har 2 clusflot val10 21 0.602368 96 0.2226
+ROUND har 2 clusflot val10 22 0.760459 48 0.1501
+ROUND har 2 clusflot val10 25 0.822021 0 0.0979
+ROUND har 2 clusflot val10 30 0.839733 0 0.0921
+ROUND har 2 clusflot val10 35 0.843986 0 0.0839
+ROUND har 2 clusflot val10 40 0.844625 0 0.0899
+DONE har-r2-clusflot-val10 0fb40b79cd98557caed601dc486f287de2379bbd62afd1feafc3d5bf014b1411
+ROUND har 2 prefix val10 1 0.316738 0 0.1187
+ROUND har 2 prefix val10 5 0.632867 0 0.0774
+ROUND har 2 prefix val10 10 0.734165 0 0.0943
+ROUND har 2 prefix val10 15 0.787865 0 0.0848
+ROUND har 2 prefix val10 20 0.818745 0 0.0787
+ROUND har 2 prefix val10 21 0.608204 0 0.1412
+ROUND har 2 prefix val10 22 0.771596 0 0.0925
+ROUND har 2 prefix val10 25 0.823908 0 0.0937
+ROUND har 2 prefix val10 30 0.831558 0 0.0881
+ROUND har 2 prefix val10 35 0.850683 0 0.0841
+ROUND har 2 prefix val10 40 0.85019 0 0.0878
+DONE har-r2-prefix-val10 35a1466be373a9c660bb78b556f44aa11743a1a19de67c916b84c2bcc191652d
+ROUND har 2 clusflot val100 1 0.263362 60 0.1484
+ROUND har 2 clusflot val100 5 0.510434 0 0.0867
+ROUND har 2 clusflot val100 10 0.646383 0 0.0957
+ROUND har 2 clusflot val100 15 0.727778 0 0.0875
+ROUND har 2 clusflot val100 20 0.747443 0 0.1049
+ROUND har 2 clusflot val100 21 0.575095 96 0.204
+ROUND har 2 clusflot val100 22 0.706138 24 0.1287
+ROUND har 2 clusflot val100 25 0.766127 0 0.0851
+ROUND har 2 clusflot val100 30 0.793111 0 0.0776
+ROUND har 2 clusflot val100 35 0.816172 0 0.0932
+ROUND har 2 clusflot val100 40 0.820238 0 0.0846
+DONE har-r2-clusflot-val100 20b92d4b4c1a5b1c6f381f31724211e12280946973212fdafa043a4ada053551
+ROUND har 2 prefix val100 1 0.263362 0 0.1156
+ROUND har 2 prefix val100 5 0.511908 0 0.0846
+ROUND har 2 prefix val100 10 0.659291 0 0.0783
+ROUND har 2 prefix val100 15 0.730866 0 0.0803
+ROUND har 2 prefix val100 20 0.775169 0 0.0857
+ROUND har 2 prefix val100 21 0.601588 0 0.1289
+ROUND har 2 prefix val100 22 0.736422 0 0.1317
+ROUND har 2 prefix val100 25 0.788192 0 0.0819
+ROUND har 2 prefix val100 30 0.785115 0 0.0901
+ROUND har 2 prefix val100 35 0.798715 0 0.0952
+ROUND har 2 prefix val100 40 0.809079 0 0.0876
+DONE har-r2-prefix-val100 3f1702fa9803d85bf87ad8dc1e9265241317981288c76e6dd508320e1fbc19d7
+DONE selection f28570e9bfdb157b4347c1d0bb369b33e182a284ff1885d8c3158bd7b0c14eb2
+SELECTED {'clusflot': 0.0, 'prefix': 0.0}
+FINISHED validation

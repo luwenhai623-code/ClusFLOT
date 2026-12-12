@@ -1,0 +1,1367 @@
+{
+  "clean_train_rows": 7954,
+  "clients": {
+    "1": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          59,
+          2,
+          13
+        ],
+        [
+          32,
+          2,
+          7
+        ],
+        [
+          29,
+          2,
+          7
+        ],
+        [
+          28,
+          2,
+          6
+        ],
+        [
+          32,
+          2,
+          7
+        ],
+        [
+          29,
+          2,
+          7
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 9823,
+      "train": 209,
+      "validation": 47,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "10": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          32,
+          2,
+          7
+        ],
+        [
+          28,
+          2,
+          6
+        ],
+        [
+          22,
+          2,
+          5
+        ],
+        [
+          32,
+          2,
+          8
+        ],
+        [
+          26,
+          2,
+          6
+        ],
+        [
+          35,
+          2,
+          8
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 7000,
+      "train": 175,
+      "validation": 40,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "11": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          36,
+          2,
+          8
+        ],
+        [
+          32,
+          2,
+          8
+        ],
+        [
+          27,
+          2,
+          6
+        ],
+        [
+          32,
+          2,
+          7
+        ],
+        [
+          28,
+          2,
+          6
+        ],
+        [
+          34,
+          2,
+          8
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 8127,
+      "train": 189,
+      "validation": 43,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "12": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          29,
+          2,
+          7
+        ],
+        [
+          31,
+          2,
+          7
+        ],
+        [
+          27,
+          2,
+          6
+        ],
+        [
+          30,
+          2,
+          7
+        ],
+        [
+          37,
+          2,
+          8
+        ],
+        [
+          36,
+          2,
+          8
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 8170,
+      "train": 190,
+      "validation": 43,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "13": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          34,
+          2,
+          8
+        ],
+        [
+          32,
+          2,
+          8
+        ],
+        [
+          28,
+          2,
+          6
+        ],
+        [
+          29,
+          2,
+          7
+        ],
+        [
+          34,
+          2,
+          8
+        ],
+        [
+          37,
+          2,
+          9
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 8924,
+      "train": 194,
+      "validation": 46,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "14": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          36,
+          2,
+          8
+        ],
+        [
+          32,
+          2,
+          8
+        ],
+        [
+          26,
+          2,
+          6
+        ],
+        [
+          32,
+          2,
+          8
+        ],
+        [
+          36,
+          2,
+          8
+        ],
+        [
+          30,
+          2,
+          7
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 8640,
+      "train": 192,
+      "validation": 45,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "15": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          32,
+          2,
+          8
+        ],
+        [
+          28,
+          2,
+          7
+        ],
+        [
+          24,
+          2,
+          6
+        ],
+        [
+          36,
+          2,
+          8
+        ],
+        [
+          32,
+          2,
+          7
+        ],
+        [
+          44,
+          2,
+          10
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 9016,
+      "train": 196,
+      "validation": 46,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "16": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          30,
+          2,
+          7
+        ],
+        [
+          30,
+          2,
+          7
+        ],
+        [
+          28,
+          2,
+          6
+        ],
+        [
+          42,
+          2,
+          10
+        ],
+        [
+          48,
+          2,
+          11
+        ],
+        [
+          42,
+          2,
+          10
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 11220,
+      "train": 220,
+      "validation": 51,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "17": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          37,
+          2,
+          8
+        ],
+        [
+          28,
+          2,
+          7
+        ],
+        [
+          27,
+          2,
+          6
+        ],
+        [
+          39,
+          2,
+          9
+        ],
+        [
+          48,
+          2,
+          11
+        ],
+        [
+          43,
+          2,
+          10
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 11322,
+      "train": 222,
+      "validation": 51,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "18": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          33,
+          2,
+          8
+        ],
+        [
+          35,
+          2,
+          8
+        ],
+        [
+          32,
+          2,
+          8
+        ],
+        [
+          34,
+          2,
+          8
+        ],
+        [
+          45,
+          2,
+          10
+        ],
+        [
+          39,
+          2,
+          9
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 11118,
+      "train": 218,
+      "validation": 51,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "19": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          31,
+          2,
+          7
+        ],
+        [
+          23,
+          2,
+          5
+        ],
+        [
+          23,
+          2,
+          5
+        ],
+        [
+          45,
+          2,
+          10
+        ],
+        [
+          45,
+          2,
+          10
+        ],
+        [
+          51,
+          2,
+          12
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 10682,
+      "train": 218,
+      "validation": 49,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "2": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          36,
+          2,
+          8
+        ],
+        [
+          28,
+          2,
+          7
+        ],
+        [
+          28,
+          2,
+          6
+        ],
+        [
+          27,
+          2,
+          6
+        ],
+        [
+          32,
+          2,
+          8
+        ],
+        [
+          28,
+          2,
+          7
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 7518,
+      "train": 179,
+      "validation": 42,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "20": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          30,
+          2,
+          7
+        ],
+        [
+          30,
+          2,
+          7
+        ],
+        [
+          26,
+          2,
+          6
+        ],
+        [
+          40,
+          2,
+          9
+        ],
+        [
+          45,
+          2,
+          10
+        ],
+        [
+          41,
+          2,
+          10
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 10388,
+      "train": 212,
+      "validation": 49,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "21": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          31,
+          2,
+          7
+        ],
+        [
+          28,
+          2,
+          6
+        ],
+        [
+          26,
+          2,
+          6
+        ],
+        [
+          52,
+          2,
+          12
+        ],
+        [
+          55,
+          2,
+          13
+        ],
+        [
+          55,
+          2,
+          13
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 14079,
+      "train": 247,
+      "validation": 57,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "22": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          27,
+          2,
+          6
+        ],
+        [
+          24,
+          2,
+          6
+        ],
+        [
+          20,
+          2,
+          5
+        ],
+        [
+          37,
+          2,
+          9
+        ],
+        [
+          38,
+          2,
+          9
+        ],
+        [
+          44,
+          2,
+          10
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 8550,
+      "train": 190,
+      "validation": 45,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "23": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          36,
+          2,
+          8
+        ],
+        [
+          30,
+          2,
+          7
+        ],
+        [
+          32,
+          2,
+          8
+        ],
+        [
+          41,
+          2,
+          10
+        ],
+        [
+          41,
+          2,
+          10
+        ],
+        [
+          44,
+          2,
+          10
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 11872,
+      "train": 224,
+      "validation": 53,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "24": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          35,
+          2,
+          8
+        ],
+        [
+          36,
+          2,
+          8
+        ],
+        [
+          32,
+          2,
+          8
+        ],
+        [
+          41,
+          2,
+          10
+        ],
+        [
+          42,
+          2,
+          10
+        ],
+        [
+          44,
+          2,
+          10
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 12420,
+      "train": 230,
+      "validation": 54,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "25": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          46,
+          2,
+          10
+        ],
+        [
+          39,
+          2,
+          9
+        ],
+        [
+          35,
+          2,
+          8
+        ],
+        [
+          39,
+          2,
+          9
+        ],
+        [
+          46,
+          2,
+          10
+        ],
+        [
+          45,
+          2,
+          10
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 14000,
+      "train": 250,
+      "validation": 56,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "26": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          36,
+          2,
+          8
+        ],
+        [
+          32,
+          2,
+          8
+        ],
+        [
+          29,
+          2,
+          7
+        ],
+        [
+          48,
+          2,
+          11
+        ],
+        [
+          46,
+          2,
+          10
+        ],
+        [
+          46,
+          2,
+          11
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 13035,
+      "train": 237,
+      "validation": 55,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "27": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          34,
+          2,
+          8
+        ],
+        [
+          30,
+          2,
+          7
+        ],
+        [
+          26,
+          2,
+          6
+        ],
+        [
+          42,
+          2,
+          10
+        ],
+        [
+          49,
+          2,
+          11
+        ],
+        [
+          46,
+          2,
+          10
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 11804,
+      "train": 227,
+      "validation": 52,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "28": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          32,
+          2,
+          8
+        ],
+        [
+          30,
+          2,
+          7
+        ],
+        [
+          27,
+          2,
+          6
+        ],
+        [
+          44,
+          2,
+          10
+        ],
+        [
+          49,
+          2,
+          11
+        ],
+        [
+          49,
+          2,
+          11
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 12243,
+      "train": 231,
+      "validation": 53,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "29": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          32,
+          2,
+          7
+        ],
+        [
+          29,
+          2,
+          7
+        ],
+        [
+          28,
+          2,
+          7
+        ],
+        [
+          36,
+          2,
+          8
+        ],
+        [
+          39,
+          2,
+          9
+        ],
+        [
+          42,
+          2,
+          10
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 9888,
+      "train": 206,
+      "validation": 48,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "3": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          35,
+          2,
+          8
+        ],
+        [
+          36,
+          2,
+          8
+        ],
+        [
+          29,
+          2,
+          7
+        ],
+        [
+          31,
+          2,
+          7
+        ],
+        [
+          37,
+          2,
+          8
+        ],
+        [
+          37,
+          2,
+          9
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 9635,
+      "train": 205,
+      "validation": 47,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "30": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          39,
+          2,
+          9
+        ],
+        [
+          39,
+          2,
+          9
+        ],
+        [
+          37,
+          2,
+          9
+        ],
+        [
+          37,
+          2,
+          9
+        ],
+        [
+          36,
+          2,
+          8
+        ],
+        [
+          42,
+          2,
+          10
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 12420,
+      "train": 230,
+      "validation": 54,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "4": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          36,
+          2,
+          8
+        ],
+        [
+          31,
+          2,
+          7
+        ],
+        [
+          26,
+          2,
+          6
+        ],
+        [
+          29,
+          2,
+          7
+        ],
+        [
+          33,
+          2,
+          8
+        ],
+        [
+          32,
+          2,
+          8
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 8228,
+      "train": 187,
+      "validation": 44,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "5": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          33,
+          2,
+          8
+        ],
+        [
+          28,
+          2,
+          6
+        ],
+        [
+          28,
+          2,
+          6
+        ],
+        [
+          26,
+          2,
+          6
+        ],
+        [
+          33,
+          2,
+          8
+        ],
+        [
+          31,
+          2,
+          7
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 7339,
+      "train": 179,
+      "validation": 41,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "6": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          34,
+          2,
+          8
+        ],
+        [
+          30,
+          2,
+          7
+        ],
+        [
+          28,
+          2,
+          7
+        ],
+        [
+          32,
+          2,
+          8
+        ],
+        [
+          34,
+          2,
+          8
+        ],
+        [
+          34,
+          2,
+          8
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 8832,
+      "train": 192,
+      "validation": 46,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "7": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          34,
+          2,
+          8
+        ],
+        [
+          30,
+          2,
+          7
+        ],
+        [
+          28,
+          2,
+          6
+        ],
+        [
+          28,
+          2,
+          7
+        ],
+        [
+          32,
+          2,
+          7
+        ],
+        [
+          31,
+          2,
+          7
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 7686,
+      "train": 183,
+      "validation": 42,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "8": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          28,
+          2,
+          7
+        ],
+        [
+          23,
+          2,
+          6
+        ],
+        [
+          22,
+          2,
+          5
+        ],
+        [
+          27,
+          2,
+          6
+        ],
+        [
+          32,
+          2,
+          8
+        ],
+        [
+          32,
+          2,
+          8
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 6560,
+      "train": 164,
+      "validation": 40,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    },
+    "9": {
+      "affected_validation": 0,
+      "by_activity_train_gap_validation": [
+        [
+          31,
+          2,
+          7
+        ],
+        [
+          29,
+          2,
+          7
+        ],
+        [
+          24,
+          2,
+          6
+        ],
+        [
+          29,
+          2,
+          7
+        ],
+        [
+          26,
+          2,
+          6
+        ],
+        [
+          29,
+          2,
+          7
+        ]
+      ],
+      "discarded": 12,
+      "full_matches": 0,
+      "pairs": 6720,
+      "train": 168,
+      "validation": 40,
+      "validation_back_train_front": 0,
+      "validation_front_train_back": 0
+    }
+  },
+  "comparison": "little-endian float32, C-order, nine signal channels",
+  "design": "one PCG64 draw per stream from SeedSequence([0x484152, seed]).spawn(3), width/domain/drift",
+  "global_exact_match_check": {
+    "full_matches": 0,
+    "validation_back_train_front": 0,
+    "validation_front_train_back": 0
+  },
+  "parent_manifest_sha256": "634a02ad6637be1aa72c0980a21512c2099b9b92a85da31c5576791096656e46",
+  "parsed_outer_gap_rows": 0,
+  "parsed_outer_test_rows": 0,
+  "passed": true,
+  "ranges": {
+    "train": [
+      164,
+      250
+    ],
+    "validation": [
+      40,
+      57
+    ]
+  },
+  "replicates": [
+    {
+      "assignment_sha256": "62af43430fdd5fa5e2969710f2f67268f74144e8b63d27ebb6b035aac1df05ee",
+      "rep": 0,
+      "seed": 42,
+      "shifted_narrow": 0,
+      "shifted_subjects": [
+        9,
+        11,
+        12,
+        15,
+        16,
+        18,
+        21,
+        22,
+        24
+      ],
+      "streams": {
+        "domain": 2359580677,
+        "drift": 2614805845,
+        "width": 2004914096
+      }
+    },
+    {
+      "assignment_sha256": "f0e81f6c2601d5e4aa6631d80ae23b82ccf70a234ef38b575c86abeac39dc278",
+      "rep": 1,
+      "seed": 43,
+      "shifted_narrow": 1,
+      "shifted_subjects": [
+        10,
+        13,
+        17,
+        19,
+        20,
+        22,
+        25,
+        28,
+        29
+      ],
+      "streams": {
+        "domain": 719747098,
+        "drift": 2236954960,
+        "width": 647768391
+      }
+    },
+    {
+      "assignment_sha256": "6c779ed2f9871dc7e2dbb5531c53a01f3cbd08ba571ef4e68f5f5003f1905c0d",
+      "rep": 2,
+      "seed": 44,
+      "shifted_narrow": 3,
+      "shifted_subjects": [
+        5,
+        6,
+        12,
+        16,
+        20,
+        24,
+        27,
+        29,
+        30
+      ],
+      "streams": {
+        "domain": 1020443701,
+        "drift": 4188662743,
+        "width": 3664945054
+      }
+    }
+  ],
+  "subjects_all_six_both": 30,
+  "totals": {
+    "affected_validation": 0,
+    "discarded": 360,
+    "full_matches": 0,
+    "pairs": 297259,
+    "train": 6164,
+    "validation": 1430,
+    "validation_back_train_front": 0,
+    "validation_front_train_back": 0
+  },
+  "train_pool_sha256": "f30b552129b606df91ec9aeb69c92ac9f7f39300bf6782c2102ada91c7e4a5f0",
+  "validation_manifest_sha256": "9229cf4864c84187e7421494c1284ba6baa448417449d020c2735e97e406366d"
+}

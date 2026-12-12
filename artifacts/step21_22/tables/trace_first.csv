@@ -1,0 +1,7 @@
+mode,left,right,first_observation,first_tensor,first_numeric_tensor,first_correct_count_round,first_post_count_round,r2_pre_count_diffs,r2_pre_loss_diffs,r2_post_count_diffs,r2_post_loss_diffs,r6_post_left_minus_right_pp
+fp32,native,forced,R2 实际下发,download,download,2,2,0,3,9,30,-0.13013013013013497
+fp32,native,repeat,R2 实际下发,download,download,2,2,0,3,9,30,-0.13013013013013497
+fp32,forced,repeat,,,,,,0,0,0,0,0.0
+default,native,forced,R2 实际下发,download,download,2,2,0,2,15,29,0.2707797617977237
+default,native,repeat,R2 实际下发,download,download,2,2,0,2,15,29,0.2707797617977237
+default,forced,repeat,,,,,,0,0,0,0,0.0

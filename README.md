@@ -2,6 +2,17 @@
 
 ## 最新实验与审计
 
+[Step 21–22 完整报告](artifacts/step21_22/report.md) · [复核说明与代码](artifacts/step21_22) · [原始日志](artifacts/step21_22/results) · [审计记录](artifacts/step21_22/integrity.json)
+
+- [Step 22 · 窄端 OT、错开漂移与部分参与](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/step22-hybrid-participation) · [服务端耗时与 EMD](artifacts/step21_22/tables/server_report.md) · [部分参与](artifacts/step21_22/tables/partial_report.md)
+- [Step 21 · 浮点分叉、漂移选簇与 HAR 验证选参](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/step21-mechanism-audit) · [浮点追踪](artifacts/step21_22/tables/trace_report.md) · [迁移对照](artifacts/step21_22/tables/routing_report.md) · [HAR 验证选参](artifacts/step21_22/tables/har_report.md)
+
+两个 Release 共用同一份 [完整实验 ZIP](https://github.com/luwenhai623-code/ClusFLOT/releases/download/step22-hybrid-participation/ClusFLOT-Step21-22.zip) 和 [SHA-256 校验文件](https://github.com/luwenhai623-code/ClusFLOT/releases/download/step22-hybrid-participation/ClusFLOT-Step21-22.zip.sha256)，按实验主题分别提供重点表格。
+
+[逐次汇总](artifacts/step21_22/tables/per_replicate.csv) · [配对差值](artifacts/step21_22/tables/paired_differences.csv) · [逐轮记录](artifacts/step21_22/tables/per_round.csv)
+
+## Step 18b 与 Step 19
+
 - [Step 19 · CIFAR-10 旋转域漂移三组配对重复](artifacts/step19/report.md) · [审计汇总](artifacts/step19/summary.csv) · [原始日志](artifacts/step19/results) · [Release 与 ZIP](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/step19-cifar10-paired)
 - [Step 18b · UCI-HAR 的 SAR 强度消融](artifacts/step18b/report.md) · [审计汇总](artifacts/step18b/summary.csv) · [原始日志](artifacts/step18b/results) · [Release 与 ZIP](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/step18b-har-sar)
 

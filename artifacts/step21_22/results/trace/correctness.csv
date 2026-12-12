@@ -1,0 +1,7 @@
+mode,left,right,pre_correct_different,pre_correct_max,pre_loss_different,pre_loss_max,post_correct_different,post_correct_max,post_loss_different,post_loss_max
+fp32,native,forced,0,0,3,1.832887575048403e-07,9,2,30,0.006774719603761525
+fp32,native,repeat,0,0,3,1.832887575048403e-07,9,2,30,0.006774719603761525
+fp32,forced,repeat,0,0,0,0.0,0,0,0,0.0
+default,native,forced,0,0,2,4.692192192168321e-05,15,4,29,0.020420097305389184
+default,native,repeat,0,0,2,4.692192192168321e-05,15,4,29,0.020420097305389184
+default,forced,repeat,0,0,0,0.0,0,0,0,0.0

@@ -1,0 +1,7 @@
+mode,arm,clients,download_vs_own_control,control_vs_native_download,download_vs_native_download
+fp32,native,30,0,0,0
+fp32,forced,30,30,0,30
+fp32,repeat,30,30,0,30
+default,native,30,0,0,0
+default,forced,30,30,0,30
+default,repeat,30,30,0,30
