@@ -1,0 +1,149 @@
+VERIFIED LOCK 3 a82c257c315eb1dd133cafc04f1be9860f0623d4eb9195553e493776e900d814 acb7a1d8b16c86afc83bf464c074fb26e8104631a50267965b77097fe09370b9
+ROUND cifar 3 clusflot base 1 0.177405 120 1.346
+ROUND cifar 3 clusflot base 5 0.251224 0 0.369
+ROUND cifar 3 clusflot base 10 0.307898 0 0.3958
+ROUND cifar 3 clusflot base 15 0.335009 0 0.3715
+ROUND cifar 3 clusflot base 20 0.360414 0 0.3724
+ROUND cifar 3 clusflot base 21 0.340018 160 0.9949
+ROUND cifar 3 clusflot base 22 0.35235 0 0.368
+ROUND cifar 3 clusflot base 25 0.38493 12 0.3682
+ROUND cifar 3 clusflot base 30 0.380521 0 0.3728
+ROUND cifar 3 clusflot base 35 0.413521 0 0.3845
+ROUND cifar 3 clusflot base 40 0.424301 0 0.3994
+DONE cifar-r3-clusflot-base 23b248659d605f562b3d46305e3d7e5895497bc55a98753be9ff366701ab46c7
+ROUND cifar 3 prefix base 1 0.177405 0 0.4379
+ROUND cifar 3 prefix base 5 0.245932 0 0.3568
+ROUND cifar 3 prefix base 10 0.303989 0 0.3419
+ROUND cifar 3 prefix base 15 0.338709 0 0.3435
+ROUND cifar 3 prefix base 20 0.358711 0 0.3365
+ROUND cifar 3 prefix base 21 0.34072 0 0.5892
+ROUND cifar 3 prefix base 22 0.352529 0 0.3308
+ROUND cifar 3 prefix base 25 0.381325 0 0.3476
+ROUND cifar 3 prefix base 30 0.382913 0 0.3452
+ROUND cifar 3 prefix base 35 0.413828 0 0.316
+ROUND cifar 3 prefix base 40 0.42639 0 0.3153
+DONE cifar-r3-prefix-base 6a2d2b907773df98dd7068ab4de924b14d306bac3680b018da044f565e928c81
+ROUND cifar 3 hybrid base 1 0.177405 28 0.4831
+ROUND cifar 3 hybrid base 5 0.253919 0 0.3228
+ROUND cifar 3 hybrid base 10 0.308092 0 0.3391
+ROUND cifar 3 hybrid base 15 0.333106 0 0.3923
+ROUND cifar 3 hybrid base 20 0.35811 0 0.3611
+ROUND cifar 3 hybrid base 21 0.342618 52 0.5845
+ROUND cifar 3 hybrid base 22 0.350548 0 0.4282
+ROUND cifar 3 hybrid base 25 0.377729 12 0.3801
+ROUND cifar 3 hybrid base 30 0.385413 0 0.4372
+ROUND cifar 3 hybrid base 35 0.419427 0 0.3487
+ROUND cifar 3 hybrid base 40 0.428696 0 0.3411
+DONE cifar-r3-hybrid-base c2c86ac8ce797a55706a756e5db1e1b04a5f5eada71ba7bba2bd5b0204d8f924
+ROUND cifar 3 clusflot eqcomposite 1 0.177405 120 0.7075
+ROUND cifar 3 clusflot eqcomposite 5 0.251224 0 0.3918
+ROUND cifar 3 clusflot eqcomposite 10 0.309097 0 0.4078
+ROUND cifar 3 clusflot eqcomposite 15 0.339111 0 0.3696
+ROUND cifar 3 clusflot eqcomposite 20 0.360515 0 0.3961
+ROUND cifar 3 clusflot eqcomposite 21 0.342016 136 0.7784
+ROUND cifar 3 clusflot eqcomposite 22 0.352534 0 0.4802
+ROUND cifar 3 clusflot eqcomposite 25 0.38752 0 0.3736
+ROUND cifar 3 clusflot eqcomposite 30 0.373621 0 0.3807
+ROUND cifar 3 clusflot eqcomposite 35 0.410922 0 0.3891
+ROUND cifar 3 clusflot eqcomposite 40 0.417308 0 0.391
+DONE cifar-r3-clusflot-eqcomposite 42834910590cd338ec7c482894a7ed9c1b4f88f97bf4e30282a5f76f9dece1c1
+ROUND cifar 3 clusflot eqdirection 1 0.177405 120 0.7167
+ROUND cifar 3 clusflot eqdirection 5 0.251224 0 0.3951
+ROUND cifar 3 clusflot eqdirection 10 0.308997 0 0.3959
+ROUND cifar 3 clusflot eqdirection 15 0.338711 0 0.4005
+ROUND cifar 3 clusflot eqdirection 20 0.361214 0 0.3741
+ROUND cifar 3 clusflot eqdirection 21 0.342616 136 0.7886
+ROUND cifar 3 clusflot eqdirection 22 0.352235 0 0.3973
+ROUND cifar 3 clusflot eqdirection 25 0.38772 0 0.3773
+ROUND cifar 3 clusflot eqdirection 30 0.374019 0 0.3879
+ROUND cifar 3 clusflot eqdirection 35 0.411122 0 0.3838
+ROUND cifar 3 clusflot eqdirection 40 0.419607 0 0.368
+DONE cifar-r3-clusflot-eqdirection a64384203034e91a2f3bea35f7a90cdfcf88ddac80fdddc9be67b14c599cd3fb
+ROUND cifar 3 clusflot eqresidual 1 0.177405 120 0.6399
+ROUND cifar 3 clusflot eqresidual 5 0.251224 0 0.3919
+ROUND cifar 3 clusflot eqresidual 10 0.307696 0 0.3861
+ROUND cifar 3 clusflot eqresidual 15 0.339512 0 0.3849
+ROUND cifar 3 clusflot eqresidual 20 0.359414 0 0.4362
+ROUND cifar 3 clusflot eqresidual 21 0.341516 128 0.7452
+ROUND cifar 3 clusflot eqresidual 22 0.351236 0 0.4748
+ROUND cifar 3 clusflot eqresidual 25 0.381829 12 0.4411
+ROUND cifar 3 clusflot eqresidual 30 0.379525 0 0.446
+ROUND cifar 3 clusflot eqresidual 35 0.405031 0 0.3838
+ROUND cifar 3 clusflot eqresidual 40 0.419708 0 0.3924
+DONE cifar-r3-clusflot-eqresidual b328c5f2e9136097cc7b0c9b2e1e8812cb53980e17b78da3182318c1a70d15ff
+HOLDOUT COMPLETE cifar 3
+VERIFIED LOCK 4 2ea3253953856b82f6e4cc460592bdc6ba5a1d22f7c8cfa27a7d637445b5764d c12f200425d8d51f029b14ffd82b828ee2976ca27c704d91a78f50966376385f
+ROUND cifar 4 clusflot base 1 0.188902 120 0.6748
+ROUND cifar 4 clusflot base 5 0.256986 0 0.3998
+ROUND cifar 4 clusflot base 10 0.306289 0 0.3792
+ROUND cifar 4 clusflot base 15 0.350284 12 0.4048
+ROUND cifar 4 clusflot base 20 0.359952 12 0.4173
+ROUND cifar 4 clusflot base 21 0.369069 160 0.8328
+ROUND cifar 4 clusflot base 22 0.361699 0 0.4
+ROUND cifar 4 clusflot base 25 0.355905 12 0.4083
+ROUND cifar 4 clusflot base 30 0.397903 0 0.3799
+ROUND cifar 4 clusflot base 35 0.412988 0 0.383
+ROUND cifar 4 clusflot base 40 0.426468 0 0.3733
+DONE cifar-r4-clusflot-base 75347e0c8e0229ad3d0e59b368b529f4a76bd51f6a731d90cfb086631b370255
+ROUND cifar 4 prefix base 1 0.188902 0 0.4213
+ROUND cifar 4 prefix base 5 0.263181 0 0.3433
+ROUND cifar 4 prefix base 10 0.309491 0 0.3719
+ROUND cifar 4 prefix base 15 0.343588 0 0.3651
+ROUND cifar 4 prefix base 20 0.352167 0 0.374
+ROUND cifar 4 prefix base 21 0.351086 0 0.4987
+ROUND cifar 4 prefix base 22 0.359413 0 0.3236
+ROUND cifar 4 prefix base 25 0.344702 0 0.3593
+ROUND cifar 4 prefix base 30 0.393614 0 0.3455
+ROUND cifar 4 prefix base 35 0.414605 0 0.3571
+ROUND cifar 4 prefix base 40 0.432478 0 0.3867
+DONE cifar-r4-prefix-base c67a71b4be66694bb98ef818cfccdaeb399bd9d2075bd45c294bdd5b9ad88f9a
+ROUND cifar 4 hybrid base 1 0.188902 28 0.4552
+ROUND cifar 4 hybrid base 5 0.258378 0 0.3824
+ROUND cifar 4 hybrid base 10 0.303585 0 0.3533
+ROUND cifar 4 hybrid base 15 0.342385 12 0.3735
+ROUND cifar 4 hybrid base 20 0.343665 0 0.3284
+ROUND cifar 4 hybrid base 21 0.353186 52 0.5989
+ROUND cifar 4 hybrid base 22 0.352809 12 0.3833
+ROUND cifar 4 hybrid base 25 0.355412 0 0.3378
+ROUND cifar 4 hybrid base 30 0.399512 0 0.3093
+ROUND cifar 4 hybrid base 35 0.408706 0 0.3435
+ROUND cifar 4 hybrid base 40 0.431377 0 0.3293
+DONE cifar-r4-hybrid-base 9dbd8b42cc8dfe32a67c1d50df3890e9620aea113a4e25471995b394c91c204c
+ROUND cifar 4 clusflot eqcomposite 1 0.188902 120 0.6768
+ROUND cifar 4 clusflot eqcomposite 5 0.256986 0 0.3691
+ROUND cifar 4 clusflot eqcomposite 10 0.306486 0 0.3538
+ROUND cifar 4 clusflot eqcomposite 15 0.351285 0 0.3681
+ROUND cifar 4 clusflot eqcomposite 20 0.361357 0 0.4036
+ROUND cifar 4 clusflot eqcomposite 21 0.370368 136 0.7795
+ROUND cifar 4 clusflot eqcomposite 22 0.361194 0 0.4879
+ROUND cifar 4 clusflot eqcomposite 25 0.351294 0 0.3921
+ROUND cifar 4 clusflot eqcomposite 30 0.391392 0 0.3924
+ROUND cifar 4 clusflot eqcomposite 35 0.410085 0 0.3882
+ROUND cifar 4 clusflot eqcomposite 40 0.419969 0 0.4056
+DONE cifar-r4-clusflot-eqcomposite 86384a0964f04c9a7334150aa6c995ca2f2dff6457cdd02434e18e149a308de4
+ROUND cifar 4 clusflot eqdirection 1 0.188902 120 0.6822
+ROUND cifar 4 clusflot eqdirection 5 0.256986 0 0.3913
+ROUND cifar 4 clusflot eqdirection 10 0.306486 0 0.4394
+ROUND cifar 4 clusflot eqdirection 15 0.351285 0 0.4118
+ROUND cifar 4 clusflot eqdirection 20 0.361357 0 0.392
+ROUND cifar 4 clusflot eqdirection 21 0.370368 136 0.7905
+ROUND cifar 4 clusflot eqdirection 22 0.361194 0 0.4956
+ROUND cifar 4 clusflot eqdirection 25 0.351294 0 0.3676
+ROUND cifar 4 clusflot eqdirection 30 0.391392 0 0.3677
+ROUND cifar 4 clusflot eqdirection 35 0.410085 0 0.366
+ROUND cifar 4 clusflot eqdirection 40 0.419969 0 0.4384
+DONE cifar-r4-clusflot-eqdirection b988f599c9a413c07c0d557d351f1581d310f6867b4d162a41547943d885d374
+ROUND cifar 4 clusflot eqresidual 1 0.188902 120 0.7107
+ROUND cifar 4 clusflot eqresidual 5 0.256986 0 0.3586
+ROUND cifar 4 clusflot eqresidual 10 0.314492 0 0.4008
+ROUND cifar 4 clusflot eqresidual 15 0.341987 0 0.3583
+ROUND cifar 4 clusflot eqresidual 20 0.355958 0 0.4006
+ROUND cifar 4 clusflot eqresidual 21 0.365374 120 0.7687
+ROUND cifar 4 clusflot eqresidual 22 0.35869 0 0.3764
+ROUND cifar 4 clusflot eqresidual 25 0.352897 12 0.4167
+ROUND cifar 4 clusflot eqresidual 30 0.386996 0 0.3751
+ROUND cifar 4 clusflot eqresidual 35 0.39978 12 0.4317
+ROUND cifar 4 clusflot eqresidual 40 0.409271 12 0.4308
+DONE cifar-r4-clusflot-eqresidual abc48b04fccc8855436dd345ce82d02734c50880d63adca72a6f60147c81ccc4
+HOLDOUT COMPLETE cifar 4
+FINISHED continuation

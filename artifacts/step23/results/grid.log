@@ -1,0 +1,292 @@
+ENV {'gpu': 'NVIDIA GeForce RTX 5060 Ti', 'torch': '2.9.1+cu128', 'cuda': '12.8', 'pot': '0.9.7.post1', 'threads': 1, 'gpu_uuid_sha256': '07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2'}
+ROUND har 0 subflot val00 1 0.356733 60 0.7055
+ROUND har 0 subflot val00 5 0.436251 120 0.1388
+ROUND har 0 subflot val00 10 0.535154 120 0.1397
+ROUND har 0 subflot val00 15 0.554627 120 0.1268
+ROUND har 0 subflot val00 20 0.563204 120 0.1546
+ROUND har 0 subflot val00 21 0.531744 120 0.1389
+ROUND har 0 subflot val00 22 0.568931 120 0.1368
+ROUND har 0 subflot val00 25 0.582306 120 0.1368
+ROUND har 0 subflot val00 30 0.621073 120 0.1151
+ROUND har 0 subflot val00 35 0.623842 120 0.1347
+ROUND har 0 subflot val00 40 0.623202 120 0.1315
+DONE har-r0-subflot-val00 d87c040080c9c5501ab6827592c747411ccfdd0e7f0154b7d4bfd0d236b23334
+ROUND har 0 hybrid val00 1 0.356733 14 0.1299
+ROUND har 0 hybrid val00 5 0.643036 0 0.0719
+ROUND har 0 hybrid val00 10 0.791318 0 0.0943
+ROUND har 0 hybrid val00 15 0.835852 0 0.0997
+ROUND har 0 hybrid val00 20 0.879754 0 0.0783
+ROUND har 0 hybrid val00 21 0.620481 14 0.1344
+ROUND har 0 hybrid val00 22 0.801552 18 0.1531
+ROUND har 0 hybrid val00 25 0.830275 0 0.0742
+ROUND har 0 hybrid val00 30 0.860814 0 0.0867
+ROUND har 0 hybrid val00 35 0.875918 0 0.0758
+ROUND har 0 hybrid val00 40 0.894512 0 0.0962
+DONE har-r0-hybrid-val00 189c3e0438c1a39fefdda5a66629bbade8e0e410e115a088cf15f83ddcb4989d
+ROUND har 0 subflot val01 1 0.354036 60 0.0992
+ROUND har 0 subflot val01 5 0.44871 120 0.1387
+ROUND har 0 subflot val01 10 0.516289 120 0.1458
+ROUND har 0 subflot val01 15 0.572687 120 0.1212
+ROUND har 0 subflot val01 20 0.569516 120 0.1277
+ROUND har 0 subflot val01 21 0.543463 120 0.1222
+ROUND har 0 subflot val01 22 0.560201 120 0.1361
+ROUND har 0 subflot val01 25 0.59408 120 0.1469
+ROUND har 0 subflot val01 30 0.609203 120 0.1222
+ROUND har 0 subflot val01 35 0.604932 120 0.1338
+ROUND har 0 subflot val01 40 0.610075 120 0.1495
+DONE har-r0-subflot-val01 8090e1e9ce33ce8fd60407b3c2a30186dd39b32e244efd553303c08863315140
+ROUND har 0 hybrid val01 1 0.354036 14 0.1361
+ROUND har 0 hybrid val01 5 0.629491 0 0.0762
+ROUND har 0 hybrid val01 10 0.778958 0 0.0905
+ROUND har 0 hybrid val01 15 0.841528 0 0.0917
+ROUND har 0 hybrid val01 20 0.8864 0 0.0917
+ROUND har 0 hybrid val01 21 0.622864 14 0.1698
+ROUND har 0 hybrid val01 22 0.802653 18 0.1268
+ROUND har 0 hybrid val01 25 0.861434 0 0.0859
+ROUND har 0 hybrid val01 30 0.879993 0 0.09
+ROUND har 0 hybrid val01 35 0.893289 0 0.0823
+ROUND har 0 hybrid val01 40 0.919351 0 0.0857
+DONE har-r0-hybrid-val01 8882d973127e6c14890c70756fbf82666183dec30b183614fb72f4ad5df58f6b
+ROUND har 0 subflot val10 1 0.347069 60 0.0952
+ROUND har 0 subflot val10 5 0.458328 120 0.1299
+ROUND har 0 subflot val10 10 0.489456 120 0.1319
+ROUND har 0 subflot val10 15 0.53919 120 0.1307
+ROUND har 0 subflot val10 20 0.528186 120 0.1244
+ROUND har 0 subflot val10 21 0.5087 120 0.1487
+ROUND har 0 subflot val10 22 0.528588 120 0.1353
+ROUND har 0 subflot val10 25 0.571449 120 0.1378
+ROUND har 0 subflot val10 30 0.592377 120 0.1392
+ROUND har 0 subflot val10 35 0.57369 120 0.1507
+ROUND har 0 subflot val10 40 0.583918 120 0.1375
+DONE har-r0-subflot-val10 c61e6c1c816cc6d78edf5901c68c2858364ca3ed9905508ee4f7cd309ecc0eea
+ROUND har 0 hybrid val10 1 0.347069 14 0.1273
+ROUND har 0 hybrid val10 5 0.626504 0 0.0795
+ROUND har 0 hybrid val10 10 0.748041 0 0.0859
+ROUND har 0 hybrid val10 15 0.781102 0 0.0761
+ROUND har 0 hybrid val10 20 0.810707 0 0.0828
+ROUND har 0 hybrid val10 21 0.581765 14 0.1703
+ROUND har 0 hybrid val10 22 0.764911 0 0.101
+ROUND har 0 hybrid val10 25 0.8117 0 0.093
+ROUND har 0 hybrid val10 30 0.832386 0 0.0826
+ROUND har 0 hybrid val10 35 0.852883 0 0.1009
+ROUND har 0 hybrid val10 40 0.860225 0 0.0834
+DONE har-r0-hybrid-val10 0c33cf524d004ea9cfbb1d8e670712943fae0238c1c125de96dc1a3620889c43
+ROUND har 0 subflot val100 1 0.287115 60 0.1066
+ROUND har 0 subflot val100 5 0.330222 120 0.1508
+ROUND har 0 subflot val100 10 0.395533 120 0.1383
+ROUND har 0 subflot val100 15 0.449346 120 0.1366
+ROUND har 0 subflot val100 20 0.472506 120 0.1393
+ROUND har 0 subflot val100 21 0.430065 120 0.1363
+ROUND har 0 subflot val100 22 0.44908 120 0.1482
+ROUND har 0 subflot val100 25 0.4787 120 0.1272
+ROUND har 0 subflot val100 30 0.509414 120 0.1374
+ROUND har 0 subflot val100 35 0.477542 120 0.1234
+ROUND har 0 subflot val100 40 0.48346 120 0.1277
+DONE har-r0-subflot-val100 4d9727062224ab089643b0f45552cfba1198aaf31b562cf619aa8c644036bee9
+ROUND har 0 hybrid val100 1 0.287115 14 0.112
+ROUND har 0 hybrid val100 5 0.537429 0 0.0749
+ROUND har 0 hybrid val100 10 0.685294 0 0.0776
+ROUND har 0 hybrid val100 15 0.721042 0 0.0838
+ROUND har 0 hybrid val100 20 0.777878 0 0.0849
+ROUND har 0 hybrid val100 21 0.556754 14 0.1763
+ROUND har 0 hybrid val100 22 0.728806 0 0.1103
+ROUND har 0 hybrid val100 25 0.783541 0 0.0905
+ROUND har 0 hybrid val100 30 0.81472 0 0.0753
+ROUND har 0 hybrid val100 35 0.822944 0 0.0898
+ROUND har 0 hybrid val100 40 0.83338 0 0.0812
+DONE har-r0-hybrid-val100 0ae04bb1ffe85fc7142e121e57edbd1b3bdc4978bb67108151d33b4343d654d7
+ROUND har 1 subflot val00 1 0.379062 60 0.0881
+ROUND har 1 subflot val00 5 0.484335 120 0.1141
+ROUND har 1 subflot val00 10 0.499551 120 0.1294
+ROUND har 1 subflot val00 15 0.511441 120 0.1454
+ROUND har 1 subflot val00 20 0.540613 120 0.1316
+ROUND har 1 subflot val00 21 0.507522 120 0.1324
+ROUND har 1 subflot val00 22 0.546882 120 0.138
+ROUND har 1 subflot val00 25 0.558599 120 0.1281
+ROUND har 1 subflot val00 30 0.569034 120 0.1515
+ROUND har 1 subflot val00 35 0.595799 120 0.1303
+ROUND har 1 subflot val00 40 0.577548 120 0.1208
+DONE har-r1-subflot-val00 66108bdd781eed5adaaed38f31956c49c59819d7b679160404db9b73c71302bb
+ROUND har 1 hybrid val00 1 0.379062 14 0.1291
+ROUND har 1 hybrid val00 5 0.63536 0 0.0766
+ROUND har 1 hybrid val00 10 0.759338 0 0.0817
+ROUND har 1 hybrid val00 15 0.804351 0 0.1142
+ROUND har 1 hybrid val00 20 0.838753 0 0.0901
+ROUND har 1 hybrid val00 21 0.621352 18 0.16
+ROUND har 1 hybrid val00 22 0.758724 12 0.1162
+ROUND har 1 hybrid val00 25 0.804015 0 0.0826
+ROUND har 1 hybrid val00 30 0.852012 0 0.0813
+ROUND har 1 hybrid val00 35 0.863219 0 0.0826
+ROUND har 1 hybrid val00 40 0.889059 0 0.0851
+DONE har-r1-hybrid-val00 90766ec81e25f0ab9a9012193ba3033c6608187fa4181dae168db8063953331b
+ROUND har 1 subflot val01 1 0.379062 60 0.1093
+ROUND har 1 subflot val01 5 0.480133 120 0.1345
+ROUND har 1 subflot val01 10 0.490907 120 0.1275
+ROUND har 1 subflot val01 15 0.511478 120 0.1262
+ROUND har 1 subflot val01 20 0.527845 120 0.1369
+ROUND har 1 subflot val01 21 0.508081 120 0.1429
+ROUND har 1 subflot val01 22 0.542706 120 0.1465
+ROUND har 1 subflot val01 25 0.561625 120 0.1314
+ROUND har 1 subflot val01 30 0.565277 120 0.1403
+ROUND har 1 subflot val01 35 0.598202 120 0.1506
+ROUND har 1 subflot val01 40 0.597722 120 0.1227
+DONE har-r1-subflot-val01 b036dcd523a3c7b6f0c0807153d9b81216ca40599b0edb58bde8fd684452bf5d
+ROUND har 1 hybrid val01 1 0.379062 14 0.1208
+ROUND har 1 hybrid val01 5 0.634366 0 0.0837
+ROUND har 1 hybrid val01 10 0.757458 0 0.0788
+ROUND har 1 hybrid val01 15 0.801852 0 0.096
+ROUND har 1 hybrid val01 20 0.836 0 0.0998
+ROUND har 1 hybrid val01 21 0.619516 18 0.1452
+ROUND har 1 hybrid val01 22 0.761534 6 0.1077
+ROUND har 1 hybrid val01 25 0.80723 0 0.0891
+ROUND har 1 hybrid val01 30 0.844225 0 0.094
+ROUND har 1 hybrid val01 35 0.861502 0 0.0834
+ROUND har 1 hybrid val01 40 0.885667 0 0.0815
+DONE har-r1-hybrid-val01 dbf5e85065837e3eea114411ba934c68c32742041f85c081d0979421f921e37d
+ROUND har 1 subflot val10 1 0.34853 60 0.0868
+ROUND har 1 subflot val10 5 0.451189 120 0.1245
+ROUND har 1 subflot val10 10 0.477339 120 0.1602
+ROUND har 1 subflot val10 15 0.478677 120 0.1342
+ROUND har 1 subflot val10 20 0.544795 120 0.1516
+ROUND har 1 subflot val10 21 0.509584 120 0.1655
+ROUND har 1 subflot val10 22 0.536131 120 0.134
+ROUND har 1 subflot val10 25 0.549248 120 0.1226
+ROUND har 1 subflot val10 30 0.558152 120 0.1503
+ROUND har 1 subflot val10 35 0.589412 120 0.1324
+ROUND har 1 subflot val10 40 0.587994 120 0.1273
+DONE har-r1-subflot-val10 902b4651daa11f6d2975d3cf69b7c43acd233c8c78e34d4b25dee1188e47ea48
+ROUND har 1 hybrid val10 1 0.34853 14 0.1317
+ROUND har 1 hybrid val10 5 0.61767 0 0.0836
+ROUND har 1 hybrid val10 10 0.753705 0 0.084
+ROUND har 1 hybrid val10 15 0.789607 0 0.0977
+ROUND har 1 hybrid val10 20 0.834366 0 0.086
+ROUND har 1 hybrid val10 21 0.612681 18 0.1704
+ROUND har 1 hybrid val10 22 0.757436 6 0.1012
+ROUND har 1 hybrid val10 25 0.800369 0 0.0857
+ROUND har 1 hybrid val10 30 0.846766 0 0.088
+ROUND har 1 hybrid val10 35 0.86062 0 0.0883
+ROUND har 1 hybrid val10 40 0.891047 0 0.0828
+DONE har-r1-hybrid-val10 d879ef2a7a900b517a4335a8e46e3c32716e44e19cd1e7f16899542a9f611627
+ROUND har 1 subflot val100 1 0.286875 60 0.0977
+ROUND har 1 subflot val100 5 0.373419 120 0.1264
+ROUND har 1 subflot val100 10 0.402822 120 0.1271
+ROUND har 1 subflot val100 15 0.390015 120 0.1499
+ROUND har 1 subflot val100 20 0.416066 120 0.1426
+ROUND har 1 subflot val100 21 0.39318 120 0.1401
+ROUND har 1 subflot val100 22 0.412151 120 0.1358
+ROUND har 1 subflot val100 25 0.464808 120 0.1462
+ROUND har 1 subflot val100 30 0.501928 120 0.1356
+ROUND har 1 subflot val100 35 0.51072 120 0.1462
+ROUND har 1 subflot val100 40 0.516336 120 0.1344
+DONE har-r1-subflot-val100 f85097e8d37b8e2248d3682e8e5331845107f39ff9925aa1275a124063b04970
+ROUND har 1 hybrid val100 1 0.286875 14 0.128
+ROUND har 1 hybrid val100 5 0.552411 0 0.0823
+ROUND har 1 hybrid val100 10 0.702991 0 0.082
+ROUND har 1 hybrid val100 15 0.75782 0 0.0806
+ROUND har 1 hybrid val100 20 0.785759 0 0.0835
+ROUND har 1 hybrid val100 21 0.592993 18 0.1656
+ROUND har 1 hybrid val100 22 0.744738 0 0.0878
+ROUND har 1 hybrid val100 25 0.789309 0 0.0913
+ROUND har 1 hybrid val100 30 0.826728 0 0.0766
+ROUND har 1 hybrid val100 35 0.825365 0 0.0994
+ROUND har 1 hybrid val100 40 0.851178 0 0.0888
+DONE har-r1-hybrid-val100 8c378a621159f6727790cb79fde0c4e79eb741476172733a80a0fd8d2602180a
+ROUND har 2 subflot val00 1 0.323729 60 0.0886
+ROUND har 2 subflot val00 5 0.47654 120 0.132
+ROUND har 2 subflot val00 10 0.495542 120 0.1177
+ROUND har 2 subflot val00 15 0.536149 120 0.1374
+ROUND har 2 subflot val00 20 0.587185 120 0.1309
+ROUND har 2 subflot val00 21 0.516288 120 0.1294
+ROUND har 2 subflot val00 22 0.542925 120 0.121
+ROUND har 2 subflot val00 25 0.585593 120 0.1247
+ROUND har 2 subflot val00 30 0.598566 120 0.1395
+ROUND har 2 subflot val00 35 0.614035 120 0.142
+ROUND har 2 subflot val00 40 0.613234 120 0.1273
+DONE har-r2-subflot-val00 ee9aeeb6cc0607833bab50110e0f3b2d05aac2378f63e8f8c3e249dddce9b0b0
+ROUND har 2 hybrid val00 1 0.323729 14 0.1273
+ROUND har 2 hybrid val00 5 0.641721 0 0.0809
+ROUND har 2 hybrid val00 10 0.740745 0 0.0875
+ROUND har 2 hybrid val00 15 0.793126 0 0.0739
+ROUND har 2 hybrid val00 20 0.818902 0 0.086
+ROUND har 2 hybrid val00 21 0.599862 26 0.1601
+ROUND har 2 hybrid val00 22 0.782767 0 0.0937
+ROUND har 2 hybrid val00 25 0.828993 0 0.0805
+ROUND har 2 hybrid val00 30 0.838308 0 0.0897
+ROUND har 2 hybrid val00 35 0.841752 0 0.0817
+ROUND har 2 hybrid val00 40 0.849284 0 0.0907
+DONE har-r2-hybrid-val00 1678ba3125dfe1cf14990f9788be32514e4b6af9b45a6e53a7c109163366a8f1
+ROUND har 2 subflot val01 1 0.323699 60 0.1001
+ROUND har 2 subflot val01 5 0.457814 120 0.1285
+ROUND har 2 subflot val01 10 0.507908 120 0.1353
+ROUND har 2 subflot val01 15 0.538701 120 0.1315
+ROUND har 2 subflot val01 20 0.559433 120 0.1329
+ROUND har 2 subflot val01 21 0.510531 120 0.157
+ROUND har 2 subflot val01 22 0.538975 120 0.1627
+ROUND har 2 subflot val01 25 0.572447 120 0.1377
+ROUND har 2 subflot val01 30 0.604 120 0.1372
+ROUND har 2 subflot val01 35 0.598815 120 0.1185
+ROUND har 2 subflot val01 40 0.601072 120 0.134
+DONE har-r2-subflot-val01 60db4a39b22f33149033b0b41bafe169a7eb3984885d4d059750486a60c67e81
+ROUND har 2 hybrid val01 1 0.323699 14 0.1211
+ROUND har 2 hybrid val01 5 0.630222 0 0.0797
+ROUND har 2 hybrid val01 10 0.738879 0 0.0763
+ROUND har 2 hybrid val01 15 0.787157 0 0.0925
+ROUND har 2 hybrid val01 20 0.822528 0 0.0883
+ROUND har 2 hybrid val01 21 0.598215 26 0.1399
+ROUND har 2 hybrid val01 22 0.768722 0 0.0926
+ROUND har 2 hybrid val01 25 0.821427 0 0.085
+ROUND har 2 hybrid val01 30 0.83621 0 0.0862
+ROUND har 2 hybrid val01 35 0.846879 0 0.0923
+ROUND har 2 hybrid val01 40 0.855763 0 0.0885
+DONE har-r2-hybrid-val01 5fe8d62dccb65de1cb786bec4f8c999ac6e0b4b33b9b1ff1bd06829473380035
+ROUND har 2 subflot val10 1 0.316738 60 0.1016
+ROUND har 2 subflot val10 5 0.439064 120 0.1372
+ROUND har 2 subflot val10 10 0.493339 120 0.1394
+ROUND har 2 subflot val10 15 0.494479 120 0.138
+ROUND har 2 subflot val10 20 0.537957 120 0.1506
+ROUND har 2 subflot val10 21 0.48827 120 0.1318
+ROUND har 2 subflot val10 22 0.539371 120 0.1195
+ROUND har 2 subflot val10 25 0.572694 120 0.1454
+ROUND har 2 subflot val10 30 0.594725 120 0.1431
+ROUND har 2 subflot val10 35 0.607249 120 0.1291
+ROUND har 2 subflot val10 40 0.613049 120 0.1351
+DONE har-r2-subflot-val10 5002ec7209e54b4ac9b51515e182b2e52ad48f677e3094778c00a3dc428e1414
+ROUND har 2 hybrid val10 1 0.316738 14 0.1213
+ROUND har 2 hybrid val10 5 0.632952 0 0.0829
+ROUND har 2 hybrid val10 10 0.725927 0 0.0908
+ROUND har 2 hybrid val10 15 0.790877 0 0.0862
+ROUND har 2 hybrid val10 20 0.818142 0 0.0809
+ROUND har 2 hybrid val10 21 0.605673 26 0.1496
+ROUND har 2 hybrid val10 22 0.762074 0 0.0956
+ROUND har 2 hybrid val10 25 0.824854 0 0.0953
+ROUND har 2 hybrid val10 30 0.83703 0 0.0884
+ROUND har 2 hybrid val10 35 0.846103 0 0.084
+ROUND har 2 hybrid val10 40 0.851971 0 0.1039
+DONE har-r2-hybrid-val10 d685e0e116f58c0c169d7c483083590ce3f541556b5eedebb6a3f46eaf41e56b
+ROUND har 2 subflot val100 1 0.263362 60 0.1003
+ROUND har 2 subflot val100 5 0.335862 120 0.1299
+ROUND har 2 subflot val100 10 0.409139 120 0.1261
+ROUND har 2 subflot val100 15 0.436862 120 0.1321
+ROUND har 2 subflot val100 20 0.457657 120 0.1347
+ROUND har 2 subflot val100 21 0.416707 120 0.14
+ROUND har 2 subflot val100 22 0.486144 120 0.1406
+ROUND har 2 subflot val100 25 0.518123 120 0.1439
+ROUND har 2 subflot val100 30 0.535037 120 0.1563
+ROUND har 2 subflot val100 35 0.524782 120 0.1279
+ROUND har 2 subflot val100 40 0.538642 120 0.1166
+DONE har-r2-subflot-val100 94718d36aa36610893c275e4b2de7fc3cb94cc1c9ff28383e235f5303b8dd32f
+ROUND har 2 hybrid val100 1 0.263362 14 0.1152
+ROUND har 2 hybrid val100 5 0.510434 0 0.0895
+ROUND har 2 hybrid val100 10 0.64769 0 0.0812
+ROUND har 2 hybrid val100 15 0.72933 0 0.0827
+ROUND har 2 hybrid val100 20 0.759736 0 0.091
+ROUND har 2 hybrid val100 21 0.594985 26 0.1516
+ROUND har 2 hybrid val100 22 0.733356 12 0.1098
+ROUND har 2 hybrid val100 25 0.796733 0 0.0845
+ROUND har 2 hybrid val100 30 0.803952 0 0.0817
+ROUND har 2 hybrid val100 35 0.817732 0 0.084
+ROUND har 2 hybrid val100 40 0.83442 0 0.0794
+DONE har-r2-hybrid-val100 72381f85f27376f2bc3f365e5f5658f921b77b0f740b28b09b183c035071178a
+DONE selection 56e03b0bcd167177e8013cab064a0b81b8e147fd8c0f847ded85f8328994b250
+SELECTED {'subflot': 0.0, 'hybrid': 0.01}
+FINISHED grid

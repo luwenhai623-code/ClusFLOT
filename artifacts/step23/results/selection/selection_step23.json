@@ -1,0 +1,255 @@
+{
+  "assignment_locks": [
+    "62af43430fdd5fa5e2969710f2f67268f74144e8b63d27ebb6b035aac1df05ee",
+    "f0e81f6c2601d5e4aa6631d80ae23b82ccf70a234ef38b575c86abeac39dc278",
+    "6c779ed2f9871dc7e2dbb5531c53a01f3cbd08ba571ef4e68f5f5003f1905c0d"
+  ],
+  "environment": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "gpu_uuid_sha256": "07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2",
+    "pot": "0.9.7.post1",
+    "threads": 1,
+    "torch": "2.9.1+cu128"
+  },
+  "files": {
+    "common21.py": "3226e20c8a7e353ede3b3fdf7d85fb71d014c35e49263af774d685b63d4a3b32",
+    "har_data.py": "5469678286f4e5e3fecf7306687be74a822a948cad0f707b6959b4df465d0542",
+    "mechanism.py": "36684fa68cbaefc7d4dbce3620c42db6493d1c35470fdd01a952ac39666f063f",
+    "partial_baselines.py": "56730ef4f921e01fa6f0c06d8faa3a96ddead1d3afbdde4d9c9cd9185353036d",
+    "run19.py": "abbd0d54703c97563b8d225c3dddc8efa35ef4f99982569b1d1e6d1f319e7813",
+    "worker21.py": "15913ceacc692475f6f7bc765caa96bb61fee7afb7b088f4b51cad0756f8170d"
+  },
+  "grid": {
+    "val00": 0.0,
+    "val01": 0.01,
+    "val10": 0.1,
+    "val100": 1.0
+  },
+  "ledger": {
+    "har-r0-hybrid-val00": {
+      "clients.jsonl": "c4388d34675707b3b342b9f461227d4dc819031cda6e0601b16d5f89729e8cbf",
+      "config.json": "000b542428b0504bc6c8af64a3b69ceb62365e99a5d7ce8b857af852d4f04239",
+      "rounds.csv": "debd6f61adf5eecb0d2fd25c4adda3ca480cf903ebf2ab12d5c94f5cb3d130de",
+      "summary.json": "659f1a2c7ed156ba631263c6bac79b5ef024c794d6cd5b413e71f7fc333aeb01"
+    },
+    "har-r0-hybrid-val01": {
+      "clients.jsonl": "bf86d8eb7a62d85c016e9994033e10fde0071db614aa06bb0392fe9ee8d176ad",
+      "config.json": "87a56974f6cc1b5849d762636a7ecbdda75b550cea2d32ed7f5a086348d1238f",
+      "rounds.csv": "4213bd66af07bf2ca7132658e9784c9dba175495a915aa3f65e303108b3ac8b8",
+      "summary.json": "32a0e4eb4b2e777ef3dabb15f6ba141c9aff39557c6b31357af516e1adbf76fd"
+    },
+    "har-r0-hybrid-val10": {
+      "clients.jsonl": "2ee6b4fccd61a9085424cf6e59b43879294e671c94c603d389476c4e505dbbfc",
+      "config.json": "f9967e14fed7b4bc64b41aa95d8aa0905b83cdd88f46630cae1d6c2e27b90fee",
+      "rounds.csv": "f939da59563693358af49b57ef82011bac5d1fefa4489f9af2ff48ece80cf5b7",
+      "summary.json": "a2503196b2b4fe32bf3c10f69503fc1299ac07da6a4ffde2f90ac92eed79479a"
+    },
+    "har-r0-hybrid-val100": {
+      "clients.jsonl": "70fdcff1955ba57605543ba42a3e897eff1f44a58758385dbb6c08b77c3a9b5b",
+      "config.json": "c733095112abfd3d7a5fad0060d6213816404246c36e018a0317cec5b53e51dd",
+      "rounds.csv": "130a81391d3bb8fd3e0e5341fb43da61379079fccabcfaa939220c4f9f84439c",
+      "summary.json": "4b09f8b2efc12aeff69904e3e70c37b549172e7f8ff6a8ebbae8ca7e953adbdb"
+    },
+    "har-r0-subflot-val00": {
+      "clients.jsonl": "99d8db2abca298c925246cd61c262565c997df9eb8c3c58d8de581b695f1308b",
+      "config.json": "263af3570e5f2398b24fedfa98b149ff62d9231e4aa79d67e82be07eefba5d05",
+      "rounds.csv": "bc85cccc57832331ee4f0d8e6219f15682e6a12404dc4e7d498f755b44848eb8",
+      "summary.json": "aa30d4d27f0b27ca3e3b704bd8a5dd6073f85af7474ae001579f3f76071cb616"
+    },
+    "har-r0-subflot-val01": {
+      "clients.jsonl": "8e83f52df60b4318c45d2687964421744c74b16d780c5752a57e5d7d911ff415",
+      "config.json": "dba09d4ef6d6f99fcf51fb2491cb994b54757654d5936cad314c4f876c0a944f",
+      "rounds.csv": "6a80851501d2cb4c456b451b4b528f5d6309d39445b1f26ad8be4fa6a8400479",
+      "summary.json": "2855529cc86f7b0cb91a8c0d04231f7b8e33d0ff1eba56f8355777a6cf6cb11b"
+    },
+    "har-r0-subflot-val10": {
+      "clients.jsonl": "9e2cf6a6536e02a663393e9297ed1232f18b9bfc880cecd53a5c537f84f90345",
+      "config.json": "f3edcd7b9ce52cc9a11992dd233f08636d4056d08b022c6c50423ba0ad899ae0",
+      "rounds.csv": "f0891187534a7c3b6f13101a38c6e49604a2f37449324956e3934839391db7cf",
+      "summary.json": "fdd7f69469a83df42edc37d41ac82855926e80f02a89aed577e20c3913ba01e2"
+    },
+    "har-r0-subflot-val100": {
+      "clients.jsonl": "63e34ad67ef6393c55a9693acf93faecf87d25724519e5600dbc86046780e4ca",
+      "config.json": "8ea5b007a5b18b41293c07506bb5f48f9cecec2af3bc13363766104720d781ab",
+      "rounds.csv": "205d90d1cb8b78c4794cc2c931bc9e88e1d61e55ddf2ddadef3ac6d5c5603d28",
+      "summary.json": "69194cf6594984a1ef036cc6f13e2dd72642c2bf6c2e0c8f03de118986b9c870"
+    },
+    "har-r1-hybrid-val00": {
+      "clients.jsonl": "e72e9240729fb2d97bcc4dc2719a31d46d3ba82fe7a8856261ac35e7a1271911",
+      "config.json": "f78dce48442ffe7f4560c4ba46f26bba52155cbe27ae0000fb3af5df83f39a76",
+      "rounds.csv": "dfc96b1cfa13ef5dc10f432f865885b6b37bffc5b47c9118af615d696c75d045",
+      "summary.json": "1a909e9be8109b428aad871cb35f5ca50c2323c7b88e551cb23d5cdf89ebb12b"
+    },
+    "har-r1-hybrid-val01": {
+      "clients.jsonl": "6323b3513bf4dc73abd62b5c4d89c947150c82c7b3f8f77f28a945c437e97a32",
+      "config.json": "946507db3f17872987174ed81c92d88333136e25b75dc639b4fc939014ef49a8",
+      "rounds.csv": "8ea5fc510d6b691bf19f98dbf2a38d997c71b191733ca04120a6204638a68b93",
+      "summary.json": "12af31eaf5ce6e36446f409c9cff008e7125c027d18e6dc546375b6128d13059"
+    },
+    "har-r1-hybrid-val10": {
+      "clients.jsonl": "feec913f644fc974b77972354ba3b75092e6df9c9a273b45fe8173a5869b970f",
+      "config.json": "a469ccc11a0925b8d2eb11178655a8c9846c23ce9694e1396fd972547e70d4ed",
+      "rounds.csv": "cb562f1b8417b4162604e40927cac5b0233576021728f5c5b8b9fd53ed28d5ec",
+      "summary.json": "74f63d46f679cc9c79dc55ddc2eaeeb39ab6975a0fa85a9d515a48c39f732f43"
+    },
+    "har-r1-hybrid-val100": {
+      "clients.jsonl": "c7e4ec284c60121d5aa1b1bcc4305dda13eb8e8649dee908aa11904eb60a970f",
+      "config.json": "0bb45e0f981ece28d8f63dddc3896c95bbaa528cd566ef47faa7d27796f217c7",
+      "rounds.csv": "2ee0ae4aa23f858ed94ccb22d723d5bfa6cd7dd0b19a306828be3ed1f84e20ba",
+      "summary.json": "84df6c39d1755be049bd9121230ea82217250de0a2e5db01acf997653031044e"
+    },
+    "har-r1-subflot-val00": {
+      "clients.jsonl": "bdf24bb78cb3d05aa526e0812a7fa4a8870707f1c976fe4cb4c63ccc04f500cb",
+      "config.json": "f434054a10f9b13cc4773b74f7d4dff781d5246198548343836fbbbe89c11888",
+      "rounds.csv": "c3787d53fbebd1265085a59bb31df01c321ad8c3e675d6866efe4730fe7e5b7b",
+      "summary.json": "0159b875716946705a58b1e0f07c06b8b0d26a39a1ce929fa06c1f7be513a9d2"
+    },
+    "har-r1-subflot-val01": {
+      "clients.jsonl": "af5a2d5cb54da3e58ac812c93b1b3b0a803ed53a6775d67a8a03be9d1ab75681",
+      "config.json": "ef0c941264e21f307448e450547c835341e286b0ee12ddacdd623346babdb6b5",
+      "rounds.csv": "fafa163d48390479aac55f122b7dc14fc482b22e1e56d34b2140b68a7486dc54",
+      "summary.json": "b46e49f3907075d5c0566575ac4c5f5bf4cfc4783236417f77624895a8d4c894"
+    },
+    "har-r1-subflot-val10": {
+      "clients.jsonl": "036bea314cc28a5775249af74243e4ddb881915845902f76150027d2c5ccda6b",
+      "config.json": "b94e3c9a05ec87bb0a2ea4ad84ba64f16c5b9f4abed304b935d1ae56369cabb4",
+      "rounds.csv": "e024c28bd3dfd5bd337ea972d5d7a9b2976e23ffa32fdb568723089977e960f8",
+      "summary.json": "8ce336666b3835155b13d161be4025c06fdac9946ac1328bb48fa2063691e2e6"
+    },
+    "har-r1-subflot-val100": {
+      "clients.jsonl": "0a189f96f32a97ecb31a9818415b30a8fcc17bf74c6024ed68747e51db3b671e",
+      "config.json": "9241cf6efaa694353322155774c4df45db129f23585fb3213886b559f320b938",
+      "rounds.csv": "0a2d50b5b3a7328e896b1b21266b4d1ee6591b4ba8460b5fca7cd409fa581921",
+      "summary.json": "9058436ccbd268c0865f5023aaae590fabf73d1c2fac36cad3adde5f2547b0a9"
+    },
+    "har-r2-hybrid-val00": {
+      "clients.jsonl": "9d7b6469e8b415fa0851db91794371a468078fc09f6301ccf9d651dd20ab9fb9",
+      "config.json": "0f85f5368856e4f0f38b7f9ed0bb1e68f6e3999286a1405be9b4a2f69ad5f416",
+      "rounds.csv": "3893050175c2d265f32e80bd7cb4b263ff40a9bd26b5c40d4c360f388346db59",
+      "summary.json": "49a0cd30504345da231a4b061f8bf6e61859025a4ac223beb47bd672de07650b"
+    },
+    "har-r2-hybrid-val01": {
+      "clients.jsonl": "4f69d1e56b5221690c79c60ae57327e5c9394e23b14f3d3759cc094c3bb3ffcc",
+      "config.json": "f73295b8ef7406b078a50094fc4bed45c19acad7af0f119e79dca2512bef6b79",
+      "rounds.csv": "145309c32bc073f262d438523409c2deeb3be565cac02bf21d80eb44a7886021",
+      "summary.json": "130d27297b2887321678e8335ed4634df87acde24b5a4d25cc029a2dfcbc2501"
+    },
+    "har-r2-hybrid-val10": {
+      "clients.jsonl": "24758a5a2c79031054309e6fa6c44588df043bf5348bb507b7b81aabe420edff",
+      "config.json": "bba7803945e641e12b1280126a12a3f54527961c71a9b3b82677b2ef20788745",
+      "rounds.csv": "ceb560a53afc1d81516ad7a539abba62d57be7738e5ed046dc160ddc7850ed81",
+      "summary.json": "c2e9165f1aeac097aba1bdba82054cd0f260721f5467fe1ced43e542880bcbee"
+    },
+    "har-r2-hybrid-val100": {
+      "clients.jsonl": "e4dbd26839ce0fc788860c23c1fd041e78e552053e944219ac3671f67599de5e",
+      "config.json": "cf9b517eae59f90374317c2e9cceedff5b00fa70c75a90eddcc5a824388ed980",
+      "rounds.csv": "ae5018d96beaf295222540a959bfc5971c97d002861702f2a1ff9254a363d435",
+      "summary.json": "c59cd83a32f0adb0b2366d3e8abaf407437e420211b9c4e1180cafa80d17e97f"
+    },
+    "har-r2-subflot-val00": {
+      "clients.jsonl": "c9f049eaf7e8bc834f53b6b397ccc248cd06753b904fd82038db532012b8fd4c",
+      "config.json": "fc1e48a900b0b532be2880352b89d2a220ecae3f1bad23d349665bbfa6cd0a77",
+      "rounds.csv": "78fe1b377da7a87a8751d224c470badd212d00379c3b6bdec5804b261b5a2e6f",
+      "summary.json": "acc8284083c939b06f31d588115215dce3765d053cc40a48d7a3da7af75241c6"
+    },
+    "har-r2-subflot-val01": {
+      "clients.jsonl": "f1ccc85557e835c071a4650f3f11b86ccbff27a5fe9d89990210aeea00eefea9",
+      "config.json": "4875ac99419e6f25aeaf04a37cedb5e4db34c3d3ffcc4fc7423e79d718cb5919",
+      "rounds.csv": "eab014c496a75c3c190b93bed2e32b21a9307e0c68636abdf18e793532ef99b3",
+      "summary.json": "7f1414a9ffed5fa060ad5279e9c09d5ed120d5aa903420da2bca689540e6c409"
+    },
+    "har-r2-subflot-val10": {
+      "clients.jsonl": "17cf3b6bb074db91b559674fd4669adabee119ed94b75e84036fde2ef92c5a09",
+      "config.json": "011e2287142d82d7d53490ce02999985f6d9d9c90cc9fa2e599bba81cac3935f",
+      "rounds.csv": "f7815e3c50e53f9a0e4934617069df072f83d5fd9e80be063cfe3546d28d2885",
+      "summary.json": "d065062e9b3403e182d2e519ca3128b63ab217e596e4bd05956f49836d7b4647"
+    },
+    "har-r2-subflot-val100": {
+      "clients.jsonl": "b3ff921375ad3e1d3e4d8b4af521a6711ea6dd81569a13f662a3453a0c44dc95",
+      "config.json": "c7fbed36d0d73a4aef8d22f4a87c9248112505dbdf48f94617c7a46ae2879f5e",
+      "rounds.csv": "8135f6c81fc7d9861806363ab0a1bf5ce3ca99210924b26acd125c6385d8f1f3",
+      "summary.json": "2db9bc138e7302390d34ed15df1b08ae552434c372253565b55bec1e09af6c23"
+    }
+  },
+  "manifest_sha256": "634a02ad6637be1aa72c0980a21512c2099b9b92a85da31c5576791096656e46",
+  "policy": "Maximize the unweighted average of the three R21-40 all-client macro validation Post means. Tie breaks toward smaller lambda.",
+  "runner_sha256": "f2ba5b411cfd8f8d83c8541fa02a5c7e4fc05dc532b05197b3085c619d0ed390",
+  "selected": {
+    "hybrid": 0.01,
+    "subflot": 0.0
+  },
+  "validation_hashes": {
+    "har-r0-hybrid-val00": "659f1a2c7ed156ba631263c6bac79b5ef024c794d6cd5b413e71f7fc333aeb01",
+    "har-r0-hybrid-val01": "32a0e4eb4b2e777ef3dabb15f6ba141c9aff39557c6b31357af516e1adbf76fd",
+    "har-r0-hybrid-val10": "a2503196b2b4fe32bf3c10f69503fc1299ac07da6a4ffde2f90ac92eed79479a",
+    "har-r0-hybrid-val100": "4b09f8b2efc12aeff69904e3e70c37b549172e7f8ff6a8ebbae8ca7e953adbdb",
+    "har-r0-subflot-val00": "aa30d4d27f0b27ca3e3b704bd8a5dd6073f85af7474ae001579f3f76071cb616",
+    "har-r0-subflot-val01": "2855529cc86f7b0cb91a8c0d04231f7b8e33d0ff1eba56f8355777a6cf6cb11b",
+    "har-r0-subflot-val10": "fdd7f69469a83df42edc37d41ac82855926e80f02a89aed577e20c3913ba01e2",
+    "har-r0-subflot-val100": "69194cf6594984a1ef036cc6f13e2dd72642c2bf6c2e0c8f03de118986b9c870",
+    "har-r1-hybrid-val00": "1a909e9be8109b428aad871cb35f5ca50c2323c7b88e551cb23d5cdf89ebb12b",
+    "har-r1-hybrid-val01": "12af31eaf5ce6e36446f409c9cff008e7125c027d18e6dc546375b6128d13059",
+    "har-r1-hybrid-val10": "74f63d46f679cc9c79dc55ddc2eaeeb39ab6975a0fa85a9d515a48c39f732f43",
+    "har-r1-hybrid-val100": "84df6c39d1755be049bd9121230ea82217250de0a2e5db01acf997653031044e",
+    "har-r1-subflot-val00": "0159b875716946705a58b1e0f07c06b8b0d26a39a1ce929fa06c1f7be513a9d2",
+    "har-r1-subflot-val01": "b46e49f3907075d5c0566575ac4c5f5bf4cfc4783236417f77624895a8d4c894",
+    "har-r1-subflot-val10": "8ce336666b3835155b13d161be4025c06fdac9946ac1328bb48fa2063691e2e6",
+    "har-r1-subflot-val100": "9058436ccbd268c0865f5023aaae590fabf73d1c2fac36cad3adde5f2547b0a9",
+    "har-r2-hybrid-val00": "49a0cd30504345da231a4b061f8bf6e61859025a4ac223beb47bd672de07650b",
+    "har-r2-hybrid-val01": "130d27297b2887321678e8335ed4634df87acde24b5a4d25cc029a2dfcbc2501",
+    "har-r2-hybrid-val10": "c2e9165f1aeac097aba1bdba82054cd0f260721f5467fe1ced43e542880bcbee",
+    "har-r2-hybrid-val100": "c59cd83a32f0adb0b2366d3e8abaf407437e420211b9c4e1180cafa80d17e97f",
+    "har-r2-subflot-val00": "acc8284083c939b06f31d588115215dce3765d053cc40a48d7a3da7af75241c6",
+    "har-r2-subflot-val01": "7f1414a9ffed5fa060ad5279e9c09d5ed120d5aa903420da2bca689540e6c409",
+    "har-r2-subflot-val10": "d065062e9b3403e182d2e519ca3128b63ab217e596e4bd05956f49836d7b4647",
+    "har-r2-subflot-val100": "2db9bc138e7302390d34ed15df1b08ae552434c372253565b55bec1e09af6c23"
+  },
+  "validation_scores": {
+    "hybrid": {
+      "val00": [
+        0.8481092108723387,
+        0.8298145117073219,
+        0.8226764135501329
+      ],
+      "val01": [
+        0.8682938400767088,
+        0.8281343556750715,
+        0.8241328918442111
+      ],
+      "val10": [
+        0.8193867698921009,
+        0.8269426824957606,
+        0.8229128381892066
+      ],
+      "val100": [
+        0.7910435716813164,
+        0.8038938740374758,
+        0.7938260871577432
+      ]
+    },
+    "subflot": {
+      "val00": [
+        0.6000725681882755,
+        0.5651191178544359,
+        0.5918389191060853
+      ],
+      "val01": [
+        0.5934037697646496,
+        0.5698491522171254,
+        0.5826791467736132
+      ],
+      "val10": [
+        0.5665721955211653,
+        0.5656880917066843,
+        0.581389021841533
+      ],
+      "val100": [
+        0.48836190632890164,
+        0.48155012771623446,
+        0.5204579294456213
+      ]
+    }
+  },
+  "validation_sha256": "9229cf4864c84187e7421494c1284ba6baa448417449d020c2735e97e406366d"
+}

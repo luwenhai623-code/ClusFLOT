@@ -2,6 +2,10 @@
 
 ## 最新实验与审计
 
+[Step 23 第三轮补验](artifacts/step23/report.md) · [复算说明与代码](artifacts/step23/) · [逐轮日志](artifacts/step23/results/) · [分表](artifacts/step23/tables/) · [完整性台账](artifacts/step23/integrity.json) · [Release 与完整 ZIP](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/step23-mechanism-holdout)
+
+Step 23 包含 HAR 训练内验证、稠密与稀疏映射对照、相同迁出名单下的非源簇选簇、双波漂移、固定快照计时、全员预热及两组独立重复。新增 118 条轨迹，复用 49 条历史对照。独立重复单列。
+
 [Step 21–22 完整报告](artifacts/step21_22/report.md) · [复核说明与代码](artifacts/step21_22) · [原始日志](artifacts/step21_22/results) · [审计记录](artifacts/step21_22/integrity.json)
 
 - [Step 22 · 窄端 OT、错开漂移与部分参与](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/step22-hybrid-participation) · [服务端耗时与 EMD](artifacts/step21_22/tables/server_report.md) · [部分参与](artifacts/step21_22/tables/partial_report.md)

@@ -1,0 +1,11 @@
+{
+  "accuracy": 0.42869606133079186,
+  "actual_emd": 296,
+  "files": {
+    "clients.jsonl": "4baece91e3105ff42fd8e5a07cb932c4494debf64b4a021fc62a53c822163d14",
+    "config.json": "8c8d87e50a44fb71241237e11725e3f424a8305c55a35d8f2651dee434ea141c",
+    "rounds.csv": "82f3db0e073580639c55883e66774bbfdfe62321ffd8e18e4767cdc22ea156d5"
+  },
+  "mean_post_21_40": 0.39222874071676467,
+  "server_mean_s": 0.38875306247355185
+}

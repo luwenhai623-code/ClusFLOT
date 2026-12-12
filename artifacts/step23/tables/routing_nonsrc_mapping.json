@@ -1,0 +1,374 @@
+{
+  "cifar-r0-clusflot": {
+    "ambiguous_by_domain": [
+      false,
+      false,
+      false
+    ],
+    "counts_cluster_by_domain": [
+      [
+        9,
+        0,
+        2
+      ],
+      [
+        1,
+        10,
+        1
+      ],
+      [
+        0,
+        0,
+        7
+      ]
+    ],
+    "matched": 26,
+    "optimal_count": 1,
+    "target_by_domain": [
+      0,
+      1,
+      2
+    ]
+  },
+  "cifar-r0-prefix": {
+    "ambiguous_by_domain": [
+      false,
+      false,
+      false
+    ],
+    "counts_cluster_by_domain": [
+      [
+        9,
+        0,
+        2
+      ],
+      [
+        1,
+        10,
+        1
+      ],
+      [
+        0,
+        0,
+        7
+      ]
+    ],
+    "matched": 26,
+    "optimal_count": 1,
+    "target_by_domain": [
+      0,
+      1,
+      2
+    ]
+  },
+  "cifar-r1-clusflot": {
+    "ambiguous_by_domain": [
+      false,
+      false,
+      false
+    ],
+    "counts_cluster_by_domain": [
+      [
+        0,
+        0,
+        9
+      ],
+      [
+        10,
+        0,
+        1
+      ],
+      [
+        0,
+        10,
+        0
+      ]
+    ],
+    "matched": 29,
+    "optimal_count": 1,
+    "target_by_domain": [
+      1,
+      2,
+      0
+    ]
+  },
+  "cifar-r1-prefix": {
+    "ambiguous_by_domain": [
+      false,
+      false,
+      false
+    ],
+    "counts_cluster_by_domain": [
+      [
+        0,
+        0,
+        9
+      ],
+      [
+        10,
+        0,
+        1
+      ],
+      [
+        0,
+        10,
+        0
+      ]
+    ],
+    "matched": 29,
+    "optimal_count": 1,
+    "target_by_domain": [
+      1,
+      2,
+      0
+    ]
+  },
+  "cifar-r2-clusflot": {
+    "ambiguous_by_domain": [
+      false,
+      false,
+      false
+    ],
+    "counts_cluster_by_domain": [
+      [
+        9,
+        3,
+        0
+      ],
+      [
+        1,
+        3,
+        10
+      ],
+      [
+        0,
+        4,
+        0
+      ]
+    ],
+    "matched": 23,
+    "optimal_count": 1,
+    "target_by_domain": [
+      0,
+      2,
+      1
+    ]
+  },
+  "cifar-r2-prefix": {
+    "ambiguous_by_domain": [
+      false,
+      false,
+      false
+    ],
+    "counts_cluster_by_domain": [
+      [
+        9,
+        3,
+        0
+      ],
+      [
+        1,
+        3,
+        10
+      ],
+      [
+        0,
+        4,
+        0
+      ]
+    ],
+    "matched": 23,
+    "optimal_count": 1,
+    "target_by_domain": [
+      0,
+      2,
+      1
+    ]
+  },
+  "har-r0-clusflot": {
+    "ambiguous_by_domain": [
+      false,
+      false,
+      false
+    ],
+    "counts_cluster_by_domain": [
+      [
+        0,
+        0,
+        10
+      ],
+      [
+        10,
+        0,
+        0
+      ],
+      [
+        0,
+        10,
+        0
+      ]
+    ],
+    "matched": 30,
+    "optimal_count": 1,
+    "target_by_domain": [
+      1,
+      2,
+      0
+    ]
+  },
+  "har-r0-prefix": {
+    "ambiguous_by_domain": [
+      false,
+      false,
+      false
+    ],
+    "counts_cluster_by_domain": [
+      [
+        0,
+        0,
+        10
+      ],
+      [
+        10,
+        0,
+        0
+      ],
+      [
+        0,
+        10,
+        0
+      ]
+    ],
+    "matched": 30,
+    "optimal_count": 1,
+    "target_by_domain": [
+      1,
+      2,
+      0
+    ]
+  },
+  "har-r1-clusflot": {
+    "ambiguous_by_domain": [
+      false,
+      false,
+      false
+    ],
+    "counts_cluster_by_domain": [
+      [
+        10,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        10
+      ],
+      [
+        0,
+        10,
+        0
+      ]
+    ],
+    "matched": 30,
+    "optimal_count": 1,
+    "target_by_domain": [
+      0,
+      2,
+      1
+    ]
+  },
+  "har-r1-prefix": {
+    "ambiguous_by_domain": [
+      false,
+      false,
+      false
+    ],
+    "counts_cluster_by_domain": [
+      [
+        10,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        10
+      ],
+      [
+        0,
+        10,
+        0
+      ]
+    ],
+    "matched": 30,
+    "optimal_count": 1,
+    "target_by_domain": [
+      0,
+      2,
+      1
+    ]
+  },
+  "har-r2-clusflot": {
+    "ambiguous_by_domain": [
+      false,
+      false,
+      false
+    ],
+    "counts_cluster_by_domain": [
+      [
+        0,
+        10,
+        0
+      ],
+      [
+        10,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        10
+      ]
+    ],
+    "matched": 30,
+    "optimal_count": 1,
+    "target_by_domain": [
+      1,
+      0,
+      2
+    ]
+  },
+  "har-r2-prefix": {
+    "ambiguous_by_domain": [
+      false,
+      false,
+      false
+    ],
+    "counts_cluster_by_domain": [
+      [
+        0,
+        10,
+        0
+      ],
+      [
+        10,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        10
+      ]
+    ],
+    "matched": 30,
+    "optimal_count": 1,
+    "target_by_domain": [
+      1,
+      0,
+      2
+    ]
+  }
+}

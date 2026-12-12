@@ -1,0 +1,87 @@
+{
+  "cohorts": [
+    {
+      "dataset": "har",
+      "rep": 3,
+      "seed": 45,
+      "shift": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        18,
+        20,
+        29
+      ],
+      "shifted_narrow": 2,
+      "shifted_pruned": 7
+    },
+    {
+      "dataset": "har",
+      "rep": 4,
+      "seed": 46,
+      "shift": [
+        2,
+        3,
+        8,
+        15,
+        17,
+        18,
+        24,
+        27,
+        29
+      ],
+      "shifted_narrow": 2,
+      "shifted_pruned": 5
+    },
+    {
+      "dataset": "cifar",
+      "rep": 3,
+      "seed": 45,
+      "shift": [
+        5,
+        6,
+        9,
+        11,
+        20,
+        21,
+        24,
+        27,
+        28
+      ],
+      "shifted_narrow": 3,
+      "shifted_pruned": 7
+    },
+    {
+      "dataset": "cifar",
+      "rep": 4,
+      "seed": 46,
+      "shift": [
+        1,
+        13,
+        14,
+        16,
+        18,
+        23,
+        25,
+        26,
+        30
+      ],
+      "shifted_narrow": 5,
+      "shifted_pruned": 7
+    }
+  ],
+  "files": {
+    "cifar/rep3.json": "a82c257c315eb1dd133cafc04f1be9860f0623d4eb9195553e493776e900d814",
+    "cifar/rep3.u8": "acb7a1d8b16c86afc83bf464c074fb26e8104631a50267965b77097fe09370b9",
+    "cifar/rep4.json": "2ea3253953856b82f6e4cc460592bdc6ba5a1d22f7c8cfa27a7d637445b5764d",
+    "cifar/rep4.u8": "c12f200425d8d51f029b14ffd82b828ee2976ca27c704d91a78f50966376385f",
+    "har/rep3.json": "7fb303e2037398c55c3f2426a2c185c095673988cfcb391705a8b07e884e7abb",
+    "har/rep4.json": "8bc83a26b3f701070daa4155427fb7c0649ef7eaf246c6c207394a7d7c9e5e6a",
+    "operating.json": "f7092c5f6081a575963f95e78191a20f7ce5305ad0f3c35ff340717d59bb959b"
+  },
+  "independent_streams_including_original": 35,
+  "source": "rep0 operating points"
+}

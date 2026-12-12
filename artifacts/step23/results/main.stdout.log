@@ -1,0 +1,900 @@
+ENV {'gpu': 'NVIDIA GeForce RTX 5060 Ti', 'torch': '2.9.1+cu128', 'cuda': '12.8', 'pot': '0.9.7.post1', 'threads': 1, 'gpu_uuid_sha256': '07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2'} SELECTION {'hybrid': 0.01, 'subflot': 0.0}
+ROUND har 0 subflot zero 1 0.385576 60 0.7021
+ROUND har 0 subflot zero 5 0.469817 120 0.1415
+ROUND har 0 subflot zero 10 0.545794 120 0.1292
+ROUND har 0 subflot zero 15 0.583361 120 0.1319
+ROUND har 0 subflot zero 20 0.578427 120 0.1306
+ROUND har 0 subflot zero 21 0.543304 120 0.1403
+ROUND har 0 subflot zero 22 0.552891 120 0.1498
+ROUND har 0 subflot zero 25 0.580907 120 0.13
+ROUND har 0 subflot zero 30 0.599501 120 0.1319
+ROUND har 0 subflot zero 35 0.601922 120 0.1303
+ROUND har 0 subflot zero 40 0.624884 120 0.1282
+DONE har-r0-subflot-zero 0a0014e5b010dae0cff5099bca868df3e01a4abe7128e86771a498f10c279b2b
+ROUND har 0 subflot zstatic 21 0.601315 120 0.1386
+ROUND har 0 subflot zstatic 22 0.604743 120 0.1378
+ROUND har 0 subflot zstatic 25 0.60346 120 0.1379
+ROUND har 0 subflot zstatic 30 0.606483 120 0.1312
+ROUND har 0 subflot zstatic 35 0.618235 120 0.1284
+ROUND har 0 subflot zstatic 40 0.617701 120 0.1344
+DONE har-r0-subflot-zstatic a13dc2957dd79aecbeda54f34d95a2fec8d6e50bcec43ebd28ac43ae19086c43
+ROUND har 0 clusflot base 1 0.385576 60 0.1518
+ROUND har 0 clusflot base 5 0.545327 0 0.103
+ROUND har 0 clusflot base 10 0.691801 0 0.103
+ROUND har 0 clusflot base 15 0.814213 6 0.1075
+ROUND har 0 clusflot base 20 0.846697 0 0.097
+ROUND har 0 clusflot base 21 0.596923 96 0.2479
+ROUND har 0 clusflot base 22 0.742117 72 0.2409
+ROUND har 0 clusflot base 25 0.814685 0 0.1057
+ROUND har 0 clusflot base 30 0.855348 0 0.1044
+ROUND har 0 clusflot base 35 0.885176 6 0.1223
+ROUND har 0 clusflot base 40 0.879786 0 0.1038
+DONE har-r0-dense-base d19d953f6b2b412130b8921f75df68d962b7d0a1722e7bbb3a0963253a2aaaca
+ROUND har 0 hybrid chosen 1 0.385998 14 0.1242
+ROUND har 0 hybrid chosen 5 0.676509 0 0.0744
+ROUND har 0 hybrid chosen 10 0.807133 0 0.0801
+ROUND har 0 hybrid chosen 15 0.86679 0 0.086
+ROUND har 0 hybrid chosen 20 0.910165 0 0.0771
+ROUND har 0 hybrid chosen 21 0.659593 14 0.2357
+ROUND har 0 hybrid chosen 22 0.829252 12 0.1175
+ROUND har 0 hybrid chosen 25 0.889917 0 0.0772
+ROUND har 0 hybrid chosen 30 0.916322 0 0.0844
+ROUND har 0 hybrid chosen 35 0.926401 0 0.0862
+ROUND har 0 hybrid chosen 40 0.917221 0 0.0846
+DONE har-r0-hybrid-chosen 32e8b1cf7e1c84943177997e9ef8ee713e92b3b60b377970cfcdeb276618e8cb
+ROUND har 0 clusflot base 1 0.385576 60 0.1755
+ROUND har 0 clusflot base 5 0.679388 0 0.0907
+ROUND har 0 clusflot base 10 0.839483 0 0.0803
+ROUND har 0 clusflot base 15 0.89519 0 0.0865
+ROUND har 0 clusflot base 20 0.933701 0 0.1087
+ROUND har 0 clusflot base 21 0.684432 96 0.2099
+ROUND har 0 clusflot base 22 0.831855 84 0.2141
+LOCKED har-r0-clusflot- c7ca227761c27b6861896cf3918c43651a8097dc5bf7cb13dda94c270bc0c5ce a956d1d5e2fd554e54ce75e3f17ce4bc0cf491dc3daeb0419b5c2837f3e1a636
+DONE bench-har-r0 faa9f89f12e7628554683b78e4d75d07c32b28b7af89fea184920a944ec4089a
+ROUND har 0 clusflot min_nonsrc_matched 21 0.684432 96 0.2314
+ROUND har 0 clusflot min_nonsrc_matched 22 0.774497 72 0.1725
+ROUND har 0 clusflot min_nonsrc_matched 25 0.783004 0 0.087
+ROUND har 0 clusflot min_nonsrc_matched 30 0.851972 0 0.0816
+ROUND har 0 clusflot min_nonsrc_matched 35 0.868308 0 0.0818
+ROUND har 0 clusflot min_nonsrc_matched 40 0.876065 0 0.0923
+DONE har-r0-clusflot-min_nonsrc_matched b6abcfd0bdfaa77b77b4a5ac6b95402f5a46fe06a8247f408957b49414c0f553
+ROUND har 0 clusflot min_nonsrc_all 21 0.684432 96 0.2689
+ROUND har 0 clusflot min_nonsrc_all 22 0.774497 72 0.2166
+ROUND har 0 clusflot min_nonsrc_all 25 0.783004 0 0.0861
+ROUND har 0 clusflot min_nonsrc_all 30 0.851972 0 0.0786
+ROUND har 0 clusflot min_nonsrc_all 35 0.868308 0 0.0932
+ROUND har 0 clusflot min_nonsrc_all 40 0.876065 0 0.0823
+DONE har-r0-clusflot-min_nonsrc_all 166784e72474c69980cc253f4c86ae532ef2f4d32cacedbebf4055ac53525d26
+ROUND har 0 clusflot cross 22 0.831855 84 0.2598
+ROUND har 0 clusflot cross 25 0.912778 0 0.0777
+ROUND har 0 clusflot cross 30 0.932247 0 0.0901
+ROUND har 0 clusflot cross 35 0.949914 0 0.0945
+ROUND har 0 clusflot cross 40 0.946389 0 0.0955
+DONE har-r0-clusflot-cross 6b79ad994cc46ec80608df296dc42f78c5263758ed9ea3eaaa86deda475f3806
+ROUND har 0 clusflot margin 22 0.831855 84 0.2083
+ROUND har 0 clusflot margin 25 0.87951 0 0.0861
+ROUND har 0 clusflot margin 30 0.911011 0 0.0904
+ROUND har 0 clusflot margin 35 0.927654 0 0.0863
+ROUND har 0 clusflot margin 40 0.93611 0 0.0784
+DONE har-r0-clusflot-margin 03e438384b53931ef950b6854fb9ad421a01613941dfe3cd174ac3980f412920
+ROUND har 0 prefix base 1 0.385576 0 0.1078
+ROUND har 0 prefix base 5 0.693966 0 0.078
+ROUND har 0 prefix base 10 0.822327 0 0.0798
+ROUND har 0 prefix base 15 0.894846 0 0.0875
+ROUND har 0 prefix base 20 0.939041 0 0.0975
+ROUND har 0 prefix base 21 0.687814 0 0.1486
+ROUND har 0 prefix base 22 0.859029 0 0.1201
+LOCKED har-r0-prefix- 271ffefc14a882f59d2da7d6c2825d3125f63a117100f621290662e200a175b7 473419039534fc0b41fcec8154e97e71265d2de9c4d45b978a6117ff4ccb73ab
+ROUND har 0 prefix min_nonsrc_matched 21 0.687814 0 0.2651
+ROUND har 0 prefix min_nonsrc_matched 22 0.800898 0 0.0874
+ROUND har 0 prefix min_nonsrc_matched 25 0.856338 0 0.093
+ROUND har 0 prefix min_nonsrc_matched 30 0.886183 0 0.089
+ROUND har 0 prefix min_nonsrc_matched 35 0.899188 0 0.0918
+ROUND har 0 prefix min_nonsrc_matched 40 0.887718 0 0.082
+DONE har-r0-prefix-min_nonsrc_matched 38d73c492b589b0b809c2a82a65e7d316e5a86fcae5dcc079494abf81ffc3447
+ROUND har 0 prefix min_nonsrc_all 21 0.687814 0 0.1355
+ROUND har 0 prefix min_nonsrc_all 22 0.800898 0 0.0855
+ROUND har 0 prefix min_nonsrc_all 25 0.856338 0 0.0879
+ROUND har 0 prefix min_nonsrc_all 30 0.886183 0 0.0839
+ROUND har 0 prefix min_nonsrc_all 35 0.899188 0 0.0894
+ROUND har 0 prefix min_nonsrc_all 40 0.887718 0 0.1011
+DONE har-r0-prefix-min_nonsrc_all d7113f7b38a2c0ece2f2d3dfbfc8b8f3a46e3bc65aa1fc6e5a97f7e251191305
+ROUND har 0 clusflot wave 1 0.385576 60 0.1578
+ROUND har 0 clusflot wave 5 0.679388 0 0.0848
+ROUND har 0 clusflot wave 10 0.839483 0 0.0784
+ROUND har 0 clusflot wave 15 0.89519 0 0.0857
+ROUND har 0 clusflot wave 20 0.915114 0 0.093
+ROUND har 0 clusflot wave 21 0.909407 60 0.1534
+ROUND har 0 clusflot wave 22 0.923891 0 0.0906
+ROUND har 0 clusflot wave 25 0.936504 0 0.0831
+ROUND har 0 clusflot wave 30 0.910901 0 0.075
+ROUND har 0 clusflot wave 35 0.927697 0 0.0837
+ROUND har 0 clusflot wave 40 0.924163 0 0.0822
+DONE har-r0-clusflot-wave d6f2f96594fcb9980b29be5808ef4b96bbcc685ee68cbf7439029f56a6b55732
+ROUND har 0 clusflot wave_cross 1 0.385576 60 0.1584
+ROUND har 0 clusflot wave_cross 5 0.679388 0 0.0796
+ROUND har 0 clusflot wave_cross 10 0.839483 0 0.0896
+ROUND har 0 clusflot wave_cross 15 0.89519 0 0.0936
+ROUND har 0 clusflot wave_cross 20 0.867561 0 0.108
+ROUND har 0 clusflot wave_cross 21 0.877599 60 0.1572
+ROUND har 0 clusflot wave_cross 22 0.886152 0 0.0931
+ROUND har 0 clusflot wave_cross 25 0.905489 0 0.0902
+ROUND har 0 clusflot wave_cross 30 0.843225 0 0.0875
+ROUND har 0 clusflot wave_cross 35 0.873623 0 0.0792
+ROUND har 0 clusflot wave_cross 40 0.8868 0 0.0859
+DONE har-r0-clusflot-wave_cross 8965ab3a0e4e41f35e7dfc27d4a1ebf8ebb0b4384999fe97cba1ed323355528e
+ROUND har 0 clusflot wave_margin 1 0.385576 60 0.1646
+ROUND har 0 clusflot wave_margin 5 0.679388 0 0.0845
+ROUND har 0 clusflot wave_margin 10 0.839483 0 0.0901
+ROUND har 0 clusflot wave_margin 15 0.89519 0 0.0829
+ROUND har 0 clusflot wave_margin 20 0.915114 0 0.0753
+ROUND har 0 clusflot wave_margin 21 0.909407 60 0.1451
+ROUND har 0 clusflot wave_margin 22 0.923891 0 0.0859
+ROUND har 0 clusflot wave_margin 25 0.936504 0 0.0953
+ROUND har 0 clusflot wave_margin 30 0.910901 0 0.0867
+ROUND har 0 clusflot wave_margin 35 0.927697 0 0.0824
+ROUND har 0 clusflot wave_margin 40 0.924163 0 0.0938
+DONE har-r0-clusflot-wave_margin e9ce299d4205e73023857d3a1c472b949594a290a356ce65632b307a6b865873
+PAIRED COMPLETE har 0
+ROUND har 1 subflot zero 1 0.388364 60 0.0954
+ROUND har 1 subflot zero 5 0.511538 120 0.1424
+ROUND har 1 subflot zero 10 0.536003 120 0.1444
+ROUND har 1 subflot zero 15 0.564831 120 0.1391
+ROUND har 1 subflot zero 20 0.576378 120 0.1318
+ROUND har 1 subflot zero 21 0.53601 120 0.1331
+ROUND har 1 subflot zero 22 0.56612 120 0.1304
+ROUND har 1 subflot zero 25 0.596275 120 0.1252
+ROUND har 1 subflot zero 30 0.618404 120 0.1391
+ROUND har 1 subflot zero 35 0.616461 120 0.1296
+ROUND har 1 subflot zero 40 0.620674 120 0.1223
+DONE har-r1-subflot-zero c3918cd428666b510d2e9a897bff17073e242c2d2fa0806ee82820f1db08b0a5
+ROUND har 1 subflot zstatic 21 0.597187 120 0.1331
+ROUND har 1 subflot zstatic 22 0.597385 120 0.2139
+ROUND har 1 subflot zstatic 25 0.608576 120 0.1412
+ROUND har 1 subflot zstatic 30 0.617742 120 0.1638
+ROUND har 1 subflot zstatic 35 0.631977 120 0.1406
+ROUND har 1 subflot zstatic 40 0.660511 120 0.1219
+DONE har-r1-subflot-zstatic c63cfa8ee87b750a2860dafacb2d273db07a2c8b9645a4cd20234c31611901b4
+ROUND har 1 clusflot base 1 0.388364 60 0.1751
+ROUND har 1 clusflot base 5 0.551977 0 0.1018
+ROUND har 1 clusflot base 10 0.617122 0 0.1143
+ROUND har 1 clusflot base 15 0.700513 6 0.1258
+ROUND har 1 clusflot base 20 0.740992 0 0.1001
+ROUND har 1 clusflot base 21 0.566296 92 0.259
+ROUND har 1 clusflot base 22 0.687345 72 0.2202
+ROUND har 1 clusflot base 25 0.741548 0 0.1133
+ROUND har 1 clusflot base 30 0.778134 0 0.1139
+ROUND har 1 clusflot base 35 0.786366 0 0.1072
+ROUND har 1 clusflot base 40 0.814775 0 0.1033
+DONE har-r1-dense-base c52d1a1d3487537460ce4166d7d16b577e9ec0f3217f4ae8296613ee4226e99d
+ROUND har 1 hybrid chosen 1 0.38897 14 0.1428
+ROUND har 1 hybrid chosen 5 0.689022 0 0.0968
+ROUND har 1 hybrid chosen 10 0.771418 0 0.0971
+ROUND har 1 hybrid chosen 15 0.843821 0 0.0953
+ROUND har 1 hybrid chosen 20 0.876481 0 0.0802
+ROUND har 1 hybrid chosen 21 0.636323 18 0.1547
+ROUND har 1 hybrid chosen 22 0.798869 0 0.0959
+ROUND har 1 hybrid chosen 25 0.842278 0 0.0777
+ROUND har 1 hybrid chosen 30 0.879703 0 0.0914
+ROUND har 1 hybrid chosen 35 0.891956 0 0.0888
+ROUND har 1 hybrid chosen 40 0.915412 0 0.0954
+DONE har-r1-hybrid-chosen f4603f3d672e992260bb43b8d87258ddac1e5aef48124c696d8ce55820dd4256
+ROUND har 1 clusflot base 1 0.388364 60 0.1582
+ROUND har 1 clusflot base 5 0.678767 0 0.0879
+ROUND har 1 clusflot base 10 0.777168 0 0.0852
+ROUND har 1 clusflot base 15 0.841105 0 0.0873
+ROUND har 1 clusflot base 20 0.876276 0 0.0879
+ROUND har 1 clusflot base 21 0.639468 96 0.213
+ROUND har 1 clusflot base 22 0.799697 66 0.1976
+LOCKED har-r1-clusflot- 630fa7bcf388d55a77430f16a53915e1b39962dbfc2d8381d5cef3cac40e080c db264f8c11fe7a70bba307d8f88e038769dec8a29d31cab8da4d5b1a8770038c
+DONE bench-har-r1 2d2fb4de812608bddb6caf6d4acd2b5d51b22187f617621a3f2cf25b2fbfdc94
+ROUND har 1 clusflot min_nonsrc_matched 21 0.639468 96 0.2661
+ROUND har 1 clusflot min_nonsrc_matched 22 0.76174 54 0.1713
+ROUND har 1 clusflot min_nonsrc_matched 25 0.723864 0 0.1104
+ROUND har 1 clusflot min_nonsrc_matched 30 0.80683 0 0.0871
+ROUND har 1 clusflot min_nonsrc_matched 35 0.831653 0 0.1014
+ROUND har 1 clusflot min_nonsrc_matched 40 0.863583 0 0.09
+DONE har-r1-clusflot-min_nonsrc_matched f9e26afb831da0acd7d34489b55223f63d991d41fda5cd1c21bfb4c7bbfea89d
+ROUND har 1 clusflot min_nonsrc_all 21 0.639468 96 0.241
+ROUND har 1 clusflot min_nonsrc_all 22 0.76174 54 0.1749
+ROUND har 1 clusflot min_nonsrc_all 25 0.723864 0 0.0769
+ROUND har 1 clusflot min_nonsrc_all 30 0.80683 0 0.0921
+ROUND har 1 clusflot min_nonsrc_all 35 0.831653 0 0.094
+ROUND har 1 clusflot min_nonsrc_all 40 0.863583 0 0.0798
+DONE har-r1-clusflot-min_nonsrc_all cb04f4387674fe77a864acc1fbf0b5214eb11ae38ecb402afe7f0b4ebdb80a72
+ROUND har 1 clusflot cross 22 0.799697 66 0.1973
+ROUND har 1 clusflot cross 25 0.882137 0 0.0773
+ROUND har 1 clusflot cross 30 0.903699 0 0.0808
+ROUND har 1 clusflot cross 35 0.915947 0 0.0826
+ROUND har 1 clusflot cross 40 0.927626 0 0.0876
+DONE har-r1-clusflot-cross 6de4e80d21ea7252221db41b4698f0af4a0365622dc8f10561ed50f51c65df86
+ROUND har 1 clusflot margin 22 0.799697 66 0.1785
+ROUND har 1 clusflot margin 25 0.882137 0 0.078
+ROUND har 1 clusflot margin 30 0.903699 0 0.082
+ROUND har 1 clusflot margin 35 0.915947 0 0.0922
+ROUND har 1 clusflot margin 40 0.927626 0 0.0961
+DONE har-r1-clusflot-margin 652f5e1c1e917163c9c8d9404face23849ad1f3b7e69772954b09b6588d5f1d8
+ROUND har 1 prefix base 1 0.388364 0 0.1144
+ROUND har 1 prefix base 5 0.687216 0 0.0755
+ROUND har 1 prefix base 10 0.776627 0 0.0988
+ROUND har 1 prefix base 15 0.847219 0 0.0808
+ROUND har 1 prefix base 20 0.880302 0 0.0922
+ROUND har 1 prefix base 21 0.641837 0 0.1539
+ROUND har 1 prefix base 22 0.797891 0 0.1149
+LOCKED har-r1-prefix- 2f8e18d4a42704b64bc8ee66e7f95a1ecf688aac9244b8fa4a8851edc85cbf71 d93f6df70c7e7787da0e4b359221423a3ab3314b489736045cf7f201ce969a75
+ROUND har 1 prefix min_nonsrc_matched 21 0.641837 0 0.1684
+ROUND har 1 prefix min_nonsrc_matched 22 0.767791 0 0.1211
+ROUND har 1 prefix min_nonsrc_matched 25 0.796137 0 0.0798
+ROUND har 1 prefix min_nonsrc_matched 30 0.835222 0 0.0738
+ROUND har 1 prefix min_nonsrc_matched 35 0.855069 0 0.0869
+ROUND har 1 prefix min_nonsrc_matched 40 0.86433 0 0.0749
+DONE har-r1-prefix-min_nonsrc_matched 19653314e1e24afddf8b76019296b0c13b77722d6e2287af2585d3505ac598cc
+ROUND har 1 prefix min_nonsrc_all 21 0.641837 0 0.1606
+ROUND har 1 prefix min_nonsrc_all 22 0.767791 0 0.1058
+ROUND har 1 prefix min_nonsrc_all 25 0.796137 0 0.0816
+ROUND har 1 prefix min_nonsrc_all 30 0.835222 0 0.0793
+ROUND har 1 prefix min_nonsrc_all 35 0.855069 0 0.0805
+ROUND har 1 prefix min_nonsrc_all 40 0.86433 0 0.0854
+DONE har-r1-prefix-min_nonsrc_all 8aa6076405252df36e75a54e6f1004ce8fa2b1fd516fcac05eab183e36a677c3
+ROUND har 1 clusflot wave 1 0.388364 60 0.169
+ROUND har 1 clusflot wave 5 0.678767 0 0.0806
+ROUND har 1 clusflot wave 10 0.777168 0 0.0913
+ROUND har 1 clusflot wave 15 0.841105 0 0.0779
+ROUND har 1 clusflot wave 20 0.87974 0 0.0909
+ROUND har 1 clusflot wave 21 0.889437 60 0.1476
+ROUND har 1 clusflot wave 22 0.885767 0 0.0993
+ROUND har 1 clusflot wave 25 0.894321 0 0.0861
+ROUND har 1 clusflot wave 30 0.900501 0 0.0806
+ROUND har 1 clusflot wave 35 0.915488 0 0.0806
+ROUND har 1 clusflot wave 40 0.93144 0 0.0906
+DONE har-r1-clusflot-wave 8c74457dc865eedc5577abdc70ff13cb75ddeb9b05175294b3ad94569c74f7fc
+ROUND har 1 clusflot wave_cross 1 0.388364 60 0.1592
+ROUND har 1 clusflot wave_cross 5 0.678767 0 0.0954
+ROUND har 1 clusflot wave_cross 10 0.777168 0 0.0858
+ROUND har 1 clusflot wave_cross 15 0.841105 0 0.0859
+ROUND har 1 clusflot wave_cross 20 0.811521 0 0.0851
+ROUND har 1 clusflot wave_cross 21 0.827271 60 0.154
+ROUND har 1 clusflot wave_cross 22 0.825083 0 0.0945
+ROUND har 1 clusflot wave_cross 25 0.836274 0 0.0854
+ROUND har 1 clusflot wave_cross 30 0.779338 0 0.0827
+ROUND har 1 clusflot wave_cross 35 0.802584 0 0.1028
+ROUND har 1 clusflot wave_cross 40 0.833009 0 0.0804
+DONE har-r1-clusflot-wave_cross d05c69c9a081b649f9fb476bd73b7abdeedd165267bdd66a8c3455a2a897064a
+ROUND har 1 clusflot wave_margin 1 0.388364 60 0.1514
+ROUND har 1 clusflot wave_margin 5 0.678767 0 0.0945
+ROUND har 1 clusflot wave_margin 10 0.777168 0 0.08
+ROUND har 1 clusflot wave_margin 15 0.841105 0 0.0815
+ROUND har 1 clusflot wave_margin 20 0.87974 0 0.0822
+ROUND har 1 clusflot wave_margin 21 0.889437 60 0.1571
+ROUND har 1 clusflot wave_margin 22 0.885767 0 0.0826
+ROUND har 1 clusflot wave_margin 25 0.894321 0 0.1087
+ROUND har 1 clusflot wave_margin 30 0.885381 0 0.0884
+ROUND har 1 clusflot wave_margin 35 0.905433 0 0.088
+ROUND har 1 clusflot wave_margin 40 0.925816 0 0.0819
+DONE har-r1-clusflot-wave_margin 1523a11dc6465dcd6f6ca883937171a5a758ce04ba68ac7b811d5aa7fd20ed76
+PAIRED COMPLETE har 1
+ROUND har 2 subflot zero 1 0.340511 60 0.0934
+ROUND har 2 subflot zero 5 0.510997 120 0.1364
+ROUND har 2 subflot zero 10 0.562003 120 0.1338
+ROUND har 2 subflot zero 15 0.559788 120 0.124
+ROUND har 2 subflot zero 20 0.566478 120 0.1382
+ROUND har 2 subflot zero 21 0.544377 120 0.1374
+ROUND har 2 subflot zero 22 0.5871 120 0.128
+ROUND har 2 subflot zero 25 0.579514 120 0.1375
+ROUND har 2 subflot zero 30 0.591939 120 0.1254
+ROUND har 2 subflot zero 35 0.619113 120 0.1526
+ROUND har 2 subflot zero 40 0.602177 120 0.1276
+DONE har-r2-subflot-zero 3fd4ad6e70e9425dfa669aa521f924f96d7c89e37ec52c5d120cb1a4d67bebb2
+ROUND har 2 subflot zstatic 21 0.57686 120 0.1481
+ROUND har 2 subflot zstatic 22 0.569042 120 0.1982
+ROUND har 2 subflot zstatic 25 0.580251 120 0.152
+ROUND har 2 subflot zstatic 30 0.585314 120 0.1353
+ROUND har 2 subflot zstatic 35 0.625594 120 0.1324
+ROUND har 2 subflot zstatic 40 0.618343 120 0.1492
+DONE har-r2-subflot-zstatic af53bcb5e7995e36fc613b0046ce6bd1a691aa35cd08f4d6b78d298a584f63f7
+ROUND har 2 clusflot base 1 0.340511 60 0.1632
+ROUND har 2 clusflot base 5 0.545438 0 0.1016
+ROUND har 2 clusflot base 10 0.68163 0 0.1057
+ROUND har 2 clusflot base 15 0.731531 18 0.1245
+ROUND har 2 clusflot base 20 0.781168 0 0.1032
+ROUND har 2 clusflot base 21 0.584132 96 0.3839
+ROUND har 2 clusflot base 22 0.695693 90 0.2433
+ROUND har 2 clusflot base 25 0.666343 0 0.1034
+ROUND har 2 clusflot base 30 0.721462 0 0.0979
+ROUND har 2 clusflot base 35 0.746923 0 0.1082
+ROUND har 2 clusflot base 40 0.747175 0 0.0917
+DONE har-r2-dense-base 8f5a441eb1a017f11a9fce65abbc71a110cde03edb1b4c1ac6d12af667cd472c
+ROUND har 2 hybrid chosen 1 0.338667 14 0.1351
+ROUND har 2 hybrid chosen 5 0.698991 0 0.0807
+ROUND har 2 hybrid chosen 10 0.808902 0 0.0811
+ROUND har 2 hybrid chosen 15 0.830853 0 0.0793
+ROUND har 2 hybrid chosen 20 0.850086 0 0.0879
+ROUND har 2 hybrid chosen 21 0.659261 26 0.2708
+ROUND har 2 hybrid chosen 22 0.793743 0 0.104
+ROUND har 2 hybrid chosen 25 0.85383 0 0.0981
+ROUND har 2 hybrid chosen 30 0.87066 0 0.0777
+ROUND har 2 hybrid chosen 35 0.902485 0 0.0903
+ROUND har 2 hybrid chosen 40 0.903986 0 0.0858
+DONE har-r2-hybrid-chosen 1e3060d848efe80b9813b2845a834772a44df1ce3e22e24845979b730534bcef
+ROUND har 2 clusflot base 1 0.340511 60 0.1557
+ROUND har 2 clusflot base 5 0.704813 0 0.0779
+ROUND har 2 clusflot base 10 0.802146 0 0.078
+ROUND har 2 clusflot base 15 0.829982 0 0.082
+ROUND har 2 clusflot base 20 0.849812 0 0.0972
+ROUND har 2 clusflot base 21 0.658208 96 0.2115
+ROUND har 2 clusflot base 22 0.809813 42 0.1511
+LOCKED har-r2-clusflot- f770efd67098265331f3a0dab5e7c4dbc38418056fee0f07a3555b69cc861f29 05135dcec1ff28ba24e5f4aa013fcc40f23cc8505c866b372c162df113a17386
+DONE bench-har-r2 3c1ed3dfef66dc48e1bba687f061cd400e0aec672671ca2beeee49d46eb9ce32
+ROUND har 2 clusflot min_nonsrc_matched 21 0.658208 96 0.243
+ROUND har 2 clusflot min_nonsrc_matched 22 0.76343 42 0.1552
+ROUND har 2 clusflot min_nonsrc_matched 25 0.738929 6 0.107
+ROUND har 2 clusflot min_nonsrc_matched 30 0.793745 0 0.0865
+ROUND har 2 clusflot min_nonsrc_matched 35 0.841502 0 0.0863
+ROUND har 2 clusflot min_nonsrc_matched 40 0.840013 0 0.079
+DONE har-r2-clusflot-min_nonsrc_matched 55ae94ed5d340f2de6d00efa031b22aa483f8c9b1edd874ac16f24b6f858144f
+ROUND har 2 clusflot min_nonsrc_all 21 0.658208 96 0.2086
+ROUND har 2 clusflot min_nonsrc_all 22 0.76343 42 0.1447
+ROUND har 2 clusflot min_nonsrc_all 25 0.738929 6 0.1287
+ROUND har 2 clusflot min_nonsrc_all 30 0.793745 0 0.0853
+ROUND har 2 clusflot min_nonsrc_all 35 0.841502 0 0.0901
+ROUND har 2 clusflot min_nonsrc_all 40 0.840013 0 0.0867
+DONE har-r2-clusflot-min_nonsrc_all 6d7c9a67a14ac3985e30cc53e1f4c79abe69209cbb5036ee5a2aa03a9f8249c8
+ROUND har 2 clusflot cross 22 0.809813 42 0.1508
+ROUND har 2 clusflot cross 25 0.869388 0 0.0823
+ROUND har 2 clusflot cross 30 0.885926 0 0.1067
+ROUND har 2 clusflot cross 35 0.907994 0 0.0875
+ROUND har 2 clusflot cross 40 0.910193 0 0.0901
+DONE har-r2-clusflot-cross 30fa33eef56c6f7f61fca227ffb1560971555ff299fc7bb9623d3bc9c6428132
+ROUND har 2 clusflot margin 22 0.809813 42 0.1412
+ROUND har 2 clusflot margin 25 0.869388 0 0.0898
+ROUND har 2 clusflot margin 30 0.885926 0 0.089
+ROUND har 2 clusflot margin 35 0.907994 0 0.0829
+ROUND har 2 clusflot margin 40 0.910193 0 0.0882
+DONE har-r2-clusflot-margin 0621971ab41a5fddace6da49de9095f7c448b66933529d09d63bc0cd6c52e825
+ROUND har 2 prefix base 1 0.340511 0 0.1089
+ROUND har 2 prefix base 5 0.715253 0 0.0771
+ROUND har 2 prefix base 10 0.815765 0 0.0887
+ROUND har 2 prefix base 15 0.833059 0 0.0821
+ROUND har 2 prefix base 20 0.855818 0 0.0839
+ROUND har 2 prefix base 21 0.66367 0 0.1341
+ROUND har 2 prefix base 22 0.76984 0 0.0903
+LOCKED har-r2-prefix- 81a510f845b74c662f6507c9f4cd8d1a4d1c849d775657e9c324d62fd1e095f7 7224280fd106866c7f076b0771a47f7cd14f8ba555c0bdd28017c7c8a8d098cb
+ROUND har 2 prefix min_nonsrc_matched 21 0.66367 0 0.2557
+ROUND har 2 prefix min_nonsrc_matched 22 0.740249 0 0.0872
+ROUND har 2 prefix min_nonsrc_matched 25 0.806781 0 0.0738
+ROUND har 2 prefix min_nonsrc_matched 30 0.861073 0 0.0854
+ROUND har 2 prefix min_nonsrc_matched 35 0.858926 0 0.0931
+ROUND har 2 prefix min_nonsrc_matched 40 0.863389 0 0.0952
+DONE har-r2-prefix-min_nonsrc_matched 5ae19fe02b0ef5730d38ad24b094737eecdff03a2e4c38af5714a2b528bf447f
+ROUND har 2 prefix min_nonsrc_all 21 0.66367 0 0.1486
+ROUND har 2 prefix min_nonsrc_all 22 0.740249 0 0.1151
+ROUND har 2 prefix min_nonsrc_all 25 0.806781 0 0.0814
+ROUND har 2 prefix min_nonsrc_all 30 0.861073 0 0.0836
+ROUND har 2 prefix min_nonsrc_all 35 0.858926 0 0.0881
+ROUND har 2 prefix min_nonsrc_all 40 0.863389 0 0.0809
+DONE har-r2-prefix-min_nonsrc_all b408c34556fd3b273993f7344d5561e65a5a4a70566f30b42bc0c802d6e578ef
+ROUND har 2 clusflot wave 1 0.340511 60 0.1705
+ROUND har 2 clusflot wave 5 0.704813 0 0.085
+ROUND har 2 clusflot wave 10 0.802146 0 0.0776
+ROUND har 2 clusflot wave 15 0.829982 0 0.0991
+ROUND har 2 clusflot wave 20 0.856508 0 0.0914
+ROUND har 2 clusflot wave 21 0.864007 60 0.1494
+ROUND har 2 clusflot wave 22 0.862827 0 0.0796
+ROUND har 2 clusflot wave 25 0.869232 0 0.0869
+ROUND har 2 clusflot wave 30 0.880464 0 0.0892
+ROUND har 2 clusflot wave 35 0.910889 0 0.0788
+ROUND har 2 clusflot wave 40 0.912881 0 0.1093
+DONE har-r2-clusflot-wave e12b6575db2cc0a40210531b0ee93c46f65a86d753c1f6b1911c52edad6de954
+ROUND har 2 clusflot wave_cross 1 0.340511 60 0.1539
+ROUND har 2 clusflot wave_cross 5 0.704813 0 0.0875
+ROUND har 2 clusflot wave_cross 10 0.802146 0 0.0831
+ROUND har 2 clusflot wave_cross 15 0.829982 0 0.0851
+ROUND har 2 clusflot wave_cross 20 0.778599 0 0.095
+ROUND har 2 clusflot wave_cross 21 0.790036 60 0.1782
+ROUND har 2 clusflot wave_cross 22 0.787892 0 0.0821
+ROUND har 2 clusflot wave_cross 25 0.786629 0 0.0878
+ROUND har 2 clusflot wave_cross 30 0.753879 0 0.0813
+ROUND har 2 clusflot wave_cross 35 0.781121 0 0.0788
+ROUND har 2 clusflot wave_cross 40 0.794337 0 0.0807
+DONE har-r2-clusflot-wave_cross 80ffa57f69840ab5d7e6541b0d8b4d6dbe80d44c1bcc8fddc5ecd37709b61ab6
+ROUND har 2 clusflot wave_margin 1 0.340511 60 0.1513
+ROUND har 2 clusflot wave_margin 5 0.704813 0 0.0901
+ROUND har 2 clusflot wave_margin 10 0.802146 0 0.0853
+ROUND har 2 clusflot wave_margin 15 0.829982 0 0.1099
+ROUND har 2 clusflot wave_margin 20 0.856508 0 0.0938
+ROUND har 2 clusflot wave_margin 21 0.864007 60 0.1876
+ROUND har 2 clusflot wave_margin 22 0.862827 0 0.081
+ROUND har 2 clusflot wave_margin 25 0.869232 0 0.0841
+ROUND har 2 clusflot wave_margin 30 0.880464 0 0.0913
+ROUND har 2 clusflot wave_margin 35 0.910889 0 0.0809
+ROUND har 2 clusflot wave_margin 40 0.912881 0 0.089
+DONE har-r2-clusflot-wave_margin 077c093f4f82a539027800a4bdfc8e526f2f4919a533bcc37bcecfa75dbb2834
+PAIRED COMPLETE har 2
+ROUND cifar 0 clusflot base 1 0.186089 120 0.6477
+ROUND cifar 0 clusflot base 5 0.261595 0 0.3706
+ROUND cifar 0 clusflot base 10 0.325802 12 0.3904
+ROUND cifar 0 clusflot base 15 0.352593 0 0.4005
+ROUND cifar 0 clusflot base 20 0.384588 0 0.3482
+ROUND cifar 0 clusflot base 21 0.370702 168 0.9858
+ROUND cifar 0 clusflot base 22 0.365486 0 0.402
+LOCKED cifar-r0-clusflot- 7a71720570a771ae853f6dbf744687b880c21b58901751423bde95306f324e85 7a59f6da6fb3b9e8cfb997708da8a4d50352336bbd42bde7b48c4d95dfd32985
+DONE bench-cifar-r0 40b51ea26d86bfebf610eddca6af58f65327a57a186287698c5609cfacb45ab2
+ROUND cifar 0 clusflot min_nonsrc_matched 21 0.370702 168 0.9824
+ROUND cifar 0 clusflot min_nonsrc_matched 22 0.363788 0 0.4053
+ROUND cifar 0 clusflot min_nonsrc_matched 25 0.381083 0 0.3876
+ROUND cifar 0 clusflot min_nonsrc_matched 30 0.393396 0 0.3876
+ROUND cifar 0 clusflot min_nonsrc_matched 35 0.427513 0 0.3983
+ROUND cifar 0 clusflot min_nonsrc_matched 40 0.445315 0 0.4031
+DONE cifar-r0-clusflot-min_nonsrc_matched 467908f345311386071d90efd4b5f59b8fcaaa3a00ee02c28ffadc6f4d269241
+ROUND cifar 0 clusflot min_nonsrc_all 21 0.370702 168 0.9385
+ROUND cifar 0 clusflot min_nonsrc_all 22 0.363788 0 0.4262
+ROUND cifar 0 clusflot min_nonsrc_all 25 0.381083 0 0.4393
+ROUND cifar 0 clusflot min_nonsrc_all 30 0.393396 0 0.3747
+ROUND cifar 0 clusflot min_nonsrc_all 35 0.427513 0 0.4045
+ROUND cifar 0 clusflot min_nonsrc_all 40 0.445315 0 0.4069
+DONE cifar-r0-clusflot-min_nonsrc_all f400462c12903e1a72f872a7257f68ac4547782b02e863fc2f7f27dfc61984dc
+ROUND cifar 0 prefix base 1 0.186089 0 0.4263
+ROUND cifar 0 prefix base 5 0.261492 0 0.3337
+ROUND cifar 0 prefix base 10 0.319499 0 0.3375
+ROUND cifar 0 prefix base 15 0.354292 0 0.3366
+ROUND cifar 0 prefix base 20 0.381786 0 0.3219
+ROUND cifar 0 prefix base 21 0.370802 0 0.4857
+ROUND cifar 0 prefix base 22 0.366287 0 0.3177
+LOCKED cifar-r0-prefix- f851bed991e25420833ba536fafd25499376e4e706bc08fff424836c88ae78d7 5e26371f92495ba4cb53729d6cd9c747a83d493b257a679d000d10a5a5ec2106
+ROUND cifar 0 prefix min_nonsrc_matched 21 0.370802 0 0.5173
+ROUND cifar 0 prefix min_nonsrc_matched 22 0.354382 0 0.368
+ROUND cifar 0 prefix min_nonsrc_matched 25 0.373784 0 0.3602
+ROUND cifar 0 prefix min_nonsrc_matched 30 0.386891 0 0.3566
+ROUND cifar 0 prefix min_nonsrc_matched 35 0.401493 0 0.3682
+ROUND cifar 0 prefix min_nonsrc_matched 40 0.414379 0 0.3621
+DONE cifar-r0-prefix-min_nonsrc_matched 0e3317f04181cf39e59372f5915d6ec36757fe695dd78ffb24becfabf864169c
+ROUND cifar 0 prefix min_nonsrc_all 21 0.370802 0 0.4869
+ROUND cifar 0 prefix min_nonsrc_all 22 0.347088 0 0.3209
+ROUND cifar 0 prefix min_nonsrc_all 25 0.370987 0 0.3527
+ROUND cifar 0 prefix min_nonsrc_all 30 0.378988 0 0.3496
+ROUND cifar 0 prefix min_nonsrc_all 35 0.40239 0 0.4559
+ROUND cifar 0 prefix min_nonsrc_all 40 0.41899 0 0.3531
+DONE cifar-r0-prefix-min_nonsrc_all 9bc80efd7ac12a644649b0d903119fadfc06fbd2dbadb1deead503ebe9b73c34
+ROUND cifar 0 clusflot wave 1 0.186089 120 0.6884
+ROUND cifar 0 clusflot wave 5 0.261595 0 0.3648
+ROUND cifar 0 clusflot wave 10 0.325802 12 0.4254
+ROUND cifar 0 clusflot wave 15 0.352593 0 0.4025
+ROUND cifar 0 clusflot wave 20 0.374088 0 0.405
+ROUND cifar 0 clusflot wave 21 0.383997 120 0.7241
+ROUND cifar 0 clusflot wave 22 0.384 0 0.5109
+ROUND cifar 0 clusflot wave 25 0.385788 0 0.3651
+ROUND cifar 0 clusflot wave 30 0.405299 0 0.4037
+ROUND cifar 0 clusflot wave 35 0.437616 0 0.4053
+ROUND cifar 0 clusflot wave 40 0.461699 0 0.4004
+DONE cifar-r0-clusflot-wave 5837e8b0dc9f32afd25cbba1fda372b51cb330eaee21b166df2f4db39356343c
+ROUND cifar 0 clusflot wave_cross 1 0.186089 120 0.6702
+ROUND cifar 0 clusflot wave_cross 5 0.261595 0 0.3529
+ROUND cifar 0 clusflot wave_cross 10 0.325802 12 0.4429
+ROUND cifar 0 clusflot wave_cross 15 0.352593 0 0.3759
+ROUND cifar 0 clusflot wave_cross 20 0.373089 0 0.3952
+ROUND cifar 0 clusflot wave_cross 21 0.373904 128 0.6849
+ROUND cifar 0 clusflot wave_cross 22 0.380194 0 0.3825
+ROUND cifar 0 clusflot wave_cross 25 0.385989 0 0.3825
+ROUND cifar 0 clusflot wave_cross 30 0.394397 0 0.3551
+ROUND cifar 0 clusflot wave_cross 35 0.410505 0 0.3874
+ROUND cifar 0 clusflot wave_cross 40 0.437596 0 0.4323
+DONE cifar-r0-clusflot-wave_cross 530c7c7b76eca811f4b61d36bfe1c4952109a71e29cdadb38ae4d95df097d01c
+ROUND cifar 0 clusflot wave_margin 1 0.186089 120 0.7116
+ROUND cifar 0 clusflot wave_margin 5 0.261595 0 0.3804
+ROUND cifar 0 clusflot wave_margin 10 0.325802 12 0.408
+ROUND cifar 0 clusflot wave_margin 15 0.352593 0 0.416
+ROUND cifar 0 clusflot wave_margin 20 0.374088 0 0.3858
+ROUND cifar 0 clusflot wave_margin 21 0.383997 120 0.7252
+ROUND cifar 0 clusflot wave_margin 22 0.384 0 0.401
+ROUND cifar 0 clusflot wave_margin 25 0.385788 0 0.3826
+ROUND cifar 0 clusflot wave_margin 30 0.405299 0 0.3545
+ROUND cifar 0 clusflot wave_margin 35 0.437616 0 0.3741
+ROUND cifar 0 clusflot wave_margin 40 0.461699 0 0.379
+DONE cifar-r0-clusflot-wave_margin cf95292646968d05445552afd5f99f44695de9e42f2bfd3979d186716efb908d
+ROUND cifar 0 clusflot warm 1 0.186089 120 0.7595
+ROUND cifar 0 clusflot warm 5 0.268929 0 0.2438
+ROUND cifar 0 clusflot warm 10 0.316917 28 0.3591
+ROUND cifar 0 clusflot warm 15 0.355237 4 0.2681
+ROUND cifar 0 clusflot warm 20 0.366435 16 0.2957
+ROUND cifar 0 clusflot warm 21 0.354637 40 0.3647
+ROUND cifar 0 clusflot warm 22 0.353283 32 0.3005
+ROUND cifar 0 clusflot warm 25 0.372372 28 0.3124
+ROUND cifar 0 clusflot warm 30 0.380634 4 0.2561
+ROUND cifar 0 clusflot warm 35 0.438966 20 0.3637
+ROUND cifar 0 clusflot warm 40 0.421536 16 0.3069
+DONE cifar-r0-clusflot-warm 620f6f7533434df7e8f98a17c9f9b7c8fef3e3c6c5369f7c87bb62f0b2454a8b
+ROUND cifar 0 prefix warm 1 0.186089 0 0.4378
+ROUND cifar 0 prefix warm 5 0.267269 0 0.2542
+ROUND cifar 0 prefix warm 10 0.319087 0 0.2356
+ROUND cifar 0 prefix warm 15 0.347734 0 0.2173
+ROUND cifar 0 prefix warm 20 0.368591 0 0.2322
+ROUND cifar 0 prefix warm 21 0.35314 0 0.2703
+ROUND cifar 0 prefix warm 22 0.355945 0 0.2451
+ROUND cifar 0 prefix warm 25 0.377368 0 0.256
+ROUND cifar 0 prefix warm 30 0.382319 0 0.2884
+ROUND cifar 0 prefix warm 35 0.43246 0 0.2495
+ROUND cifar 0 prefix warm 40 0.433193 0 0.2213
+DONE cifar-r0-prefix-warm 93d1634d3a2d552fcb2c5af7a707727409abce902487b90bce54e7887c2b99c7
+ROUND cifar 0 hybrid warm 1 0.186089 28 0.4409
+ROUND cifar 0 hybrid warm 5 0.271098 0 0.2122
+ROUND cifar 0 hybrid warm 10 0.318919 8 0.2465
+ROUND cifar 0 hybrid warm 15 0.349405 0 0.2619
+ROUND cifar 0 hybrid warm 20 0.369266 4 0.2508
+ROUND cifar 0 hybrid warm 21 0.354969 12 0.3222
+ROUND cifar 0 hybrid warm 22 0.350615 12 0.257
+ROUND cifar 0 hybrid warm 25 0.372863 8 0.2433
+ROUND cifar 0 hybrid warm 30 0.382652 0 0.2193
+ROUND cifar 0 hybrid warm 35 0.429456 8 0.2353
+ROUND cifar 0 hybrid warm 40 0.432024 0 0.2025
+DONE cifar-r0-hybrid-warm 8128df7a4087be5615d266b8d6d093c04ad4a144ec1d7b28308a840a2a0efd7a
+ROUND cifar 0 heterofl warm 1 0.186988 0 0.1845
+ROUND cifar 0 heterofl warm 5 0.240915 0 0.1092
+ROUND cifar 0 heterofl warm 10 0.288404 0 0.1122
+ROUND cifar 0 heterofl warm 15 0.321382 0 0.1
+ROUND cifar 0 heterofl warm 20 0.341276 0 0.0934
+ROUND cifar 0 heterofl warm 21 0.336129 0 0.0878
+ROUND cifar 0 heterofl warm 22 0.346936 0 0.1011
+ROUND cifar 0 heterofl warm 25 0.363539 0 0.1071
+ROUND cifar 0 heterofl warm 30 0.362165 0 0.0979
+ROUND cifar 0 heterofl warm 35 0.401442 0 0.0973
+ROUND cifar 0 heterofl warm 40 0.403182 0 0.1101
+DONE cifar-r0-heterofl-warm 8fff322b9214d5b4fc24120c6bf898c3931edba8dc04a9c68195216b6258649b
+PAIRED COMPLETE cifar 0
+ROUND cifar 1 clusflot base 1 0.195892 120 0.6945
+ROUND cifar 1 clusflot base 5 0.279768 0 0.37
+ROUND cifar 1 clusflot base 10 0.324991 0 0.4142
+ROUND cifar 1 clusflot base 15 0.357579 0 0.3761
+ROUND cifar 1 clusflot base 20 0.376265 0 0.4489
+ROUND cifar 1 clusflot base 21 0.353788 168 0.978
+ROUND cifar 1 clusflot base 22 0.370581 0 0.3875
+LOCKED cifar-r1-clusflot- 75332f5d17121ff1f2222b69faa7015edac4892160c1dc5d085604a24ccbc60b 98e2338297419fcd2ef350b4ece7a7582e6f29980db175ae2a15409201b398bf
+DONE bench-cifar-r1 7c455244816e1589d3c1219239b7e135b4be8f62b4f12c97027c9fecbbb61ab7
+ROUND cifar 1 clusflot min_nonsrc_matched 21 0.353788 168 0.9548
+ROUND cifar 1 clusflot min_nonsrc_matched 22 0.359 0 0.38
+ROUND cifar 1 clusflot min_nonsrc_matched 25 0.375699 12 0.4156
+ROUND cifar 1 clusflot min_nonsrc_matched 30 0.368848 0 0.3979
+ROUND cifar 1 clusflot min_nonsrc_matched 35 0.410875 0 0.4091
+ROUND cifar 1 clusflot min_nonsrc_matched 40 0.405576 0 0.3884
+DONE cifar-r1-clusflot-min_nonsrc_matched 791aab81f9083b501f08bfb67dabfe418c60e200223cdb1b93e8aa4247b7b8ea
+ROUND cifar 1 clusflot min_nonsrc_all 21 0.353788 168 0.9644
+ROUND cifar 1 clusflot min_nonsrc_all 22 0.359 0 0.4311
+ROUND cifar 1 clusflot min_nonsrc_all 25 0.375699 12 0.4235
+ROUND cifar 1 clusflot min_nonsrc_all 30 0.368848 0 0.392
+ROUND cifar 1 clusflot min_nonsrc_all 35 0.410875 0 0.353
+ROUND cifar 1 clusflot min_nonsrc_all 40 0.405576 0 0.4233
+DONE cifar-r1-clusflot-min_nonsrc_all 9df86a5d109b793fbb328ad9c834ef477fe1b9ecafc2a380eab0ee9da3d80b0b
+ROUND cifar 1 prefix base 1 0.195892 0 0.4503
+ROUND cifar 1 prefix base 5 0.279765 0 0.3201
+ROUND cifar 1 prefix base 10 0.327595 0 0.3468
+ROUND cifar 1 prefix base 15 0.357377 0 0.3267
+ROUND cifar 1 prefix base 20 0.375964 0 0.3834
+ROUND cifar 1 prefix base 21 0.35869 0 0.5275
+ROUND cifar 1 prefix base 22 0.357492 0 0.368
+LOCKED cifar-r1-prefix- 40ef19da7aa795c321c4961efc28983c8e6af7ab3616db01ef5553e5bb1c137f 8c7e054635d2223295f345991a5c99ca2a60945ab68fbcc04ef4c251e455461d
+ROUND cifar 1 prefix min_nonsrc_matched 21 0.35869 0 0.5767
+ROUND cifar 1 prefix min_nonsrc_matched 22 0.3519 0 0.353
+ROUND cifar 1 prefix min_nonsrc_matched 25 0.369297 0 0.3577
+ROUND cifar 1 prefix min_nonsrc_matched 30 0.373229 0 0.3077
+ROUND cifar 1 prefix min_nonsrc_matched 35 0.402078 0 0.3851
+ROUND cifar 1 prefix min_nonsrc_matched 40 0.401265 0 0.3342
+DONE cifar-r1-prefix-min_nonsrc_matched 94f12a38e91e941287298fab0653a22ea8bf5ae29a6eb3a3881413a9076970d7
+ROUND cifar 1 prefix min_nonsrc_all 21 0.35869 0 0.5181
+ROUND cifar 1 prefix min_nonsrc_all 22 0.3519 0 0.3819
+ROUND cifar 1 prefix min_nonsrc_all 25 0.369297 0 0.3721
+ROUND cifar 1 prefix min_nonsrc_all 30 0.373229 0 0.3224
+ROUND cifar 1 prefix min_nonsrc_all 35 0.402078 0 0.3245
+ROUND cifar 1 prefix min_nonsrc_all 40 0.401265 0 0.3573
+DONE cifar-r1-prefix-min_nonsrc_all f5baaed90c1338248b36e9d3495e51cfed8a6ec1bf6d1943dcaee5f3140c5804
+ROUND cifar 1 clusflot warm 1 0.195892 120 0.6586
+ROUND cifar 1 clusflot warm 5 0.273605 0 0.2523
+ROUND cifar 1 clusflot warm 10 0.318161 4 0.2437
+ROUND cifar 1 clusflot warm 15 0.355503 16 0.3008
+ROUND cifar 1 clusflot warm 20 0.36452 12 0.2615
+ROUND cifar 1 clusflot warm 21 0.340045 72 0.4341
+ROUND cifar 1 clusflot warm 22 0.329787 56 0.4339
+ROUND cifar 1 clusflot warm 25 0.358937 4 0.2515
+ROUND cifar 1 clusflot warm 30 0.367849 24 0.3297
+ROUND cifar 1 clusflot warm 35 0.424995 8 0.2942
+ROUND cifar 1 clusflot warm 40 0.408721 28 0.361
+DONE cifar-r1-clusflot-warm 0da6b06b201b991422c85df5eb36b3fa17618010aec363fd8da9be1a97d31bd5
+ROUND cifar 1 prefix warm 1 0.195892 0 0.4297
+ROUND cifar 1 prefix warm 5 0.27544 0 0.2067
+ROUND cifar 1 prefix warm 10 0.31933 0 0.2104
+ROUND cifar 1 prefix warm 15 0.358505 0 0.2594
+ROUND cifar 1 prefix warm 20 0.364357 0 0.2237
+ROUND cifar 1 prefix warm 21 0.341544 0 0.2604
+ROUND cifar 1 prefix warm 22 0.325449 0 0.2778
+ROUND cifar 1 prefix warm 25 0.357112 0 0.2148
+ROUND cifar 1 prefix warm 30 0.377689 0 0.2302
+ROUND cifar 1 prefix warm 35 0.425494 0 0.2349
+ROUND cifar 1 prefix warm 40 0.411541 0 0.2504
+DONE cifar-r1-prefix-warm 2268b63e7208c3ca3afd1e2b9add6a92c159bf2f29955c78f7db2c2686fcf2a2
+ROUND cifar 1 hybrid warm 1 0.195892 28 0.4724
+ROUND cifar 1 hybrid warm 5 0.273106 0 0.2339
+ROUND cifar 1 hybrid warm 10 0.321493 4 0.2295
+ROUND cifar 1 hybrid warm 15 0.359839 4 0.2535
+ROUND cifar 1 hybrid warm 20 0.36719 0 0.2166
+ROUND cifar 1 hybrid warm 21 0.341043 24 0.2976
+ROUND cifar 1 hybrid warm 22 0.329953 8 0.3014
+ROUND cifar 1 hybrid warm 25 0.359782 0 0.1999
+ROUND cifar 1 hybrid warm 30 0.36518 8 0.2399
+ROUND cifar 1 hybrid warm 35 0.420997 0 0.2436
+ROUND cifar 1 hybrid warm 40 0.41171 0 0.2673
+DONE cifar-r1-hybrid-warm c9bbe1c1f74accb94ff266b6dd7666ccda60e0e8e9a76c02425b9575235254c8
+ROUND cifar 1 heterofl warm 1 0.195692 0 0.171
+ROUND cifar 1 heterofl warm 5 0.244598 0 0.1105
+ROUND cifar 1 heterofl warm 10 0.289491 0 0.0983
+ROUND cifar 1 heterofl warm 15 0.320166 0 0.1268
+ROUND cifar 1 heterofl warm 20 0.339871 0 0.112
+ROUND cifar 1 heterofl warm 21 0.328869 0 0.0852
+ROUND cifar 1 heterofl warm 22 0.340283 0 0.103
+ROUND cifar 1 heterofl warm 25 0.362428 0 0.0993
+ROUND cifar 1 heterofl warm 30 0.361527 0 0.1013
+ROUND cifar 1 heterofl warm 35 0.422843 0 0.118
+ROUND cifar 1 heterofl warm 40 0.413055 0 0.093
+DONE cifar-r1-heterofl-warm ddf8943cdc0e1a0d9a4b166768a771c615d888c6359f0c08fe04aa48275e65ce
+PAIRED COMPLETE cifar 1
+ROUND cifar 2 clusflot base 1 0.17539 120 0.6822
+ROUND cifar 2 clusflot base 5 0.26778 0 0.3763
+ROUND cifar 2 clusflot base 10 0.309187 0 0.3971
+ROUND cifar 2 clusflot base 15 0.353381 0 0.3765
+ROUND cifar 2 clusflot base 20 0.362047 0 0.3603
+ROUND cifar 2 clusflot base 21 0.35038 168 0.9562
+ROUND cifar 2 clusflot base 22 0.364259 12 0.4451
+LOCKED cifar-r2-clusflot- d7e66f5db96d5e252b29ad662bf606d5fbb706e6947dc22265abe06ddb125544 6411af797679d0b468caaab732bbce891ecbfb89f6134c0a72754b3d48e036b4
+DONE bench-cifar-r2 3abfae470d292aad1f6ab54944ce21cf22f49aa6aaffdf55a8e401b72241ea57
+ROUND cifar 2 clusflot min_nonsrc_matched 21 0.35038 168 0.9884
+ROUND cifar 2 clusflot min_nonsrc_matched 22 0.363972 12 0.3827
+ROUND cifar 2 clusflot min_nonsrc_matched 25 0.334875 0 0.3698
+ROUND cifar 2 clusflot min_nonsrc_matched 30 0.378465 0 0.3893
+ROUND cifar 2 clusflot min_nonsrc_matched 35 0.403572 0 0.3658
+ROUND cifar 2 clusflot min_nonsrc_matched 40 0.394355 12 0.414
+DONE cifar-r2-clusflot-min_nonsrc_matched 1a4f02097e575cc6dc938b5245bca8e6fb56015524ace5565716d72e6c27fffd
+ROUND cifar 2 clusflot min_nonsrc_all 21 0.35038 168 1.0172
+ROUND cifar 2 clusflot min_nonsrc_all 22 0.363972 12 0.3877
+ROUND cifar 2 clusflot min_nonsrc_all 25 0.334875 0 0.4062
+ROUND cifar 2 clusflot min_nonsrc_all 30 0.378465 0 0.4208
+ROUND cifar 2 clusflot min_nonsrc_all 35 0.403572 0 0.434
+ROUND cifar 2 clusflot min_nonsrc_all 40 0.394355 12 0.4421
+DONE cifar-r2-clusflot-min_nonsrc_all 64dadfbbfc973d5b4c49042236cccfec19a8fd967dec0f2e3f7f3a5ee0fce9ec
+ROUND cifar 2 prefix base 1 0.17539 0 0.4228
+ROUND cifar 2 prefix base 5 0.262388 0 0.3411
+ROUND cifar 2 prefix base 10 0.309385 0 0.335
+ROUND cifar 2 prefix base 15 0.341772 0 0.372
+ROUND cifar 2 prefix base 20 0.366555 0 0.327
+ROUND cifar 2 prefix base 21 0.340983 0 0.5755
+ROUND cifar 2 prefix base 22 0.365359 0 0.3493
+LOCKED cifar-r2-prefix- b2b94e493e7f1a0bca76ffe493d9b125bd09eb11b4fff67a10a9e11db0c94be7 cd11a3dfc26fd9205d220e4d776f7975b10eeca3688b8f3a00b913ce7f3d28d5
+ROUND cifar 2 prefix min_nonsrc_matched 21 0.340983 0 0.5313
+ROUND cifar 2 prefix min_nonsrc_matched 22 0.351274 0 0.3381
+ROUND cifar 2 prefix min_nonsrc_matched 25 0.344488 0 0.3518
+ROUND cifar 2 prefix min_nonsrc_matched 30 0.374064 0 0.3513
+ROUND cifar 2 prefix min_nonsrc_matched 35 0.401588 0 0.3473
+ROUND cifar 2 prefix min_nonsrc_matched 40 0.400168 0 0.3546
+DONE cifar-r2-prefix-min_nonsrc_matched 0f09d137c9f4229490a7040957d4910830fb6198e735d58281dca754fc9735d2
+ROUND cifar 2 prefix min_nonsrc_all 21 0.340983 0 0.571
+ROUND cifar 2 prefix min_nonsrc_all 22 0.348169 0 0.338
+ROUND cifar 2 prefix min_nonsrc_all 25 0.339478 0 0.3826
+ROUND cifar 2 prefix min_nonsrc_all 30 0.373857 0 0.3203
+ROUND cifar 2 prefix min_nonsrc_all 35 0.40108 0 0.356
+ROUND cifar 2 prefix min_nonsrc_all 40 0.40096 0 0.3561
+DONE cifar-r2-prefix-min_nonsrc_all a82847b1f550b043d587803ce6f9f68038c634f3a42ea2e7d5e235cabfc83e2e
+ROUND cifar 2 clusflot warm 1 0.17539 120 0.6978
+ROUND cifar 2 clusflot warm 5 0.259235 0 0.2733
+ROUND cifar 2 clusflot warm 10 0.283514 8 0.247
+ROUND cifar 2 clusflot warm 15 0.34257 36 0.3793
+ROUND cifar 2 clusflot warm 20 0.356628 24 0.3248
+ROUND cifar 2 clusflot warm 21 0.309489 80 0.515
+ROUND cifar 2 clusflot warm 22 0.343794 12 0.2718
+ROUND cifar 2 clusflot warm 25 0.353809 16 0.2924
+ROUND cifar 2 clusflot warm 30 0.346192 20 0.2921
+ROUND cifar 2 clusflot warm 35 0.385796 16 0.2732
+ROUND cifar 2 clusflot warm 40 0.409665 4 0.2529
+DONE cifar-r2-clusflot-warm 2c4e99df0f76afa8be75ac12b6ebc63df40a8a894abca64f3b2bd9d73d9421aa
+ROUND cifar 2 prefix warm 1 0.17539 0 0.4374
+ROUND cifar 2 prefix warm 5 0.263244 0 0.221
+ROUND cifar 2 prefix warm 10 0.291014 0 0.2048
+ROUND cifar 2 prefix warm 15 0.34174 0 0.2635
+ROUND cifar 2 prefix warm 20 0.353791 0 0.2369
+ROUND cifar 2 prefix warm 21 0.313495 0 0.303
+ROUND cifar 2 prefix warm 22 0.348797 0 0.2262
+ROUND cifar 2 prefix warm 25 0.356145 0 0.2669
+ROUND cifar 2 prefix warm 30 0.348517 0 0.2215
+ROUND cifar 2 prefix warm 35 0.387475 0 0.2372
+ROUND cifar 2 prefix warm 40 0.40484 0 0.2065
+DONE cifar-r2-prefix-warm d910d3467fab26bb708013dd715579597a0ff904caff2d6bd59735d78136dec0
+ROUND cifar 2 hybrid warm 1 0.17539 28 0.4412
+ROUND cifar 2 hybrid warm 5 0.261243 0 0.2425
+ROUND cifar 2 hybrid warm 10 0.289511 0 0.2202
+ROUND cifar 2 hybrid warm 15 0.338905 4 0.2654
+ROUND cifar 2 hybrid warm 20 0.348953 4 0.2624
+ROUND cifar 2 hybrid warm 21 0.308154 12 0.3522
+ROUND cifar 2 hybrid warm 22 0.344129 0 0.2203
+ROUND cifar 2 hybrid warm 25 0.355975 0 0.2209
+ROUND cifar 2 hybrid warm 30 0.347687 0 0.2221
+ROUND cifar 2 hybrid warm 35 0.381469 4 0.2358
+ROUND cifar 2 hybrid warm 40 0.412664 4 0.2094
+DONE cifar-r2-hybrid-warm 9e590b29d6f069cfe7c369f76afda70790f515453568b75493a8f8422e5444f5
+ROUND cifar 2 heterofl warm 1 0.176291 0 0.1746
+ROUND cifar 2 heterofl warm 5 0.239919 0 0.1145
+ROUND cifar 2 heterofl warm 10 0.263848 0 0.0974
+ROUND cifar 2 heterofl warm 15 0.31643 0 0.1222
+ROUND cifar 2 heterofl warm 20 0.335632 0 0.1008
+ROUND cifar 2 heterofl warm 21 0.329466 0 0.1022
+ROUND cifar 2 heterofl warm 22 0.34445 0 0.097
+ROUND cifar 2 heterofl warm 25 0.348668 0 0.1002
+ROUND cifar 2 heterofl warm 30 0.342373 0 0.0875
+ROUND cifar 2 heterofl warm 35 0.379966 0 0.1123
+ROUND cifar 2 heterofl warm 40 0.397148 0 0.0978
+DONE cifar-r2-heterofl-warm 769ddde25aaaffd5fa645bed886d87f8fc2b2e799d9c0719053c06dd0903c9c0
+PAIRED COMPLETE cifar 2
+ROUND har 3 clusflot base 1 0.427639 60 0.1559
+ROUND har 3 clusflot base 5 0.695866 0 0.0925
+ROUND har 3 clusflot base 10 0.821915 0 0.0817
+ROUND har 3 clusflot base 15 0.885939 0 0.0847
+ROUND har 3 clusflot base 20 0.911379 0 0.0919
+ROUND har 3 clusflot base 21 0.674495 96 0.2231
+ROUND har 3 clusflot cross 22 0.822763 60 0.1677
+ROUND har 3 clusflot cross 25 0.903163 0 0.1117
+ROUND har 3 clusflot cross 30 0.911418 0 0.0948
+ROUND har 3 clusflot cross 35 0.922526 0 0.0904
+ROUND har 3 clusflot cross 40 0.92549 0 0.0823
+DONE har-r3-clusflot-cross 2cb7931bc8261da222e9888c950bc63a9c50b74c7d98e22ee84b3babf59ab81d
+ROUND har 3 clusflot margin 22 0.822763 60 0.1713
+ROUND har 3 clusflot margin 25 0.903163 0 0.0903
+ROUND har 3 clusflot margin 30 0.911418 0 0.0953
+ROUND har 3 clusflot margin 35 0.922526 0 0.0823
+ROUND har 3 clusflot margin 40 0.92549 0 0.0832
+DONE har-r3-clusflot-margin 1745d7a4b36ed334be711bcdb5f923aec2597608ea20a967da6425f2108e445b
+ROUND har 3 clusflot base 22 0.822763 60 0.2083
+ROUND har 3 clusflot base 25 0.903163 0 0.0792
+ROUND har 3 clusflot base 30 0.911418 0 0.1789
+ROUND har 3 clusflot base 35 0.922526 0 0.0898
+ROUND har 3 clusflot base 40 0.92549 0 0.0758
+DONE har-r3-clusflot-base 26e0100519b68b77088185018791e6ab1ca465933097467615b5d58514be9adb
+ROUND har 3 prefix base 1 0.427639 0 0.1214
+ROUND har 3 prefix base 5 0.703573 0 0.0777
+ROUND har 3 prefix base 10 0.824202 0 0.1006
+ROUND har 3 prefix base 15 0.887404 0 0.0928
+ROUND har 3 prefix base 20 0.919587 0 0.08
+ROUND har 3 prefix base 21 0.679978 0 0.154
+ROUND har 3 prefix base 22 0.841854 0 0.114
+ROUND har 3 prefix base 25 0.908892 0 0.0724
+ROUND har 3 prefix base 30 0.924869 0 0.0741
+ROUND har 3 prefix base 35 0.939921 0 0.0751
+ROUND har 3 prefix base 40 0.938301 0 0.0868
+DONE har-r3-prefix-base 81544447f646cf35947393c2db2bda8957ea35a48be37ee71dc0faa1a879fe03
+ROUND har 3 hybrid base 1 0.427639 14 0.1182
+ROUND har 3 hybrid base 5 0.695866 0 0.0753
+ROUND har 3 hybrid base 10 0.820291 0 0.0863
+ROUND har 3 hybrid base 15 0.888423 0 0.0795
+ROUND har 3 hybrid base 20 0.912399 0 0.0784
+ROUND har 3 hybrid base 21 0.673954 22 0.1755
+ROUND har 3 hybrid base 22 0.858289 6 0.1012
+ROUND har 3 hybrid base 25 0.901794 0 0.0928
+ROUND har 3 hybrid base 30 0.916127 0 0.0855
+ROUND har 3 hybrid base 35 0.933203 0 0.0835
+ROUND har 3 hybrid base 40 0.934524 0 0.0832
+DONE har-r3-hybrid-base 212092d7343bf1a3f40ba68293000c947c6c316df87f0381a1287ed5f7c2534c
+ROUND har 3 clusflot eqcomposite 1 0.427639 60 0.1627
+ROUND har 3 clusflot eqcomposite 5 0.695866 0 0.0742
+ROUND har 3 clusflot eqcomposite 10 0.821915 0 0.0946
+ROUND har 3 clusflot eqcomposite 15 0.885939 0 0.0928
+ROUND har 3 clusflot eqcomposite 20 0.911379 0 0.078
+ROUND har 3 clusflot eqcomposite 21 0.674495 64 0.1522
+ROUND har 3 clusflot eqcomposite 22 0.708606 0 0.0807
+ROUND har 3 clusflot eqcomposite 25 0.758847 0 0.0852
+ROUND har 3 clusflot eqcomposite 30 0.79582 0 0.086
+ROUND har 3 clusflot eqcomposite 35 0.823053 0 0.0854
+ROUND har 3 clusflot eqcomposite 40 0.83135 0 0.0774
+DONE har-r3-clusflot-eqcomposite 6500a35c1d4ade5a104fcc2f6f6d85438d144776d3c7152f93b3da5f35ed4a83
+ROUND har 3 clusflot eqdirection 1 0.427639 60 0.1576
+ROUND har 3 clusflot eqdirection 5 0.695866 0 0.0859
+ROUND har 3 clusflot eqdirection 10 0.821915 0 0.083
+ROUND har 3 clusflot eqdirection 15 0.885939 0 0.0783
+ROUND har 3 clusflot eqdirection 20 0.911379 0 0.0887
+ROUND har 3 clusflot eqdirection 21 0.674495 64 0.1677
+ROUND har 3 clusflot eqdirection 22 0.708606 0 0.0784
+ROUND har 3 clusflot eqdirection 25 0.758847 0 0.0822
+ROUND har 3 clusflot eqdirection 30 0.79582 0 0.0945
+ROUND har 3 clusflot eqdirection 35 0.823053 0 0.0785
+ROUND har 3 clusflot eqdirection 40 0.83135 0 0.0911
+DONE har-r3-clusflot-eqdirection f29ae6ae0ae30f56a6eeeefac255fdc5aaff3a2ab10d2208c601e6e96d915b25
+ROUND har 3 clusflot eqresidual 1 0.427639 60 0.1538
+ROUND har 3 clusflot eqresidual 5 0.695866 0 0.0785
+ROUND har 3 clusflot eqresidual 10 0.821915 0 0.0889
+ROUND har 3 clusflot eqresidual 15 0.885939 0 0.0873
+ROUND har 3 clusflot eqresidual 20 0.911379 0 0.0841
+ROUND har 3 clusflot eqresidual 21 0.674495 64 0.1659
+ROUND har 3 clusflot eqresidual 22 0.716243 60 0.1937
+ROUND har 3 clusflot eqresidual 25 0.825309 0 0.0845
+ROUND har 3 clusflot eqresidual 30 0.848487 0 0.0933
+ROUND har 3 clusflot eqresidual 35 0.868513 0 0.0799
+ROUND har 3 clusflot eqresidual 40 0.867239 0 0.0739
+DONE har-r3-clusflot-eqresidual e935d236422ca321d239ff56fd550f7652da9b5c8fc6dbd1f357d19fb05e9024
+HOLDOUT COMPLETE har 3
+ROUND har 4 clusflot base 1 0.338284 60 0.2275
+ROUND har 4 clusflot base 5 0.665066 0 0.0837
+ROUND har 4 clusflot base 10 0.814655 0 0.0883
+ROUND har 4 clusflot base 15 0.87907 0 0.0833
+ROUND har 4 clusflot base 20 0.89922 0 0.097
+ROUND har 4 clusflot base 21 0.644283 96 0.2306
+ROUND har 4 clusflot cross 22 0.825084 72 0.1912
+ROUND har 4 clusflot cross 25 0.902408 0 0.0832
+ROUND har 4 clusflot cross 30 0.921881 0 0.0794
+ROUND har 4 clusflot cross 35 0.933744 0 0.0996
+ROUND har 4 clusflot cross 40 0.933247 0 0.0802
+DONE har-r4-clusflot-cross f4597cd958ea94c06b331457e33a737c7bac74637582a77b3c503f34a671871a
+ROUND har 4 clusflot margin 22 0.825084 72 0.1814
+ROUND har 4 clusflot margin 25 0.878476 0 0.0981
+ROUND har 4 clusflot margin 30 0.909563 0 0.0924
+ROUND har 4 clusflot margin 35 0.914258 0 0.0928
+ROUND har 4 clusflot margin 40 0.921523 0 0.0793
+DONE har-r4-clusflot-margin d7ab704eb2da6f06a167ece764a1148206070e894df544bc2fab36f259318366
+ROUND har 4 clusflot base 22 0.825084 72 0.1911
+ROUND har 4 clusflot base 25 0.89071 0 0.0887
+ROUND har 4 clusflot base 30 0.906636 0 0.0881
+ROUND har 4 clusflot base 35 0.907582 0 0.0765
+ROUND har 4 clusflot base 40 0.912696 0 0.0867
+DONE har-r4-clusflot-base 4c2def567e9c6a6b85f67a6627629f5672a010d557ac9a7f02fa488ee2344a16
+ROUND har 4 prefix base 1 0.338284 0 0.123
+ROUND har 4 prefix base 5 0.662421 0 0.0905
+ROUND har 4 prefix base 10 0.824087 0 0.0823
+ROUND har 4 prefix base 15 0.882545 0 0.1081
+ROUND har 4 prefix base 20 0.906749 0 0.0948
+ROUND har 4 prefix base 21 0.652374 0 0.1515
+ROUND har 4 prefix base 22 0.787203 0 0.0804
+ROUND har 4 prefix base 25 0.860508 0 0.0724
+ROUND har 4 prefix base 30 0.89909 0 0.0781
+ROUND har 4 prefix base 35 0.911416 0 0.0799
+ROUND har 4 prefix base 40 0.920703 0 0.079
+DONE har-r4-prefix-base 1492c55facfb4236b8e0eb30a133d25e47762959eaad6bfcdc0bdb4bbcb0ec68
+ROUND har 4 hybrid base 1 0.338284 14 0.1322
+ROUND har 4 hybrid base 5 0.665066 0 0.0865
+ROUND har 4 hybrid base 10 0.814186 0 0.0829
+ROUND har 4 hybrid base 15 0.877344 0 0.0773
+ROUND har 4 hybrid base 20 0.899624 0 0.0826
+ROUND har 4 hybrid base 21 0.645539 22 0.1544
+ROUND har 4 hybrid base 22 0.783721 0 0.0981
+ROUND har 4 hybrid base 25 0.855748 0 0.0882
+ROUND har 4 hybrid base 30 0.900012 0 0.0932
+ROUND har 4 hybrid base 35 0.913834 0 0.0933
+ROUND har 4 hybrid base 40 0.922204 0 0.0882
+DONE har-r4-hybrid-base 346e2a1b0cd6649970c8d5fc7d44c0e2fec14205fda6f923b09eccb59673c31c
+ROUND har 4 clusflot eqcomposite 1 0.338284 60 0.1833
+ROUND har 4 clusflot eqcomposite 5 0.665066 0 0.0906
+ROUND har 4 clusflot eqcomposite 10 0.814655 0 0.0839
+ROUND har 4 clusflot eqcomposite 15 0.87907 0 0.0837
+ROUND har 4 clusflot eqcomposite 20 0.89922 0 0.0916
+ROUND har 4 clusflot eqcomposite 21 0.644283 68 0.1566
+ROUND har 4 clusflot eqcomposite 22 0.711133 0 0.0873
+ROUND har 4 clusflot eqcomposite 25 0.764201 0 0.0764
+ROUND har 4 clusflot eqcomposite 30 0.854207 0 0.0801
+ROUND har 4 clusflot eqcomposite 35 0.896639 0 0.0849
+ROUND har 4 clusflot eqcomposite 40 0.907122 0 0.0848
+DONE har-r4-clusflot-eqcomposite b76641cb12db01701940aeef172f183a081c6ef27fae0eee8d664077557d82be
+ROUND har 4 clusflot eqdirection 1 0.338284 60 0.1577
+ROUND har 4 clusflot eqdirection 5 0.665066 0 0.084
+ROUND har 4 clusflot eqdirection 10 0.814655 0 0.0863
+ROUND har 4 clusflot eqdirection 15 0.87907 0 0.0817
+ROUND har 4 clusflot eqdirection 20 0.89922 0 0.0783
+ROUND har 4 clusflot eqdirection 21 0.644283 72 0.1783
+ROUND har 4 clusflot eqdirection 22 0.737232 0 0.0822
+ROUND har 4 clusflot eqdirection 25 0.779198 0 0.0928
+ROUND har 4 clusflot eqdirection 30 0.861131 0 0.0952
+ROUND har 4 clusflot eqdirection 35 0.900024 0 0.0747
+ROUND har 4 clusflot eqdirection 40 0.909575 0 0.0873
+DONE har-r4-clusflot-eqdirection a116ef9b4be28eedad1ffe889932d64450e4e4bb8ca73a40ddfff634a7f4c1da
+ROUND har 4 clusflot eqresidual 1 0.338284 60 0.1395
+ROUND har 4 clusflot eqresidual 5 0.665066 0 0.094
+ROUND har 4 clusflot eqresidual 10 0.814655 0 0.0985
+ROUND har 4 clusflot eqresidual 15 0.87907 0 0.0975
+ROUND har 4 clusflot eqresidual 20 0.89922 0 0.0772
+ROUND har 4 clusflot eqresidual 21 0.644283 72 0.1669
+ROUND har 4 clusflot eqresidual 22 0.724207 96 0.2357
+ROUND har 4 clusflot eqresidual 25 0.881819 0 0.0988
+ROUND har 4 clusflot eqresidual 30 0.911392 0 0.0928
+ROUND har 4 clusflot eqresidual 35 0.925532 0 0.0984
+ROUND har 4 clusflot eqresidual 40 0.928325 0 0.0903
+DONE har-r4-clusflot-eqresidual aac58e66ed93bc009dc5d2593015a682c0220a596b86d048cc8dc509e7790869
+HOLDOUT COMPLETE har 4

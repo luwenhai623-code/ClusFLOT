@@ -1,0 +1,1937 @@
+{
+  "cifar-r0-clusflot-base": {
+    "clients_sha256": "cc6efde21c6d26d721492d77c64f4d7a6dbb7cbeb4140ba805bddc237653639b",
+    "departures": [
+      9,
+      11,
+      18,
+      22,
+      28,
+      29
+    ],
+    "environment": {
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "gpu_uuid_sha256": "07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2",
+      "pot": "0.9.7.post1",
+      "threads": 1,
+      "torch": "2.9.1+cu128"
+    },
+    "initial_model_sha256": "4954ad7f2edd861592ad8f3831f9a0aad22caf5e4076d5bc418770cd94260ed8",
+    "lock_sha256": "025c2454d4a341fa2da59471b4f1a78931ca635a2d76ca004263580607c6a686",
+    "r1_assignments": {
+      "1": [
+        "20fcc4d4cff3e6fbbc4a2f1d1d46f42af604898463ba47b2248f1aa4dab4dfab",
+        0
+      ],
+      "10": [
+        "36c49c568255e4496d0e5151f1fe5a4c8e851fb9f97730e96e77d0777a5fcf8c",
+        0
+      ],
+      "11": [
+        "e3b1c0e940eb9a020d3ea69521230621f1daf9032fa644fc1e3eae99c4881f7e",
+        1
+      ],
+      "12": [
+        "61d66226b79a4f2633f898dbc4887ddf4ce91d3a9ca93d1750b0c7549ed95c06",
+        1
+      ],
+      "13": [
+        "ee3139c095707111f1530188c51ee45fc8ed3849b542e2d106ceb6affb072e04",
+        0
+      ],
+      "14": [
+        "9cd6dc782fab2d4dd9d3f79f010309dbffc88a97c0407c8fcba567d1c22b22b0",
+        0
+      ],
+      "15": [
+        "af9307c4a4d2e367746ea869b88d3210b9e4d86b9d51a1cdfe093719c9929abe",
+        2
+      ],
+      "16": [
+        "d091316acc9619ae48bcf21d25f7f3fbc2a3bbdba623b40267ac0f69a7124c20",
+        0
+      ],
+      "17": [
+        "478051ebc99d75364dface0508a14d127f3f6041ad5cbe0095534d20a5f9b3fd",
+        0
+      ],
+      "18": [
+        "26208b7fb6490a3ad2ffab93d6e4722c72ec63ab211c8436ea893c5580e8c6f3",
+        2
+      ],
+      "19": [
+        "cb112ee8e6cc9cb90b7fbb18bc8a6034091963faa65423a8bdfcef5823f02af5",
+        2
+      ],
+      "2": [
+        "58ba0b45183bed4e1f0e62f37cd0ba325a478b7f530948d713a3c1b866ae8eca",
+        1
+      ],
+      "20": [
+        "08e1bcea6fabd72e073486b9edd23b744aed52030fb03caa2092f447522bb8d4",
+        2
+      ],
+      "21": [
+        "bafbba9754031227d05c205d9a655af35f783830ed3cb266f868514f6e93c31d",
+        1
+      ],
+      "22": [
+        "cfab7b02d1ff9be6714519256ac81267b0f9354270b08c5080e180cc8ca79d2e",
+        1
+      ],
+      "23": [
+        "08deb1822433adb9f38c0aafa9de00a22c07b93c45413521946320a9888d558f",
+        1
+      ],
+      "24": [
+        "b607090556c4e72624649a0dddb8218fd87a7acb3324143720fb4e58a3153698",
+        2
+      ],
+      "25": [
+        "b6b1a9fdaf464fd01ba9d07ff5f97408babdcfd6a619988ebf0daea96de013f3",
+        0
+      ],
+      "26": [
+        "24085d53e346c702b6b8114c4bdf0b116a8a242cfbcf12cb2ec8f0d874649655",
+        1
+      ],
+      "27": [
+        "825e9c9bdbc3e2fcc1a8c331f26d335fab9805afea61335f81b5cd7e703efa14",
+        1
+      ],
+      "28": [
+        "bfc61ea4efa641f9f281f3bae98f9f6fc5728e3530da1d280a92f9d8f636eb22",
+        0
+      ],
+      "29": [
+        "1547fa51459e5627372651aaad7e3b366faf71540f5b144c1ac4fdc4ff1bc625",
+        1
+      ],
+      "3": [
+        "e5e0ce32274df702441ffb25e358b0ecee4fbd7d16526e37613a462eff00596d",
+        2
+      ],
+      "30": [
+        "8c8478fa9ee4f669d38a82a1e40d3edcc93667e45f29624b2c677d36b4938a61",
+        1
+      ],
+      "4": [
+        "a8220d93f4bfa0ef55517d05b035a65f511b5299a914bf5dfecbab53f8475cf6",
+        1
+      ],
+      "5": [
+        "09097b0a95abb140a5fb1cd4832b521bc1d0f8b07bb7cab2c557968115d69863",
+        1
+      ],
+      "6": [
+        "02e3e8d6e432ce63f9efb0cdb316465b189e5df6a07a3a9d5803e082d4fad1cc",
+        0
+      ],
+      "7": [
+        "d26b3e21d27ac7688f5a2090a7fa9222df323a4cca7033d98829ee989a28667e",
+        0
+      ],
+      "8": [
+        "4ac0896d20aa83dad9cc4d9503efe2e263ace3b87cc7aa85e821e0d8c9e39ac4",
+        2
+      ],
+      "9": [
+        "a196c63af466cfdf1e393ed1c055d456a9401818f9f55dc2a119200eb6527eb9",
+        0
+      ]
+    },
+    "r20_state_sha256": "7a71720570a771ae853f6dbf744687b880c21b58901751423bde95306f324e85",
+    "r21_clients_sha256": "164fd1c1b2cda0823aea10f6dc9984215a7ca0811320f295318e96a238b2b3b4",
+    "r21_inputs_sha256": "7b1ef44b930da3d7f50525bd801f8cf1df1a47f3a9201f28614878b601161848",
+    "r22_row_sha256": "b026a6322d629966a4a5f19ee13c16c4b995272c003a9838124e57a141c44aa3",
+    "shared_clients_sha256": "38292bdead3c5f76b53bc2caf84b0cf18b3b4173fb51d17b0fb3b3e3b5cc9e53"
+  },
+  "cifar-r0-clusflot-two": {
+    "clients_sha256": "f430df6b5cfc4ee9955503d532cca4e5762cec5e566982fbea4e99dfd44331f2",
+    "departures": [],
+    "environment": {
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "gpu_uuid_sha256": "07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2",
+      "pot": "0.9.7.post1",
+      "threads": 1,
+      "torch": "2.9.1+cu128"
+    },
+    "initial_model_sha256": "4954ad7f2edd861592ad8f3831f9a0aad22caf5e4076d5bc418770cd94260ed8",
+    "lock_sha256": "025c2454d4a341fa2da59471b4f1a78931ca635a2d76ca004263580607c6a686",
+    "r1_assignments": {
+      "1": [
+        "20fcc4d4cff3e6fbbc4a2f1d1d46f42af604898463ba47b2248f1aa4dab4dfab",
+        0
+      ],
+      "10": [
+        "36c49c568255e4496d0e5151f1fe5a4c8e851fb9f97730e96e77d0777a5fcf8c",
+        0
+      ],
+      "11": [
+        "e3b1c0e940eb9a020d3ea69521230621f1daf9032fa644fc1e3eae99c4881f7e",
+        1
+      ],
+      "12": [
+        "61d66226b79a4f2633f898dbc4887ddf4ce91d3a9ca93d1750b0c7549ed95c06",
+        1
+      ],
+      "13": [
+        "ee3139c095707111f1530188c51ee45fc8ed3849b542e2d106ceb6affb072e04",
+        0
+      ],
+      "14": [
+        "9cd6dc782fab2d4dd9d3f79f010309dbffc88a97c0407c8fcba567d1c22b22b0",
+        0
+      ],
+      "15": [
+        "af9307c4a4d2e367746ea869b88d3210b9e4d86b9d51a1cdfe093719c9929abe",
+        2
+      ],
+      "16": [
+        "d091316acc9619ae48bcf21d25f7f3fbc2a3bbdba623b40267ac0f69a7124c20",
+        0
+      ],
+      "17": [
+        "478051ebc99d75364dface0508a14d127f3f6041ad5cbe0095534d20a5f9b3fd",
+        0
+      ],
+      "18": [
+        "26208b7fb6490a3ad2ffab93d6e4722c72ec63ab211c8436ea893c5580e8c6f3",
+        2
+      ],
+      "19": [
+        "cb112ee8e6cc9cb90b7fbb18bc8a6034091963faa65423a8bdfcef5823f02af5",
+        2
+      ],
+      "2": [
+        "58ba0b45183bed4e1f0e62f37cd0ba325a478b7f530948d713a3c1b866ae8eca",
+        1
+      ],
+      "20": [
+        "08e1bcea6fabd72e073486b9edd23b744aed52030fb03caa2092f447522bb8d4",
+        2
+      ],
+      "21": [
+        "bafbba9754031227d05c205d9a655af35f783830ed3cb266f868514f6e93c31d",
+        1
+      ],
+      "22": [
+        "cfab7b02d1ff9be6714519256ac81267b0f9354270b08c5080e180cc8ca79d2e",
+        1
+      ],
+      "23": [
+        "08deb1822433adb9f38c0aafa9de00a22c07b93c45413521946320a9888d558f",
+        1
+      ],
+      "24": [
+        "b607090556c4e72624649a0dddb8218fd87a7acb3324143720fb4e58a3153698",
+        2
+      ],
+      "25": [
+        "b6b1a9fdaf464fd01ba9d07ff5f97408babdcfd6a619988ebf0daea96de013f3",
+        0
+      ],
+      "26": [
+        "24085d53e346c702b6b8114c4bdf0b116a8a242cfbcf12cb2ec8f0d874649655",
+        1
+      ],
+      "27": [
+        "825e9c9bdbc3e2fcc1a8c331f26d335fab9805afea61335f81b5cd7e703efa14",
+        1
+      ],
+      "28": [
+        "bfc61ea4efa641f9f281f3bae98f9f6fc5728e3530da1d280a92f9d8f636eb22",
+        0
+      ],
+      "29": [
+        "1547fa51459e5627372651aaad7e3b366faf71540f5b144c1ac4fdc4ff1bc625",
+        1
+      ],
+      "3": [
+        "e5e0ce32274df702441ffb25e358b0ecee4fbd7d16526e37613a462eff00596d",
+        2
+      ],
+      "30": [
+        "8c8478fa9ee4f669d38a82a1e40d3edcc93667e45f29624b2c677d36b4938a61",
+        1
+      ],
+      "4": [
+        "a8220d93f4bfa0ef55517d05b035a65f511b5299a914bf5dfecbab53f8475cf6",
+        1
+      ],
+      "5": [
+        "09097b0a95abb140a5fb1cd4832b521bc1d0f8b07bb7cab2c557968115d69863",
+        1
+      ],
+      "6": [
+        "02e3e8d6e432ce63f9efb0cdb316465b189e5df6a07a3a9d5803e082d4fad1cc",
+        0
+      ],
+      "7": [
+        "d26b3e21d27ac7688f5a2090a7fa9222df323a4cca7033d98829ee989a28667e",
+        0
+      ],
+      "8": [
+        "4ac0896d20aa83dad9cc4d9503efe2e263ace3b87cc7aa85e821e0d8c9e39ac4",
+        2
+      ],
+      "9": [
+        "a196c63af466cfdf1e393ed1c055d456a9401818f9f55dc2a119200eb6527eb9",
+        0
+      ]
+    },
+    "r21_clients_sha256": "7f065039c0b1be588cdd4d87fbcd0d6f31a1e4f61421b00988939590a40102bc",
+    "r22_row_sha256": "0704e76dccd527ef86a2072d36fdd97653883a03d2b2f24b1dda78727613a491"
+  },
+  "cifar-r0-prefix-base": {
+    "clients_sha256": "7067a8ab1bcf8d6930d45b8e945af3e3a7a6d87ef4d867cb8ed0d862cf93a98b",
+    "departures": [
+      9,
+      11,
+      18,
+      22,
+      28,
+      29
+    ],
+    "environment": {
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "gpu_uuid_sha256": "07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2",
+      "pot": "0.9.7.post1",
+      "threads": 1,
+      "torch": "2.9.1+cu128"
+    },
+    "initial_model_sha256": "4954ad7f2edd861592ad8f3831f9a0aad22caf5e4076d5bc418770cd94260ed8",
+    "lock_sha256": "025c2454d4a341fa2da59471b4f1a78931ca635a2d76ca004263580607c6a686",
+    "r1_assignments": {
+      "1": [
+        "20fcc4d4cff3e6fbbc4a2f1d1d46f42af604898463ba47b2248f1aa4dab4dfab",
+        0
+      ],
+      "10": [
+        "36c49c568255e4496d0e5151f1fe5a4c8e851fb9f97730e96e77d0777a5fcf8c",
+        0
+      ],
+      "11": [
+        "e3b1c0e940eb9a020d3ea69521230621f1daf9032fa644fc1e3eae99c4881f7e",
+        1
+      ],
+      "12": [
+        "61d66226b79a4f2633f898dbc4887ddf4ce91d3a9ca93d1750b0c7549ed95c06",
+        1
+      ],
+      "13": [
+        "ee3139c095707111f1530188c51ee45fc8ed3849b542e2d106ceb6affb072e04",
+        0
+      ],
+      "14": [
+        "9cd6dc782fab2d4dd9d3f79f010309dbffc88a97c0407c8fcba567d1c22b22b0",
+        0
+      ],
+      "15": [
+        "af9307c4a4d2e367746ea869b88d3210b9e4d86b9d51a1cdfe093719c9929abe",
+        2
+      ],
+      "16": [
+        "d091316acc9619ae48bcf21d25f7f3fbc2a3bbdba623b40267ac0f69a7124c20",
+        0
+      ],
+      "17": [
+        "478051ebc99d75364dface0508a14d127f3f6041ad5cbe0095534d20a5f9b3fd",
+        0
+      ],
+      "18": [
+        "26208b7fb6490a3ad2ffab93d6e4722c72ec63ab211c8436ea893c5580e8c6f3",
+        2
+      ],
+      "19": [
+        "cb112ee8e6cc9cb90b7fbb18bc8a6034091963faa65423a8bdfcef5823f02af5",
+        2
+      ],
+      "2": [
+        "58ba0b45183bed4e1f0e62f37cd0ba325a478b7f530948d713a3c1b866ae8eca",
+        1
+      ],
+      "20": [
+        "08e1bcea6fabd72e073486b9edd23b744aed52030fb03caa2092f447522bb8d4",
+        2
+      ],
+      "21": [
+        "bafbba9754031227d05c205d9a655af35f783830ed3cb266f868514f6e93c31d",
+        1
+      ],
+      "22": [
+        "cfab7b02d1ff9be6714519256ac81267b0f9354270b08c5080e180cc8ca79d2e",
+        1
+      ],
+      "23": [
+        "08deb1822433adb9f38c0aafa9de00a22c07b93c45413521946320a9888d558f",
+        1
+      ],
+      "24": [
+        "b607090556c4e72624649a0dddb8218fd87a7acb3324143720fb4e58a3153698",
+        2
+      ],
+      "25": [
+        "b6b1a9fdaf464fd01ba9d07ff5f97408babdcfd6a619988ebf0daea96de013f3",
+        0
+      ],
+      "26": [
+        "24085d53e346c702b6b8114c4bdf0b116a8a242cfbcf12cb2ec8f0d874649655",
+        1
+      ],
+      "27": [
+        "825e9c9bdbc3e2fcc1a8c331f26d335fab9805afea61335f81b5cd7e703efa14",
+        1
+      ],
+      "28": [
+        "bfc61ea4efa641f9f281f3bae98f9f6fc5728e3530da1d280a92f9d8f636eb22",
+        0
+      ],
+      "29": [
+        "1547fa51459e5627372651aaad7e3b366faf71540f5b144c1ac4fdc4ff1bc625",
+        1
+      ],
+      "3": [
+        "e5e0ce32274df702441ffb25e358b0ecee4fbd7d16526e37613a462eff00596d",
+        2
+      ],
+      "30": [
+        "8c8478fa9ee4f669d38a82a1e40d3edcc93667e45f29624b2c677d36b4938a61",
+        1
+      ],
+      "4": [
+        "a8220d93f4bfa0ef55517d05b035a65f511b5299a914bf5dfecbab53f8475cf6",
+        1
+      ],
+      "5": [
+        "09097b0a95abb140a5fb1cd4832b521bc1d0f8b07bb7cab2c557968115d69863",
+        1
+      ],
+      "6": [
+        "02e3e8d6e432ce63f9efb0cdb316465b189e5df6a07a3a9d5803e082d4fad1cc",
+        0
+      ],
+      "7": [
+        "d26b3e21d27ac7688f5a2090a7fa9222df323a4cca7033d98829ee989a28667e",
+        0
+      ],
+      "8": [
+        "4ac0896d20aa83dad9cc4d9503efe2e263ace3b87cc7aa85e821e0d8c9e39ac4",
+        2
+      ],
+      "9": [
+        "a196c63af466cfdf1e393ed1c055d456a9401818f9f55dc2a119200eb6527eb9",
+        0
+      ]
+    },
+    "r20_state_sha256": "f851bed991e25420833ba536fafd25499376e4e706bc08fff424836c88ae78d7",
+    "r21_clients_sha256": "f854d116b3dd408e7ee6ae40467ea130832117615f863c95d2e655c13f5b307e",
+    "r21_inputs_sha256": "70dfefb74585a70d30028f540eca2b5a4cf43da683348c04e26f163e9fa5ed87",
+    "r22_row_sha256": "f372205dc54b765748c04588d31170a858a36f9b8c60a4550929a71e863c27e5",
+    "shared_clients_sha256": "7a47a9a8f244613ebbcc80ddf389ded0d2e88de93b0c085243de3b1ca284d009"
+  },
+  "cifar-r1-clusflot-base": {
+    "clients_sha256": "4e972fcb2c8f814abb0de70a0c6bb9564d12ada459230ad061e24209d63ef445",
+    "departures": [
+      1,
+      3,
+      12,
+      14,
+      20,
+      23
+    ],
+    "environment": {
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "gpu_uuid_sha256": "07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2",
+      "pot": "0.9.7.post1",
+      "threads": 1,
+      "torch": "2.9.1+cu128"
+    },
+    "initial_model_sha256": "26d2500e3ee7c143a10a098ca0c8a1a54dd1da00192fc874da9c6a9400dd423a",
+    "lock_sha256": "19524e3bb4b7f93b23a4592ba51a8c5067b1e6935c6e1b2bffe1ffcb0a29b433",
+    "r1_assignments": {
+      "1": [
+        "9947a4daed4d54cf3c8274f32614430a925dde985cd3c7c9d92e1f6ba8c82457",
+        0
+      ],
+      "10": [
+        "65ad7d71ba9fc93ff30fe538d7501826b3b8e0e05868013bf0c9feb9c6de3601",
+        0
+      ],
+      "11": [
+        "080f46596bd106c15fefb3e54864cc07bd1b8f13996d2432a873977cc6b15c6a",
+        2
+      ],
+      "12": [
+        "b0d2fab72ce305b08fe39284281b0c1a9b0dd4f2462bbae0175671bf811df07d",
+        2
+      ],
+      "13": [
+        "ad8b574910c3107cb30b0dc01dc39043fd1a59d266a4f42fbee0e27c9aff6f49",
+        2
+      ],
+      "14": [
+        "4995afba9a91fd123f99ee91dba5eecd94cce2356de2078a01aa3d7b3947e57f",
+        0
+      ],
+      "15": [
+        "5eaf51db489ae1dc377b6fd57fc773bb48752d6b01adf8cd46c03abae0b965d8",
+        0
+      ],
+      "16": [
+        "a978d6dc63ed60fc920d1527e367ed10c9b1d9fd9e87b8988f6a16d1695d42da",
+        0
+      ],
+      "17": [
+        "f27c79e734fd73a3bc67a598f04959104ed0a9c688938b77b42a206fb140fdb3",
+        1
+      ],
+      "18": [
+        "5058e6913cf0b759c3d8a16699979c59d9948def720d9cf802d6925fe2ae80cd",
+        1
+      ],
+      "19": [
+        "0ce233d975b954485894893d02470bcb8fb63087fdaefc28ba1ff28b138b13d9",
+        1
+      ],
+      "2": [
+        "b1c2e470d3740c5623785d7684d00d93c6f2d45d2e6d5e3a2df97a72c16809e2",
+        1
+      ],
+      "20": [
+        "069c7390cbcb591efadbfe397356a00afaf1957c7d690c6ed57da357b0495d3b",
+        2
+      ],
+      "21": [
+        "b148b1d6de2f805714a8eb64a3d7814c46fbe77366557c306b144bddaf1b6084",
+        1
+      ],
+      "22": [
+        "8d9cfd9b3e89e2d0dc2afd8cc89a92e9cc6932eca583c2f68806a0dc16538fd4",
+        1
+      ],
+      "23": [
+        "1df99afe83c769949804218e307b0e68cdaad85f36b8cce3f3e89bde5b6f3697",
+        2
+      ],
+      "24": [
+        "72835ed13bd9d6d1c3672544c9fc4dac463014e199402b8c8c7289e8a7ff3486",
+        2
+      ],
+      "25": [
+        "884e4298ff903acce932c023546def04cb559ad85198c41d37d56166ababc875",
+        0
+      ],
+      "26": [
+        "f44da6956e33ad371eee938ce76f6dd85955342af0baec16debbabe9bb5504dc",
+        2
+      ],
+      "27": [
+        "54e164f225e939532c966d939ec5391c281a1b532b9941dcfe72e129507b4aa2",
+        0
+      ],
+      "28": [
+        "28a7bbfb00fc822de47c50b108a2cf6ebc601cb8bc0d044bf69eb24f748d1502",
+        0
+      ],
+      "29": [
+        "4247b233c245bacd85676573b0d718592316e3a011cd59dbda5e96db60fe6696",
+        1
+      ],
+      "3": [
+        "a64f036d80a1d7def3058f96693d9865540a000ecc68b7c728765e7052c8879e",
+        0
+      ],
+      "30": [
+        "78cd81294a799c3c3d24484c9b6a7052a20b609e323cb6dd7eb8a19ca9f31ffe",
+        1
+      ],
+      "4": [
+        "fda0c84d4856d6163cccd45d70b7860d206c1b27be0b84d88aceebf84d99afa0",
+        1
+      ],
+      "5": [
+        "61d406c88c69592cb2440873416e8cd15b6172dda70aeba968a11cb171c2a827",
+        2
+      ],
+      "6": [
+        "064db1e0f21c714fd5aef4c134b3fd425bc5f8401f593c29d4151e5d6874cf06",
+        1
+      ],
+      "7": [
+        "bf4062054580498c7e743a3add2bce65fe07f1cebd2195859859342156015b19",
+        1
+      ],
+      "8": [
+        "ef5d331db29871df36cc5f153d2e368395e92d671ed6f7c477997461974c2cfe",
+        2
+      ],
+      "9": [
+        "2334e7543c745c478478f835471d72f6b18ebcb88dba8b01ab23b29151ed454e",
+        2
+      ]
+    },
+    "r20_state_sha256": "75332f5d17121ff1f2222b69faa7015edac4892160c1dc5d085604a24ccbc60b",
+    "r21_clients_sha256": "46e9d40fa6f222f6bf98ccaa1caf92afa6be159867a6d3598d17bb5843ccac98",
+    "r21_inputs_sha256": "3150c29b50cdfa200e33e88bf9ef55328403677e267d6ba6d9780b5eaa63494f",
+    "r22_row_sha256": "2b8a0e201c5015240dede54ac230f06c29a11f050f7776b27a18d165b2418e3e",
+    "shared_clients_sha256": "64ac5210980e8c4ef1b15b976bc0f8fe5a254e4d05e3b08fdce8f02612ce1049"
+  },
+  "cifar-r1-prefix-base": {
+    "clients_sha256": "6848575aad769ff036d1f89228021655c8a9d6a071d1201ba460d9c4dfd83325",
+    "departures": [
+      1,
+      2,
+      3,
+      12,
+      14,
+      20,
+      21,
+      23
+    ],
+    "environment": {
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "gpu_uuid_sha256": "07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2",
+      "pot": "0.9.7.post1",
+      "threads": 1,
+      "torch": "2.9.1+cu128"
+    },
+    "initial_model_sha256": "26d2500e3ee7c143a10a098ca0c8a1a54dd1da00192fc874da9c6a9400dd423a",
+    "lock_sha256": "19524e3bb4b7f93b23a4592ba51a8c5067b1e6935c6e1b2bffe1ffcb0a29b433",
+    "r1_assignments": {
+      "1": [
+        "9947a4daed4d54cf3c8274f32614430a925dde985cd3c7c9d92e1f6ba8c82457",
+        0
+      ],
+      "10": [
+        "65ad7d71ba9fc93ff30fe538d7501826b3b8e0e05868013bf0c9feb9c6de3601",
+        0
+      ],
+      "11": [
+        "080f46596bd106c15fefb3e54864cc07bd1b8f13996d2432a873977cc6b15c6a",
+        2
+      ],
+      "12": [
+        "b0d2fab72ce305b08fe39284281b0c1a9b0dd4f2462bbae0175671bf811df07d",
+        2
+      ],
+      "13": [
+        "ad8b574910c3107cb30b0dc01dc39043fd1a59d266a4f42fbee0e27c9aff6f49",
+        2
+      ],
+      "14": [
+        "4995afba9a91fd123f99ee91dba5eecd94cce2356de2078a01aa3d7b3947e57f",
+        0
+      ],
+      "15": [
+        "5eaf51db489ae1dc377b6fd57fc773bb48752d6b01adf8cd46c03abae0b965d8",
+        0
+      ],
+      "16": [
+        "a978d6dc63ed60fc920d1527e367ed10c9b1d9fd9e87b8988f6a16d1695d42da",
+        0
+      ],
+      "17": [
+        "f27c79e734fd73a3bc67a598f04959104ed0a9c688938b77b42a206fb140fdb3",
+        1
+      ],
+      "18": [
+        "5058e6913cf0b759c3d8a16699979c59d9948def720d9cf802d6925fe2ae80cd",
+        1
+      ],
+      "19": [
+        "0ce233d975b954485894893d02470bcb8fb63087fdaefc28ba1ff28b138b13d9",
+        1
+      ],
+      "2": [
+        "b1c2e470d3740c5623785d7684d00d93c6f2d45d2e6d5e3a2df97a72c16809e2",
+        1
+      ],
+      "20": [
+        "069c7390cbcb591efadbfe397356a00afaf1957c7d690c6ed57da357b0495d3b",
+        2
+      ],
+      "21": [
+        "b148b1d6de2f805714a8eb64a3d7814c46fbe77366557c306b144bddaf1b6084",
+        1
+      ],
+      "22": [
+        "8d9cfd9b3e89e2d0dc2afd8cc89a92e9cc6932eca583c2f68806a0dc16538fd4",
+        1
+      ],
+      "23": [
+        "1df99afe83c769949804218e307b0e68cdaad85f36b8cce3f3e89bde5b6f3697",
+        2
+      ],
+      "24": [
+        "72835ed13bd9d6d1c3672544c9fc4dac463014e199402b8c8c7289e8a7ff3486",
+        2
+      ],
+      "25": [
+        "884e4298ff903acce932c023546def04cb559ad85198c41d37d56166ababc875",
+        0
+      ],
+      "26": [
+        "f44da6956e33ad371eee938ce76f6dd85955342af0baec16debbabe9bb5504dc",
+        2
+      ],
+      "27": [
+        "54e164f225e939532c966d939ec5391c281a1b532b9941dcfe72e129507b4aa2",
+        0
+      ],
+      "28": [
+        "28a7bbfb00fc822de47c50b108a2cf6ebc601cb8bc0d044bf69eb24f748d1502",
+        0
+      ],
+      "29": [
+        "4247b233c245bacd85676573b0d718592316e3a011cd59dbda5e96db60fe6696",
+        1
+      ],
+      "3": [
+        "a64f036d80a1d7def3058f96693d9865540a000ecc68b7c728765e7052c8879e",
+        0
+      ],
+      "30": [
+        "78cd81294a799c3c3d24484c9b6a7052a20b609e323cb6dd7eb8a19ca9f31ffe",
+        1
+      ],
+      "4": [
+        "fda0c84d4856d6163cccd45d70b7860d206c1b27be0b84d88aceebf84d99afa0",
+        1
+      ],
+      "5": [
+        "61d406c88c69592cb2440873416e8cd15b6172dda70aeba968a11cb171c2a827",
+        2
+      ],
+      "6": [
+        "064db1e0f21c714fd5aef4c134b3fd425bc5f8401f593c29d4151e5d6874cf06",
+        1
+      ],
+      "7": [
+        "bf4062054580498c7e743a3add2bce65fe07f1cebd2195859859342156015b19",
+        1
+      ],
+      "8": [
+        "ef5d331db29871df36cc5f153d2e368395e92d671ed6f7c477997461974c2cfe",
+        2
+      ],
+      "9": [
+        "2334e7543c745c478478f835471d72f6b18ebcb88dba8b01ab23b29151ed454e",
+        2
+      ]
+    },
+    "r20_state_sha256": "40ef19da7aa795c321c4961efc28983c8e6af7ab3616db01ef5553e5bb1c137f",
+    "r21_clients_sha256": "b73fbdf9e1deb5d063e374be1a8d19393e6bd180cb326988f004f931251f7055",
+    "r21_inputs_sha256": "2a5a683e11db2a6165108eb4a06076393f80e926cb1d0cd2fa71c036f9ee52e1",
+    "r22_row_sha256": "5a8131fd7a8815a0fa53eb1c6a6196c71138d18813dbde679c510a3b4c33824b",
+    "shared_clients_sha256": "aa8cfdf8fc149ae52130d226894b18d5d8e5ab1e3d2e0e64325ac634469e2a25"
+  },
+  "cifar-r2-clusflot-base": {
+    "clients_sha256": "e5382d2d7ff405e6649f186f1aba1b982e9a1d5c7bbf00159384cc47418e0700",
+    "departures": [
+      3,
+      4,
+      5,
+      8,
+      18,
+      29
+    ],
+    "environment": {
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "gpu_uuid_sha256": "07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2",
+      "pot": "0.9.7.post1",
+      "threads": 1,
+      "torch": "2.9.1+cu128"
+    },
+    "initial_model_sha256": "3af65ea61f2fa0cb2918a38ce11b6dec919cbff6cacb03095e1619c5f102b8df",
+    "lock_sha256": "f348d13d35c1abd1dfefa2ff4aa70ab4411bc3be19da094f83efd0ae0d79c5d9",
+    "r1_assignments": {
+      "1": [
+        "a19dd19d42a6cead839c634585736a21ea42c8c72cd1a9c2b78f709439c7d71b",
+        0
+      ],
+      "10": [
+        "474d18c071886c179ef2d89f8b17dea92a910fb4b033aca90358063a0942ff37",
+        1
+      ],
+      "11": [
+        "b3d75d3da32b870e9c14ba817a25f959261ac690eb494663c21f5d533d647140",
+        0
+      ],
+      "12": [
+        "f27dc2f4d3a1f67379d1b1e53225601519fb03a05173f5c030dfc257d1d2b76e",
+        0
+      ],
+      "13": [
+        "3a26674cb69474b955469dc5c2bde15555794b76059352e9bc17491f3e6b5266",
+        2
+      ],
+      "14": [
+        "26ca104a82018ecf420211e13947cba4ad4b8aa91c0e53f8a52aa701ee1bbcaf",
+        1
+      ],
+      "15": [
+        "760d80ae7f0c155d579a467be5a7a8a4a585e814c75a16b0bb9276538f0133ee",
+        0
+      ],
+      "16": [
+        "6162bc17bcce2eecf5117550822453d3abb61b0c217bde99946c5d2011c2bd4e",
+        1
+      ],
+      "17": [
+        "6d0f25a4c1ab2a06f64e740ed6aeb6259c5f2468485c7f7cbca0ec4431511822",
+        0
+      ],
+      "18": [
+        "8f99882c5340a47fb67599724263bb45f0caabd1027b99f1e1f443704e279513",
+        0
+      ],
+      "19": [
+        "21f0982588c065cbda9a1fe1b2037952e68a68ca6a0dc6b5428b69ad3ed25375",
+        1
+      ],
+      "2": [
+        "1888d751cb5e5e9fa1d3e9e36ab4f7a7eb3faa0bfd13ba6ae4394fd3997622cb",
+        1
+      ],
+      "20": [
+        "eeef6b22792c8cb5b7ba8344dddf8efe06517920201e6c890abe8a682d2e7475",
+        0
+      ],
+      "21": [
+        "b416370febfcd06b9505ddb33de3869fd89d336cf84c4fed17940656e4055be0",
+        2
+      ],
+      "22": [
+        "c3341ed46f4fa4be89292584163ba5620c10ef1250ab60afec5672fcbfbb0a39",
+        0
+      ],
+      "23": [
+        "5209069d3c7c7fee2dfe1df6d56a91b379cfeac045fbcb2ff160bfc29f03c08c",
+        2
+      ],
+      "24": [
+        "2d33c5a7588efe84b2fcce2398a5029c6b429018f00872105f56a1251f9f6516",
+        1
+      ],
+      "25": [
+        "26b00cb322ceff58503f159189ca424adeed381c300ceff9b30d6a1c0b8f8587",
+        1
+      ],
+      "26": [
+        "3ddb990e4eb751704b17cb5a8563cb13090ce8efd5c48ff5d5d23d18c40fc15b",
+        0
+      ],
+      "27": [
+        "ae6dbff45451af87b53233acc2693c8c5ddabcee8f1379ac62e83c3813786c95",
+        0
+      ],
+      "28": [
+        "1c2d04a817b3549b77e2940e144fc4b53c9e094e66b1a90e29273dd4b063cdfc",
+        1
+      ],
+      "29": [
+        "1c30dcb32daaecb8ce974128da87ef31b102cc701a8a419cb0da3fe67cf0ef46",
+        2
+      ],
+      "3": [
+        "e58a7f72bb825fe61c1d06aac0de059375b79a7070858b922cac4afbc2742e5e",
+        1
+      ],
+      "30": [
+        "0c81075175d00abbf3b578fcbb7f91108d2e0d50a49e750f7400bfb29b22d593",
+        1
+      ],
+      "4": [
+        "d95961a28db08d7f659f729c52ef98e1306d2a09bff764f5f3da56b131ec682e",
+        1
+      ],
+      "5": [
+        "3f822a6dcbf6643f3ccb536f8c3b6f7179a0b1e6f0b485051b1b17331e3b353f",
+        1
+      ],
+      "6": [
+        "fb3e1e3c7df875431c8e3d5f5945be8ccf7b4b27794995da6b96a730b31c04e6",
+        1
+      ],
+      "7": [
+        "1339eac077057af9d5c7df82363fced712fc835d069d4b2fac7c48b8d6cdccab",
+        2
+      ],
+      "8": [
+        "15015beb7c13fb72b1de4cf41f25fd3e3536491c2a3b32b757b8fc8c6df59787",
+        0
+      ],
+      "9": [
+        "39c2f292b4a66e2d4788783627899348748e59ddb350db250b1a03ffc6e1f36b",
+        0
+      ]
+    },
+    "r20_state_sha256": "d7e66f5db96d5e252b29ad662bf606d5fbb706e6947dc22265abe06ddb125544",
+    "r21_clients_sha256": "1357ddb17523f03a09246184bf003c49735d37056bcb8d9f18b539c192d69e3c",
+    "r21_inputs_sha256": "b1a0c900a1f95f53b5f2096f736d711684d105e745db17172f6550dfa7b443eb",
+    "r22_row_sha256": "5b634b84ab1abbc3d8f0f19854362e43c56527d46762cdac1fdbd6a0fcf04d6b",
+    "shared_clients_sha256": "124b9e489f46a87d0e3cda23dc3fe597c0bae30d61a96d8b1c81ef98acde379b"
+  },
+  "cifar-r2-prefix-base": {
+    "clients_sha256": "c236f818b721a8468734f5aea0fda496201b86a575d385ef2717cecc09c7b830",
+    "departures": [
+      3,
+      4,
+      5,
+      9,
+      18,
+      27,
+      29
+    ],
+    "environment": {
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "gpu_uuid_sha256": "07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2",
+      "pot": "0.9.7.post1",
+      "threads": 1,
+      "torch": "2.9.1+cu128"
+    },
+    "initial_model_sha256": "3af65ea61f2fa0cb2918a38ce11b6dec919cbff6cacb03095e1619c5f102b8df",
+    "lock_sha256": "f348d13d35c1abd1dfefa2ff4aa70ab4411bc3be19da094f83efd0ae0d79c5d9",
+    "r1_assignments": {
+      "1": [
+        "a19dd19d42a6cead839c634585736a21ea42c8c72cd1a9c2b78f709439c7d71b",
+        0
+      ],
+      "10": [
+        "474d18c071886c179ef2d89f8b17dea92a910fb4b033aca90358063a0942ff37",
+        1
+      ],
+      "11": [
+        "b3d75d3da32b870e9c14ba817a25f959261ac690eb494663c21f5d533d647140",
+        0
+      ],
+      "12": [
+        "f27dc2f4d3a1f67379d1b1e53225601519fb03a05173f5c030dfc257d1d2b76e",
+        0
+      ],
+      "13": [
+        "3a26674cb69474b955469dc5c2bde15555794b76059352e9bc17491f3e6b5266",
+        2
+      ],
+      "14": [
+        "26ca104a82018ecf420211e13947cba4ad4b8aa91c0e53f8a52aa701ee1bbcaf",
+        1
+      ],
+      "15": [
+        "760d80ae7f0c155d579a467be5a7a8a4a585e814c75a16b0bb9276538f0133ee",
+        0
+      ],
+      "16": [
+        "6162bc17bcce2eecf5117550822453d3abb61b0c217bde99946c5d2011c2bd4e",
+        1
+      ],
+      "17": [
+        "6d0f25a4c1ab2a06f64e740ed6aeb6259c5f2468485c7f7cbca0ec4431511822",
+        0
+      ],
+      "18": [
+        "8f99882c5340a47fb67599724263bb45f0caabd1027b99f1e1f443704e279513",
+        0
+      ],
+      "19": [
+        "21f0982588c065cbda9a1fe1b2037952e68a68ca6a0dc6b5428b69ad3ed25375",
+        1
+      ],
+      "2": [
+        "1888d751cb5e5e9fa1d3e9e36ab4f7a7eb3faa0bfd13ba6ae4394fd3997622cb",
+        1
+      ],
+      "20": [
+        "eeef6b22792c8cb5b7ba8344dddf8efe06517920201e6c890abe8a682d2e7475",
+        0
+      ],
+      "21": [
+        "b416370febfcd06b9505ddb33de3869fd89d336cf84c4fed17940656e4055be0",
+        2
+      ],
+      "22": [
+        "c3341ed46f4fa4be89292584163ba5620c10ef1250ab60afec5672fcbfbb0a39",
+        0
+      ],
+      "23": [
+        "5209069d3c7c7fee2dfe1df6d56a91b379cfeac045fbcb2ff160bfc29f03c08c",
+        2
+      ],
+      "24": [
+        "2d33c5a7588efe84b2fcce2398a5029c6b429018f00872105f56a1251f9f6516",
+        1
+      ],
+      "25": [
+        "26b00cb322ceff58503f159189ca424adeed381c300ceff9b30d6a1c0b8f8587",
+        1
+      ],
+      "26": [
+        "3ddb990e4eb751704b17cb5a8563cb13090ce8efd5c48ff5d5d23d18c40fc15b",
+        0
+      ],
+      "27": [
+        "ae6dbff45451af87b53233acc2693c8c5ddabcee8f1379ac62e83c3813786c95",
+        0
+      ],
+      "28": [
+        "1c2d04a817b3549b77e2940e144fc4b53c9e094e66b1a90e29273dd4b063cdfc",
+        1
+      ],
+      "29": [
+        "1c30dcb32daaecb8ce974128da87ef31b102cc701a8a419cb0da3fe67cf0ef46",
+        2
+      ],
+      "3": [
+        "e58a7f72bb825fe61c1d06aac0de059375b79a7070858b922cac4afbc2742e5e",
+        1
+      ],
+      "30": [
+        "0c81075175d00abbf3b578fcbb7f91108d2e0d50a49e750f7400bfb29b22d593",
+        1
+      ],
+      "4": [
+        "d95961a28db08d7f659f729c52ef98e1306d2a09bff764f5f3da56b131ec682e",
+        1
+      ],
+      "5": [
+        "3f822a6dcbf6643f3ccb536f8c3b6f7179a0b1e6f0b485051b1b17331e3b353f",
+        1
+      ],
+      "6": [
+        "fb3e1e3c7df875431c8e3d5f5945be8ccf7b4b27794995da6b96a730b31c04e6",
+        1
+      ],
+      "7": [
+        "1339eac077057af9d5c7df82363fced712fc835d069d4b2fac7c48b8d6cdccab",
+        2
+      ],
+      "8": [
+        "15015beb7c13fb72b1de4cf41f25fd3e3536491c2a3b32b757b8fc8c6df59787",
+        0
+      ],
+      "9": [
+        "39c2f292b4a66e2d4788783627899348748e59ddb350db250b1a03ffc6e1f36b",
+        0
+      ]
+    },
+    "r20_state_sha256": "b2b94e493e7f1a0bca76ffe493d9b125bd09eb11b4fff67a10a9e11db0c94be7",
+    "r21_clients_sha256": "1dc56284fdfbaa47a21ddca115252ad17c0fad130eb31887b0be469157651202",
+    "r21_inputs_sha256": "f89042e711ed45200885cd1820f935abb9381dec7013046af6001505ebab7aa8",
+    "r22_row_sha256": "02390a12c6ae61abb49b23d71b01ee349d2a9863d943de9964e658d8c174eed1",
+    "shared_clients_sha256": "b8bb50942deb5f01282e7d468d0aa15fd70cb7dd016662cc5e6f4d7814b486e9"
+  },
+  "har-r0-clusflot-base": {
+    "clients_sha256": "0b65d61a9a46bab5f479fcd2720f2a893f4b3fb1a093fda1e45f0c647786c975",
+    "departures": [
+      9,
+      11,
+      12,
+      15,
+      16,
+      18,
+      21,
+      22,
+      24
+    ],
+    "environment": {
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "gpu_uuid_sha256": "07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2",
+      "pot": "0.9.7.post1",
+      "threads": 1,
+      "torch": "2.9.1+cu128"
+    },
+    "initial_model_sha256": "948276c9397174abc9a96df041ba16211796be7907e5170c07beb2b11f150ef4",
+    "lock_sha256": "62af43430fdd5fa5e2969710f2f67268f74144e8b63d27ebb6b035aac1df05ee",
+    "r1_assignments": {
+      "1": [
+        "bd99655dfdd69b1c26acb1cccdc2c7751861dd1b3ca46d1f1163238262e0c7a1",
+        0
+      ],
+      "10": [
+        "574e99ed93861978e0b7e90476492c417858ca20033599286236f869e93024d9",
+        0
+      ],
+      "11": [
+        "824b1ef680b3ad95c4888d69d42dfa5d94119f2fbd7ce2f40d4d9f20082b6182",
+        0
+      ],
+      "12": [
+        "6efabaf99357cb39ad767073cb509e64030143060d5f2800aa01bf80e5033091",
+        0
+      ],
+      "13": [
+        "517ec9eab8a4b01a1b8d8b890b373c4e866f2b4a9234383cc78ed909a298806c",
+        1
+      ],
+      "14": [
+        "d5812946588e31ebf2d954d52fafca8b665cadbb660c6ddd7f85358db64ceee9",
+        0
+      ],
+      "15": [
+        "bff1485d5e3eb881d1bf033910355f6538676484207600723a3ea2516895e118",
+        2
+      ],
+      "16": [
+        "5cb6933f602d5bf85801b1e91970475cd193c17d666dc29930ae1ecc868c838a",
+        1
+      ],
+      "17": [
+        "acb123d5e86ed35b8524128d9669a0f1a1b54feb91a6c4fc71837114fd5990f2",
+        1
+      ],
+      "18": [
+        "9b45ed7b2c88ada68288987ca1a256c7f5719bdfeb6637d2232db165583dda36",
+        2
+      ],
+      "19": [
+        "d00fb89394968fcc12a860ace25bbffb7c50c137b094d689618aa5aafee401a2",
+        1
+      ],
+      "2": [
+        "7cc0c120ccc7460300fd980871bbff6f5ed1ff5aae08cf0d0c8ee9892c243430",
+        0
+      ],
+      "20": [
+        "6baddffb773e2cbd9e1a102ca0d0183f2551f0f999b01f8cc9a556b211fbc869",
+        2
+      ],
+      "21": [
+        "65dec1df336879a1f9c0bd3f45a5a301994ae6905e98bc320f09710cd0547ceb",
+        1
+      ],
+      "22": [
+        "1cf06b52256e5b1d17cc015193e5199ef23380bc723d4514572f8cb23b638059",
+        2
+      ],
+      "23": [
+        "6c478d18125808aa6514867d819262b5142fe28bbea34e628db3f7a5d8343b7e",
+        1
+      ],
+      "24": [
+        "aa2ff18f2341a4a4e814aa265fc7693016947cea4a1679bf0ee82788c52acb1e",
+        1
+      ],
+      "25": [
+        "9d6da6a33974372ef8018b07f06e2c71863f2ab19887a39cb12de0c3ec181057",
+        2
+      ],
+      "26": [
+        "63feb97c00901936c2778118c3503d5000cffed0fb35d460158ffb24efdcfd70",
+        2
+      ],
+      "27": [
+        "8c16f65c6792103c81f1b8d754079f6c1196fbffb654a7a3ad82b4fceb873fdd",
+        2
+      ],
+      "28": [
+        "81dd3f6e2330055ca0108762ea0940227d211518cdcce925df31c3d85d130389",
+        0
+      ],
+      "29": [
+        "f2fd923e830f75c2a4b491f3c57a98c8a05a97922aaad51bf049f68d039030ba",
+        1
+      ],
+      "3": [
+        "d948ba30657284c0c5e1034537d61d5f077476852f26d9f370acc883215b390d",
+        1
+      ],
+      "30": [
+        "998f34d07ffdb56a23ef9a0d08b1c9877396dffd66c85f71d612a7f0e7acdbc4",
+        1
+      ],
+      "4": [
+        "c89ef2cc636373890cfed117cbe9737c01856d5f013863d5d88190e65238ddd0",
+        0
+      ],
+      "5": [
+        "b37df534e9044d2f6151650a5bf5fa78dad578231ef06caf26811129ab4aec6e",
+        0
+      ],
+      "6": [
+        "fd331219fe940281952eecc88f152f7f1cc24b90bf96fb36f7732b8db7136440",
+        2
+      ],
+      "7": [
+        "115ca111bd922e9af7feb9b2d2713d4565e5d7eea56e448cecfc3a0c8974996e",
+        2
+      ],
+      "8": [
+        "a5083ecf2f719af641b5df112a29e1cc25c9c844b705d9b88ed409c725e1d48d",
+        2
+      ],
+      "9": [
+        "94820ec5d2818eec9138a25b02931cc64d6cd242ec785d7c5bdd53db2e0b2f0d",
+        0
+      ]
+    },
+    "r20_state_sha256": "c7ca227761c27b6861896cf3918c43651a8097dc5bf7cb13dda94c270bc0c5ce",
+    "r21_clients_sha256": "e5a0e038b11cac80a8e5f39ad55317849475b6c6669cbc285111df4993813570",
+    "r21_inputs_sha256": "628c3446849f90dfad171468edd8569d95c293e38b6563d7ee2960499cb783a0",
+    "r22_row_sha256": "4b8399c62b8268718336dd1b0f630dc4a0f621521ee13f7e43ef7a6795caa523",
+    "shared_clients_sha256": "14710b9bd3f2adce47c0460781ab809d805ccb14e57ebb09ae0e49657167eda0"
+  },
+  "har-r0-prefix-base": {
+    "clients_sha256": "fa622fd051930165bc13d4ae18f1ca1de38378bd75462eb5e987310cee20a13b",
+    "departures": [
+      9,
+      11,
+      12,
+      15,
+      16,
+      18,
+      21,
+      22,
+      24
+    ],
+    "environment": {
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "gpu_uuid_sha256": "07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2",
+      "pot": "0.9.7.post1",
+      "threads": 1,
+      "torch": "2.9.1+cu128"
+    },
+    "initial_model_sha256": "948276c9397174abc9a96df041ba16211796be7907e5170c07beb2b11f150ef4",
+    "lock_sha256": "62af43430fdd5fa5e2969710f2f67268f74144e8b63d27ebb6b035aac1df05ee",
+    "r1_assignments": {
+      "1": [
+        "bd99655dfdd69b1c26acb1cccdc2c7751861dd1b3ca46d1f1163238262e0c7a1",
+        0
+      ],
+      "10": [
+        "574e99ed93861978e0b7e90476492c417858ca20033599286236f869e93024d9",
+        0
+      ],
+      "11": [
+        "824b1ef680b3ad95c4888d69d42dfa5d94119f2fbd7ce2f40d4d9f20082b6182",
+        0
+      ],
+      "12": [
+        "6efabaf99357cb39ad767073cb509e64030143060d5f2800aa01bf80e5033091",
+        0
+      ],
+      "13": [
+        "517ec9eab8a4b01a1b8d8b890b373c4e866f2b4a9234383cc78ed909a298806c",
+        1
+      ],
+      "14": [
+        "d5812946588e31ebf2d954d52fafca8b665cadbb660c6ddd7f85358db64ceee9",
+        0
+      ],
+      "15": [
+        "bff1485d5e3eb881d1bf033910355f6538676484207600723a3ea2516895e118",
+        2
+      ],
+      "16": [
+        "5cb6933f602d5bf85801b1e91970475cd193c17d666dc29930ae1ecc868c838a",
+        1
+      ],
+      "17": [
+        "acb123d5e86ed35b8524128d9669a0f1a1b54feb91a6c4fc71837114fd5990f2",
+        1
+      ],
+      "18": [
+        "9b45ed7b2c88ada68288987ca1a256c7f5719bdfeb6637d2232db165583dda36",
+        2
+      ],
+      "19": [
+        "d00fb89394968fcc12a860ace25bbffb7c50c137b094d689618aa5aafee401a2",
+        1
+      ],
+      "2": [
+        "7cc0c120ccc7460300fd980871bbff6f5ed1ff5aae08cf0d0c8ee9892c243430",
+        0
+      ],
+      "20": [
+        "6baddffb773e2cbd9e1a102ca0d0183f2551f0f999b01f8cc9a556b211fbc869",
+        2
+      ],
+      "21": [
+        "65dec1df336879a1f9c0bd3f45a5a301994ae6905e98bc320f09710cd0547ceb",
+        1
+      ],
+      "22": [
+        "1cf06b52256e5b1d17cc015193e5199ef23380bc723d4514572f8cb23b638059",
+        2
+      ],
+      "23": [
+        "6c478d18125808aa6514867d819262b5142fe28bbea34e628db3f7a5d8343b7e",
+        1
+      ],
+      "24": [
+        "aa2ff18f2341a4a4e814aa265fc7693016947cea4a1679bf0ee82788c52acb1e",
+        1
+      ],
+      "25": [
+        "9d6da6a33974372ef8018b07f06e2c71863f2ab19887a39cb12de0c3ec181057",
+        2
+      ],
+      "26": [
+        "63feb97c00901936c2778118c3503d5000cffed0fb35d460158ffb24efdcfd70",
+        2
+      ],
+      "27": [
+        "8c16f65c6792103c81f1b8d754079f6c1196fbffb654a7a3ad82b4fceb873fdd",
+        2
+      ],
+      "28": [
+        "81dd3f6e2330055ca0108762ea0940227d211518cdcce925df31c3d85d130389",
+        0
+      ],
+      "29": [
+        "f2fd923e830f75c2a4b491f3c57a98c8a05a97922aaad51bf049f68d039030ba",
+        1
+      ],
+      "3": [
+        "d948ba30657284c0c5e1034537d61d5f077476852f26d9f370acc883215b390d",
+        1
+      ],
+      "30": [
+        "998f34d07ffdb56a23ef9a0d08b1c9877396dffd66c85f71d612a7f0e7acdbc4",
+        1
+      ],
+      "4": [
+        "c89ef2cc636373890cfed117cbe9737c01856d5f013863d5d88190e65238ddd0",
+        0
+      ],
+      "5": [
+        "b37df534e9044d2f6151650a5bf5fa78dad578231ef06caf26811129ab4aec6e",
+        0
+      ],
+      "6": [
+        "fd331219fe940281952eecc88f152f7f1cc24b90bf96fb36f7732b8db7136440",
+        2
+      ],
+      "7": [
+        "115ca111bd922e9af7feb9b2d2713d4565e5d7eea56e448cecfc3a0c8974996e",
+        2
+      ],
+      "8": [
+        "a5083ecf2f719af641b5df112a29e1cc25c9c844b705d9b88ed409c725e1d48d",
+        2
+      ],
+      "9": [
+        "94820ec5d2818eec9138a25b02931cc64d6cd242ec785d7c5bdd53db2e0b2f0d",
+        0
+      ]
+    },
+    "r20_state_sha256": "271ffefc14a882f59d2da7d6c2825d3125f63a117100f621290662e200a175b7",
+    "r21_clients_sha256": "0bb8c7c23fd94ada5dd636d958807b68e4abc70b81037c1c9a13e8fd0aeafb21",
+    "r21_inputs_sha256": "80817538eb7fe39c44f5d18bd0fb6c87964ee84fdb96775f8e64fbd2a272e411",
+    "r22_row_sha256": "639c525a8f32a4284022114fe01ecb1d4e1c91d5b0ab39a08cfa9b470529d905",
+    "shared_clients_sha256": "717784c83edc23b5393487ba88865763ff335ad0c5260c2526e1e8b5e152ee94"
+  },
+  "har-r1-clusflot-base": {
+    "clients_sha256": "6cf0ee998087f4f29cfcd1e6b06d0708a9ff01b68c3e3d36ea7fc5540afad6ec",
+    "departures": [
+      10,
+      13,
+      17,
+      19,
+      20,
+      22,
+      25,
+      28,
+      29
+    ],
+    "environment": {
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "gpu_uuid_sha256": "07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2",
+      "pot": "0.9.7.post1",
+      "threads": 1,
+      "torch": "2.9.1+cu128"
+    },
+    "initial_model_sha256": "0bf8f072a5cfd16af86f2cb786757a7fbc657430457e2b27e9847bac1b8bc581",
+    "lock_sha256": "f0e81f6c2601d5e4aa6631d80ae23b82ccf70a234ef38b575c86abeac39dc278",
+    "r1_assignments": {
+      "1": [
+        "1bf4e4eb9f77b41b348ea7fae10223d1a7d92022cbf578f04e84a68e9d8b2aab",
+        0
+      ],
+      "10": [
+        "40798dd08b04b3aeb69f406385f71ad2373e64bb53062ff59a4b38d8626aa31c",
+        1
+      ],
+      "11": [
+        "b3d19f0a781b0ff1e42cf77570ff985cbc0c83e2b961caa444f0974d304f9796",
+        2
+      ],
+      "12": [
+        "bda99ab697e9764aa85588753a2a9ab14e4e610af30d7114916a0a7550d5232d",
+        2
+      ],
+      "13": [
+        "361ac0faf4a087ccfe01781e31c25245a7cbeec34438fef342bdf31b9eaca2c3",
+        1
+      ],
+      "14": [
+        "72ba6ab38958e88ad9255f0641a3404459724ab47fc95f6bee3b7760a332e7f5",
+        2
+      ],
+      "15": [
+        "f7412d42969b83023ed848605e45aced27bb3d54202597160de0828e66fbc1dc",
+        1
+      ],
+      "16": [
+        "486fcd354b9396732fdaa9431a9093920c64a7680e953f94025e615600db4b60",
+        2
+      ],
+      "17": [
+        "9c83e73aeb976ea9c64c51aac4e0dc3a3fc3c1fa400baf96909f13f70d4fe486",
+        0
+      ],
+      "18": [
+        "a3ec0801c5c702f52042d449ac042587f086c7cbf74a15ce67556414e292455d",
+        2
+      ],
+      "19": [
+        "055c83d609c5a51f375f887bb678b88ca366120bf6b51bb16739057277bed241",
+        0
+      ],
+      "2": [
+        "c3e1c771e9d88d9ac5081fd431c1ca8ea2df0c197aa29c6518ad9f896f2afa82",
+        0
+      ],
+      "20": [
+        "29237ffff6bbe3cb6fc3628671a79cac94666acd82c6ba858f0ff960f32a4b11",
+        2
+      ],
+      "21": [
+        "4f4a2620b155acd71056ed1168bd7772b871a5db7116a7f8a233aba70adcd097",
+        0
+      ],
+      "22": [
+        "0220b59c0a2552931106a3e4490d5d8da2b7668f8dfce125f688ef721a6b002f",
+        2
+      ],
+      "23": [
+        "af8e70c557e4b7536c5864e8026cb6e8856878b9ce014974e37b5520fd6a8b23",
+        1
+      ],
+      "24": [
+        "24c733204c539b6257cc1272b6627f15f5ca45345ab549799277e30fec924003",
+        1
+      ],
+      "25": [
+        "9ade1faa3902ce318cfdb7c4209f3d81805b9386ed68bb4467aacb756928e0c2",
+        2
+      ],
+      "26": [
+        "9362c1be21dfdef4ed737ca1bd1858eb686efc9966d6fa8f219cea708d33cd3b",
+        0
+      ],
+      "27": [
+        "8d7131c6fb359a1bb3a70592eac85b32f813f6e7c25f2e21be92489f273be523",
+        1
+      ],
+      "28": [
+        "af0a8a25792265055c2fb6aa30a518aba006b27da8e7728ed3aee54298d612df",
+        0
+      ],
+      "29": [
+        "721228a7f57ffab738f63394f2862e2563162eae8e70ca8d7db0a075210c6f14",
+        1
+      ],
+      "3": [
+        "0e60b30e6b1e8adbf0236b6809a0fd9f274973a4b36398da8591983d44688dda",
+        1
+      ],
+      "30": [
+        "463720bc3f628593ed7eb63e226743b0784b562b628490570a4c1646b75822d1",
+        0
+      ],
+      "4": [
+        "71fa70a2f706123feb71896d135c9125cd6dad8bc1b29eeea97fe77bd8488b42",
+        0
+      ],
+      "5": [
+        "e696034138e169296f1274b415d1e23f72adda4c35fd834f938e49f7f3e7c21e",
+        0
+      ],
+      "6": [
+        "8af164c227708146baaaa1869255edab522f95122670a976bb8ecf4add91cec8",
+        1
+      ],
+      "7": [
+        "31782e351e976240979470fd2d3216fa8519d9f35c6eb3c45e1ede79ed38782c",
+        1
+      ],
+      "8": [
+        "3c5e8e73a1dde8fa6940ac166dc507ed24a67c3a8d9d0726a8e69a4a2a4bec0c",
+        2
+      ],
+      "9": [
+        "156ca6a33de0e0cc7807374cb985b405b5089ed0606c7386f53384cbc619263b",
+        2
+      ]
+    },
+    "r20_state_sha256": "630fa7bcf388d55a77430f16a53915e1b39962dbfc2d8381d5cef3cac40e080c",
+    "r21_clients_sha256": "a39e086a222fa46197b013c93d941d6b00f64458c24324c1425126f44494f03a",
+    "r21_inputs_sha256": "18db3fe9892d5c2fe89a3a70ce45a9096f4065aaf1a550ae06a40398265336b0",
+    "r22_row_sha256": "800bd22bffca2e2af7317a8aa806a340a71a667e7e177a58ebf2a764fff2d232",
+    "shared_clients_sha256": "882af90521008d3383b5e9a71701285b5b551ebd5038eee31845e7565ea9db68"
+  },
+  "har-r1-prefix-base": {
+    "clients_sha256": "45a18db5e80b051c8bfaa754ac9786faa9b90937a2586b941c9a429e966833ef",
+    "departures": [
+      10,
+      13,
+      17,
+      19,
+      20,
+      22,
+      25,
+      28,
+      29
+    ],
+    "environment": {
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "gpu_uuid_sha256": "07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2",
+      "pot": "0.9.7.post1",
+      "threads": 1,
+      "torch": "2.9.1+cu128"
+    },
+    "initial_model_sha256": "0bf8f072a5cfd16af86f2cb786757a7fbc657430457e2b27e9847bac1b8bc581",
+    "lock_sha256": "f0e81f6c2601d5e4aa6631d80ae23b82ccf70a234ef38b575c86abeac39dc278",
+    "r1_assignments": {
+      "1": [
+        "1bf4e4eb9f77b41b348ea7fae10223d1a7d92022cbf578f04e84a68e9d8b2aab",
+        0
+      ],
+      "10": [
+        "40798dd08b04b3aeb69f406385f71ad2373e64bb53062ff59a4b38d8626aa31c",
+        1
+      ],
+      "11": [
+        "b3d19f0a781b0ff1e42cf77570ff985cbc0c83e2b961caa444f0974d304f9796",
+        2
+      ],
+      "12": [
+        "bda99ab697e9764aa85588753a2a9ab14e4e610af30d7114916a0a7550d5232d",
+        2
+      ],
+      "13": [
+        "361ac0faf4a087ccfe01781e31c25245a7cbeec34438fef342bdf31b9eaca2c3",
+        1
+      ],
+      "14": [
+        "72ba6ab38958e88ad9255f0641a3404459724ab47fc95f6bee3b7760a332e7f5",
+        2
+      ],
+      "15": [
+        "f7412d42969b83023ed848605e45aced27bb3d54202597160de0828e66fbc1dc",
+        1
+      ],
+      "16": [
+        "486fcd354b9396732fdaa9431a9093920c64a7680e953f94025e615600db4b60",
+        2
+      ],
+      "17": [
+        "9c83e73aeb976ea9c64c51aac4e0dc3a3fc3c1fa400baf96909f13f70d4fe486",
+        0
+      ],
+      "18": [
+        "a3ec0801c5c702f52042d449ac042587f086c7cbf74a15ce67556414e292455d",
+        2
+      ],
+      "19": [
+        "055c83d609c5a51f375f887bb678b88ca366120bf6b51bb16739057277bed241",
+        0
+      ],
+      "2": [
+        "c3e1c771e9d88d9ac5081fd431c1ca8ea2df0c197aa29c6518ad9f896f2afa82",
+        0
+      ],
+      "20": [
+        "29237ffff6bbe3cb6fc3628671a79cac94666acd82c6ba858f0ff960f32a4b11",
+        2
+      ],
+      "21": [
+        "4f4a2620b155acd71056ed1168bd7772b871a5db7116a7f8a233aba70adcd097",
+        0
+      ],
+      "22": [
+        "0220b59c0a2552931106a3e4490d5d8da2b7668f8dfce125f688ef721a6b002f",
+        2
+      ],
+      "23": [
+        "af8e70c557e4b7536c5864e8026cb6e8856878b9ce014974e37b5520fd6a8b23",
+        1
+      ],
+      "24": [
+        "24c733204c539b6257cc1272b6627f15f5ca45345ab549799277e30fec924003",
+        1
+      ],
+      "25": [
+        "9ade1faa3902ce318cfdb7c4209f3d81805b9386ed68bb4467aacb756928e0c2",
+        2
+      ],
+      "26": [
+        "9362c1be21dfdef4ed737ca1bd1858eb686efc9966d6fa8f219cea708d33cd3b",
+        0
+      ],
+      "27": [
+        "8d7131c6fb359a1bb3a70592eac85b32f813f6e7c25f2e21be92489f273be523",
+        1
+      ],
+      "28": [
+        "af0a8a25792265055c2fb6aa30a518aba006b27da8e7728ed3aee54298d612df",
+        0
+      ],
+      "29": [
+        "721228a7f57ffab738f63394f2862e2563162eae8e70ca8d7db0a075210c6f14",
+        1
+      ],
+      "3": [
+        "0e60b30e6b1e8adbf0236b6809a0fd9f274973a4b36398da8591983d44688dda",
+        1
+      ],
+      "30": [
+        "463720bc3f628593ed7eb63e226743b0784b562b628490570a4c1646b75822d1",
+        0
+      ],
+      "4": [
+        "71fa70a2f706123feb71896d135c9125cd6dad8bc1b29eeea97fe77bd8488b42",
+        0
+      ],
+      "5": [
+        "e696034138e169296f1274b415d1e23f72adda4c35fd834f938e49f7f3e7c21e",
+        0
+      ],
+      "6": [
+        "8af164c227708146baaaa1869255edab522f95122670a976bb8ecf4add91cec8",
+        1
+      ],
+      "7": [
+        "31782e351e976240979470fd2d3216fa8519d9f35c6eb3c45e1ede79ed38782c",
+        1
+      ],
+      "8": [
+        "3c5e8e73a1dde8fa6940ac166dc507ed24a67c3a8d9d0726a8e69a4a2a4bec0c",
+        2
+      ],
+      "9": [
+        "156ca6a33de0e0cc7807374cb985b405b5089ed0606c7386f53384cbc619263b",
+        2
+      ]
+    },
+    "r20_state_sha256": "2f8e18d4a42704b64bc8ee66e7f95a1ecf688aac9244b8fa4a8851edc85cbf71",
+    "r21_clients_sha256": "9f36d7c0428834ae0222e9a1617596c113023e7c836770c8aad01f5e1b5d9819",
+    "r21_inputs_sha256": "2504e5ec0863fb6f323b496cb5dc06b9a3dd15c308e97d1062a328544016f517",
+    "r22_row_sha256": "10fd64589f35a3cbd20953e97f5555bf01730ac6b5d5abfd4b7644b2fc914274",
+    "shared_clients_sha256": "d38c479bf60da92744155471c1aa014bab971e26be13bd74cf2be2704e021cd8"
+  },
+  "har-r2-clusflot-base": {
+    "clients_sha256": "4e89be1e349080db6b04c0c74c7d18c3e2bc1b4317b5d3bd3583a7942296b677",
+    "departures": [
+      5,
+      6,
+      12,
+      16,
+      20,
+      24,
+      27,
+      29,
+      30
+    ],
+    "environment": {
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "gpu_uuid_sha256": "07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2",
+      "pot": "0.9.7.post1",
+      "threads": 1,
+      "torch": "2.9.1+cu128"
+    },
+    "initial_model_sha256": "3897feee6665b3938c0946d712e95f6a6cd2dd6fbc8b1c46d3d72880ed2ceea3",
+    "lock_sha256": "6c779ed2f9871dc7e2dbb5531c53a01f3cbd08ba571ef4e68f5f5003f1905c0d",
+    "r1_assignments": {
+      "1": [
+        "7f1fcd22423882c2cd06275827b9616aea73c43dc52b24e801e3de3c99401ecd",
+        0
+      ],
+      "10": [
+        "a5d9e773b853e79f64a0d1032e7085f84a9ab74721df73331e9eb78fe461b46f",
+        2
+      ],
+      "11": [
+        "5ea4e0f603b04801cf44a46c85217ffd2ab92be4d1d9517de49aab7a9b7c95c4",
+        1
+      ],
+      "12": [
+        "c58727c60b1456c7c182fef15a7af81e073cf0e7c31c1622298dfd67f9a27374",
+        2
+      ],
+      "13": [
+        "40f49c5587ad6f38c26732f30eebc33a9bf2067bbd94e9084c59d9896d7f374c",
+        1
+      ],
+      "14": [
+        "08adbad81ff0285ee51f3d32fc7d5e2e410f51a2b88a8f3f3597f97d68ffdca2",
+        2
+      ],
+      "15": [
+        "33629fc5edbc54dc76039121ecdcc3e13ba1dba09afa6a288659c085289676b2",
+        1
+      ],
+      "16": [
+        "5978252e7a567160ea8d6f8737fbdb1a2e2f0db6ea75ad9ec5c4e4c4c0ec6f20",
+        0
+      ],
+      "17": [
+        "068e4b5a8138430a6cae400c1945d9a51bef0fccae76eb5f2fdf3ec65fa5e365",
+        0
+      ],
+      "18": [
+        "0fecf415ee2b5f3a46c06ce7bb35d9e41b37ee4aabcef7f2b30ca9a8da250da8",
+        1
+      ],
+      "19": [
+        "1fd6b455acc9ef903cb847a1556b4edb87285affaa854331062b87c276f7e57b",
+        2
+      ],
+      "2": [
+        "4a3acac7510eabf83e78d98afef205914812d05334dba5c638454647dbd3f3ea",
+        1
+      ],
+      "20": [
+        "9b718c411c07c06fb2d2ca0912daf814a85121fd1702f84a6fbae2343c048f89",
+        0
+      ],
+      "21": [
+        "8a19fabe0a4fcb4d9acd9996a9111e6fbc28b9839933a079ac34f23a57a24242",
+        1
+      ],
+      "22": [
+        "845c1e537829c9fb0bb3ab3552dc1a65993d7c5d7176f95d41bbed9738ab6299",
+        0
+      ],
+      "23": [
+        "80c78aa6435712a44132eb5706d816b294926f62d5b213a84c5408689fb161f7",
+        0
+      ],
+      "24": [
+        "2b189baef96c23e39dde994f1ae71718c87a8a59ed973add0771b64928ab6380",
+        2
+      ],
+      "25": [
+        "7a5504d42c66d2380010643568028b97f63816fd3e22c459dc88768f58b3964f",
+        0
+      ],
+      "26": [
+        "f7dde06c540b21d73fa0ed939670089fa2c98303143dbc42be1ca3b922c182c7",
+        0
+      ],
+      "27": [
+        "33babecee818e28fe4cd8da920f0fe580f86abacfb2c17cb73db745fd2be2e5c",
+        1
+      ],
+      "28": [
+        "375c8d032bf447e364a277ede086c467d4ef26630a6572ee7d053c1d2b161a40",
+        2
+      ],
+      "29": [
+        "f37a0d99e1549c7a5f5b5640a3841b2af55824868e86feda2ddd82712b316e8e",
+        2
+      ],
+      "3": [
+        "c2c26cca6a2c1cd321153ab687d3e9ac3c4684f3d65b6cafd6f4b89ecc20df10",
+        0
+      ],
+      "30": [
+        "b756e29837908259cfb6a2dc35b06cb71d816612c0436643b8b9f52a9db99057",
+        1
+      ],
+      "4": [
+        "cc968f0824e7b4d79bd73b5b6d08f4e86d7f069f700d09d4449791246ae7c58f",
+        2
+      ],
+      "5": [
+        "42de911a07a5915e55b8e4ec9ec6af1a8a3ad1fb7770218f8acc57b72cfe7d8a",
+        0
+      ],
+      "6": [
+        "eebb16e613b3cb889e0f36b3034ff2db3e0c1a9d8dd497463d87436b8639be53",
+        1
+      ],
+      "7": [
+        "c2d816f262e89e2ae3a5c58d7cd0c0c5bac726694f251715e16412a925fe0aee",
+        2
+      ],
+      "8": [
+        "b3fdb550e8934750fff83a39ef69c3f128d28c1029beb5c6f5d38a7997680427",
+        1
+      ],
+      "9": [
+        "2b7691d52c66a0bb860452e7ff7d815387b5273b67a20ce215ce66b4df1a0b92",
+        2
+      ]
+    },
+    "r20_state_sha256": "f770efd67098265331f3a0dab5e7c4dbc38418056fee0f07a3555b69cc861f29",
+    "r21_clients_sha256": "a9ad82a891e8de25652222f273cc41311f309b68a7b92c8257177395ea4a1a37",
+    "r21_inputs_sha256": "53b3b15cea20ee31cfe0c5ad9f5002625bf2ff4ffa77c4251e81de1527795eca",
+    "r22_row_sha256": "3329909ce10deca4675dcab83c0845780b33b6ce9d58fe88c2b76ebee353a70f",
+    "shared_clients_sha256": "6f6f570927a170055728803d7b5de044f20d1eadd1cf38e0097268cf31009aad"
+  },
+  "har-r2-prefix-base": {
+    "clients_sha256": "71be7162f470ed72797c2255f9dcf95b8cd33521b6c17333d1d6fba171054dc3",
+    "departures": [
+      5,
+      6,
+      12,
+      16,
+      20,
+      24,
+      27,
+      29,
+      30
+    ],
+    "environment": {
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5060 Ti",
+      "gpu_uuid_sha256": "07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2",
+      "pot": "0.9.7.post1",
+      "threads": 1,
+      "torch": "2.9.1+cu128"
+    },
+    "initial_model_sha256": "3897feee6665b3938c0946d712e95f6a6cd2dd6fbc8b1c46d3d72880ed2ceea3",
+    "lock_sha256": "6c779ed2f9871dc7e2dbb5531c53a01f3cbd08ba571ef4e68f5f5003f1905c0d",
+    "r1_assignments": {
+      "1": [
+        "7f1fcd22423882c2cd06275827b9616aea73c43dc52b24e801e3de3c99401ecd",
+        0
+      ],
+      "10": [
+        "a5d9e773b853e79f64a0d1032e7085f84a9ab74721df73331e9eb78fe461b46f",
+        2
+      ],
+      "11": [
+        "5ea4e0f603b04801cf44a46c85217ffd2ab92be4d1d9517de49aab7a9b7c95c4",
+        1
+      ],
+      "12": [
+        "c58727c60b1456c7c182fef15a7af81e073cf0e7c31c1622298dfd67f9a27374",
+        2
+      ],
+      "13": [
+        "40f49c5587ad6f38c26732f30eebc33a9bf2067bbd94e9084c59d9896d7f374c",
+        1
+      ],
+      "14": [
+        "08adbad81ff0285ee51f3d32fc7d5e2e410f51a2b88a8f3f3597f97d68ffdca2",
+        2
+      ],
+      "15": [
+        "33629fc5edbc54dc76039121ecdcc3e13ba1dba09afa6a288659c085289676b2",
+        1
+      ],
+      "16": [
+        "5978252e7a567160ea8d6f8737fbdb1a2e2f0db6ea75ad9ec5c4e4c4c0ec6f20",
+        0
+      ],
+      "17": [
+        "068e4b5a8138430a6cae400c1945d9a51bef0fccae76eb5f2fdf3ec65fa5e365",
+        0
+      ],
+      "18": [
+        "0fecf415ee2b5f3a46c06ce7bb35d9e41b37ee4aabcef7f2b30ca9a8da250da8",
+        1
+      ],
+      "19": [
+        "1fd6b455acc9ef903cb847a1556b4edb87285affaa854331062b87c276f7e57b",
+        2
+      ],
+      "2": [
+        "4a3acac7510eabf83e78d98afef205914812d05334dba5c638454647dbd3f3ea",
+        1
+      ],
+      "20": [
+        "9b718c411c07c06fb2d2ca0912daf814a85121fd1702f84a6fbae2343c048f89",
+        0
+      ],
+      "21": [
+        "8a19fabe0a4fcb4d9acd9996a9111e6fbc28b9839933a079ac34f23a57a24242",
+        1
+      ],
+      "22": [
+        "845c1e537829c9fb0bb3ab3552dc1a65993d7c5d7176f95d41bbed9738ab6299",
+        0
+      ],
+      "23": [
+        "80c78aa6435712a44132eb5706d816b294926f62d5b213a84c5408689fb161f7",
+        0
+      ],
+      "24": [
+        "2b189baef96c23e39dde994f1ae71718c87a8a59ed973add0771b64928ab6380",
+        2
+      ],
+      "25": [
+        "7a5504d42c66d2380010643568028b97f63816fd3e22c459dc88768f58b3964f",
+        0
+      ],
+      "26": [
+        "f7dde06c540b21d73fa0ed939670089fa2c98303143dbc42be1ca3b922c182c7",
+        0
+      ],
+      "27": [
+        "33babecee818e28fe4cd8da920f0fe580f86abacfb2c17cb73db745fd2be2e5c",
+        1
+      ],
+      "28": [
+        "375c8d032bf447e364a277ede086c467d4ef26630a6572ee7d053c1d2b161a40",
+        2
+      ],
+      "29": [
+        "f37a0d99e1549c7a5f5b5640a3841b2af55824868e86feda2ddd82712b316e8e",
+        2
+      ],
+      "3": [
+        "c2c26cca6a2c1cd321153ab687d3e9ac3c4684f3d65b6cafd6f4b89ecc20df10",
+        0
+      ],
+      "30": [
+        "b756e29837908259cfb6a2dc35b06cb71d816612c0436643b8b9f52a9db99057",
+        1
+      ],
+      "4": [
+        "cc968f0824e7b4d79bd73b5b6d08f4e86d7f069f700d09d4449791246ae7c58f",
+        2
+      ],
+      "5": [
+        "42de911a07a5915e55b8e4ec9ec6af1a8a3ad1fb7770218f8acc57b72cfe7d8a",
+        0
+      ],
+      "6": [
+        "eebb16e613b3cb889e0f36b3034ff2db3e0c1a9d8dd497463d87436b8639be53",
+        1
+      ],
+      "7": [
+        "c2d816f262e89e2ae3a5c58d7cd0c0c5bac726694f251715e16412a925fe0aee",
+        2
+      ],
+      "8": [
+        "b3fdb550e8934750fff83a39ef69c3f128d28c1029beb5c6f5d38a7997680427",
+        1
+      ],
+      "9": [
+        "2b7691d52c66a0bb860452e7ff7d815387b5273b67a20ce215ce66b4df1a0b92",
+        2
+      ]
+    },
+    "r20_state_sha256": "81a510f845b74c662f6507c9f4cd8d1a4d1c849d775657e9c324d62fd1e095f7",
+    "r21_clients_sha256": "369661b248100975bb7f9eb807d15b92dcde0c03bbe3db3611a58940aa925ecb",
+    "r21_inputs_sha256": "e57ba1f1b192785960a627f4600b7d914d95f00223b291550354669d8eb65a03",
+    "r22_row_sha256": "ad0b1690547d0dd8fb4bc049f8d5405720a852d67f539c3ca56e985d1aa8097d",
+    "shared_clients_sha256": "4d73b7061ee060bca613f897c67b6b62d6231ffebd9d71bc099905f943846c3a"
+  }
+}
