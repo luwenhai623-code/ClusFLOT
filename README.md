@@ -4,6 +4,7 @@
 
 后续 HAR 实验统一使用 [Step 16 冻结清单](artifacts/step16/har_split_clean.json)。旧随机划分存在大量相邻窗口重叠，保留历史结果仅供追溯。新实验请使用下列各阶段目录中的运行入口与核验脚本。
 
+- [Step 18 · HAR 与 CIFAR-10 双数据集消融](artifacts/step18/report.md) · [下载归档](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/step18-ablations)
 - [Step 17 · HAR 六方法基准](artifacts/step17/report.md) · [下载归档](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/step17-har-clean)
 - [Step 16 · HAR 时间块划分与四组对照](artifacts/step16/report.md) · [下载归档](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/step16-har-clean)
 - [Day 4 · Step 3–15 历史诊断](artifacts/day4/hotfix/README.md) · [下载归档](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/day4-diagnostics-steps3-15)

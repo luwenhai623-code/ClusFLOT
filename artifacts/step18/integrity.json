@@ -1,0 +1,298 @@
+{
+  "lock_sha256": "3aa61130e4f57b753c3dc8c859de1b514a0f6f63d0cafa3ddb83a8763e119cea",
+  "har_sha256": "634a02ad6637be1aa72c0980a21512c2099b9b92a85da31c5576791096656e46",
+  "cells": 16,
+  "rounds": 640,
+  "client_rounds": 19200,
+  "reused": 6,
+  "new": 10,
+  "checks": {
+    "har-prefix": {
+      "settings": {
+        "mapping": "prefix",
+        "alpha": 0.5,
+        "sar_lambda": 1.0,
+        "migration": true,
+        "reset": true,
+        "gated": true,
+        "detector": true
+      },
+      "first_flag": 7,
+      "source": "Step 16 / Clustered-Prefix",
+      "r1_assignments_equal": 30,
+      "r1_pre_correct_counts_equal": 30,
+      "r1_to_40_alarms": 18,
+      "r1_to_40_moves": 8,
+      "equal_preintervention_client_rounds": 30
+    },
+    "har-dense": {
+      "settings": {
+        "mapping": "dense",
+        "alpha": 0.5,
+        "sar_lambda": 1.0,
+        "migration": true,
+        "reset": true,
+        "gated": true,
+        "detector": true
+      },
+      "first_flag": 21,
+      "source": "Step 16 / ClusFLOT-DenseOT-ClusterMean",
+      "r1_assignments_equal": 30,
+      "r1_pre_correct_counts_equal": 30,
+      "r1_to_40_alarms": 13,
+      "r1_to_40_moves": 7,
+      "equal_preintervention_client_rounds": 30
+    },
+    "har-full": {
+      "settings": {
+        "mapping": "injective",
+        "alpha": 0.5,
+        "sar_lambda": 1.0,
+        "migration": true,
+        "reset": true,
+        "gated": true,
+        "detector": true
+      },
+      "first_flag": 8,
+      "source": "Step 16 / ClusFLOT-Unified",
+      "r1_assignments_equal": 30,
+      "r1_pre_correct_counts_equal": 30,
+      "r1_to_40_alarms": 11,
+      "r1_to_40_moves": 6,
+      "equal_preintervention_client_rounds": 240
+    },
+    "har-no-sar": {
+      "settings": {
+        "mapping": "injective",
+        "alpha": 0.5,
+        "sar_lambda": 0.0,
+        "migration": true,
+        "reset": true,
+        "gated": true,
+        "detector": true
+      },
+      "first_flag": 8,
+      "source": "Step 18",
+      "r1_assignments_equal": 30,
+      "r1_pre_correct_counts_equal": 30,
+      "r1_to_40_alarms": 15,
+      "r1_to_40_moves": 9
+    },
+    "har-constant": {
+      "settings": {
+        "mapping": "injective",
+        "alpha": 0.5,
+        "sar_lambda": 1.0,
+        "migration": true,
+        "reset": true,
+        "gated": false,
+        "detector": true
+      },
+      "first_flag": 8,
+      "source": "Step 18",
+      "r1_assignments_equal": 30,
+      "r1_pre_correct_counts_equal": 30,
+      "r1_to_40_alarms": 11,
+      "r1_to_40_moves": 6,
+      "equal_preintervention_client_rounds": 240
+    },
+    "har-none": {
+      "settings": {
+        "mapping": "injective",
+        "alpha": 0.5,
+        "sar_lambda": 1.0,
+        "migration": false,
+        "reset": false,
+        "gated": false,
+        "detector": true
+      },
+      "first_flag": 8,
+      "source": "Step 18",
+      "r1_assignments_equal": 30,
+      "r1_pre_correct_counts_equal": 30,
+      "r1_to_40_alarms": 8,
+      "r1_to_40_moves": 0,
+      "equal_preintervention_client_rounds": 240
+    },
+    "har-mig": {
+      "settings": {
+        "mapping": "injective",
+        "alpha": 0.5,
+        "sar_lambda": 1.0,
+        "migration": true,
+        "reset": false,
+        "gated": false,
+        "detector": true
+      },
+      "first_flag": 8,
+      "source": "Step 18",
+      "r1_assignments_equal": 30,
+      "r1_pre_correct_counts_equal": 30,
+      "r1_to_40_alarms": 11,
+      "r1_to_40_moves": 6,
+      "equal_preintervention_client_rounds": 240
+    },
+    "har-reset": {
+      "settings": {
+        "mapping": "injective",
+        "alpha": 0.5,
+        "sar_lambda": 1.0,
+        "migration": false,
+        "reset": true,
+        "gated": true,
+        "detector": true
+      },
+      "first_flag": 8,
+      "source": "Step 18",
+      "r1_assignments_equal": 30,
+      "r1_pre_correct_counts_equal": 30,
+      "r1_to_40_alarms": 8,
+      "r1_to_40_moves": 0,
+      "equal_preintervention_client_rounds": 240
+    },
+    "cifar-prefix": {
+      "settings": {
+        "mapping": "prefix",
+        "alpha": 0.7,
+        "sar_lambda": 0.01,
+        "migration": true,
+        "reset": true,
+        "gated": true,
+        "detector": true
+      },
+      "first_flag": 9,
+      "source": "Day 5 / cifar-prefix",
+      "r1_assignments_equal": 30,
+      "r1_pre_correct_counts_equal": 30,
+      "r1_to_40_alarms": 15,
+      "r1_to_40_moves": 8,
+      "equal_preintervention_client_rounds": 30
+    },
+    "cifar-dense": {
+      "settings": {
+        "mapping": "dense",
+        "alpha": 0.7,
+        "sar_lambda": 0.01,
+        "migration": true,
+        "reset": true,
+        "gated": true,
+        "detector": true
+      },
+      "first_flag": 12,
+      "source": "Step 18",
+      "r1_assignments_equal": 30,
+      "r1_pre_correct_counts_equal": 30,
+      "r1_to_40_alarms": 28,
+      "r1_to_40_moves": 19,
+      "equal_preintervention_client_rounds": 30
+    },
+    "cifar-full": {
+      "settings": {
+        "mapping": "injective",
+        "alpha": 0.7,
+        "sar_lambda": 0.01,
+        "migration": true,
+        "reset": true,
+        "gated": true,
+        "detector": true
+      },
+      "first_flag": 9,
+      "source": "Day 4 final / seed-42",
+      "r1_assignments_equal": 30,
+      "r1_pre_correct_counts_equal": 30,
+      "r1_to_40_alarms": 9,
+      "r1_to_40_moves": 7,
+      "equal_preintervention_client_rounds": 270
+    },
+    "cifar-no-sar": {
+      "settings": {
+        "mapping": "injective",
+        "alpha": 0.7,
+        "sar_lambda": 0.0,
+        "migration": true,
+        "reset": true,
+        "gated": true,
+        "detector": true
+      },
+      "first_flag": 10,
+      "source": "Day 5 / cifar-no-sar",
+      "r1_assignments_equal": 30,
+      "r1_pre_correct_counts_equal": 30,
+      "r1_to_40_alarms": 8,
+      "r1_to_40_moves": 7
+    },
+    "cifar-constant": {
+      "settings": {
+        "mapping": "injective",
+        "alpha": 0.7,
+        "sar_lambda": 0.01,
+        "migration": true,
+        "reset": true,
+        "gated": false,
+        "detector": true
+      },
+      "first_flag": 9,
+      "source": "Step 18",
+      "r1_assignments_equal": 30,
+      "r1_pre_correct_counts_equal": 30,
+      "r1_to_40_alarms": 9,
+      "r1_to_40_moves": 7,
+      "equal_preintervention_client_rounds": 270
+    },
+    "cifar-none": {
+      "settings": {
+        "mapping": "injective",
+        "alpha": 0.7,
+        "sar_lambda": 0.01,
+        "migration": false,
+        "reset": false,
+        "gated": false,
+        "detector": true
+      },
+      "first_flag": 9,
+      "source": "Step 18",
+      "r1_assignments_equal": 30,
+      "r1_pre_correct_counts_equal": 30,
+      "r1_to_40_alarms": 9,
+      "r1_to_40_moves": 0,
+      "equal_preintervention_client_rounds": 270
+    },
+    "cifar-mig": {
+      "settings": {
+        "mapping": "injective",
+        "alpha": 0.7,
+        "sar_lambda": 0.01,
+        "migration": true,
+        "reset": false,
+        "gated": false,
+        "detector": true
+      },
+      "first_flag": 9,
+      "source": "Step 18",
+      "r1_assignments_equal": 30,
+      "r1_pre_correct_counts_equal": 30,
+      "r1_to_40_alarms": 10,
+      "r1_to_40_moves": 8,
+      "equal_preintervention_client_rounds": 270
+    },
+    "cifar-reset": {
+      "settings": {
+        "mapping": "injective",
+        "alpha": 0.7,
+        "sar_lambda": 0.01,
+        "migration": false,
+        "reset": true,
+        "gated": true,
+        "detector": true
+      },
+      "first_flag": 9,
+      "source": "Step 18",
+      "r1_assignments_equal": 30,
+      "r1_pre_correct_counts_equal": 30,
+      "r1_to_40_alarms": 8,
+      "r1_to_40_moves": 0,
+      "equal_preintervention_client_rounds": 270
+    }
+  },
+  "worker_sha256": "6d1cb9380c68bea05b90c67f486352e70bac0ab6c3ccb40c8f60485858ccfaf2"
+}
