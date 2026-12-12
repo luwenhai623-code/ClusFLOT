@@ -3,6 +3,7 @@ from pathlib import Path
 from hashlib import sha256
 import argparse
 import json
+from shutil import copyfile
 from zipfile import ZipFile, ZIP_DEFLATED
 
 HERE=Path(__file__).resolve().parent
@@ -29,7 +30,13 @@ def package(out):
         for f in files:
             if sha256(z.read(str(f.relative_to(ROOT).as_posix()))).digest()!=sha256(f.read_bytes()).digest():
                 raise ValueError(f"ZIP mismatch for {f.name}")
-    out.with_name("SHA256SUMS").write_text(f"{sha256(out.read_bytes()).hexdigest()}  {out.name}\n")
+    assets=[out]
+    for figure in sorted((RESULT/"figures").glob("*.pdf")):
+        target=out.with_name(figure.name)
+        copyfile(figure,target)
+        assets.append(target)
+    out.with_name("SHA256SUMS").write_text("".join(
+        f"{sha256(asset.read_bytes()).hexdigest()}  {asset.name}\n" for asset in assets))
     print(f"{out.name}: {len(files)} verified members, {out.stat().st_size} bytes")
 
 

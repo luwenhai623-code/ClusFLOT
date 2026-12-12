@@ -1,0 +1,166 @@
+{
+  "new_cells": 21,
+  "full_reused": 2,
+  "new_rounds": 720,
+  "sha256": {
+    "cifar-full": {
+      "clients.jsonl": "d86bce9062481c0ed6ea3661326cec1e4d74c081ca175bd370b49cfd0769a43d",
+      "config.json": "a2851fa9e593c962e0f1b61047d3177a0e139cabaf89bdcdc1dc1e3d98d1c093",
+      "rounds.csv": "a274c64c75c84625207fc29c51d4d032b692f75abee030aa22bee2954daac4af",
+      "summary.json": "55b71d71687e5b395bfa8682e5e536f329a5d0edebdefdc7c162af73b71be370"
+    },
+    "har-full": {
+      "clients.jsonl": "ff891bffdf5bb54e379e4db59e4a3aca66a1e663938eecd800a68e53f92771a0",
+      "config.json": "0c22d01105f4f76f7f6428474a218afd2eef48a774211767bd4d5cbe6015a39b",
+      "rounds.csv": "fefb1eca62bf6dcd8b673018b1c17526666e56730a580c841f7b62e35de83cf6",
+      "summary.json": "2cc0f1ba59dcbc1dd499aa210dd24a4473402d4a81e9fdb5e2bffc188c658c2b"
+    },
+    "har-no-clustering": {
+      "clients.jsonl": "2d714ae2736be6db72ecc644bb7133aff3f03627a78533966e0d2586affd18bc",
+      "config.json": "18c8228a0056623c0485f818de94d810fe3069c5196d679e39a13f59a6b34a05",
+      "rounds.csv": "a8284ab9f255294025cf7ddbb8122f2114caed931cb331a8a7210815e9d0b51d",
+      "run.log": "03b27ae5721ab5a4e88db1e90fe5252b797c94fad5d9735b50304b84f2c66a49",
+      "summary.json": "5e29734c27109894b58811c8bd7fb2c67cc29e3b5c5a660347de28d972e9eb98"
+    },
+    "har-no-drift": {
+      "clients.jsonl": "a36f9ba75536ff9e100df70aad7c6a75425b9f442b41dc6b49bebdc0fcc3311c",
+      "config.json": "401e8b06f69818522c6e0e2a5c4417819109d34aae1be6c0dc93d4753c9c81d8",
+      "rounds.csv": "4f41e91b0c87e829eebc3c07ad01dd35c38b85ff288acf3b2be329d2ddfff13b",
+      "run.log": "58268c79747ff2178c2d88c25e4aa82fa4337900b869eeccae2657bf3317de5d",
+      "summary.json": "9c0d77eed4d06695a498ee8d4538dd47930af2593f9daa5b39318e155313c7af"
+    },
+    "har-no-sar": {
+      "clients.jsonl": "01f8ddaf252796bb6fcf08c4c2a3b15ab3e9d953e515596366bc50bd0e2dfe6c",
+      "config.json": "7e83505a4ccdd49a88e2986ba3e1f1c9395a67bff2578fd907ca2ada8e69b0b2",
+      "rounds.csv": "94dc474ba2497cf84ac79f23d92d60ecb2aa4a99f5a39f49d734d9827e7e4b8d",
+      "run.log": "19f2a1e944ea510e67fd9c62b05d557ade0f277b6e5c555d08ec0255d2b8af0b",
+      "summary.json": "d168da88b59f45f23daba31bc61a8810d7b277ef1e068213d39eba1b29f35339"
+    },
+    "har-prefix": {
+      "clients.jsonl": "042787fbb83cc734ad4a59c2daf1d58a08cb1ee573bed44eec8dc60b3a91be78",
+      "config.json": "4367c74c8ef8bc9c9032f0a531385d83aea249a46f5eba4a700ebbb665f17541",
+      "rounds.csv": "68667d931fb850c90c1ec365af00fa2a9fff927e8abcce8fc3c3113872efc545",
+      "run.log": "85ab00bbfd10e3831ed3bbcde99c38377f9dbe4db8eacf9328f0511216fd3ec1",
+      "summary.json": "4e203bf5693a09cadb367b4ad2eaa2a7d62121da744d1cf832d688961655d453"
+    },
+    "cifar-no-clustering": {
+      "clients.jsonl": "634d6719eeca515a8a834a57c8275ef25a75122930f60246a6770e50a47b278d",
+      "config.json": "5ea51ee40030674c471dfb3c8a75b957b83db9a7cfe6545413add4c28586f40f",
+      "rounds.csv": "06dbbbcab3194c9ce3b096c9c4b28b825e6be1a4b10424092a8256eeb461ce44",
+      "run.log": "04ece091ed6480ce8eb39701ddead1d238e6a55d16730f7052e930b1606187a3",
+      "summary.json": "f8b507a7d54d55eef7fced39382e5e5a79811c1ec9c00957e2723c8a4d5d7e24"
+    },
+    "cifar-no-drift": {
+      "clients.jsonl": "e3db5e9e9e57bd308c61d0ef1615aeabe9fb48966b5b9f3bbaa91205d942d57d",
+      "config.json": "a3d4bdefa64b6568542db06ce017138c2d11b92b38fa09286450ed8dc12c6148",
+      "rounds.csv": "ba9fb57a23edcc254047ccba3537da123cc48eaa692290473d7601c8217a25a2",
+      "run.log": "f15b7a086fcff2f9b380a89358c8d2a1e4d08ad4e7d3da109f3c25f08fccfd5f",
+      "summary.json": "355fc8f56fb76413f0d515d3affaa4c7700596e6d1c3533f8b0e51fc061d35ca"
+    },
+    "cifar-no-sar": {
+      "clients.jsonl": "b557347c77d8e2592fee870a51af8718db8813f8460bb126aa1302e673823929",
+      "config.json": "850867836ae12a014b545413e8e38995ddbbcda0a9d046dd8679792866e5c7b0",
+      "rounds.csv": "ef8b9f71a25f9d1ab0fa91b89b4f7149335e8e93f35764b757f8b4e416453250",
+      "run.log": "fddb98c2806a746055d6e7ca2e2cf59b8ffd8c5cc1d2f4e8f3ee5fff526f0528",
+      "summary.json": "f0fcb3e25f0adf59931df624e92a872b0fff31a03ebc69e4661b1e8a01271e31"
+    },
+    "cifar-prefix": {
+      "clients.jsonl": "22147b56caaf0c6a4086c52103588bc1634add3d80842c3ca6f70c7ce72809b5",
+      "config.json": "ddf1e92db84af2d3d3ea3809c7bb05099d271b9f9e2dc2133c35c0d4782a68a3",
+      "rounds.csv": "d87ce50e1b36337fee02ba8fa5f22949ffd651bea3862271c2494385f7beae2e",
+      "run.log": "b4c52a19b1b61fb908d4851768ab31941112ffb665437325d922d7a98a93ac35",
+      "summary.json": "5dc07dc1cf10edf5a7ffaab228227290b0784517e7a3edc52a12422db2b3e226"
+    },
+    "scale-20-clusflot": {
+      "clients.jsonl": "f1bfdc703532c82b8fd556cace07afd1daa3c53d4a7a56a60d0974451713fc7a",
+      "config.json": "fc412529881c87a88a91839ecadf0e166be102ee10ddd2526c78545a86ea8ff5",
+      "rounds.csv": "0e348df73a64e778c7da523d339dfa45dc0afc6d1c47a1b17c1081c694abddff",
+      "run.log": "b7c92741b888c6859314e2936d0df119de695c6b2654c0cd423441a67c6f4154",
+      "summary.json": "3de1cd69fc20877609eb19db035e572f8b561785f1d95335d40190b07e0c27bd"
+    },
+    "scale-20-subflot": {
+      "clients.jsonl": "87b9e7755de3aa9967531913ab27105850b597442ce3f941c7139128dba5a998",
+      "config.json": "cf05ab2bb8dafccb8c73c98ff73f101bd583e7e40b31a91b580602ad73e438f1",
+      "rounds.csv": "13cccc71bb36d6f29e19c49c9ece725645c8171e1dc110a0589d9e1ac94c8c06",
+      "run.log": "70fae135f645acb4eeecb1cd308ef49f0056b88492edc1115f1151c057a815b6",
+      "summary.json": "79254bbce4d1ca97689d6ce71bacc4d3a84616d44636a235f0bf6dbd2e21ac25"
+    },
+    "scale-50-clusflot": {
+      "clients.jsonl": "2cbf33eda6906254fe725e658b9e4402682d422cc9e37ab29a96a7067a488fd5",
+      "config.json": "9a70f74268338a5bd3b1d1323d5cbf93b874eb65cf76b8984ba70cca7bb80a49",
+      "rounds.csv": "db4a6c19c047e3c37bd11bedddb2a4b1a077ca15d729e74911006f9804ab8e3f",
+      "run.log": "4ab6d45668a75539b92c099f63632a5274fb9dcc219e011268c0ea0b4e88f485",
+      "summary.json": "2e77e0cc95ffb647fbe0b28cddf89e8141db087f77e227e15bbe15e63dfef1c0"
+    },
+    "scale-50-subflot": {
+      "clients.jsonl": "0b876ee7b418d0dbb2183fc5031731716285844f792d5b116f8c72f54344db2b",
+      "config.json": "56d6da77582f28eac49740400220131d08e0821283660ae2082b188df680e44c",
+      "rounds.csv": "02b810d054921bed43c34064e50555a2e4379f100b16b6e23aa708d8b3b8655e",
+      "run.log": "a763e2610d692c90fdc4ed1d03f246832d3bb02294f2f57b372f3270a187422c",
+      "summary.json": "172e78f325975d6d5a6af8c19043e9a4889d4f7a06cbf21b552456a24abac423"
+    },
+    "scale-100-clusflot": {
+      "clients.jsonl": "cb77ed058701c95c1a52b031b8a41858438224b2751bd85a0c8f3e890f39b8cd",
+      "config.json": "e6c49d1fd5d7c787d7c65c96e54987b284b8707942a2e7ecdbfec4367eac7710",
+      "rounds.csv": "ae77efb9a717b67d914dfcf9a3c2ada2372b83b5a5978c154547eafbfd38fcd8",
+      "run.log": "78b8bb5593fbb6c6294c4a14832cfc8d0395ee8d688802065d9aa4578216def8",
+      "summary.json": "410fc47d78f672d48b90b3c1d10a416f205dd51db6911ebb337d4ca97900c347"
+    },
+    "scale-100-subflot": {
+      "clients.jsonl": "48fbe66f4c901c320add9dd18ec6fa5bf8cf703aea466379aa036edd234b0559",
+      "config.json": "6852637792f06ca3efc2823c5dfe21f263153ca0a8900c9485c628cc8233e3d2",
+      "rounds.csv": "8d30cca2de881f41917938347534da15db253dcffa18bad75e1f9a04fc13b240",
+      "run.log": "7a40b63efb10177fc7998e262b2da702df4ea0424abc31d87bff6b27a736635d",
+      "summary.json": "185ba50b194df5c558cdbd4babd7be7629b09572fd60360a4a114ca305187141"
+    },
+    "har-P1": {
+      "clients.jsonl": "4d88de846bfefc79f63718f3cc183c51e1a3c5249f5c8924ee9ec2e1b552a241",
+      "config.json": "3342408d43522e63df399ce94e89b742ee50a59b522976196ae4b9cb084fe79d",
+      "rounds.csv": "75cead8e6eb59225e63602db5640df9a7895547cfed47e9c664d4e3bfb9887c1",
+      "run.log": "168bd055bd5977ecf089a7112bd26816dc3513a97a83d095a04d09e7af514658",
+      "summary.json": "b24121b31d671ed97e5f103805da705fb9623cce4b0a1594ebacdc2d662609f2"
+    },
+    "har-P3": {
+      "clients.jsonl": "3f2d311f6bf1095b47bbed32e0a1f0c4ad34d1184aaf6aa033223d563712d615",
+      "config.json": "e051e83697615e4bfd395f3ce394b8bd31df7f9f5d6c977d2af9749e76e0b526",
+      "rounds.csv": "0a3ec8b1b072036279a3b697bb68912e27eb9ed6a380ce60b757d4d71613cc4e",
+      "run.log": "da66f8728ea43acb0338099559f86cb280abaeb48385284d4e32736c815f9978",
+      "summary.json": "d5c8578ed3e1a7a3eb45fc7ddb8091d486f4a6975e8e2ac9099a4670fe4c5b7e"
+    },
+    "har-P10": {
+      "clients.jsonl": "72846b11dbfbe457cefec10345bb2c77b87d20e8bbf2776e36584b5f3b350ce2",
+      "config.json": "4ac1b8a175b7e324809652cd49edbc952cdf162ca316f7fb40c6b82c65a4eb89",
+      "rounds.csv": "e9138cf3a972419e08dd6fce90db0ec3572345842fa927bac28f14c574401a5a",
+      "run.log": "6045d56a1d86da0015196d63e6eb294b44b6b00929f8dc7e8de21ff6b6c2e43f",
+      "summary.json": "8ae1cc54ecea83830634f02647f29299a2de91c3ee6398e9fa22180b99d21003"
+    },
+    "har-P20": {
+      "clients.jsonl": "b9c3e2e66480d9d79e2c6ad9329c0d18431e4622518e240232379a36d17701a5",
+      "config.json": "3b67403c314acb9917338682ac2c086cc06c9a1ea71268a7973806cda09437b0",
+      "rounds.csv": "95a0029f32ac9e6633ac14ace74e77cae27fa14883348b60cc7d6fe91831efcb",
+      "run.log": "7ac3657080f127472de02edbf074fd4555e76f839dfacc738be78e8f0cf4483e",
+      "summary.json": "dd8f163acdc4307a198730676ad047ff4dff3b1237550996e46e91f2bed9bb1a"
+    },
+    "har-k1.5": {
+      "clients.jsonl": "fc40a74a267605d15a02fbd64bfe3301adcedf8d154e4a9378d0558ef9cbfdde",
+      "config.json": "341b7706da7a9cbf9ee9aeed86961a21b65edd0d98be41f12607ec1224991170",
+      "rounds.csv": "431452240870c8440217b5f87bbd912fe1525bf82ef445639aa3b34d0ce207e1",
+      "run.log": "70d5af0dea97b87be5b9550f42bbedb4c1d7a84c0b3a55210325bc2e0d0fab1a",
+      "summary.json": "4f952a7cc5a4349d56b7bad311d5ac06c25327cc6b46bdfe74a3518003749837"
+    },
+    "har-k2.5": {
+      "clients.jsonl": "ca3322122705cc0d55941da61e4a632968b04febcced2ffdb4b96e6d629a092e",
+      "config.json": "edb6bf5a1db9870607fa029c4cacae7502375354507ec5cb662895f2bffc0234",
+      "rounds.csv": "61c8d0e164126f5c89b92eb4a2f76777494f89be91413f7207d66dd2b33e857d",
+      "run.log": "77b501dfaf764a69af79b6eb5d77d1f7bfdd5ec0ed638502dd7a46693c5a3ac7",
+      "summary.json": "66be5a742013d90f0048acf2b03c2a50d17a319f7d521276189e551934c30b99"
+    },
+    "har-k3": {
+      "clients.jsonl": "86f2c95f8778de105e183b0b1a52d636af0d48409afa6f060f627d82f3c61c33",
+      "config.json": "ac37cdc2f9e085eb4fa90f49b707df0830d2578dea62ea20d6751a529c374ab0",
+      "rounds.csv": "3654e487fe91cd3fa27e6ccca4d63e514549f1eb467eba00a8774557f08b951d",
+      "run.log": "013e6f3ccb6df494b270ee10b5fa2d2e7dba6e94febba3f9e5450af29e53b275",
+      "summary.json": "f501646a662b8ba98c5dd9c09ea7dd0a21d30afaf606432cc289d3e86d46488f"
+    }
+  }
+}

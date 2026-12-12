@@ -1,0 +1,21 @@
+["run_cifar_bench.py", "--archive", "C:\\Users\\10152\\clusflot-day4-cifar-gpu.k91sEj-data.tar.gz", "--output", "C:\\Users\\10152\\clusflot-day5-final\\results\\scale-100-subflot", "--scenario", "feature-drift", "--method", "subflot", "--seed", "42", "--rounds", "20", "--drift-after", "10", "--device", "cuda", "--clients", "100", "--optimizer", "sgd", "--lr", "0.01", "--groupnorm", "--sar-lambda", "0.01"]
+feature-drift/subflot/42 r01 acc=0.2011 shift=0.1977 flags=0 moved=0 server=3.119s EMD=800
+feature-drift/subflot/42 r02 acc=0.2144 shift=0.2080 flags=0 moved=0 server=2.232s EMD=800
+feature-drift/subflot/42 r03 acc=0.2145 shift=0.2060 flags=0 moved=0 server=2.378s EMD=800
+feature-drift/subflot/42 r04 acc=0.2236 shift=0.2173 flags=0 moved=0 server=2.253s EMD=800
+feature-drift/subflot/42 r05 acc=0.2241 shift=0.2237 flags=0 moved=0 server=2.223s EMD=800
+feature-drift/subflot/42 r06 acc=0.2292 shift=0.2337 flags=0 moved=0 server=2.233s EMD=800
+feature-drift/subflot/42 r07 acc=0.2278 shift=0.2200 flags=0 moved=0 server=2.131s EMD=800
+feature-drift/subflot/42 r08 acc=0.2362 shift=0.2307 flags=0 moved=0 server=2.183s EMD=800
+feature-drift/subflot/42 r09 acc=0.2337 shift=0.2297 flags=0 moved=0 server=2.380s EMD=800
+feature-drift/subflot/42 r10 acc=0.2441 shift=0.2397 flags=0 moved=0 server=2.204s EMD=800
+feature-drift/subflot/42 r11 acc=0.2327 shift=0.2243 flags=0 moved=0 server=2.134s EMD=800
+feature-drift/subflot/42 r12 acc=0.2344 shift=0.2350 flags=0 moved=0 server=2.236s EMD=800
+feature-drift/subflot/42 r13 acc=0.2580 shift=0.2530 flags=0 moved=0 server=2.155s EMD=800
+feature-drift/subflot/42 r14 acc=0.2428 shift=0.2437 flags=0 moved=0 server=2.350s EMD=800
+feature-drift/subflot/42 r15 acc=0.2589 shift=0.2537 flags=0 moved=0 server=2.215s EMD=800
+feature-drift/subflot/42 r16 acc=0.2570 shift=0.2510 flags=0 moved=0 server=2.205s EMD=800
+feature-drift/subflot/42 r17 acc=0.2659 shift=0.2523 flags=0 moved=0 server=2.212s EMD=800
+feature-drift/subflot/42 r18 acc=0.2640 shift=0.2587 flags=0 moved=0 server=2.168s EMD=800
+feature-drift/subflot/42 r19 acc=0.2720 shift=0.2650 flags=0 moved=0 server=2.264s EMD=800
+feature-drift/subflot/42 r20 acc=0.2775 shift=0.2727 flags=0 moved=0 server=2.263s EMD=800

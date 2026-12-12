@@ -2,6 +2,7 @@
 import csv
 from hashlib import sha256
 import json
+from itertools import permutations
 from math import isclose
 from pathlib import Path
 from statistics import mean, pstdev
@@ -109,6 +110,12 @@ def summarize(path, dataset, method, n, rounds, name, options):
             require(row["emd_solves"]==expected,"OT solve accounting")
         reported_solves+=row["emd_solves"]
     require(reported_solves==summary["total_emd_solves"],"total EMD")
+    first_agreement=None
+    if grouped and n==30:
+        with (FULL[dataset]/"clients.jsonl").open() as original:
+            full_r1=json.loads(original.readline())["clients"]
+        first_agreement=max(sum(full_r1[i]["cluster"]==perm[logs[0]["clients"][i]["cluster"]]
+                                for i in ids) for perm in permutations(range(3)))
     final=rows[-1]
     onset=logs[shift]["clients"]
     needed=reached=ambiguous=evictions=None
@@ -128,8 +135,13 @@ def summarize(path, dataset, method, n, rounds, name, options):
             else:
                 evictions+=int(p["cluster"]!=target)
     last=logs[-1]["clients"]
+    narrow_ids=[i for i,p in last.items() if p["rho"]==.75]
+    # Exclude the R20→21 discontinuity. For scalability the cutoff is R10.
+    narrow_step=mean(abs(logs[t]["clients"][i]["post"]["accuracy"]-
+                         logs[t-1]["clients"][i]["post"]["accuracy"])
+                     for t in range(shift+1,rounds) for i in narrow_ids)
     result=dict(cell=name,dataset=dataset,method=method,N=n,rounds=rounds,drift_round=shift+1,
-                origin=("Day 4 "+TAG if frozen else "Day 5"),pre=final["macro_accuracy_pre"],post=final["macro_accuracy"],
+                origin=("Day 4 "+TAG if frozen else "Day 5"),r1_cluster_agreement_with_full=first_agreement,pre=final["macro_accuracy_pre"],post=final["macro_accuracy"],
                 shifted_post=final["shift_group_accuracy"],onset_post=rows[shift]["shift_group_accuracy"],
                 detected=sum(onset[i]["triggered"] for i in samples) if detector else None,shifted_N=len(samples),
                 target_reached=reached,needs_move=needed,ambiguous_targets=ambiguous,evicted=evictions,
@@ -138,7 +150,8 @@ def summarize(path, dataset, method, n, rounds, name, options):
                 mean_server_s=mean(row["server_s"] for row in rows),total_emd=reported_solves,
                 down_MB_per_round=mean(row["download_bytes"] for row in rows)/1e6,
                 down_MB_per_client_round=mean(row["download_bytes"] for row in rows)/n/1e6,
-                rho075_post=mean(p["post"]["accuracy"] for p in last.values() if p["rho"]==.75))
+                rho075_post=mean(last[i]["post"]["accuracy"] for i in narrow_ids),
+                rho075_mean_abs_post_change_after_shift=narrow_step)
     return result, {f.name:sha256(f.read_bytes()).hexdigest() for f in sorted(path.iterdir()) if f.is_file()}
 
 

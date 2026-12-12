@@ -2,6 +2,7 @@
 
 当前 CIFAR-10 配置冻结在 Step 15：GroupNorm 主干、Sparse OTA、R1 Embedding C、当前簇均值特化方向。Day 4 收官比较固定 seed=42，五方法、三个场景、每场景 40 轮；所有方法共用数据划分、宽度分配和 SGD 训练预算。
 
+- [Day 5 核心消融、可扩展性与敏感性报告](artifacts/day5/README.md) · [复现脚本](scripts/day5/)
 - [Day 4 收官结果与复现](artifacts/day4/final-cifar/README.md)
 - [统一协议与基线适配说明](artifacts/day4/final-cifar/protocol-review.md)
 - [保留的 UCI-HAR 三种子及渐进漂移结果](artifacts/day4/final-cifar/har-retained/README.md)
