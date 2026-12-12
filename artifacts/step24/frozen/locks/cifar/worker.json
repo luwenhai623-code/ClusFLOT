@@ -1,0 +1,62 @@
+{
+  "archive_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+  "cudnn": 91002,
+  "deterministic_cudnn": true,
+  "environment": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "pot": "0.9.7.post1",
+    "threads": 1,
+    "torch": "2.9.1+cu128"
+  },
+  "frozen_sha256": "abc02292af31184228e296b2c9af766cd1b2be096ed34e4451cfa346129a598e",
+  "gpu_uuid_sha256": "07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2",
+  "numpy": "2.4.6",
+  "order": {
+    "0": [
+      "clusflot",
+      "heterofl",
+      "mscfl",
+      "prefix",
+      "subflot",
+      "fedrolex"
+    ],
+    "1": [
+      "mscfl",
+      "prefix",
+      "subflot",
+      "fedrolex",
+      "clusflot",
+      "heterofl"
+    ],
+    "2": [
+      "subflot",
+      "fedrolex",
+      "clusflot",
+      "heterofl",
+      "mscfl",
+      "prefix"
+    ]
+  },
+  "runtime": {
+    "clusflot/baselines/__init__.py": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3",
+    "clusflot/baselines/accounting.py": "8df0dbec9ddc48d7ba54790e5f7e6861c5667d69ab43b80cbd0f02f9d3d5119f",
+    "clusflot/baselines/day4_report.py": "8892587d4dd033ef223f8a96cca3063de3380577b3a3821be0caf47d65e030df",
+    "clusflot/baselines/mscfl.py": "c720c94f529f12caaa6429bbf9d756ad1701be893b4fca8a063f431f174c2a56",
+    "clusflot/baselines/report.py": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98",
+    "clusflot/baselines/slicing.py": "f8a38b303e557c578310c494c07e5582979ea07842fe897b933e28968b14d2d3",
+    "clusflot/baselines/subflot.py": "513d436976286f1bef8e0ba5603cd813f8cc66cc2fa9a3f54ff00521ff8348fb",
+    "clusflot/cifar_split.py": "6e219ad9d8f2b7616cb9ae608e4d862cdaff35ac543bf2e4bfd4c8c0aa829dc9",
+    "clusflot/core/client.py": "61281af437ec6d3b69a7bfb1af8103acd5180567dbfc0532d134fc20e12a3c1a",
+    "clusflot/core/ot_align.py": "9b843ffe5cccc244c683fce9953dfe802ebb971ad84f124ba10ee50bcd5c3410",
+    "clusflot/core/prefix.py": "53a1baa6c4355c54ab0f1d06e4f45e0ac167b24242ad6fd7f0d051584c1fe6d4",
+    "clusflot/core/server.py": "1f4679b408cd6a5ce36a18d8d0a3ca9e82b8ee547f61af12e0bcaf11b4f3d60c",
+    "clusflot/har.py": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5",
+    "clusflot/har_split.py": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01",
+    "clusflot/models/prunable_models.py": "d2f33b33119994bd0d989914d227a44b340d4761aa536cdb6ab20c092bd086b1",
+    "run_cifar_bench.py": "c84f8e9b447f40518ffff3f4bbfc32e9eee90407bc55ae70acbc0cd07dbc5637",
+    "run_har_bench.py": "920cfd4ab6fd6e015c369a5ce805bfd73c382d56677f4c1ff9e461e5046c3ea7",
+    "run_har_smoke.py": "d47f6dc800a6208f1fc63874447609e7598aa853d94cd4ba85560fd20fe5fd44"
+  },
+  "worker_sha256": "abbd0d54703c97563b8d225c3dddc8efa35ef4f99982569b1d1e6d1f319e7813"
+}

@@ -1,0 +1,22 @@
+{
+  "architecture": "AMD64",
+  "bf16": true,
+  "cuda_available": true,
+  "cudnn_deterministic": true,
+  "device": "cuda",
+  "device_count": 1,
+  "differences": [],
+  "environment": {
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "gpu_uuid_sha256": "07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2",
+    "pot": "0.9.7.post1",
+    "threads": 1,
+    "torch": "2.9.1+cu128"
+  },
+  "mode": "strict-hw",
+  "numpy": "2.4.6",
+  "os": "Windows",
+  "os_release": "10",
+  "python": "3.11.16"
+}

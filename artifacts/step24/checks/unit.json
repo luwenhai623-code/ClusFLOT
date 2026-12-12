@@ -1,0 +1,40 @@
+{
+  "names": [
+    "test_alias_file_and_cli (test_anonymity24.Anonymity24.test_alias_file_and_cli)",
+    "test_confirm2_frozen_tau_flat_score (test_step24.Mechanisms24.test_confirm2_frozen_tau_flat_score)",
+    "test_confirm2_frozen_tau_same_cluster_unchanged (test_step24.Mechanisms24.test_confirm2_frozen_tau_same_cluster_unchanged)",
+    "test_confirm2_frozen_tau_single_round_expiry (test_step24.Mechanisms24.test_confirm2_frozen_tau_single_round_expiry)",
+    "test_denominator_and_tamper (test_table24bc.Misspecification.test_denominator_and_tamper)",
+    "test_dual_denominators (test_table24bc.ForkReplay.test_dual_denominators)",
+    "test_empty_and_unreadable (test_anonymity24.Anonymity24.test_empty_and_unreadable)",
+    "test_empty_cluster_purity (test_table24bc.Misspecification.test_empty_cluster_purity)",
+    "test_fingerprints_reject_changes (test_table24bc.ForkReplay.test_fingerprints_reject_changes)",
+    "test_grouped_statistics (test_table24bc.ForkReplay.test_grouped_statistics)",
+    "test_historical_two_wave_scores (test_table24a.Replay24A.test_historical_two_wave_scores)",
+    "test_k_misspec_clusters_and_emd (test_step24.Mechanisms24.test_k_misspec_clusters_and_emd)",
+    "test_overlap_discount (test_table24bc.Misspecification.test_overlap_discount)",
+    "test_paired_matrix (test_portable24.PortableTests.test_paired_matrix)",
+    "test_paths_lines_and_neutral_source (test_anonymity24.Anonymity24.test_paths_lines_and_neutral_source)",
+    "test_portable_env_mode (test_portable24.PortableTests.test_portable_env_mode)",
+    "test_r21_swap_policy_switch (test_step24.Mechanisms24.test_r21_swap_policy_switch)",
+    "test_readme_logs_and_account_forms (test_anonymity24.Anonymity24.test_readme_logs_and_account_forms)",
+    "test_reference_rosters (test_table24bc.ForkReplay.test_reference_rosters)",
+    "test_replayed_reference (test_table24bc.ForkReplay.test_replayed_reference)",
+    "test_state_machine_and_equal_threshold (test_table24a.Replay24A.test_state_machine_and_equal_threshold)",
+    "test_summary_keeps_holdouts_separate (test_table24a.Replay24A.test_summary_keeps_holdouts_separate)",
+    "test_switch_and_tie (test_table24bc.ForkReplay.test_switch_and_tie)",
+    "test_target_mapping_and_reached_once (test_table24a.Replay24A.test_target_mapping_and_reached_once)",
+    "test_tolerance_is_not_accuracy_tuning (test_portable24.PortableTests.test_tolerance_is_not_accuracy_tuning)",
+    "test_zip_replay_no_extraction (test_anonymity24.Anonymity24.test_zip_replay_no_extraction)"
+  ],
+  "passed": true,
+  "required": [
+    "test_confirm2_frozen_tau_flat_score",
+    "test_confirm2_frozen_tau_single_round_expiry",
+    "test_confirm2_frozen_tau_same_cluster_unchanged",
+    "test_r21_swap_policy_switch",
+    "test_k_misspec_clusters_and_emd",
+    "test_portable_env_mode"
+  ],
+  "tests": 26
+}

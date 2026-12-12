@@ -1,0 +1,27 @@
+{
+  "architecture": "arm64",
+  "bf16": false,
+  "cuda_available": false,
+  "cudnn_deterministic": true,
+  "device": "cpu",
+  "device_count": 0,
+  "differences": [
+    "cuda",
+    "gpu",
+    "gpu_uuid_sha256",
+    "torch"
+  ],
+  "environment": {
+    "cuda": null,
+    "gpu": null,
+    "gpu_uuid_sha256": null,
+    "pot": "0.9.7.post1",
+    "threads": 1,
+    "torch": "2.11.0"
+  },
+  "mode": "portable",
+  "numpy": "2.4.6",
+  "os": "Darwin",
+  "os_release": "25.0.0",
+  "python": "3.11.15"
+}

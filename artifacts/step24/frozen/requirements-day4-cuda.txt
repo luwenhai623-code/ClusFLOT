@@ -1,0 +1,8 @@
+# Observed Day 4 CUDA environment; Python 3.11.16, Windows x64.
+# PyTorch CUDA wheels may need the corresponding cu128 package index.
+torch==2.9.1+cu128
+torchvision==0.24.1+cu128
+POT==0.9.7.post1
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1

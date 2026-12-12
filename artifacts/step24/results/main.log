@@ -1,0 +1,731 @@
+ENV {'environment': {'gpu': 'NVIDIA GeForce RTX 5060 Ti', 'torch': '2.9.1+cu128', 'pot': '0.9.7.post1', 'cuda': '12.8', 'threads': 1, 'gpu_uuid_sha256': '07bf9e43e6b6cc3a2d610bca0a137cf155aa4eb991d28fc017cd34bf0bb930b2'}, 'device': 'cuda', 'mode': 'strict-hw', 'python': '3.11.16', 'os': 'Windows', 'os_release': '10', 'architecture': 'AMD64', 'numpy': '2.4.6', 'cuda_available': True, 'device_count': 1, 'cudnn_deterministic': True, 'bf16': True, 'differences': []} {'run24.py': 'd9a89f3a427c528f2c9f257a1db617044e0570964d0c8410c206c79ed43074df', 'mech24.py': '54e02ee1434dab1c0cc9c557d2a034aeb23a988a21fdae67a706ed293240070c', 'mech23.py': '23bd2737e89415c0845e63b740e011935440f7b064e933099aa900e8361b3963', 'locks23.py': 'af9947eaf49fdcf6c8cc8d058627e17a151e48e68805f2a8cb8b254af034729c', 'source24.json': 'ba10a41201077d49c375c7b877fda4e329d345ec872772b76835438fca99d248'}
+DONE machine 3ba010c352a9a761ce1d45b3601d1bfbe818c3b85256d85e690ce3011663c03e
+START har-r0-clusflot-single_tau
+ROUND har 0 clusflot single_tau 1 0.385576 60 0.7385
+ROUND har 0 clusflot single_tau 5 0.679388 0 0.0937
+ROUND har 0 clusflot single_tau 10 0.839483 0 0.0981
+ROUND har 0 clusflot single_tau 15 0.89519 0 0.106
+ROUND har 0 clusflot single_tau 20 0.933701 0 0.0821
+ROUND har 0 clusflot single_tau 21 0.684432 96 0.2284
+ROUND har 0 clusflot single_tau 22 0.70328 54 0.1835
+ROUND har 0 clusflot single_tau 25 0.914833 0 0.1092
+ROUND har 0 clusflot single_tau 30 0.933929 0 0.0901
+ROUND har 0 clusflot single_tau 35 0.948087 0 0.0927
+ROUND har 0 clusflot single_tau 40 0.941824 0 0.0897
+DONE har-r0-clusflot-single_tau e9415b47680cefb0c1510771946b85dbf12cafb033e025526555b60576bdf94b
+START har-r0-clusflot-wave_tau
+ROUND har 0 clusflot wave_tau 1 0.385576 60 0.1642
+ROUND har 0 clusflot wave_tau 5 0.679388 0 0.0777
+ROUND har 0 clusflot wave_tau 10 0.839483 0 0.0854
+ROUND har 0 clusflot wave_tau 15 0.89519 0 0.0775
+ROUND har 0 clusflot wave_tau 20 0.916328 0 0.0899
+ROUND har 0 clusflot wave_tau 21 0.910189 60 0.161
+ROUND har 0 clusflot wave_tau 22 0.92879 0 0.1012
+ROUND har 0 clusflot wave_tau 25 0.941067 0 0.1005
+ROUND har 0 clusflot wave_tau 30 0.945473 0 0.0826
+ROUND har 0 clusflot wave_tau 35 0.953508 0 0.1017
+ROUND har 0 clusflot wave_tau 40 0.95085 0 0.0801
+DONE har-r0-clusflot-wave_tau 4f6765f12d899eaecae706d2e7d5a5b64598f8d745d7040e87164246269b4110
+START har-r0-clusflot-swap
+ROUND har 0 clusflot swap 1 0.385576 60 0.1621
+ROUND har 0 clusflot swap 5 0.679388 0 0.0766
+ROUND har 0 clusflot swap 10 0.839483 0 0.0908
+ROUND har 0 clusflot swap 15 0.89519 0 0.0869
+ROUND har 0 clusflot swap 20 0.933701 0 0.095
+ROUND har 0 clusflot swap 21 0.684432 96 0.2241
+ROUND har 0 clusflot swap 22 0.774497 72 0.1947
+ROUND har 0 clusflot swap 25 0.848093 0 0.1113
+ROUND har 0 clusflot swap 30 0.877371 0 0.0762
+ROUND har 0 clusflot swap 35 0.883739 0 0.096
+ROUND har 0 clusflot swap 40 0.883097 0 0.0814
+DONE har-r0-clusflot-swap 69f85ea6f373ac1b88ac783e9f9de401b4c28f0395089ccbe2741af428a766d8
+START har-r0-clusflot-k2
+ROUND har 0 clusflot k2 1 0.385576 60 0.1552
+ROUND har 0 clusflot k2 5 0.653017 0 0.0931
+ROUND har 0 clusflot k2 10 0.745693 0 0.0962
+ROUND har 0 clusflot k2 15 0.808438 0 0.087
+ROUND har 0 clusflot k2 20 0.816691 0 0.0947
+ROUND har 0 clusflot k2 21 0.663008 74 0.1988
+ROUND har 0 clusflot k2 22 0.768764 28 0.1367
+ROUND har 0 clusflot k2 25 0.825578 0 0.0764
+ROUND har 0 clusflot k2 30 0.846279 0 0.0854
+ROUND har 0 clusflot k2 35 0.856163 0 0.0922
+ROUND har 0 clusflot k2 40 0.84017 0 0.0918
+DONE har-r0-clusflot-k2 34ca7fb1af381261b4f9415178e3c794bf51c980a506cc4f0a01fce4be77cce7
+START har-r0-clusflot-k4
+ROUND har 0 clusflot k4 1 0.385576 60 0.1676
+ROUND har 0 clusflot k4 5 0.67717 0 0.0844
+ROUND har 0 clusflot k4 10 0.836271 8 0.1132
+ROUND har 0 clusflot k4 15 0.886496 8 0.0909
+ROUND har 0 clusflot k4 20 0.931369 0 0.0841
+ROUND har 0 clusflot k4 21 0.690104 114 0.2655
+ROUND har 0 clusflot k4 22 0.787862 64 0.1898
+ROUND har 0 clusflot k4 25 0.88729 0 0.0786
+ROUND har 0 clusflot k4 30 0.920982 0 0.0856
+ROUND har 0 clusflot k4 35 0.931765 0 0.08
+ROUND har 0 clusflot k4 40 0.938913 0 0.083
+DONE har-r0-clusflot-k4 20eed699452bc06935a77b2a2cece0859f84b244c16859027a99f3d79260c714
+START har-r0-prefix-swap
+ROUND har 0 prefix swap 1 0.385576 0 0.1425
+ROUND har 0 prefix swap 5 0.693966 0 0.0862
+ROUND har 0 prefix swap 10 0.822327 0 0.0777
+ROUND har 0 prefix swap 15 0.894846 0 0.0886
+ROUND har 0 prefix swap 20 0.939041 0 0.0897
+ROUND har 0 prefix swap 21 0.687814 0 0.1468
+ROUND har 0 prefix swap 22 0.800898 0 0.0909
+ROUND har 0 prefix swap 25 0.864811 0 0.1057
+ROUND har 0 prefix swap 30 0.89274 0 0.0764
+ROUND har 0 prefix swap 35 0.910068 0 0.1106
+ROUND har 0 prefix swap 40 0.918619 0 0.1037
+DONE har-r0-prefix-swap 0a49c2bed1ee7fb38e02dcb2fa06b6474f8316716cd1b9e9b62afcaf3dcfbf66
+START har-r0-prefix-k2
+ROUND har 0 prefix k2 1 0.385576 0 0.1157
+ROUND har 0 prefix k2 5 0.664745 0 0.0793
+ROUND har 0 prefix k2 10 0.743223 0 0.0845
+ROUND har 0 prefix k2 15 0.820559 0 0.0802
+ROUND har 0 prefix k2 20 0.825829 0 0.0992
+ROUND har 0 prefix k2 21 0.675874 0 0.1236
+ROUND har 0 prefix k2 22 0.796834 0 0.0784
+ROUND har 0 prefix k2 25 0.836112 0 0.0899
+ROUND har 0 prefix k2 30 0.858328 0 0.0781
+ROUND har 0 prefix k2 35 0.862767 0 0.1085
+ROUND har 0 prefix k2 40 0.860381 0 0.0935
+DONE har-r0-prefix-k2 bc0e401bbb7a029aaf86a54e12e644093d171033029ed7fdaf517f8b8a398a45
+START har-r0-prefix-k4
+ROUND har 0 prefix k4 1 0.385576 0 0.1302
+ROUND har 0 prefix k4 5 0.683482 0 0.072
+ROUND har 0 prefix k4 10 0.820103 0 0.0867
+ROUND har 0 prefix k4 15 0.884663 0 0.0907
+ROUND har 0 prefix k4 20 0.933699 0 0.0831
+ROUND har 0 prefix k4 21 0.693895 0 0.2059
+ROUND har 0 prefix k4 22 0.816889 0 0.1086
+ROUND har 0 prefix k4 25 0.871173 0 0.0934
+ROUND har 0 prefix k4 30 0.913312 0 0.0907
+ROUND har 0 prefix k4 35 0.928133 0 0.0867
+ROUND har 0 prefix k4 40 0.925635 0 0.0787
+DONE har-r0-prefix-k4 a59db6e1400db575cd71bf36d708c9bbf927d9fb086a212760edcfe8768b5dc4
+START har-r1-clusflot-single_tau
+ROUND har 1 clusflot single_tau 1 0.388364 60 0.1735
+ROUND har 1 clusflot single_tau 5 0.678767 0 0.0914
+ROUND har 1 clusflot single_tau 10 0.777168 0 0.0894
+ROUND har 1 clusflot single_tau 15 0.841105 0 0.097
+ROUND har 1 clusflot single_tau 20 0.876276 0 0.1029
+ROUND har 1 clusflot single_tau 21 0.639468 96 0.2192
+ROUND har 1 clusflot single_tau 22 0.658573 54 0.1742
+ROUND har 1 clusflot single_tau 25 0.868311 0 0.1112
+ROUND har 1 clusflot single_tau 30 0.901776 0 0.0923
+ROUND har 1 clusflot single_tau 35 0.912517 0 0.0856
+ROUND har 1 clusflot single_tau 40 0.931196 0 0.1025
+DONE har-r1-clusflot-single_tau 800c5e3b6ae345f8d5727d83cc359553afe0a92a82a05e5b04dda615f2ebf01b
+START har-r1-clusflot-wave_tau
+ROUND har 1 clusflot wave_tau 1 0.388364 60 0.1559
+ROUND har 1 clusflot wave_tau 5 0.678767 0 0.0855
+ROUND har 1 clusflot wave_tau 10 0.777168 0 0.0864
+ROUND har 1 clusflot wave_tau 15 0.841105 0 0.086
+ROUND har 1 clusflot wave_tau 20 0.870168 0 0.099
+ROUND har 1 clusflot wave_tau 21 0.882506 60 0.1764
+ROUND har 1 clusflot wave_tau 22 0.873109 0 0.0958
+ROUND har 1 clusflot wave_tau 25 0.890129 0 0.0838
+ROUND har 1 clusflot wave_tau 30 0.89217 0 0.0844
+ROUND har 1 clusflot wave_tau 35 0.912293 0 0.0847
+ROUND har 1 clusflot wave_tau 40 0.929301 6 0.0907
+DONE har-r1-clusflot-wave_tau 487a169fb05e97a27742dbd4739e0a4d94e163e5b6a5243aa0d150cf3ff2c2d4
+START har-r1-clusflot-swap
+ROUND har 1 clusflot swap 1 0.388364 60 0.1814
+ROUND har 1 clusflot swap 5 0.678767 0 0.1181
+ROUND har 1 clusflot swap 10 0.777168 0 0.0953
+ROUND har 1 clusflot swap 15 0.841105 0 0.0939
+ROUND har 1 clusflot swap 20 0.876276 0 0.0983
+ROUND har 1 clusflot swap 21 0.639468 96 0.2088
+ROUND har 1 clusflot swap 22 0.76174 54 0.1653
+ROUND har 1 clusflot swap 25 0.843193 0 0.0785
+ROUND har 1 clusflot swap 30 0.881377 0 0.1069
+ROUND har 1 clusflot swap 35 0.910511 0 0.0845
+ROUND har 1 clusflot swap 40 0.916488 0 0.09
+DONE har-r1-clusflot-swap d87b72da32b96ef0caf762d14fa9248c8c930179d95f086e4cc7b89065f0c897
+START har-r1-clusflot-k2
+ROUND har 1 clusflot k2 1 0.388364 60 0.1582
+ROUND har 1 clusflot k2 5 0.634168 0 0.0779
+ROUND har 1 clusflot k2 10 0.724063 0 0.0856
+ROUND har 1 clusflot k2 15 0.785548 0 0.0849
+ROUND har 1 clusflot k2 20 0.80469 0 0.1286
+ROUND har 1 clusflot k2 21 0.664307 74 0.1673
+ROUND har 1 clusflot k2 22 0.770919 8 0.0962
+ROUND har 1 clusflot k2 25 0.797351 0 0.0927
+ROUND har 1 clusflot k2 30 0.819549 0 0.0936
+ROUND har 1 clusflot k2 35 0.848284 0 0.0869
+ROUND har 1 clusflot k2 40 0.86461 0 0.0957
+DONE har-r1-clusflot-k2 e9534682559e3ebab8b0adb56ef1fdee07377b3752ff73ea4866b94ddcb89b55
+START har-r1-clusflot-k4
+ROUND har 1 clusflot k4 1 0.388364 60 0.1681
+ROUND har 1 clusflot k4 5 0.663215 0 0.0754
+ROUND har 1 clusflot k4 10 0.782001 0 0.0836
+ROUND har 1 clusflot k4 15 0.839265 0 0.0882
+ROUND har 1 clusflot k4 20 0.873761 0 0.0946
+ROUND har 1 clusflot k4 21 0.644826 114 0.2334
+ROUND har 1 clusflot k4 22 0.805585 24 0.1196
+ROUND har 1 clusflot k4 25 0.866502 8 0.1166
+ROUND har 1 clusflot k4 30 0.906574 0 0.0877
+ROUND har 1 clusflot k4 35 0.918356 0 0.0816
+ROUND har 1 clusflot k4 40 0.925381 8 0.095
+DONE har-r1-clusflot-k4 af087e3b7d6109c775181bd82ac190b965d91ab3d00ad2e7b963199c4b57ffd5
+START har-r1-prefix-swap
+ROUND har 1 prefix swap 1 0.388364 0 0.1267
+ROUND har 1 prefix swap 5 0.687216 0 0.0779
+ROUND har 1 prefix swap 10 0.776627 0 0.0775
+ROUND har 1 prefix swap 15 0.847219 0 0.0953
+ROUND har 1 prefix swap 20 0.880302 0 0.0815
+ROUND har 1 prefix swap 21 0.641837 0 0.1486
+ROUND har 1 prefix swap 22 0.767791 0 0.1108
+ROUND har 1 prefix swap 25 0.820796 0 0.0833
+ROUND har 1 prefix swap 30 0.850922 0 0.0804
+ROUND har 1 prefix swap 35 0.864212 0 0.096
+ROUND har 1 prefix swap 40 0.876967 0 0.0845
+DONE har-r1-prefix-swap 4434c88cb4b1b117888a1e7f568f5aad7adcaa03af7b22ab0cfe6092e931b1b8
+START har-r1-prefix-k2
+ROUND har 1 prefix k2 1 0.388364 0 0.1097
+ROUND har 1 prefix k2 5 0.632464 0 0.0782
+ROUND har 1 prefix k2 10 0.725119 0 0.0761
+ROUND har 1 prefix k2 15 0.780617 0 0.0888
+ROUND har 1 prefix k2 20 0.812903 0 0.0791
+ROUND har 1 prefix k2 21 0.66294 0 0.1173
+ROUND har 1 prefix k2 22 0.757146 0 0.0953
+ROUND har 1 prefix k2 25 0.808634 0 0.0914
+ROUND har 1 prefix k2 30 0.811897 0 0.0841
+ROUND har 1 prefix k2 35 0.826358 0 0.084
+ROUND har 1 prefix k2 40 0.853375 0 0.0961
+DONE har-r1-prefix-k2 f41d090a235bba3c739e30ec7f8c36d43e77b044e39b6fd9a328d24dd9696138
+START har-r1-prefix-k4
+ROUND har 1 prefix k4 1 0.388364 0 0.1257
+ROUND har 1 prefix k4 5 0.671082 0 0.0824
+ROUND har 1 prefix k4 10 0.779838 0 0.0869
+ROUND har 1 prefix k4 15 0.844383 0 0.0939
+ROUND har 1 prefix k4 20 0.882009 0 0.1029
+ROUND har 1 prefix k4 21 0.650522 0 0.1649
+ROUND har 1 prefix k4 22 0.788889 0 0.0902
+ROUND har 1 prefix k4 25 0.863618 0 0.1096
+ROUND har 1 prefix k4 30 0.880564 0 0.088
+ROUND har 1 prefix k4 35 0.886484 0 0.0926
+ROUND har 1 prefix k4 40 0.898537 0 0.0804
+DONE har-r1-prefix-k4 59013760322f26c9963aa77ef49a99c80faf7e982da027c37405d2223a09d90e
+START har-r2-clusflot-single_tau
+ROUND har 2 clusflot single_tau 1 0.340511 60 0.1533
+ROUND har 2 clusflot single_tau 5 0.704813 0 0.0952
+ROUND har 2 clusflot single_tau 10 0.802146 0 0.0837
+ROUND har 2 clusflot single_tau 15 0.829982 0 0.1021
+ROUND har 2 clusflot single_tau 20 0.849812 0 0.0848
+ROUND har 2 clusflot single_tau 21 0.658208 96 0.2363
+ROUND har 2 clusflot single_tau 22 0.682493 54 0.1708
+ROUND har 2 clusflot single_tau 25 0.86379 0 0.0946
+ROUND har 2 clusflot single_tau 30 0.89149 6 0.102
+ROUND har 2 clusflot single_tau 35 0.911033 0 0.0792
+ROUND har 2 clusflot single_tau 40 0.91053 0 0.0839
+DONE har-r2-clusflot-single_tau 112ef6ef2b8655b130e64d4ef3c6929e5775d202e10a0ae4f423d49685cc9eb8
+START har-r2-clusflot-wave_tau
+ROUND har 2 clusflot wave_tau 1 0.340511 60 0.1486
+ROUND har 2 clusflot wave_tau 5 0.704813 0 0.0876
+ROUND har 2 clusflot wave_tau 10 0.802146 0 0.0984
+ROUND har 2 clusflot wave_tau 15 0.829982 0 0.0812
+ROUND har 2 clusflot wave_tau 20 0.853353 0 0.0984
+ROUND har 2 clusflot wave_tau 21 0.856595 60 0.1538
+ROUND har 2 clusflot wave_tau 22 0.859457 0 0.1002
+ROUND har 2 clusflot wave_tau 25 0.870585 0 0.0934
+ROUND har 2 clusflot wave_tau 30 0.880427 0 0.0787
+ROUND har 2 clusflot wave_tau 35 0.911352 0 0.0942
+ROUND har 2 clusflot wave_tau 40 0.920122 0 0.0804
+DONE har-r2-clusflot-wave_tau ed67d30386f2bca4684c6fd83cfaf09b2d3119712e0bf501652feaf83d91a720
+START har-r2-clusflot-swap
+ROUND har 2 clusflot swap 1 0.340511 60 0.1877
+ROUND har 2 clusflot swap 5 0.704813 0 0.081
+ROUND har 2 clusflot swap 10 0.802146 0 0.0901
+ROUND har 2 clusflot swap 15 0.829982 0 0.086
+ROUND har 2 clusflot swap 20 0.849812 0 0.0758
+ROUND har 2 clusflot swap 21 0.658208 96 0.2005
+ROUND har 2 clusflot swap 22 0.76343 42 0.1402
+ROUND har 2 clusflot swap 25 0.817392 0 0.0787
+ROUND har 2 clusflot swap 30 0.84429 0 0.0905
+ROUND har 2 clusflot swap 35 0.876451 0 0.1159
+ROUND har 2 clusflot swap 40 0.87913 0 0.086
+DONE har-r2-clusflot-swap e0be1d897e0ecc5878c9f89ba83b1ba3efeaec3cdc57fadee4bc4b67a01b7f3c
+START har-r2-clusflot-k2
+ROUND har 2 clusflot k2 1 0.340511 60 0.1495
+ROUND har 2 clusflot k2 5 0.626265 0 0.092
+ROUND har 2 clusflot k2 10 0.738739 0 0.0803
+ROUND har 2 clusflot k2 15 0.774744 0 0.0942
+ROUND har 2 clusflot k2 20 0.803962 0 0.0819
+ROUND har 2 clusflot k2 21 0.659994 74 0.1803
+ROUND har 2 clusflot k2 22 0.772463 8 0.0918
+ROUND har 2 clusflot k2 25 0.801864 0 0.0774
+ROUND har 2 clusflot k2 30 0.828041 0 0.094
+ROUND har 2 clusflot k2 35 0.836247 0 0.076
+ROUND har 2 clusflot k2 40 0.839759 0 0.0966
+DONE har-r2-clusflot-k2 d4148a50e7ab4d5144a013725b3567d8fd981fc043fafc55156e24fabb3b225e
+START har-r2-clusflot-k4
+ROUND har 2 clusflot k4 1 0.340511 60 0.19
+ROUND har 2 clusflot k4 5 0.704275 0 0.079
+ROUND har 2 clusflot k4 10 0.804915 0 0.0894
+ROUND har 2 clusflot k4 15 0.838565 0 0.0839
+ROUND har 2 clusflot k4 20 0.858609 0 0.0865
+ROUND har 2 clusflot k4 21 0.658492 114 0.2413
+ROUND har 2 clusflot k4 22 0.770995 80 0.2072
+ROUND har 2 clusflot k4 25 0.856525 0 0.0979
+ROUND har 2 clusflot k4 30 0.886638 0 0.1083
+ROUND har 2 clusflot k4 35 0.905014 0 0.0857
+ROUND har 2 clusflot k4 40 0.902419 0 0.1025
+DONE har-r2-clusflot-k4 3708a5af10bf35ef1e2890447b3658459b057b56e6ad69552a0cb79a9b6838fc
+START har-r2-prefix-swap
+ROUND har 2 prefix swap 1 0.340511 0 0.1073
+ROUND har 2 prefix swap 5 0.715253 0 0.1051
+ROUND har 2 prefix swap 10 0.815765 0 0.0979
+ROUND har 2 prefix swap 15 0.833059 0 0.0732
+ROUND har 2 prefix swap 20 0.855818 0 0.0824
+ROUND har 2 prefix swap 21 0.66367 0 0.1444
+ROUND har 2 prefix swap 22 0.740249 0 0.0959
+ROUND har 2 prefix swap 25 0.803129 0 0.1642
+ROUND har 2 prefix swap 30 0.856562 0 0.0826
+ROUND har 2 prefix swap 35 0.882767 0 0.0801
+ROUND har 2 prefix swap 40 0.8837 0 0.1008
+DONE har-r2-prefix-swap a1accd88291ce446b156e69d9df895514b010d08441913595949116fb8f1a1ab
+START har-r2-prefix-k2
+ROUND har 2 prefix k2 1 0.340511 0 0.1073
+ROUND har 2 prefix k2 5 0.637254 0 0.0903
+ROUND har 2 prefix k2 10 0.745632 0 0.0821
+ROUND har 2 prefix k2 15 0.783267 0 0.0916
+ROUND har 2 prefix k2 20 0.810859 0 0.0814
+ROUND har 2 prefix k2 21 0.664935 0 0.1313
+ROUND har 2 prefix k2 22 0.768354 0 0.0765
+ROUND har 2 prefix k2 25 0.81271 0 0.0827
+ROUND har 2 prefix k2 30 0.837218 0 0.0794
+ROUND har 2 prefix k2 35 0.851912 0 0.0785
+ROUND har 2 prefix k2 40 0.85935 0 0.0858
+DONE har-r2-prefix-k2 19cc62307e2e9966d4750607c472c267e04f77686616fa296d359eb2ed0cbdc7
+START har-r2-prefix-k4
+ROUND har 2 prefix k4 1 0.340511 0 0.1053
+ROUND har 2 prefix k4 5 0.707859 0 0.0851
+ROUND har 2 prefix k4 10 0.814245 0 0.0941
+ROUND har 2 prefix k4 15 0.842621 0 0.0983
+ROUND har 2 prefix k4 20 0.860932 0 0.0925
+ROUND har 2 prefix k4 21 0.666031 0 0.1818
+ROUND har 2 prefix k4 22 0.710087 0 0.1322
+ROUND har 2 prefix k4 25 0.795529 0 0.0857
+ROUND har 2 prefix k4 30 0.851786 0 0.0881
+ROUND har 2 prefix k4 35 0.871279 0 0.0816
+ROUND har 2 prefix k4 40 0.865136 0 0.0958
+DONE har-r2-prefix-k4 86a96732f89f7f45ced9d18c3967f917f184508a5ee64bfb883068a5b294323f
+START har-r3-clusflot-single_tau
+ROUND har 3 clusflot single_tau 1 0.427639 60 0.1466
+ROUND har 3 clusflot single_tau 5 0.695866 0 0.0914
+ROUND har 3 clusflot single_tau 10 0.821915 0 0.0768
+ROUND har 3 clusflot single_tau 15 0.885939 0 0.0761
+ROUND har 3 clusflot single_tau 20 0.911379 0 0.0804
+ROUND har 3 clusflot single_tau 21 0.674495 96 0.2105
+ROUND har 3 clusflot single_tau 22 0.698949 54 0.2014
+ROUND har 3 clusflot single_tau 25 0.867157 0 0.084
+ROUND har 3 clusflot single_tau 30 0.873634 0 0.1076
+ROUND har 3 clusflot single_tau 35 0.899389 0 0.0951
+ROUND har 3 clusflot single_tau 40 0.902118 0 0.081
+DONE har-r3-clusflot-single_tau ffe0c6f01a99acf879c4dba8ed65fee7683df14169d2df2ba57cf9e4bdcb6c60
+START har-r4-clusflot-single_tau
+ROUND har 4 clusflot single_tau 1 0.338284 60 0.1603
+ROUND har 4 clusflot single_tau 5 0.665066 0 0.0939
+ROUND har 4 clusflot single_tau 10 0.814655 0 0.0793
+ROUND har 4 clusflot single_tau 15 0.87907 0 0.0919
+ROUND har 4 clusflot single_tau 20 0.89922 0 0.0823
+ROUND har 4 clusflot single_tau 21 0.644283 96 0.211
+ROUND har 4 clusflot single_tau 22 0.653781 54 0.1686
+ROUND har 4 clusflot single_tau 25 0.883847 0 0.0952
+ROUND har 4 clusflot single_tau 30 0.912599 0 0.085
+ROUND har 4 clusflot single_tau 35 0.926979 0 0.0828
+ROUND har 4 clusflot single_tau 40 0.926503 0 0.0784
+DONE har-r4-clusflot-single_tau 16fbf48708f7aaf490fffab26787d38fd87fe26bbbb34cff2e54909638d618ef
+START cifar-r0-clusflot-single_tau
+ROUND cifar 0 clusflot single_tau 1 0.186089 120 0.7385
+ROUND cifar 0 clusflot single_tau 5 0.261595 0 0.37
+ROUND cifar 0 clusflot single_tau 10 0.325802 12 0.3964
+ROUND cifar 0 clusflot single_tau 15 0.352593 0 0.3433
+ROUND cifar 0 clusflot single_tau 20 0.384588 0 0.3872
+ROUND cifar 0 clusflot single_tau 21 0.370702 168 0.8756
+ROUND cifar 0 clusflot single_tau 22 0.37498 24 0.4782
+ROUND cifar 0 clusflot single_tau 25 0.382382 0 0.3827
+ROUND cifar 0 clusflot single_tau 30 0.400411 0 0.3748
+ROUND cifar 0 clusflot single_tau 35 0.421115 0 0.3549
+ROUND cifar 0 clusflot single_tau 40 0.440904 0 0.3998
+DONE cifar-r0-clusflot-single_tau fe1e0746f83eeec50511c19ef5fab4fe1a05e6cbc5e195815b9039f683ee4516
+START cifar-r0-clusflot-wave_tau
+ROUND cifar 0 clusflot wave_tau 1 0.186089 120 0.743
+ROUND cifar 0 clusflot wave_tau 5 0.261595 0 0.4181
+ROUND cifar 0 clusflot wave_tau 10 0.325802 12 0.4469
+ROUND cifar 0 clusflot wave_tau 15 0.352593 0 0.381
+ROUND cifar 0 clusflot wave_tau 20 0.381588 0 0.3824
+ROUND cifar 0 clusflot wave_tau 21 0.373797 120 0.7429
+ROUND cifar 0 clusflot wave_tau 22 0.377096 0 0.4568
+ROUND cifar 0 clusflot wave_tau 25 0.387295 0 0.4164
+ROUND cifar 0 clusflot wave_tau 30 0.404004 0 0.3776
+ROUND cifar 0 clusflot wave_tau 35 0.429909 0 0.3672
+ROUND cifar 0 clusflot wave_tau 40 0.453988 0 0.4029
+DONE cifar-r0-clusflot-wave_tau 42fa936fd02169154db959501e3293c71efcaade78d677a73a8cc377b535d02f
+START cifar-r0-clusflot-swap
+ROUND cifar 0 clusflot swap 1 0.186089 120 0.6456
+ROUND cifar 0 clusflot swap 5 0.261595 0 0.3572
+ROUND cifar 0 clusflot swap 10 0.325802 12 0.4218
+ROUND cifar 0 clusflot swap 15 0.352593 0 0.3836
+ROUND cifar 0 clusflot swap 20 0.384588 0 0.3552
+ROUND cifar 0 clusflot swap 21 0.370702 168 1.0406
+ROUND cifar 0 clusflot swap 22 0.363788 0 0.4443
+ROUND cifar 0 clusflot swap 25 0.381083 0 0.3848
+ROUND cifar 0 clusflot swap 30 0.398202 0 0.3848
+ROUND cifar 0 clusflot swap 35 0.425109 0 0.382
+ROUND cifar 0 clusflot swap 40 0.451308 0 0.3759
+DONE cifar-r0-clusflot-swap a850a9e5e3734f9a2238594a56629f49f4d56af7d43bc7d0153dccb1d854ce6f
+START cifar-r0-clusflot-k2
+ROUND cifar 0 clusflot k2 1 0.186089 120 0.7239
+ROUND cifar 0 clusflot k2 5 0.247203 0 0.3946
+ROUND cifar 0 clusflot k2 10 0.312411 0 0.4006
+ROUND cifar 0 clusflot k2 15 0.339594 0 0.3302
+ROUND cifar 0 clusflot k2 20 0.369287 0 0.3736
+ROUND cifar 0 clusflot k2 21 0.353789 140 0.7976
+ROUND cifar 0 clusflot k2 22 0.362181 0 0.4825
+ROUND cifar 0 clusflot k2 25 0.375988 0 0.3358
+ROUND cifar 0 clusflot k2 30 0.390712 0 0.4104
+ROUND cifar 0 clusflot k2 35 0.417915 0 0.4093
+ROUND cifar 0 clusflot k2 40 0.438007 0 0.3976
+DONE cifar-r0-clusflot-k2 62cfb0a9b885689b1a1075eb0516b7acc61d0b0fec263ae22b1dbeedd6c108cc
+START cifar-r0-clusflot-k4
+ROUND cifar 0 clusflot k4 1 0.186089 120 0.7264
+ROUND cifar 0 clusflot k4 5 0.263895 0 0.3519
+ROUND cifar 0 clusflot k4 10 0.320194 32 0.5033
+ROUND cifar 0 clusflot k4 15 0.351489 0 0.3624
+ROUND cifar 0 clusflot k4 20 0.382589 0 0.4367
+ROUND cifar 0 clusflot k4 21 0.373198 204 1.1304
+ROUND cifar 0 clusflot k4 22 0.37419 0 0.4301
+ROUND cifar 0 clusflot k4 25 0.385877 0 0.431
+ROUND cifar 0 clusflot k4 30 0.403887 0 0.3791
+ROUND cifar 0 clusflot k4 35 0.427905 0 0.38
+ROUND cifar 0 clusflot k4 40 0.453388 0 0.4037
+DONE cifar-r0-clusflot-k4 e5bbc963960a442dedc44e4525ca677051f3eabe3377f1f6a6fbcaad091b7ee9
+START cifar-r0-prefix-swap
+ROUND cifar 0 prefix swap 1 0.186089 0 0.4132
+ROUND cifar 0 prefix swap 5 0.261492 0 0.3253
+ROUND cifar 0 prefix swap 10 0.319499 0 0.3248
+ROUND cifar 0 prefix swap 15 0.354292 0 0.3202
+ROUND cifar 0 prefix swap 20 0.381786 0 0.3317
+ROUND cifar 0 prefix swap 21 0.370802 0 0.5347
+ROUND cifar 0 prefix swap 22 0.354382 0 0.3245
+ROUND cifar 0 prefix swap 25 0.373784 0 0.3428
+ROUND cifar 0 prefix swap 30 0.4 0 0.3791
+ROUND cifar 0 prefix swap 35 0.423103 0 0.3062
+ROUND cifar 0 prefix swap 40 0.456094 0 0.3481
+DONE cifar-r0-prefix-swap 6ca802f4895c88d17762dca36e632b8a75c8a01b834fccd00434f52abe9c7c10
+START cifar-r0-prefix-k2
+ROUND cifar 0 prefix k2 1 0.186089 0 0.4133
+ROUND cifar 0 prefix k2 5 0.245006 0 0.3141
+ROUND cifar 0 prefix k2 10 0.308999 0 0.326
+ROUND cifar 0 prefix k2 15 0.337593 0 0.297
+ROUND cifar 0 prefix k2 20 0.366488 0 0.3185
+ROUND cifar 0 prefix k2 21 0.354891 0 0.4891
+ROUND cifar 0 prefix k2 22 0.359783 0 0.3173
+ROUND cifar 0 prefix k2 25 0.375789 0 0.3228
+ROUND cifar 0 prefix k2 30 0.384903 0 0.3559
+ROUND cifar 0 prefix k2 35 0.409214 0 0.3218
+ROUND cifar 0 prefix k2 40 0.430699 0 0.314
+DONE cifar-r0-prefix-k2 72d2d33e557f60cddf580758b4dc8546f1adcaddbcee0f0d562dada9c17b5973
+START cifar-r0-prefix-k4
+ROUND cifar 0 prefix k4 1 0.186089 0 0.4598
+ROUND cifar 0 prefix k4 5 0.265492 0 0.3414
+ROUND cifar 0 prefix k4 10 0.319493 0 0.4148
+ROUND cifar 0 prefix k4 15 0.348792 0 0.3338
+ROUND cifar 0 prefix k4 20 0.381688 0 0.3464
+ROUND cifar 0 prefix k4 21 0.377096 0 0.5218
+ROUND cifar 0 prefix k4 22 0.366493 0 0.3316
+ROUND cifar 0 prefix k4 25 0.379868 0 0.3368
+ROUND cifar 0 prefix k4 30 0.403988 0 0.3643
+ROUND cifar 0 prefix k4 35 0.430402 0 0.3328
+ROUND cifar 0 prefix k4 40 0.45089 0 0.3482
+DONE cifar-r0-prefix-k4 827a77ac905ccdb6db285013d21933a822f4b2a9ae8e5b8c4a413674f61b1d10
+START cifar-r1-clusflot-single_tau
+ROUND cifar 1 clusflot single_tau 1 0.195892 120 0.709
+ROUND cifar 1 clusflot single_tau 5 0.279768 0 0.4066
+ROUND cifar 1 clusflot single_tau 10 0.324991 0 0.3707
+ROUND cifar 1 clusflot single_tau 15 0.357579 0 0.3951
+ROUND cifar 1 clusflot single_tau 20 0.376265 0 0.3812
+ROUND cifar 1 clusflot single_tau 21 0.353788 168 0.956
+ROUND cifar 1 clusflot single_tau 22 0.370682 24 0.4802
+ROUND cifar 1 clusflot single_tau 25 0.384185 0 0.4089
+ROUND cifar 1 clusflot single_tau 30 0.387646 0 0.3542
+ROUND cifar 1 clusflot single_tau 35 0.42118 0 0.3811
+ROUND cifar 1 clusflot single_tau 40 0.418466 0 0.3434
+DONE cifar-r1-clusflot-single_tau a1f9848aee938fc75e7c908faa59f72efb818b9aff594d73c69f6356fd6d748c
+START cifar-r1-clusflot-wave
+ROUND cifar 1 clusflot wave 1 0.195892 120 0.6584
+ROUND cifar 1 clusflot wave 5 0.279768 0 0.4053
+ROUND cifar 1 clusflot wave 10 0.324991 0 0.3831
+ROUND cifar 1 clusflot wave 15 0.357579 0 0.4526
+ROUND cifar 1 clusflot wave 20 0.363758 0 0.3748
+ROUND cifar 1 clusflot wave 21 0.382702 120 0.7797
+ROUND cifar 1 clusflot wave 22 0.385387 0 0.3897
+ROUND cifar 1 clusflot wave 25 0.39819 0 0.4523
+ROUND cifar 1 clusflot wave 30 0.40044 0 0.3954
+ROUND cifar 1 clusflot wave 35 0.422667 0 0.3885
+ROUND cifar 1 clusflot wave 40 0.438163 0 0.4117
+DONE cifar-r1-clusflot-wave 167245654437891f572ce5f3581c27cf9676214a769c846ed9297dd59b379e99
+START cifar-r1-clusflot-wave_cross
+ROUND cifar 1 clusflot wave_cross 1 0.195892 120 0.6981
+ROUND cifar 1 clusflot wave_cross 5 0.279768 0 0.3551
+ROUND cifar 1 clusflot wave_cross 10 0.324991 0 0.4144
+ROUND cifar 1 clusflot wave_cross 15 0.357579 0 0.3685
+ROUND cifar 1 clusflot wave_cross 20 0.363066 0 0.3986
+ROUND cifar 1 clusflot wave_cross 21 0.373907 120 0.7457
+ROUND cifar 1 clusflot wave_cross 22 0.383597 0 0.3954
+ROUND cifar 1 clusflot wave_cross 25 0.394095 0 0.4004
+ROUND cifar 1 clusflot wave_cross 30 0.385044 0 0.4283
+ROUND cifar 1 clusflot wave_cross 35 0.425684 0 0.3803
+ROUND cifar 1 clusflot wave_cross 40 0.422363 0 0.3923
+DONE cifar-r1-clusflot-wave_cross 3166010b802fa5ee1218a0e74ba89a1f4c3f87477d33e6d7930e42e4cb855adc
+START cifar-r1-clusflot-wave_tau
+ROUND cifar 1 clusflot wave_tau 1 0.195892 120 0.6834
+ROUND cifar 1 clusflot wave_tau 5 0.279768 0 0.4212
+ROUND cifar 1 clusflot wave_tau 10 0.324991 0 0.4048
+ROUND cifar 1 clusflot wave_tau 15 0.357579 0 0.4043
+ROUND cifar 1 clusflot wave_tau 20 0.363066 0 0.3454
+ROUND cifar 1 clusflot wave_tau 21 0.373907 120 0.7489
+ROUND cifar 1 clusflot wave_tau 22 0.383597 0 0.4104
+ROUND cifar 1 clusflot wave_tau 25 0.394095 0 0.4005
+ROUND cifar 1 clusflot wave_tau 30 0.381939 0 0.4084
+ROUND cifar 1 clusflot wave_tau 35 0.423583 0 0.3548
+ROUND cifar 1 clusflot wave_tau 40 0.420067 0 0.3629
+DONE cifar-r1-clusflot-wave_tau e05ce6859e994632b3a1062717cbec2b33f038283ade846636fcf8d71cc7165f
+START cifar-r1-clusflot-swap
+ROUND cifar 1 clusflot swap 1 0.195892 120 0.7172
+ROUND cifar 1 clusflot swap 5 0.279768 0 0.3851
+ROUND cifar 1 clusflot swap 10 0.324991 0 0.4253
+ROUND cifar 1 clusflot swap 15 0.357579 0 0.3678
+ROUND cifar 1 clusflot swap 20 0.376265 0 0.3913
+ROUND cifar 1 clusflot swap 21 0.353788 168 1.1107
+ROUND cifar 1 clusflot swap 22 0.359 0 0.4331
+ROUND cifar 1 clusflot swap 25 0.375699 12 0.4043
+ROUND cifar 1 clusflot swap 30 0.372146 12 0.4382
+ROUND cifar 1 clusflot swap 35 0.417983 0 0.4074
+ROUND cifar 1 clusflot swap 40 0.418483 0 0.4018
+DONE cifar-r1-clusflot-swap 6e61dd81651bdb643414162962b8352c025fb3fb0e02c610093ebc7870fbde69
+START cifar-r1-clusflot-k2
+ROUND cifar 1 clusflot k2 1 0.195892 120 0.6547
+ROUND cifar 1 clusflot k2 5 0.272768 0 0.4054
+ROUND cifar 1 clusflot k2 10 0.320603 0 0.36
+ROUND cifar 1 clusflot k2 15 0.341674 0 0.3524
+ROUND cifar 1 clusflot k2 20 0.359059 0 0.3564
+ROUND cifar 1 clusflot k2 21 0.346382 140 0.7702
+ROUND cifar 1 clusflot k2 22 0.351787 0 0.4957
+ROUND cifar 1 clusflot k2 25 0.37129 0 0.3628
+ROUND cifar 1 clusflot k2 30 0.385753 0 0.3731
+ROUND cifar 1 clusflot k2 35 0.41006 0 0.3806
+ROUND cifar 1 clusflot k2 40 0.422479 0 0.3649
+DONE cifar-r1-clusflot-k2 3c435d9483d8fc6cd93661e43b7dfbd503340e72dfad1af63ba3224444e29f62
+START cifar-r1-clusflot-k4
+ROUND cifar 1 clusflot k4 1 0.195892 120 0.7171
+ROUND cifar 1 clusflot k4 5 0.275176 0 0.3837
+ROUND cifar 1 clusflot k4 10 0.325089 0 0.3951
+ROUND cifar 1 clusflot k4 15 0.352881 0 0.4266
+ROUND cifar 1 clusflot k4 20 0.377967 0 0.3904
+ROUND cifar 1 clusflot k4 21 0.35699 192 1.1406
+ROUND cifar 1 clusflot k4 22 0.366703 0 0.4434
+ROUND cifar 1 clusflot k4 25 0.376103 0 0.4242
+ROUND cifar 1 clusflot k4 30 0.395056 0 0.438
+ROUND cifar 1 clusflot k4 35 0.427186 0 0.4028
+ROUND cifar 1 clusflot k4 40 0.426055 0 0.4797
+DONE cifar-r1-clusflot-k4 58aa99d65e332e7da3da8b055b616e5ec88b1b75e22949a4c4b161f43efa1d75
+START cifar-r1-prefix-swap
+ROUND cifar 1 prefix swap 1 0.195892 0 0.4423
+ROUND cifar 1 prefix swap 5 0.279765 0 0.3326
+ROUND cifar 1 prefix swap 10 0.327595 0 0.3328
+ROUND cifar 1 prefix swap 15 0.357377 0 0.3428
+ROUND cifar 1 prefix swap 20 0.375964 0 0.3322
+ROUND cifar 1 prefix swap 21 0.35869 0 0.5263
+ROUND cifar 1 prefix swap 22 0.3519 0 0.3637
+ROUND cifar 1 prefix swap 25 0.377 0 0.3429
+ROUND cifar 1 prefix swap 30 0.378052 0 0.3248
+ROUND cifar 1 prefix swap 35 0.411588 0 0.334
+ROUND cifar 1 prefix swap 40 0.416884 0 0.3552
+DONE cifar-r1-prefix-swap e35fa978b0b0874f30235c1c114f6a28732b79f480cac386d76bd47ab040dd0f
+START cifar-r1-prefix-k2
+ROUND cifar 1 prefix k2 1 0.195892 0 0.4072
+ROUND cifar 1 prefix k2 5 0.270467 0 0.3408
+ROUND cifar 1 prefix k2 10 0.3148 0 0.3147
+ROUND cifar 1 prefix k2 15 0.340372 0 0.3623
+ROUND cifar 1 prefix k2 20 0.359061 0 0.3363
+ROUND cifar 1 prefix k2 21 0.345583 0 0.4336
+ROUND cifar 1 prefix k2 22 0.352691 0 0.3274
+ROUND cifar 1 prefix k2 25 0.373793 0 0.2958
+ROUND cifar 1 prefix k2 30 0.385554 0 0.3346
+ROUND cifar 1 prefix k2 35 0.411567 0 0.3093
+ROUND cifar 1 prefix k2 40 0.418876 0 0.3127
+DONE cifar-r1-prefix-k2 9e81acff1f957c9d5b83a333288cd8a02b084b859512b02e2f2b6cd848f3f379
+START cifar-r1-prefix-k4
+ROUND cifar 1 prefix k4 1 0.195892 0 0.417
+ROUND cifar 1 prefix k4 5 0.274673 0 0.3455
+ROUND cifar 1 prefix k4 10 0.325891 0 0.3227
+ROUND cifar 1 prefix k4 15 0.351578 0 0.3628
+ROUND cifar 1 prefix k4 20 0.373465 0 0.369
+ROUND cifar 1 prefix k4 21 0.359496 0 0.6119
+ROUND cifar 1 prefix k4 22 0.36039 0 0.3383
+ROUND cifar 1 prefix k4 25 0.373684 0 0.3436
+ROUND cifar 1 prefix k4 30 0.39324 0 0.3869
+ROUND cifar 1 prefix k4 35 0.425166 0 0.347
+ROUND cifar 1 prefix k4 40 0.424955 0 0.3552
+DONE cifar-r1-prefix-k4 11ad7d56c0004dbb5e09fc44bc2ae4e7dc9a5836925bdf29fe9aa6c6de2325b8
+START cifar-r2-clusflot-single_tau
+ROUND cifar 2 clusflot single_tau 1 0.17539 120 0.687
+ROUND cifar 2 clusflot single_tau 5 0.26778 0 0.3858
+ROUND cifar 2 clusflot single_tau 10 0.310584 0 0.401
+ROUND cifar 2 clusflot single_tau 15 0.354084 0 0.3821
+ROUND cifar 2 clusflot single_tau 20 0.37326 0 0.4391
+ROUND cifar 2 clusflot single_tau 21 0.345377 168 0.9355
+ROUND cifar 2 clusflot single_tau 22 0.36828 24 0.5504
+ROUND cifar 2 clusflot single_tau 25 0.362387 0 0.3837
+ROUND cifar 2 clusflot single_tau 30 0.376364 0 0.4081
+ROUND cifar 2 clusflot single_tau 35 0.408466 0 0.3675
+ROUND cifar 2 clusflot single_tau 40 0.418871 0 0.3717
+DONE cifar-r2-clusflot-single_tau 49e48e8c10cb241a7f0ce93e5791f9d0ad80ae6173f3f1123fad36883ac9b952
+START cifar-r2-clusflot-wave
+ROUND cifar 2 clusflot wave 1 0.17539 120 0.6717
+ROUND cifar 2 clusflot wave 5 0.26778 0 0.3903
+ROUND cifar 2 clusflot wave 10 0.309187 0 0.387
+ROUND cifar 2 clusflot wave 15 0.353381 0 0.3746
+ROUND cifar 2 clusflot wave 20 0.360058 0 0.3944
+ROUND cifar 2 clusflot wave 21 0.355655 120 0.7605
+ROUND cifar 2 clusflot wave 22 0.376259 0 0.3647
+ROUND cifar 2 clusflot wave 25 0.360681 0 0.3944
+ROUND cifar 2 clusflot wave 30 0.39206 0 0.403
+ROUND cifar 2 clusflot wave 35 0.415567 0 0.4059
+ROUND cifar 2 clusflot wave 40 0.407273 12 0.4357
+DONE cifar-r2-clusflot-wave 3ecc30f881dd006714ad12e2605fcf664e58eb0aaa6c6015e3c6eee9661543bb
+START cifar-r2-clusflot-wave_cross
+ROUND cifar 2 clusflot wave_cross 1 0.17539 120 0.684
+ROUND cifar 2 clusflot wave_cross 5 0.26778 0 0.403
+ROUND cifar 2 clusflot wave_cross 10 0.310584 0 0.3727
+ROUND cifar 2 clusflot wave_cross 15 0.354084 0 0.4352
+ROUND cifar 2 clusflot wave_cross 20 0.357867 0 0.3775
+ROUND cifar 2 clusflot wave_cross 21 0.35587 120 0.7231
+ROUND cifar 2 clusflot wave_cross 22 0.381771 0 0.4604
+ROUND cifar 2 clusflot wave_cross 25 0.372992 0 0.4058
+ROUND cifar 2 clusflot wave_cross 30 0.377261 12 0.4608
+ROUND cifar 2 clusflot wave_cross 35 0.399274 0 0.3973
+ROUND cifar 2 clusflot wave_cross 40 0.415678 0 0.3816
+DONE cifar-r2-clusflot-wave_cross 630e5bdb23690758ea5a22d3584e94b048fbf856f2e80a408f9b7399e57748e0
+START cifar-r2-clusflot-wave_tau
+ROUND cifar 2 clusflot wave_tau 1 0.17539 120 0.726
+ROUND cifar 2 clusflot wave_tau 5 0.26778 0 0.4028
+ROUND cifar 2 clusflot wave_tau 10 0.310584 0 0.4009
+ROUND cifar 2 clusflot wave_tau 15 0.354084 0 0.3804
+ROUND cifar 2 clusflot wave_tau 20 0.357863 0 0.3797
+ROUND cifar 2 clusflot wave_tau 21 0.360569 120 0.81
+ROUND cifar 2 clusflot wave_tau 22 0.379068 0 0.3774
+ROUND cifar 2 clusflot wave_tau 25 0.374196 12 0.4244
+ROUND cifar 2 clusflot wave_tau 30 0.380055 0 0.3745
+ROUND cifar 2 clusflot wave_tau 35 0.406765 0 0.411
+ROUND cifar 2 clusflot wave_tau 40 0.410372 0 0.4352
+DONE cifar-r2-clusflot-wave_tau bc408d58f2fcd1755b1e0d542a52826cf68eda5a38841ef461a01558b2969a77
+START cifar-r2-clusflot-swap
+ROUND cifar 2 clusflot swap 1 0.17539 120 0.6931
+ROUND cifar 2 clusflot swap 5 0.26778 0 0.3812
+ROUND cifar 2 clusflot swap 10 0.309187 0 0.4287
+ROUND cifar 2 clusflot swap 15 0.353381 0 0.4207
+ROUND cifar 2 clusflot swap 20 0.362047 0 0.4195
+ROUND cifar 2 clusflot swap 21 0.35038 168 1.0134
+ROUND cifar 2 clusflot swap 22 0.363972 12 0.3968
+ROUND cifar 2 clusflot swap 25 0.336079 0 0.4114
+ROUND cifar 2 clusflot swap 30 0.381155 0 0.387
+ROUND cifar 2 clusflot swap 35 0.40087 0 0.3764
+ROUND cifar 2 clusflot swap 40 0.399263 12 0.4197
+DONE cifar-r2-clusflot-swap 1d3aabd078ae51db125319bc5820d4ef167cdc0ee7f8b30815b8d8008d44c30b
+START cifar-r2-clusflot-k2
+ROUND cifar 2 clusflot k2 1 0.17539 120 0.6888
+ROUND cifar 2 clusflot k2 5 0.250888 0 0.3636
+ROUND cifar 2 clusflot k2 10 0.295286 0 0.3851
+ROUND cifar 2 clusflot k2 15 0.336685 0 0.3853
+ROUND cifar 2 clusflot k2 20 0.350765 0 0.3606
+ROUND cifar 2 clusflot k2 21 0.33299 136 0.7697
+ROUND cifar 2 clusflot k2 22 0.361365 0 0.5165
+ROUND cifar 2 clusflot k2 25 0.349288 0 0.4037
+ROUND cifar 2 clusflot k2 30 0.378651 0 0.3803
+ROUND cifar 2 clusflot k2 35 0.391059 0 0.4006
+ROUND cifar 2 clusflot k2 40 0.400561 0 0.3782
+DONE cifar-r2-clusflot-k2 667e7fd92796efaca7e43d9a254ed669dd253a873651545eade94d7c1029cfb1
+START cifar-r2-clusflot-k4
+ROUND cifar 2 clusflot k4 1 0.17539 120 0.688
+ROUND cifar 2 clusflot k4 5 0.26897 0 0.3954
+ROUND cifar 2 clusflot k4 10 0.315284 0 0.372
+ROUND cifar 2 clusflot k4 15 0.357576 0 0.3907
+ROUND cifar 2 clusflot k4 20 0.377461 0 0.3934
+ROUND cifar 2 clusflot k4 21 0.351679 204 1.1858
+ROUND cifar 2 clusflot k4 22 0.368857 0 0.442
+ROUND cifar 2 clusflot k4 25 0.359393 0 0.3744
+ROUND cifar 2 clusflot k4 30 0.397771 0 0.4908
+ROUND cifar 2 clusflot k4 35 0.422176 0 0.3764
+ROUND cifar 2 clusflot k4 40 0.427474 0 0.5115
+DONE cifar-r2-clusflot-k4 7b2596ddd1760c2d0cd41c16d92714e697382a4ba4cc523b16223e915bfa6151
+START cifar-r2-prefix-swap
+ROUND cifar 2 prefix swap 1 0.17539 0 0.4307
+ROUND cifar 2 prefix swap 5 0.262388 0 0.3736
+ROUND cifar 2 prefix swap 10 0.309385 0 0.38
+ROUND cifar 2 prefix swap 15 0.341772 0 0.3555
+ROUND cifar 2 prefix swap 20 0.366555 0 0.3318
+ROUND cifar 2 prefix swap 21 0.340983 0 0.5094
+ROUND cifar 2 prefix swap 22 0.351274 0 0.3126
+ROUND cifar 2 prefix swap 25 0.343387 0 0.3283
+ROUND cifar 2 prefix swap 30 0.377668 0 0.3919
+ROUND cifar 2 prefix swap 35 0.403581 0 0.3333
+ROUND cifar 2 prefix swap 40 0.400961 0 0.3475
+DONE cifar-r2-prefix-swap fd93c7243430811b441727e013ff9efed87bad44bd4e060bffb071d8184ca59d
+START cifar-r2-prefix-k2
+ROUND cifar 2 prefix k2 1 0.17539 0 0.4048
+ROUND cifar 2 prefix k2 5 0.257997 0 0.3204
+ROUND cifar 2 prefix k2 10 0.294688 0 0.327
+ROUND cifar 2 prefix k2 15 0.339883 0 0.3208
+ROUND cifar 2 prefix k2 20 0.352764 0 0.3278
+ROUND cifar 2 prefix k2 21 0.342701 0 0.4566
+ROUND cifar 2 prefix k2 22 0.354245 0 0.3377
+ROUND cifar 2 prefix k2 25 0.34878 0 0.3113
+ROUND cifar 2 prefix k2 30 0.375242 0 0.3246
+ROUND cifar 2 prefix k2 35 0.398665 0 0.2967
+ROUND cifar 2 prefix k2 40 0.392475 0 0.3239
+DONE cifar-r2-prefix-k2 296de66d9c7b378dc4b4698235af52b10e0dcedc39e31dde0338d18a541b6b5f
+START cifar-r2-prefix-k4
+ROUND cifar 2 prefix k4 1 0.17539 0 0.454
+ROUND cifar 2 prefix k4 5 0.263578 0 0.3378
+ROUND cifar 2 prefix k4 10 0.317284 0 0.3177
+ROUND cifar 2 prefix k4 15 0.361175 0 0.381
+ROUND cifar 2 prefix k4 20 0.374765 0 0.336
+ROUND cifar 2 prefix k4 21 0.343079 0 0.6331
+ROUND cifar 2 prefix k4 22 0.357157 0 0.3607
+ROUND cifar 2 prefix k4 25 0.3596 0 0.3244
+ROUND cifar 2 prefix k4 30 0.393275 0 0.3582
+ROUND cifar 2 prefix k4 35 0.423388 0 0.3939
+ROUND cifar 2 prefix k4 40 0.42188 0 0.4531
+DONE cifar-r2-prefix-k4 baed74b43b2ecc0dd63cf8704feff445a95452e5f72f00ff0286df4a2e2612ba
+START cifar-r3-clusflot-single_tau
+ROUND cifar 3 clusflot single_tau 1 0.177405 120 0.713
+ROUND cifar 3 clusflot single_tau 5 0.251224 0 0.3969
+ROUND cifar 3 clusflot single_tau 10 0.310498 0 0.3805
+ROUND cifar 3 clusflot single_tau 15 0.332612 0 0.3954
+ROUND cifar 3 clusflot single_tau 20 0.359909 0 0.3902
+ROUND cifar 3 clusflot single_tau 21 0.34052 160 0.8722
+ROUND cifar 3 clusflot single_tau 22 0.351525 36 0.4419
+ROUND cifar 3 clusflot single_tau 25 0.386418 0 0.3948
+ROUND cifar 3 clusflot single_tau 30 0.384704 0 0.3645
+ROUND cifar 3 clusflot single_tau 35 0.416014 0 0.3798
+ROUND cifar 3 clusflot single_tau 40 0.413805 0 0.3962
+DONE cifar-r3-clusflot-single_tau f51250c7d99bbd02b9c2b3f354dd512a61751680208fef6bf87532b8575ebff7
+START cifar-r4-clusflot-single_tau
+ROUND cifar 4 clusflot single_tau 1 0.188902 120 0.7125
+ROUND cifar 4 clusflot single_tau 5 0.256986 0 0.3806
+ROUND cifar 4 clusflot single_tau 10 0.306289 0 0.393
+ROUND cifar 4 clusflot single_tau 15 0.350284 12 0.4082
+ROUND cifar 4 clusflot single_tau 20 0.359952 12 0.4104
+ROUND cifar 4 clusflot single_tau 21 0.369069 160 0.8425
+ROUND cifar 4 clusflot single_tau 22 0.360994 48 0.5317
+ROUND cifar 4 clusflot single_tau 25 0.352301 12 0.4087
+ROUND cifar 4 clusflot single_tau 30 0.399002 0 0.3631
+ROUND cifar 4 clusflot single_tau 35 0.412091 0 0.4322
+ROUND cifar 4 clusflot single_tau 40 0.424769 0 0.4047
+DONE cifar-r4-clusflot-single_tau ae22c1b0bb4d3fd91b13aa4e78cb3b13712f2d4c3364debe04aa4fb397dff22d
+FINISHED Step24

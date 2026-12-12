@@ -1,0 +1,17 @@
+{
+  "step19": {
+    "all_files_verified_before_publication": true,
+    "count": 123,
+    "manifest_sha256": "fd68b39fc37f20f227c7ef50a6a6eabc67d5b23e4f413a930357ec422b321a10"
+  },
+  "step21_22": {
+    "all_files_verified_before_publication": true,
+    "count": 704,
+    "manifest_sha256": "0b711565b89c9e3af452a9188597190e075d3d003e368065126108ea79f91c2b"
+  },
+  "step23": {
+    "all_files_verified_before_publication": true,
+    "count": 813,
+    "manifest_sha256": "d31f1fa3b358a4184fe25ea4d24c4f51e96b802dc696d77ed4449de5de1c7eec"
+  }
+}

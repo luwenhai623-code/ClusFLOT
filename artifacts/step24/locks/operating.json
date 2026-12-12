@@ -1,0 +1,172 @@
+{
+  "cifar": {
+    "available": {
+      "composite": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "direction": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "residual": [
+        1
+      ]
+    },
+    "choice": {
+      "composite": {
+        "early": [],
+        "first": [
+          9
+        ],
+        "interval": [
+          3.2495021987791914,
+          4.13580885828495
+        ],
+        "kappa": 3.692655528532071,
+        "source": "probe0"
+      },
+      "direction": {
+        "early": [],
+        "first": [
+          9
+        ],
+        "interval": [
+          4.410525896905758,
+          6.004014934792847
+        ],
+        "kappa": 5.207270415849303,
+        "source": "probe0"
+      },
+      "residual": {
+        "early": [
+          [
+            9,
+            1
+          ],
+          [
+            20,
+            8
+          ]
+        ],
+        "first": [
+          11
+        ],
+        "interval": [
+          1.8401447694796205,
+          2.625030330191036
+        ],
+        "kappa": 2.232587549835328,
+        "source": "residual"
+      }
+    },
+    "dataset": "cifar",
+    "joint": [
+      1
+    ],
+    "sources": [
+      "base",
+      "direction",
+      "residual",
+      "probe0"
+    ],
+    "training_signals_sha256": {
+      "base": "63a1e9736224cff6d97c84277d10eaf020e336bb2da8e7cc20f1998afc30a741",
+      "direction": "f47ad59e3f7b01128a5b0c130acd0cb774df37fb820518704d19840210f3b9b4",
+      "probe0": "85994c79d02ffff437b14743375e50792f81934852413b2b03cc219f99c14602",
+      "residual": "395f0421c8d24944581f62108ad4f74d2e0ae4e69293183271ddf3a07c93ed4f"
+    }
+  },
+  "har": {
+    "available": {
+      "composite": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "direction": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "residual": [
+        1,
+        2
+      ]
+    },
+    "choice": {
+      "composite": {
+        "early": [],
+        "first": [
+          11,
+          24
+        ],
+        "interval": [
+          13.273215610489371,
+          13.575889082423789
+        ],
+        "kappa": 13.42455234645658,
+        "source": "base"
+      },
+      "direction": {
+        "early": [],
+        "first": [
+          22,
+          24
+        ],
+        "interval": [
+          16.338395962555758,
+          17.936458111176062
+        ],
+        "kappa": 17.13742703686591,
+        "source": "base"
+      },
+      "residual": {
+        "early": [],
+        "first": [
+          11,
+          18
+        ],
+        "interval": [
+          1.0022508506902443,
+          2.3461314082184654
+        ],
+        "kappa": 1.6741911294543548,
+        "source": "residual"
+      }
+    },
+    "dataset": "har",
+    "joint": [
+      1,
+      2
+    ],
+    "sources": [
+      "base",
+      "direction",
+      "residual"
+    ],
+    "training_signals_sha256": {
+      "base": "0e797c24e357b9142508747de2a73904f20f8264a7643ddd2cd8983093fcc1e2",
+      "direction": "2363f9aa9fe8bb4665589bb9ca03531777d7cc72855cda171856b36fce08fc33",
+      "residual": "ed84dcc4abe880e852c54871a14148ee6c91b64a2590204cdf28f5f31de8a54d"
+    }
+  }
+}

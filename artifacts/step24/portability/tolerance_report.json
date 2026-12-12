@@ -1,0 +1,78 @@
+{
+  "emd_policy": "Exact formula for each trajectory. Log count differences caused by alarm timing.",
+  "mode": "portable",
+  "results": {
+    "har-r0-clusflot-single_tau": {
+      "actual": {
+        "alarms": 35,
+        "clients_sha256": "6c17da5d75ea4dfb66c47003ae0f4fe27a011ad20f6e6d49649d00b2dd46ac18",
+        "emd": 672,
+        "expected_emd": 672,
+        "initial_sha256": "ad6bcd17232acef18d92eb75120d5a80d6172a76f789dd3cb582cd2663a0575f",
+        "lock_sha256": "62af43430fdd5fa5e2969710f2f67268f74144e8b63d27ebb6b035aac1df05ee",
+        "metrics_pct": {
+          "r21_40_all_post": 90.59353189873917,
+          "r21_40_all_pre": 84.21048572058842,
+          "r21_40_control_post": 92.96271276499427,
+          "r21_40_control_pre": 86.78832216989157,
+          "r21_40_shift_post": 85.06544321081067,
+          "r21_40_shift_pre": 78.19553400554771,
+          "r40_all_post": 94.5415336807762,
+          "r40_all_pre": 89.82231157041315,
+          "r40_control_post": 94.61215339256022,
+          "r40_control_pre": 88.53422143327482,
+          "r40_shift_post": 94.37675435328018,
+          "r40_shift_pre": 92.8278552237359
+        },
+        "scheduled_alarms": 9
+      },
+      "clients_byte_equal": false,
+      "delta_pp": {
+        "r21_40_all_post": -0.10121487262044582,
+        "r21_40_all_pre": 0.25090433543104496,
+        "r21_40_control_post": -0.1437549202796049,
+        "r21_40_control_pre": 0.3743567175080642,
+        "r21_40_shift_post": -0.0019547614157460202,
+        "r21_40_shift_pre": -0.037151222748676105,
+        "r40_all_post": 0.3590990386765043,
+        "r40_all_pre": 0.37856146311523275,
+        "r40_control_post": 0.7047576464075433,
+        "r40_control_pre": 0.4582063278453461,
+        "r40_shift_post": -0.4474377126959155,
+        "r40_shift_pre": 0.19272344541163022
+      },
+      "emd_affected_by_alarms": true,
+      "emd_difference": 12,
+      "emd_formula_exact": true,
+      "exceeds_tolerance": [],
+      "initial_model_byte_equal": false,
+      "reference": {
+        "alarms": 33,
+        "clients_sha256": "2ff2ba4d6da353c20e4c2c71544d6dfe804111204d484458e9a982fdb2edfa88",
+        "emd": 660,
+        "expected_emd": 660,
+        "initial_sha256": "948276c9397174abc9a96df041ba16211796be7907e5170c07beb2b11f150ef4",
+        "lock_sha256": "62af43430fdd5fa5e2969710f2f67268f74144e8b63d27ebb6b035aac1df05ee",
+        "metrics_pct": {
+          "r21_40_all_post": 90.69474677135962,
+          "r21_40_all_pre": 83.95958138515738,
+          "r21_40_control_post": 93.10646768527387,
+          "r21_40_control_pre": 86.41396545238351,
+          "r21_40_shift_post": 85.06739797222642,
+          "r21_40_shift_pre": 78.23268522829639,
+          "r40_all_post": 94.1824346420997,
+          "r40_all_pre": 89.44375010729792,
+          "r40_control_post": 93.90739574615267,
+          "r40_control_pre": 88.07601510542948,
+          "r40_shift_post": 94.82419206597609,
+          "r40_shift_pre": 92.63513177832426
+        },
+        "scheduled_alarms": 9
+      },
+      "within_tolerance": true
+    }
+  },
+  "timing_compared": false,
+  "tolerance_pp": 1.5,
+  "within_tolerance": true
+}
