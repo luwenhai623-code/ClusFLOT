@@ -1,0 +1,1121 @@
+{
+  "scenarios": {
+    "feature-static": {
+      "verified_round_rows": 5,
+      "verified_client_rows": 150,
+      "actual_shared_cluster_rounds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "candidate_application_round": 5,
+      "actual_cluster_sizes_each_round": [
+        {
+          "0": 30
+        },
+        {
+          "0": 30
+        },
+        {
+          "0": 30
+        },
+        {
+          "0": 30
+        },
+        {
+          "0": 14,
+          "1": 8,
+          "2": 8
+        }
+      ],
+      "static_trigger_events": 0,
+      "static_migration_events": 0,
+      "emd_solves_each_round": [
+        0,
+        0,
+        0,
+        0,
+        120
+      ],
+      "diagnostics": [
+        {
+          "round": 1,
+          "actual_cluster_sizes": {
+            "0": 30
+          },
+          "candidate_cluster_sizes": [
+            12,
+            13,
+            5
+          ],
+          "candidate_pruning_contingency": {
+            "cluster_ids": [
+              0,
+              1,
+              2
+            ],
+            "rho_columns": [
+              0.0,
+              0.25,
+              0.5,
+              0.75
+            ],
+            "sizes": [
+              12,
+              13,
+              5
+            ],
+            "rho_counts": [
+              [
+                3,
+                3,
+                3,
+                3
+              ],
+              [
+                4,
+                4,
+                2,
+                3
+              ],
+              [
+                1,
+                1,
+                2,
+                1
+              ]
+            ],
+            "every_cluster_has_multiple_pruning_rates": true,
+            "every_r1_cluster_represents_all_four_rho": true,
+            "adjusted_rand_index_cluster_vs_rho": -0.06236467093005686
+          },
+          "centering_norms": {
+            "by_pruning_rate": {
+              "0.0": {
+                "clients": 8,
+                "prefix_widths": [
+                  8,
+                  64
+                ],
+                "group_centered_mean_l2": [
+                  5.296977093061095e-11,
+                  1.43367406835182e-09
+                ],
+                "group_normalized_mean_l2": [
+                  0.09327639639377594,
+                  0.0844588354229927
+                ],
+                "mean_raw_l2": [
+                  0.011037416872568429,
+                  0.06656710337847471
+                ],
+                "mean_centered_l2": [
+                  0.004298255109461024,
+                  0.058112241327762604
+                ],
+                "mean_normalized_l2": [
+                  0.9999999776482582,
+                  1.0000000074505806
+                ]
+              },
+              "0.25": {
+                "clients": 8,
+                "prefix_widths": [
+                  8,
+                  64
+                ],
+                "group_centered_mean_l2": [
+                  1.4551915228366852e-11,
+                  2.3350528177701335e-09
+                ],
+                "group_normalized_mean_l2": [
+                  0.07105465978384018,
+                  0.0737408921122551
+                ],
+                "mean_raw_l2": [
+                  0.007262669794727117,
+                  0.06903024110943079
+                ],
+                "mean_centered_l2": [
+                  0.002601965898065828,
+                  0.058842120226472616
+                ],
+                "mean_normalized_l2": [
+                  0.999999962747097,
+                  0.999999962747097
+                ]
+              },
+              "0.5": {
+                "clients": 7,
+                "prefix_widths": [
+                  8,
+                  64
+                ],
+                "group_centered_mean_l2": [
+                  9.491855912369118e-11,
+                  1.5514003415262323e-09
+                ],
+                "group_normalized_mean_l2": [
+                  0.12488073110580444,
+                  0.07942603528499603
+                ],
+                "mean_raw_l2": [
+                  0.0039658992484744105,
+                  0.07589268790824073
+                ],
+                "mean_centered_l2": [
+                  0.001490909672741379,
+                  0.06700649591428894
+                ],
+                "mean_normalized_l2": [
+                  0.999999965940203,
+                  0.9999999914850507
+                ]
+              },
+              "0.75": {
+                "clients": 7,
+                "prefix_widths": [
+                  8,
+                  64
+                ],
+                "group_centered_mean_l2": [
+                  6.830892795850474e-11,
+                  1.6439296590675667e-09
+                ],
+                "group_normalized_mean_l2": [
+                  0.06698047369718552,
+                  0.08570294082164764
+                ],
+                "mean_raw_l2": [
+                  0.002694623079150915,
+                  0.06130948822413172
+                ],
+                "mean_centered_l2": [
+                  0.0005443239684349724,
+                  0.05503237832869802
+                ],
+                "mean_normalized_l2": [
+                  1.0,
+                  0.9999999829701015
+                ]
+              }
+            },
+            "maximum_centered_group_mean_l2": 2.3350528177701335e-09,
+            "normalized_group_mean_l2_range": [
+              0.06698047369718552,
+              0.12488073110580444
+            ],
+            "nonzero_normalized_group_mean_l2_range": [
+              0.06698047369718552,
+              0.12488073110580444
+            ],
+            "nonzero_normalized_group_means": 8,
+            "group_layer_means": 8
+          },
+          "applied": false,
+          "candidate_rotation_contingency": {
+            "cluster_ids": [
+              0,
+              1,
+              2
+            ],
+            "rotation_degree_columns": [
+              0,
+              90,
+              180
+            ],
+            "cluster_by_rotation_counts": [
+              [
+                6,
+                0,
+                6
+              ],
+              [
+                3,
+                7,
+                3
+              ],
+              [
+                1,
+                3,
+                1
+              ]
+            ],
+            "cluster_sizes": [
+              12,
+              13,
+              5
+            ],
+            "hungarian_matched_clients": 14,
+            "hungarian_total_clients": 30,
+            "hungarian_matching_accuracy": 0.4666666666666667,
+            "hungarian_cluster_to_rotation": {
+              "0": 0,
+              "1": 90,
+              "2": 180
+            },
+            "adjusted_rand_index": 0.12622570868247457,
+            "normalized_mutual_information": 0.21190159709825407,
+            "pruning_contingency": {
+              "cluster_ids": [
+                0,
+                1,
+                2
+              ],
+              "rho_columns": [
+                0.0,
+                0.25,
+                0.5,
+                0.75
+              ],
+              "sizes": [
+                12,
+                13,
+                5
+              ],
+              "rho_counts": [
+                [
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  4,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  1,
+                  2,
+                  1
+                ]
+              ],
+              "every_cluster_has_multiple_pruning_rates": true
+            }
+          }
+        },
+        {
+          "round": 5,
+          "actual_cluster_sizes": {
+            "0": 14,
+            "1": 8,
+            "2": 8
+          },
+          "candidate_cluster_sizes": [
+            14,
+            8,
+            8
+          ],
+          "candidate_pruning_contingency": {
+            "cluster_ids": [
+              0,
+              1,
+              2
+            ],
+            "rho_columns": [
+              0.0,
+              0.25,
+              0.5,
+              0.75
+            ],
+            "sizes": [
+              14,
+              8,
+              8
+            ],
+            "rho_counts": [
+              [
+                3,
+                1,
+                4,
+                6
+              ],
+              [
+                2,
+                3,
+                2,
+                1
+              ],
+              [
+                3,
+                4,
+                1,
+                0
+              ]
+            ],
+            "every_cluster_has_multiple_pruning_rates": true,
+            "every_r1_cluster_represents_all_four_rho": false,
+            "adjusted_rand_index_cluster_vs_rho": 0.05462752208633928
+          },
+          "centering_norms": {
+            "by_pruning_rate": {
+              "0.0": {
+                "clients": 8,
+                "prefix_widths": [
+                  8,
+                  64
+                ],
+                "group_centered_mean_l2": [
+                  4.2774956909852335e-09,
+                  4.5696451067556154e-09
+                ],
+                "group_normalized_mean_l2": [
+                  0.0699719786643982,
+                  0.07164835929870605
+                ],
+                "mean_raw_l2": [
+                  0.1383183728903532,
+                  0.136209050193429
+                ],
+                "mean_centered_l2": [
+                  0.10384542774409056,
+                  0.06263653235509992
+                ],
+                "mean_normalized_l2": [
+                  1.0,
+                  0.9999999776482582
+                ]
+              },
+              "0.25": {
+                "clients": 8,
+                "prefix_widths": [
+                  8,
+                  64
+                ],
+                "group_centered_mean_l2": [
+                  4.233732031622139e-09,
+                  6.621472259382699e-09
+                ],
+                "group_normalized_mean_l2": [
+                  0.03805737569928169,
+                  0.04547354206442833
+                ],
+                "mean_raw_l2": [
+                  0.13246417604386806,
+                  0.17511866986751556
+                ],
+                "mean_centered_l2": [
+                  0.040395068004727364,
+                  0.06387861305847764
+                ],
+                "mean_normalized_l2": [
+                  0.9999999850988388,
+                  0.9999999701976776
+                ]
+              },
+              "0.5": {
+                "clients": 7,
+                "prefix_widths": [
+                  8,
+                  64
+                ],
+                "group_centered_mean_l2": [
+                  1.2518497349844893e-09,
+                  3.793889646885873e-09
+                ],
+                "group_normalized_mean_l2": [
+                  0.10719868540763855,
+                  0.06508199870586395
+                ],
+                "mean_raw_l2": [
+                  0.04622297574366842,
+                  0.10336248470204216
+                ],
+                "mean_centered_l2": [
+                  0.009303173715514796,
+                  0.06929666389312063
+                ],
+                "mean_normalized_l2": [
+                  0.9999999829701015,
+                  0.9999999829701015
+                ]
+              },
+              "0.75": {
+                "clients": 7,
+                "prefix_widths": [
+                  8,
+                  64
+                ],
+                "group_centered_mean_l2": [
+                  1.179751019098063e-10,
+                  2.2379498254565533e-09
+                ],
+                "group_normalized_mean_l2": [
+                  0.10396646708250046,
+                  0.08157078921794891
+                ],
+                "mean_raw_l2": [
+                  0.004576316036816154,
+                  0.06671474767582757
+                ],
+                "mean_centered_l2": [
+                  0.0011559587853428508,
+                  0.05686707209263529
+                ],
+                "mean_normalized_l2": [
+                  0.9999999574252537,
+                  0.9999999489103045
+                ]
+              }
+            },
+            "maximum_centered_group_mean_l2": 6.621472259382699e-09,
+            "normalized_group_mean_l2_range": [
+              0.03805737569928169,
+              0.10719868540763855
+            ],
+            "nonzero_normalized_group_mean_l2_range": [
+              0.03805737569928169,
+              0.10719868540763855
+            ],
+            "nonzero_normalized_group_means": 8,
+            "group_layer_means": 8
+          },
+          "applied": true,
+          "candidate_rotation_contingency": {
+            "cluster_ids": [
+              0,
+              1,
+              2
+            ],
+            "rotation_degree_columns": [
+              0,
+              90,
+              180
+            ],
+            "cluster_by_rotation_counts": [
+              [
+                10,
+                1,
+                3
+              ],
+              [
+                0,
+                1,
+                7
+              ],
+              [
+                0,
+                8,
+                0
+              ]
+            ],
+            "cluster_sizes": [
+              14,
+              8,
+              8
+            ],
+            "hungarian_matched_clients": 25,
+            "hungarian_total_clients": 30,
+            "hungarian_matching_accuracy": 0.8333333333333334,
+            "hungarian_cluster_to_rotation": {
+              "0": 0,
+              "1": 180,
+              "2": 90
+            },
+            "adjusted_rand_index": 0.5386840202458424,
+            "normalized_mutual_information": 0.5964853169646722,
+            "pruning_contingency": {
+              "cluster_ids": [
+                0,
+                1,
+                2
+              ],
+              "rho_columns": [
+                0.0,
+                0.25,
+                0.5,
+                0.75
+              ],
+              "sizes": [
+                14,
+                8,
+                8
+              ],
+              "rho_counts": [
+                [
+                  3,
+                  1,
+                  4,
+                  6
+                ],
+                [
+                  2,
+                  3,
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  4,
+                  1,
+                  0
+                ]
+              ],
+              "every_cluster_has_multiple_pruning_rates": true
+            }
+          }
+        }
+      ],
+      "method_settings_changes_vs_step7": {
+        "warmup_singleton_centering": [
+          null,
+          "keep_raw_vector"
+        ],
+        "warmup_aggregation": [
+          null,
+          "all_clients_sample_weighted_available_prefix_coordinates"
+        ],
+        "warmup_embedding": [
+          "normalized_raw_common_prefix_conv1_classifier",
+          "width_centered_normalized_raw_common_prefix_conv1_classifier"
+        ],
+        "warmup_rounds": [
+          null,
+          5
+        ],
+        "warmup_initialization": [
+          "prefix_slice",
+          "fixed_prefix_each_warmup_round_with_history_fusion"
+        ],
+        "warmup_cluster_initialization": [
+          null,
+          "clone_final_shared_aggregate"
+        ],
+        "warmup_diagnostic_rounds": [
+          null,
+          [
+            1,
+            5
+          ]
+        ],
+        "warmup_drift_monitoring": [
+          null,
+          "disabled_history_cleared_at_split"
+        ],
+        "width_centering": [
+          null,
+          true
+        ]
+      },
+      "split_sha256": "3f6f27637a51b4fd22dceafdc8f1aa6165151342fe1dcf556b287ebd08abec04",
+      "r1_local_training_comparison_vs_step7": {
+        "round": 1,
+        "fields_compared": [
+          "pre",
+          "post",
+          "training"
+        ],
+        "expected_records": 30,
+        "exact_client_record_matches": 30,
+        "matches_every_client_exactly": true,
+        "mismatched_client_fields": {},
+        "scope": "pre/post evaluation and local training telemetry; excludes runtime and server-only fields"
+      },
+      "round_5_minus_round_1": {
+        "matched_clients": 11,
+        "rotation_ari": 0.4124583115633678
+      },
+      "gates": {
+        "r5_every_cluster_represents_all_four_rho": false,
+        "numeric_rotation_threshold_was_specified": false
+      }
+    },
+    "label-static": {
+      "verified_round_rows": 5,
+      "verified_client_rows": 150,
+      "actual_shared_cluster_rounds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "candidate_application_round": 5,
+      "actual_cluster_sizes_each_round": [
+        {
+          "0": 30
+        },
+        {
+          "0": 30
+        },
+        {
+          "0": 30
+        },
+        {
+          "0": 30
+        },
+        {
+          "0": 14,
+          "1": 8,
+          "2": 8
+        }
+      ],
+      "static_trigger_events": 0,
+      "static_migration_events": 0,
+      "emd_solves_each_round": [
+        0,
+        0,
+        0,
+        0,
+        120
+      ],
+      "diagnostics": [
+        {
+          "round": 1,
+          "actual_cluster_sizes": {
+            "0": 30
+          },
+          "candidate_cluster_sizes": [
+            7,
+            9,
+            14
+          ],
+          "candidate_pruning_contingency": {
+            "cluster_ids": [
+              0,
+              1,
+              2
+            ],
+            "rho_columns": [
+              0.0,
+              0.25,
+              0.5,
+              0.75
+            ],
+            "sizes": [
+              7,
+              9,
+              14
+            ],
+            "rho_counts": [
+              [
+                3,
+                2,
+                1,
+                1
+              ],
+              [
+                2,
+                3,
+                2,
+                2
+              ],
+              [
+                3,
+                3,
+                4,
+                4
+              ]
+            ],
+            "every_cluster_has_multiple_pruning_rates": true,
+            "every_r1_cluster_represents_all_four_rho": true,
+            "adjusted_rand_index_cluster_vs_rho": -0.05958821568677729
+          },
+          "centering_norms": {
+            "by_pruning_rate": {
+              "0.0": {
+                "clients": 8,
+                "prefix_widths": [
+                  8,
+                  64
+                ],
+                "group_centered_mean_l2": [
+                  1.053783726945312e-09,
+                  1.1752017137212079e-08
+                ],
+                "group_normalized_mean_l2": [
+                  0.38501882553100586,
+                  0.1157747283577919
+                ],
+                "mean_raw_l2": [
+                  0.062264137057354674,
+                  0.6077235676348209
+                ],
+                "mean_centered_l2": [
+                  0.05537986219860613,
+                  0.5767845436930656
+                ],
+                "mean_normalized_l2": [
+                  1.0,
+                  1.0
+                ]
+              },
+              "0.25": {
+                "clients": 8,
+                "prefix_widths": [
+                  8,
+                  64
+                ],
+                "group_centered_mean_l2": [
+                  9.629586017467773e-10,
+                  1.4073617826682039e-08
+                ],
+                "group_normalized_mean_l2": [
+                  0.21807698905467987,
+                  0.06566117703914642
+                ],
+                "mean_raw_l2": [
+                  0.06246527610346675,
+                  0.7118074335157871
+                ],
+                "mean_centered_l2": [
+                  0.03883162559941411,
+                  0.6957309916615486
+                ],
+                "mean_normalized_l2": [
+                  0.9999999552965164,
+                  0.9999999850988388
+                ]
+              },
+              "0.5": {
+                "clients": 7,
+                "prefix_widths": [
+                  8,
+                  64
+                ],
+                "group_centered_mean_l2": [
+                  1.5201887526572477e-09,
+                  2.3491271150533066e-08
+                ],
+                "group_normalized_mean_l2": [
+                  0.0992061123251915,
+                  0.06865096837282181
+                ],
+                "mean_raw_l2": [
+                  0.05723750948839422,
+                  0.9611476787499019
+                ],
+                "mean_centered_l2": [
+                  0.039451357775500843,
+                  0.9194210554872241
+                ],
+                "mean_normalized_l2": [
+                  0.9999999829701015,
+                  0.9999999829701015
+                ]
+              },
+              "0.75": {
+                "clients": 7,
+                "prefix_widths": [
+                  8,
+                  64
+                ],
+                "group_centered_mean_l2": [
+                  2.3261086112835727e-10,
+                  2.4820312916062903e-08
+                ],
+                "group_normalized_mean_l2": [
+                  0.07920017838478088,
+                  0.12558311223983765
+                ],
+                "mean_raw_l2": [
+                  0.00885941753430026,
+                  1.1216150777680534
+                ],
+                "mean_centered_l2": [
+                  0.006656132272577712,
+                  1.1127700635365076
+                ],
+                "mean_normalized_l2": [
+                  0.9999999829701015,
+                  0.9999999744551522
+                ]
+              }
+            },
+            "maximum_centered_group_mean_l2": 2.4820312916062903e-08,
+            "normalized_group_mean_l2_range": [
+              0.06566117703914642,
+              0.38501882553100586
+            ],
+            "nonzero_normalized_group_mean_l2_range": [
+              0.06566117703914642,
+              0.38501882553100586
+            ],
+            "nonzero_normalized_group_means": 8,
+            "group_layer_means": 8
+          },
+          "applied": false,
+          "candidate_label_association": {
+            "distance": "squared Hellinger on per-client normalized training label frequencies",
+            "within_cluster_mean": 0.43384532641294826,
+            "between_cluster_mean": 0.4514093479136828,
+            "between_minus_within": 0.01756402150073455,
+            "within_cluster_pairs": 148,
+            "between_cluster_pairs": 287,
+            "conditional_null_mean": -0.0006727187616027552,
+            "above_conditional_null": 0.018236740262337306,
+            "conditional_permutations": 9999,
+            "null_as_or_more_extreme": 1640,
+            "conditional_one_sided_p": 0.1641,
+            "permutation_seed": 42,
+            "conditional_permutation_space": 3457440000,
+            "null": "permute cluster labels within pruning-rate strata, preserving cluster-by-rho contingency"
+          }
+        },
+        {
+          "round": 5,
+          "actual_cluster_sizes": {
+            "0": 14,
+            "1": 8,
+            "2": 8
+          },
+          "candidate_cluster_sizes": [
+            14,
+            8,
+            8
+          ],
+          "candidate_pruning_contingency": {
+            "cluster_ids": [
+              0,
+              1,
+              2
+            ],
+            "rho_columns": [
+              0.0,
+              0.25,
+              0.5,
+              0.75
+            ],
+            "sizes": [
+              14,
+              8,
+              8
+            ],
+            "rho_counts": [
+              [
+                4,
+                4,
+                3,
+                3
+              ],
+              [
+                1,
+                3,
+                2,
+                2
+              ],
+              [
+                3,
+                1,
+                2,
+                2
+              ]
+            ],
+            "every_cluster_has_multiple_pruning_rates": true,
+            "every_r1_cluster_represents_all_four_rho": true,
+            "adjusted_rand_index_cluster_vs_rho": -0.05725087766675666
+          },
+          "centering_norms": {
+            "by_pruning_rate": {
+              "0.0": {
+                "clients": 8,
+                "prefix_widths": [
+                  8,
+                  64
+                ],
+                "group_centered_mean_l2": [
+                  2.5966098160523643e-09,
+                  4.166424538709634e-09
+                ],
+                "group_normalized_mean_l2": [
+                  0.17042066156864166,
+                  0.10227459669113159
+                ],
+                "mean_raw_l2": [
+                  0.10389563301578164,
+                  0.17772086896002293
+                ],
+                "mean_centered_l2": [
+                  0.08266239194199443,
+                  0.16590818669646978
+                ],
+                "mean_normalized_l2": [
+                  0.9999999850988388,
+                  0.999999962747097
+                ]
+              },
+              "0.25": {
+                "clients": 8,
+                "prefix_widths": [
+                  8,
+                  64
+                ],
+                "group_centered_mean_l2": [
+                  3.8039553729163345e-09,
+                  6.270277186359863e-09
+                ],
+                "group_normalized_mean_l2": [
+                  0.24045425653457642,
+                  0.05325191095471382
+                ],
+                "mean_raw_l2": [
+                  0.13467899383977056,
+                  0.23407677188515663
+                ],
+                "mean_centered_l2": [
+                  0.10331731755286455,
+                  0.20783560164272785
+                ],
+                "mean_normalized_l2": [
+                  0.9999999925494194,
+                  0.9999999701976776
+                ]
+              },
+              "0.5": {
+                "clients": 7,
+                "prefix_widths": [
+                  8,
+                  64
+                ],
+                "group_centered_mean_l2": [
+                  6.800514373850319e-09,
+                  1.0870082611802445e-08
+                ],
+                "group_normalized_mean_l2": [
+                  0.2710699439048767,
+                  0.044711481779813766
+                ],
+                "mean_raw_l2": [
+                  0.20651720038482121,
+                  0.4047743082046509
+                ],
+                "mean_centered_l2": [
+                  0.15310095889227732,
+                  0.36184273447309223
+                ],
+                "mean_normalized_l2": [
+                  0.9999999744551522,
+                  0.9999999744551522
+                ]
+              },
+              "0.75": {
+                "clients": 7,
+                "prefix_widths": [
+                  8,
+                  64
+                ],
+                "group_centered_mean_l2": [
+                  3.9554470809832765e-09,
+                  1.3800757869830704e-08
+                ],
+                "group_normalized_mean_l2": [
+                  0.27621129155158997,
+                  0.0643489882349968
+                ],
+                "mean_raw_l2": [
+                  0.17104017095906393,
+                  0.5244688647133964
+                ],
+                "mean_centered_l2": [
+                  0.1596467388527734,
+                  0.4940983865942274
+                ],
+                "mean_normalized_l2": [
+                  0.9999999744551522,
+                  0.9999999744551522
+                ]
+              }
+            },
+            "maximum_centered_group_mean_l2": 1.3800757869830704e-08,
+            "normalized_group_mean_l2_range": [
+              0.044711481779813766,
+              0.27621129155158997
+            ],
+            "nonzero_normalized_group_mean_l2_range": [
+              0.044711481779813766,
+              0.27621129155158997
+            ],
+            "nonzero_normalized_group_means": 8,
+            "group_layer_means": 8
+          },
+          "applied": true,
+          "candidate_label_association": {
+            "distance": "squared Hellinger on per-client normalized training label frequencies",
+            "within_cluster_mean": 0.4437303668352344,
+            "between_cluster_mean": 0.44630287234570765,
+            "between_minus_within": 0.002572505510473222,
+            "within_cluster_pairs": 147,
+            "between_cluster_pairs": 288,
+            "conditional_null_mean": 0.0017025525870934212,
+            "above_conditional_null": 0.0008699529233798008,
+            "conditional_permutations": 9999,
+            "null_as_or_more_extreme": 4627,
+            "conditional_one_sided_p": 0.4628,
+            "permutation_seed": 42,
+            "conditional_permutation_space": 3457440000,
+            "null": "permute cluster labels within pruning-rate strata, preserving cluster-by-rho contingency"
+          }
+        }
+      ],
+      "method_settings_changes_vs_step7": {
+        "warmup_singleton_centering": [
+          null,
+          "keep_raw_vector"
+        ],
+        "warmup_aggregation": [
+          null,
+          "all_clients_sample_weighted_available_prefix_coordinates"
+        ],
+        "warmup_embedding": [
+          "normalized_raw_common_prefix_conv1_classifier",
+          "width_centered_normalized_raw_common_prefix_conv1_classifier"
+        ],
+        "warmup_rounds": [
+          null,
+          5
+        ],
+        "warmup_initialization": [
+          "prefix_slice",
+          "fixed_prefix_each_warmup_round_with_history_fusion"
+        ],
+        "warmup_cluster_initialization": [
+          null,
+          "clone_final_shared_aggregate"
+        ],
+        "warmup_diagnostic_rounds": [
+          null,
+          [
+            1,
+            5
+          ]
+        ],
+        "warmup_drift_monitoring": [
+          null,
+          "disabled_history_cleared_at_split"
+        ],
+        "width_centering": [
+          null,
+          true
+        ]
+      },
+      "split_sha256": "85202d61be0c98a2c335ee4344db2d7ca92c39cdeba5e7e6b46c6fcde49a8e69",
+      "r1_local_training_comparison_vs_step7": {
+        "round": 1,
+        "fields_compared": [
+          "pre",
+          "post",
+          "training"
+        ],
+        "expected_records": 30,
+        "exact_client_record_matches": 30,
+        "matches_every_client_exactly": true,
+        "mismatched_client_fields": {},
+        "scope": "pre/post evaluation and local training telemetry; excludes runtime and server-only fields"
+      },
+      "round_5_minus_round_1": {
+        "conditional_p": 0.29869999999999997,
+        "hellinger_separation": -0.014991515990261328
+      },
+      "gates": {
+        "r5_every_cluster_represents_all_four_rho": true,
+        "r5_conditional_p_below_0_001": false,
+        "both_label_gates_pass": false
+      }
+    }
+  },
+  "diagnostics": "R1 candidate only; R5 candidate applied",
+  "seed": 42
+}

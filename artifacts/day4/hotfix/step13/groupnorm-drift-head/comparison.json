@@ -1,0 +1,3169 @@
+{
+  "seed": 42,
+  "rounds": 40,
+  "accuracy_scope": "equal-client macro",
+  "new_training_cells": 3,
+  "new_training_client_records": 3600,
+  "feature_drift": {
+    "methods": {
+      "clusflot": {
+        "r40_overall": {
+          "clients": 30,
+          "test_samples": 10000,
+          "macro_pre": 0.49830279381177583,
+          "macro_post": 0.4393054731378085,
+          "local_gain_pp": -5.899732067396735,
+          "previous_local_post_to_pre_drop_pp": -7.24038409667152,
+          "train_ce": 1.3310163060824076,
+          "train_sar": 0.0012378747293648,
+          "train_total_loss": 1.3322541808117725,
+          "r40_flags": 1,
+          "r40_moves": 0
+        },
+        "r40_by_rho": {
+          "0.0": {
+            "clients": 8,
+            "test_samples": 2668,
+            "macro_pre": 0.5580966445487403,
+            "macro_post": 0.4910145924367481,
+            "local_gain_pp": -6.708205211199219,
+            "previous_local_post_to_pre_drop_pp": -9.74301397205588,
+            "train_ce": 1.0808712542057037,
+            "train_sar": 0.0,
+            "train_total_loss": 1.0808712542057037,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 7,
+            "migration_events_40rounds": 1,
+            "client_rounds": 320,
+            "eligible_trigger_opportunities": 245,
+            "trigger_event_rate_all_client_rounds": 0.021875,
+            "trigger_event_rate_eligible_opportunities": 0.02857142857142857
+          },
+          "0.25": {
+            "clients": 8,
+            "test_samples": 2667,
+            "macro_pre": 0.5163142184100268,
+            "macro_post": 0.4784271546996098,
+            "local_gain_pp": -3.7887063710417,
+            "previous_local_post_to_pre_drop_pp": -6.038598478718238,
+            "train_ce": 1.2426895499229431,
+            "train_sar": 0.0006861523470433895,
+            "train_total_loss": 1.2433757022699865,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 3,
+            "migration_events_40rounds": 0,
+            "client_rounds": 320,
+            "eligible_trigger_opportunities": 265,
+            "trigger_event_rate_all_client_rounds": 0.009375,
+            "trigger_event_rate_eligible_opportunities": 0.011320754716981131
+          },
+          "0.5": {
+            "clients": 7,
+            "test_samples": 2331,
+            "macro_pre": 0.5225225225225225,
+            "macro_post": 0.4444444444444444,
+            "local_gain_pp": -7.8078078078078095,
+            "previous_local_post_to_pre_drop_pp": -7.7220077220077235,
+            "train_ce": 1.293597732271467,
+            "train_sar": 0.001150939688419125,
+            "train_total_loss": 1.294748671959886,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 10,
+            "migration_events_40rounds": 2,
+            "client_rounds": 280,
+            "eligible_trigger_opportunities": 197,
+            "trigger_event_rate_all_client_rounds": 0.03571428571428571,
+            "trigger_event_rate_eligible_opportunities": 0.050761421319796954
+          },
+          "0.75": {
+            "clients": 7,
+            "test_samples": 2334,
+            "macro_pre": 0.3851627504322115,
+            "macro_post": 0.33035987227603997,
+            "local_gain_pp": -5.480287815617152,
+            "previous_local_post_to_pre_drop_pp": -5.272081319985511,
+            "train_ce": 1.7552598033632552,
+            "train_sar": 0.0033700636122375727,
+            "train_total_loss": 1.7586298669754927,
+            "r40_flags": 1,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 6,
+            "migration_events_40rounds": 4,
+            "client_rounds": 280,
+            "eligible_trigger_opportunities": 220,
+            "trigger_event_rate_all_client_rounds": 0.02142857142857143,
+            "trigger_event_rate_eligible_opportunities": 0.02727272727272727
+          }
+        },
+        "detector": {
+          "status": "drift_detection_and_control_false_alarm_audit",
+          "total_client_rounds": 1200,
+          "threshold_available": 927,
+          "eligible_opportunities": 927,
+          "trigger_events": 26,
+          "migration_events": 7,
+          "trigger_event_rate_all_client_rounds": 0.021666666666666667,
+          "trigger_event_rate_per_eligible_opportunity": 0.028047464940668825,
+          "eligible_rule": "threshold exists and migration_age >= 3",
+          "rounds_with_flags": [
+            [
+              10,
+              1
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              14,
+              1
+            ],
+            [
+              15,
+              1
+            ],
+            [
+              16,
+              1
+            ],
+            [
+              18,
+              1
+            ],
+            [
+              20,
+              2
+            ],
+            [
+              21,
+              7
+            ],
+            [
+              26,
+              1
+            ],
+            [
+              27,
+              1
+            ],
+            [
+              28,
+              1
+            ],
+            [
+              30,
+              1
+            ],
+            [
+              33,
+              1
+            ],
+            [
+              36,
+              2
+            ],
+            [
+              40,
+              1
+            ]
+          ],
+          "rounds_with_moves": [
+            [
+              21,
+              6
+            ],
+            [
+              27,
+              1
+            ]
+          ],
+          "first_round_with_eligible_clients": 6,
+          "initial_round_scores_in_history": 30
+        },
+        "emd_solves": 1228,
+        "mean_server_s": 0.4833380900068732,
+        "mean_receive_s": 0.40241934500227217
+      },
+      "heterofl": {
+        "r40_overall": {
+          "clients": 30,
+          "test_samples": 10000,
+          "macro_pre": 0.43979248709787633,
+          "macro_post": 0.40227922533311755,
+          "local_gain_pp": -3.7513261764758776,
+          "previous_local_post_to_pre_drop_pp": -4.659599719479962,
+          "train_ce": 1.4957260370254517,
+          "train_sar": 0.0,
+          "train_total_loss": 1.4957260370254517,
+          "r40_flags": 0,
+          "r40_moves": 0
+        },
+        "r40_by_rho": {
+          "0.0": {
+            "clients": 8,
+            "test_samples": 2668,
+            "macro_pre": 0.4913809767851684,
+            "macro_post": 0.45352201003398607,
+            "local_gain_pp": -3.7858966751182335,
+            "previous_local_post_to_pre_drop_pp": -6.296753340166511,
+            "train_ce": 1.3547867983579636,
+            "train_sar": 0.0,
+            "train_total_loss": 1.3547867983579636,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 0,
+            "migration_events_40rounds": 0,
+            "client_rounds": 320,
+            "eligible_trigger_opportunities": null,
+            "trigger_event_rate_all_client_rounds": null,
+            "trigger_event_rate_eligible_opportunities": null
+          },
+          "0.25": {
+            "clients": 8,
+            "test_samples": 2667,
+            "macro_pre": 0.4754241516966068,
+            "macro_post": 0.4473035910161659,
+            "local_gain_pp": -2.8120560680440887,
+            "previous_local_post_to_pre_drop_pp": -6.372952293610979,
+            "train_ce": 1.3848543763160706,
+            "train_sar": 0.0,
+            "train_total_loss": 1.3848543763160706,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 0,
+            "migration_events_40rounds": 0,
+            "client_rounds": 320,
+            "eligible_trigger_opportunities": null,
+            "trigger_event_rate_all_client_rounds": null,
+            "trigger_event_rate_eligible_opportunities": null
+          },
+          "0.5": {
+            "clients": 7,
+            "test_samples": 2331,
+            "macro_pre": 0.444015444015444,
+            "macro_post": 0.37794937794937794,
+            "local_gain_pp": -6.606606606606608,
+            "previous_local_post_to_pre_drop_pp": -3.989703989703991,
+            "train_ce": 1.5131009135927473,
+            "train_sar": 0.0,
+            "train_total_loss": 1.5131009135927473,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 0,
+            "migration_events_40rounds": 0,
+            "client_rounds": 280,
+            "eligible_trigger_opportunities": null,
+            "trigger_event_rate_all_client_rounds": null,
+            "trigger_event_rate_eligible_opportunities": null
+          },
+          "0.75": {
+            "clients": 7,
+            "test_samples": 2334,
+            "macro_pre": 0.3358893538534257,
+            "macro_post": 0.31658947227809503,
+            "local_gain_pp": -1.929988157533069,
+            "previous_local_post_to_pre_drop_pp": -1.5003455123215603,
+            "train_ce": 1.7661350454602922,
+            "train_sar": 0.0,
+            "train_total_loss": 1.7661350454602922,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 0,
+            "migration_events_40rounds": 0,
+            "client_rounds": 280,
+            "eligible_trigger_opportunities": null,
+            "trigger_event_rate_all_client_rounds": null,
+            "trigger_event_rate_eligible_opportunities": null
+          }
+        },
+        "detector": {
+          "status": "not_applicable_no_detector",
+          "total_client_rounds": 1200,
+          "threshold_available": null,
+          "eligible_opportunities": null,
+          "trigger_events": 0,
+          "migration_events": 0,
+          "trigger_event_rate_all_client_rounds": null,
+          "trigger_event_rate_per_eligible_opportunity": null,
+          "eligible_rule": null,
+          "rounds_with_flags": [],
+          "rounds_with_moves": [],
+          "first_round_with_eligible_clients": null,
+          "initial_round_scores_in_history": null
+        },
+        "emd_solves": 0,
+        "mean_server_s": 0.17710186502008582,
+        "mean_receive_s": 0.08932847500400384
+      }
+    },
+    "fixed_cohort_recovery": {
+      "clusflot": {
+        "cohorts_fixed_before_drift": {
+          "drift": [
+            "2",
+            "7",
+            "9",
+            "11",
+            "18",
+            "22",
+            "27",
+            "28",
+            "29"
+          ],
+          "control": [
+            "1",
+            "3",
+            "4",
+            "5",
+            "6",
+            "8",
+            "10",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "19",
+            "20",
+            "21",
+            "23",
+            "24",
+            "25",
+            "26",
+            "30"
+          ]
+        },
+        "groups": {
+          "drift": {
+            "checkpoints": {
+              "20": {
+                "round": 20,
+                "clients": 9,
+                "macro_pre": 0.3773963584342826,
+                "macro_post": 0.3713443982905061,
+                "trigger_events": 1,
+                "migration_events": 0,
+                "train_ce": 1.6376327673594158,
+                "train_sar": 0.0014997444426019986
+              },
+              "21": {
+                "round": 21,
+                "clients": 9,
+                "macro_pre": 0.2596628564692437,
+                "macro_post": 0.2933482384580189,
+                "trigger_events": 6,
+                "migration_events": 6,
+                "train_ce": 1.9134843084547255,
+                "train_sar": 0.004560985615373486
+              },
+              "40": {
+                "round": 40,
+                "clients": 9,
+                "macro_pre": 0.4477061892231553,
+                "macro_post": 0.37935740131348916,
+                "trigger_events": 1,
+                "migration_events": 0,
+                "train_ce": 1.4963360627492268,
+                "train_sar": 0.0015654309601005581
+              }
+            },
+            "matched_static_r21": {
+              "round": 21,
+              "clients": 9,
+              "macro_pre": 0.4113954273634912,
+              "macro_post": 0.3357169544794295,
+              "trigger_events": 2,
+              "migration_events": 1,
+              "train_ce": 1.654063065846761,
+              "train_sar": 0.002711702784937289
+            },
+            "r20post_to_r21pre_drop_pp": 11.168154182126239,
+            "matched_static_r21pre_minus_drift_r21pre_pp": 15.173257089424752,
+            "matched_static_r21pre_exactly_equal_clients": 0,
+            "r21_local_gain_pp": 3.368538198877519,
+            "r40post_minus_r20post_pp": 0.8013003022983078,
+            "r40post_minus_r21pre_pp": 11.969454484424546,
+            "fraction_r20post_to_r21pre_drop_recovered_by_r40post": 1.0717486783608994,
+            "first_post_round_at_or_above_r20post": 35,
+            "r40post_at_or_above_r20post": true,
+            "r21_to_r40_series": [
+              {
+                "round": 21,
+                "clients": 9,
+                "macro_pre": 0.2596628564692437,
+                "macro_post": 0.2933482384580189,
+                "trigger_events": 6,
+                "migration_events": 6,
+                "train_ce": 1.9134843084547255,
+                "train_sar": 0.004560985615373486
+              },
+              {
+                "round": 22,
+                "clients": 9,
+                "macro_pre": 0.3467029904155653,
+                "macro_post": 0.3500096903290516,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.7563242382473416,
+                "train_sar": 0.00031534655136056244
+              },
+              {
+                "round": 23,
+                "clients": 9,
+                "macro_pre": 0.3776960593327859,
+                "macro_post": 0.3166609723495951,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.7753754589292738,
+                "train_sar": 0.0012161196338840658
+              },
+              {
+                "round": 24,
+                "clients": 9,
+                "macro_pre": 0.3467149784515054,
+                "macro_post": 0.3373413333493174,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.7150735060373943,
+                "train_sar": 0.0015963029452703064
+              },
+              {
+                "round": 25,
+                "clients": 9,
+                "macro_pre": 0.3657040273806741,
+                "macro_post": 0.3460576344807882,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6866787274678547,
+                "train_sar": 0.0020183755033132103
+              },
+              {
+                "round": 26,
+                "clients": 9,
+                "macro_pre": 0.39235942529355705,
+                "macro_post": 0.3456570342797888,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6551108757654827,
+                "train_sar": 0.0018410285572624868
+              },
+              {
+                "round": 27,
+                "clients": 9,
+                "macro_pre": 0.38636241031450613,
+                "macro_post": 0.35202467936998877,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6657519737879436,
+                "train_sar": 0.001519957337424987
+              },
+              {
+                "round": 28,
+                "clients": 9,
+                "macro_pre": 0.3850457243670817,
+                "macro_post": 0.3317219415023806,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6038336356480916,
+                "train_sar": 0.0015225836024102238
+              },
+              {
+                "round": 29,
+                "clients": 9,
+                "macro_pre": 0.39637242032451614,
+                "macro_post": 0.33265301229373084,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.665991399023268,
+                "train_sar": 0.0024270538253606195
+              },
+              {
+                "round": 30,
+                "clients": 9,
+                "macro_pre": 0.3750037462612313,
+                "macro_post": 0.32801264338190483,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6344021558761597,
+                "train_sar": 0.0020508580944604343
+              },
+              {
+                "round": 31,
+                "clients": 9,
+                "macro_pre": 0.38538338737939537,
+                "macro_post": 0.35536534538530545,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.618701630168491,
+                "train_sar": 0.0015747196739539504
+              },
+              {
+                "round": 32,
+                "clients": 9,
+                "macro_pre": 0.4037140933348518,
+                "macro_post": 0.36864808920697145,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.554578012890286,
+                "train_sar": 0.0014688153751194477
+              },
+              {
+                "round": 33,
+                "clients": 9,
+                "macro_pre": 0.3990337643032254,
+                "macro_post": 0.34305463147778514,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.602832383579678,
+                "train_sar": 0.0023365265094778603
+              },
+              {
+                "round": 34,
+                "clients": 9,
+                "macro_pre": 0.3940936944928961,
+                "macro_post": 0.35835136533739326,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6041667858759563,
+                "train_sar": 0.0016769399775916503
+              },
+              {
+                "round": 35,
+                "clients": 9,
+                "macro_pre": 0.40670111228993466,
+                "macro_post": 0.3853943764123405,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.525467700428433,
+                "train_sar": 0.0013464658728076352
+              },
+              {
+                "round": 36,
+                "clients": 9,
+                "macro_pre": 0.4290558023092953,
+                "macro_post": 0.37365109620598647,
+                "trigger_events": 1,
+                "migration_events": 0,
+                "train_ce": 1.5623649226294622,
+                "train_sar": 0.0015028462900469701
+              },
+              {
+                "round": 37,
+                "clients": 9,
+                "macro_pre": 0.41368813923704145,
+                "macro_post": 0.36039732347117576,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5331171618567572,
+                "train_sar": 0.0013870691052741474
+              },
+              {
+                "round": 38,
+                "clients": 9,
+                "macro_pre": 0.42805879732027435,
+                "macro_post": 0.394359429289569,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5006349219216242,
+                "train_sar": 0.0012014058205143858
+              },
+              {
+                "round": 39,
+                "clients": 9,
+                "macro_pre": 0.43739448030865197,
+                "macro_post": 0.38402674131217046,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.52437604798211,
+                "train_sar": 0.0015379802466163205
+              },
+              {
+                "round": 40,
+                "clients": 9,
+                "macro_pre": 0.4477061892231553,
+                "macro_post": 0.37935740131348916,
+                "trigger_events": 1,
+                "migration_events": 0,
+                "train_ce": 1.4963360627492268,
+                "train_sar": 0.0015654309601005581
+              }
+            ]
+          },
+          "control": {
+            "checkpoints": {
+              "20": {
+                "round": 20,
+                "clients": 21,
+                "macro_pre": 0.456984358181963,
+                "macro_post": 0.389833374863315,
+                "trigger_events": 1,
+                "migration_events": 0,
+                "train_ce": 1.5211209796723866,
+                "train_sar": 0.0009288752820187559
+              },
+              "21": {
+                "round": 21,
+                "clients": 21,
+                "macro_pre": 0.4577023559059487,
+                "macro_post": 0.40170966518271906,
+                "trigger_events": 1,
+                "migration_events": 0,
+                "train_ce": 1.4629679180326915,
+                "train_sar": 0.0006467696040913108
+              },
+              "40": {
+                "round": 40,
+                "clients": 21,
+                "macro_pre": 0.5199870529211846,
+                "macro_post": 0.4649975039196596,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.260164981796628,
+                "train_sar": 0.0010974934876209037
+              }
+            },
+            "matched_static_r21": {
+              "round": 21,
+              "clients": 21,
+              "macro_pre": 0.4577023559059487,
+              "macro_post": 0.40170966518271906,
+              "trigger_events": 1,
+              "migration_events": 0,
+              "train_ce": 1.4629679180326915,
+              "train_sar": 0.0006467696040913108
+            },
+            "r20post_to_r21pre_drop_pp": -6.786898104263372,
+            "matched_static_r21pre_minus_drift_r21pre_pp": 0.0,
+            "matched_static_r21pre_exactly_equal_clients": 21,
+            "r21_local_gain_pp": -5.599269072322965,
+            "r40post_minus_r20post_pp": 7.516412905634462,
+            "r40post_minus_r21pre_pp": 0.7295148013710895,
+            "fraction_r20post_to_r21pre_drop_recovered_by_r40post": null,
+            "first_post_round_at_or_above_r20post": 21,
+            "r40post_at_or_above_r20post": true,
+            "r21_to_r40_series": [
+              {
+                "round": 21,
+                "clients": 21,
+                "macro_pre": 0.4577023559059487,
+                "macro_post": 0.40170966518271906,
+                "trigger_events": 1,
+                "migration_events": 0,
+                "train_ce": 1.4629679180326915,
+                "train_sar": 0.0006467696040913108
+              },
+              {
+                "round": 22,
+                "clients": 21,
+                "macro_pre": 0.4601367834900769,
+                "macro_post": 0.38482066326377706,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.501647330465771,
+                "train_sar": 0.0009159891314560636
+              },
+              {
+                "round": 23,
+                "clients": 21,
+                "macro_pre": 0.4629886516114061,
+                "macro_post": 0.3935637947613996,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.4595794904799688,
+                "train_sar": 0.0006740907778120821
+              },
+              {
+                "round": 24,
+                "clients": 21,
+                "macro_pre": 0.455986354189947,
+                "macro_post": 0.3985319793703027,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.4325769628797258,
+                "train_sar": 0.0007125721701110402
+              },
+              {
+                "round": 25,
+                "clients": 21,
+                "macro_pre": 0.46241279774213906,
+                "macro_post": 0.3991095458161326,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.4246642135438465,
+                "train_sar": 0.0008009818681914892
+              },
+              {
+                "round": 26,
+                "clients": 21,
+                "macro_pre": 0.46555237872603145,
+                "macro_post": 0.40524870464990226,
+                "trigger_events": 1,
+                "migration_events": 0,
+                "train_ce": 1.473465499423799,
+                "train_sar": 0.0016284213855951315
+              },
+              {
+                "round": 27,
+                "clients": 21,
+                "macro_pre": 0.4496917790330964,
+                "macro_post": 0.40281855850718123,
+                "trigger_events": 1,
+                "migration_events": 1,
+                "train_ce": 1.4198765754699707,
+                "train_sar": 0.0010057282287605283
+              },
+              {
+                "round": 28,
+                "clients": 21,
+                "macro_pre": 0.4749745468308343,
+                "macro_post": 0.42498700582532917,
+                "trigger_events": 1,
+                "migration_events": 0,
+                "train_ce": 1.4077420291446505,
+                "train_sar": 0.0007492230977818725
+              },
+              {
+                "round": 29,
+                "clients": 21,
+                "macro_pre": 0.4928457114085857,
+                "macro_post": 0.4083882856337946,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.3993788616997855,
+                "train_sar": 0.0007597178642061495
+              },
+              {
+                "round": 30,
+                "clients": 21,
+                "macro_pre": 0.47811327152644517,
+                "macro_post": 0.42297729722879424,
+                "trigger_events": 1,
+                "migration_events": 0,
+                "train_ce": 1.405271019254412,
+                "train_sar": 0.0008494275236790557
+              },
+              {
+                "round": 31,
+                "clients": 21,
+                "macro_pre": 0.48798627541142514,
+                "macro_post": 0.4182394541675979,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.3645280769893102,
+                "train_sar": 0.0007737102693811591
+              },
+              {
+                "round": 32,
+                "clients": 21,
+                "macro_pre": 0.4958251664838491,
+                "macro_post": 0.44113060879527943,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.3498600267228626,
+                "train_sar": 0.0008052319199556397
+              },
+              {
+                "round": 33,
+                "clients": 21,
+                "macro_pre": 0.494422138134713,
+                "macro_post": 0.4381383093957944,
+                "trigger_events": 1,
+                "migration_events": 0,
+                "train_ce": 1.342920768828619,
+                "train_sar": 0.0008420109585304523
+              },
+              {
+                "round": 34,
+                "clients": 21,
+                "macro_pre": 0.5035574496652341,
+                "macro_post": 0.4361127594660529,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.3189938295455206,
+                "train_sar": 0.0008759957522020809
+              },
+              {
+                "round": 35,
+                "clients": 21,
+                "macro_pre": 0.5096957522107223,
+                "macro_post": 0.43513445010450996,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.3246926069259644,
+                "train_sar": 0.0009852632314765028
+              },
+              {
+                "round": 36,
+                "clients": 21,
+                "macro_pre": 0.49484985413129123,
+                "macro_post": 0.41652944646956624,
+                "trigger_events": 1,
+                "migration_events": 0,
+                "train_ce": 1.3244155588604154,
+                "train_sar": 0.0013375519068046873
+              },
+              {
+                "round": 37,
+                "clients": 21,
+                "macro_pre": 0.4934121461067569,
+                "macro_post": 0.4375350543015214,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.2892459801265173,
+                "train_sar": 0.000667857074101145
+              },
+              {
+                "round": 38,
+                "clients": 21,
+                "macro_pre": 0.5158486116569949,
+                "macro_post": 0.4401351736681078,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.2628818977446783,
+                "train_sar": 0.000630674883723259
+              },
+              {
+                "round": 39,
+                "clients": 21,
+                "macro_pre": 0.501145713720564,
+                "macro_post": 0.4438441863591564,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.2673681122916085,
+                "train_sar": 0.0007091637928083184
+              },
+              {
+                "round": 40,
+                "clients": 21,
+                "macro_pre": 0.5199870529211846,
+                "macro_post": 0.4649975039196596,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.260164981796628,
+                "train_sar": 0.0010974934876209037
+              }
+            ]
+          },
+          "all": {
+            "checkpoints": {
+              "20": {
+                "round": 20,
+                "clients": 30,
+                "macro_pre": 0.43310795825765885,
+                "macro_post": 0.3842866818914723,
+                "trigger_events": 2,
+                "migration_events": 0,
+                "train_ce": 1.5560745159784952,
+                "train_sar": 0.0011001360301937286
+              },
+              "21": {
+                "round": 21,
+                "clients": 30,
+                "macro_pre": 0.3982905060749372,
+                "macro_post": 0.369201237165309,
+                "trigger_events": 7,
+                "migration_events": 6,
+                "train_ce": 1.5981228351593018,
+                "train_sar": 0.0018210344074759631
+              },
+              "40": {
+                "round": 40,
+                "clients": 30,
+                "macro_pre": 0.49830279381177583,
+                "macro_post": 0.4393054731378085,
+                "trigger_events": 1,
+                "migration_events": 0,
+                "train_ce": 1.3310163060824076,
+                "train_sar": 0.0012378747293648
+              }
+            },
+            "matched_static_r21": {
+              "round": 21,
+              "clients": 30,
+              "macro_pre": 0.4438102773432115,
+              "macro_post": 0.3819118519717322,
+              "trigger_events": 3,
+              "migration_events": 1,
+              "train_ce": 1.5202964623769124,
+              "train_sar": 0.0012662495583451042
+            },
+            "r20post_to_r21pre_drop_pp": -1.4003824183464908,
+            "matched_static_r21pre_minus_drift_r21pre_pp": 4.551977126827428,
+            "matched_static_r21pre_exactly_equal_clients": 21,
+            "r21_local_gain_pp": -2.908926890962821,
+            "r40post_minus_r20post_pp": 5.501879124633619,
+            "r40post_minus_r21pre_pp": 4.1014967062871275,
+            "fraction_r20post_to_r21pre_drop_recovered_by_r40post": null,
+            "first_post_round_at_or_above_r20post": 26,
+            "r40post_at_or_above_r20post": true,
+            "r21_to_r40_series": [
+              {
+                "round": 21,
+                "clients": 30,
+                "macro_pre": 0.3982905060749372,
+                "macro_post": 0.369201237165309,
+                "trigger_events": 7,
+                "migration_events": 6,
+                "train_ce": 1.5981228351593018,
+                "train_sar": 0.0018210344074759631
+              },
+              {
+                "round": 22,
+                "clients": 30,
+                "macro_pre": 0.42610664556772343,
+                "macro_post": 0.3743773713833594,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.578050402800242,
+                "train_sar": 0.0007357963574274132
+              },
+              {
+                "round": 23,
+                "clients": 30,
+                "macro_pre": 0.43740087392782,
+                "macro_post": 0.3704929480378582,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5543182810147604,
+                "train_sar": 0.0008366994346336772
+              },
+              {
+                "round": 24,
+                "clients": 30,
+                "macro_pre": 0.42320494146841453,
+                "macro_post": 0.38017478556400713,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5173259258270264,
+                "train_sar": 0.00097769140265882
+              },
+              {
+                "round": 25,
+                "clients": 30,
+                "macro_pre": 0.43340016663369957,
+                "macro_post": 0.3831939724155293,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5032685677210489,
+                "train_sar": 0.0011661999587280055
+              },
+              {
+                "round": 26,
+                "clients": 30,
+                "macro_pre": 0.4435944926962891,
+                "macro_post": 0.3873712035388682,
+                "trigger_events": 1,
+                "migration_events": 0,
+                "train_ce": 1.527959112326304,
+                "train_sar": 0.001692203537095338
+              },
+              {
+                "round": 27,
+                "clients": 30,
+                "macro_pre": 0.4306929684175193,
+                "macro_post": 0.3875803947660235,
+                "trigger_events": 1,
+                "migration_events": 1,
+                "train_ce": 1.4936391949653625,
+                "train_sar": 0.001159996961359866
+              },
+              {
+                "round": 28,
+                "clients": 30,
+                "macro_pre": 0.4479959000917085,
+                "macro_post": 0.3970074865284446,
+                "trigger_events": 1,
+                "migration_events": 0,
+                "train_ce": 1.4665695110956827,
+                "train_sar": 0.0009812312491703779
+              },
+              {
+                "round": 29,
+                "clients": 30,
+                "macro_pre": 0.46390372408336483,
+                "macro_post": 0.3856677036317755,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.4793626228968302,
+                "train_sar": 0.0012599186525524904
+              },
+              {
+                "round": 30,
+                "clients": 30,
+                "macro_pre": 0.447180413946881,
+                "macro_post": 0.3944879010747274,
+                "trigger_events": 1,
+                "migration_events": 0,
+                "train_ce": 1.4740103602409362,
+                "train_sar": 0.0012098566949134693
+              },
+              {
+                "round": 31,
+                "clients": 30,
+                "macro_pre": 0.45720540900181617,
+                "macro_post": 0.39937722153291016,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.4407801429430644,
+                "train_sar": 0.0010140130907529965
+              },
+              {
+                "round": 32,
+                "clients": 30,
+                "macro_pre": 0.4681918445391499,
+                "macro_post": 0.41938585291878705,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.4112754225730897,
+                "train_sar": 0.001004306956504782
+              },
+              {
+                "round": 33,
+                "clients": 30,
+                "macro_pre": 0.4658056259852667,
+                "macro_post": 0.40961320602039164,
+                "trigger_events": 1,
+                "migration_events": 0,
+                "train_ce": 1.4208942532539368,
+                "train_sar": 0.0012903656238146747
+              },
+              {
+                "round": 34,
+                "clients": 30,
+                "macro_pre": 0.4707183231135327,
+                "macro_post": 0.412784341227455,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.4045457164446513,
+                "train_sar": 0.0011162790198189518
+              },
+              {
+                "round": 35,
+                "clients": 30,
+                "macro_pre": 0.478797360234486,
+                "macro_post": 0.42021242799685915,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.3849251349767049,
+                "train_sar": 0.0010936240238758426
+              },
+              {
+                "round": 36,
+                "clients": 30,
+                "macro_pre": 0.47511163858469246,
+                "macro_post": 0.4036659413904923,
+                "trigger_events": 2,
+                "migration_events": 0,
+                "train_ce": 1.3958003679911295,
+                "train_sar": 0.001387140221777372
+              },
+              {
+                "round": 37,
+                "clients": 30,
+                "macro_pre": 0.46949494404584224,
+                "macro_post": 0.41439373505241767,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.3624073346455892,
+                "train_sar": 0.0008836206834530458
+              },
+              {
+                "round": 38,
+                "clients": 30,
+                "macro_pre": 0.48951166735597873,
+                "macro_post": 0.42640245035454616,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.3342078049977621,
+                "train_sar": 0.000801894164760597
+              },
+              {
+                "round": 39,
+                "clients": 30,
+                "macro_pre": 0.4820203436969904,
+                "macro_post": 0.42589895284506063,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.344470492998759,
+                "train_sar": 0.000957808728950719
+              },
+              {
+                "round": 40,
+                "clients": 30,
+                "macro_pre": 0.49830279381177583,
+                "macro_post": 0.4393054731378085,
+                "trigger_events": 1,
+                "migration_events": 0,
+                "train_ce": 1.3310163060824076,
+                "train_sar": 0.0012378747293648
+              }
+            ]
+          }
+        },
+        "interpretation": "R21 pre evaluates the switched test domain before local training. R21 post is measured after local training and before the server's R21 migration; same-round post gain is not evidence of benefit from that migration."
+      },
+      "heterofl": {
+        "cohorts_fixed_before_drift": {
+          "drift": [
+            "2",
+            "7",
+            "9",
+            "11",
+            "18",
+            "22",
+            "27",
+            "28",
+            "29"
+          ],
+          "control": [
+            "1",
+            "3",
+            "4",
+            "5",
+            "6",
+            "8",
+            "10",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "19",
+            "20",
+            "21",
+            "23",
+            "24",
+            "25",
+            "26",
+            "30"
+          ]
+        },
+        "groups": {
+          "drift": {
+            "checkpoints": {
+              "20": {
+                "round": 20,
+                "clients": 9,
+                "macro_pre": 0.3586840333347319,
+                "macro_post": 0.32133930337523153,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.7380341953701444,
+                "train_sar": 0.0
+              },
+              "21": {
+                "round": 21,
+                "clients": 9,
+                "macro_pre": 0.34537231842621063,
+                "macro_post": 0.2906759054463645,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.8008375300301447,
+                "train_sar": 0.0
+              },
+              "40": {
+                "round": 40,
+                "clients": 9,
+                "macro_pre": 0.4193704682726639,
+                "macro_post": 0.37400674127221034,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5701484945085313,
+                "train_sar": 0.0
+              }
+            },
+            "matched_static_r21": {
+              "round": 21,
+              "clients": 9,
+              "macro_pre": 0.35569002135868405,
+              "macro_post": 0.3136869404334474,
+              "trigger_events": 0,
+              "migration_events": 0,
+              "train_ce": 1.7311276992162068,
+              "train_sar": 0.0
+            },
+            "r20post_to_r21pre_drop_pp": -2.40330150509791,
+            "matched_static_r21pre_minus_drift_r21pre_pp": 1.0317702932473416,
+            "matched_static_r21pre_exactly_equal_clients": 0,
+            "r21_local_gain_pp": -5.469641297984612,
+            "r40post_minus_r20post_pp": 5.26674378969788,
+            "r40post_minus_r21pre_pp": 2.8634422845999707,
+            "fraction_r20post_to_r21pre_drop_recovered_by_r40post": null,
+            "first_post_round_at_or_above_r20post": 22,
+            "r40post_at_or_above_r20post": true,
+            "r21_to_r40_series": [
+              {
+                "round": 21,
+                "clients": 9,
+                "macro_pre": 0.34537231842621063,
+                "macro_post": 0.2906759054463645,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.8008375300301447,
+                "train_sar": 0.0
+              },
+              {
+                "round": 22,
+                "clients": 9,
+                "macro_pre": 0.33904063744383106,
+                "macro_post": 0.33634932337527146,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.7326387696795993,
+                "train_sar": 0.0
+              },
+              {
+                "round": 23,
+                "clients": 9,
+                "macro_pre": 0.3640326953700207,
+                "macro_post": 0.3306560053067039,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.774473680390252,
+                "train_sar": 0.0
+              },
+              {
+                "round": 24,
+                "clients": 9,
+                "macro_pre": 0.37703471935008864,
+                "macro_post": 0.33502964041886196,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.7270186212327745,
+                "train_sar": 0.0
+              },
+              {
+                "round": 25,
+                "clients": 9,
+                "macro_pre": 0.3667060273846701,
+                "macro_post": 0.3340136543729358,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.7273009485668607,
+                "train_sar": 0.0
+              },
+              {
+                "round": 26,
+                "clients": 9,
+                "macro_pre": 0.37536538534542524,
+                "macro_post": 0.35800171428913946,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6918900145424738,
+                "train_sar": 0.0
+              },
+              {
+                "round": 27,
+                "clients": 9,
+                "macro_pre": 0.3783693873514233,
+                "macro_post": 0.3430186673699648,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.7172507842381795,
+                "train_sar": 0.0
+              },
+              {
+                "round": 28,
+                "clients": 9,
+                "macro_pre": 0.37436538334741926,
+                "macro_post": 0.33769997542452634,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6416163709428575,
+                "train_sar": 0.0
+              },
+              {
+                "round": 29,
+                "clients": 9,
+                "macro_pre": 0.3796870723018428,
+                "macro_post": 0.3536740333147519,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6854450437757704,
+                "train_sar": 0.0
+              },
+              {
+                "round": 30,
+                "clients": 9,
+                "macro_pre": 0.38935742129354906,
+                "macro_post": 0.30902159644674615,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6561804082658556,
+                "train_sar": 0.0
+              },
+              {
+                "round": 31,
+                "clients": 9,
+                "macro_pre": 0.3683593773414133,
+                "macro_post": 0.34367201532870195,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6303033034006755,
+                "train_sar": 0.0
+              },
+              {
+                "round": 32,
+                "clients": 9,
+                "macro_pre": 0.3956970942998887,
+                "macro_post": 0.3443043842245439,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6438377300898235,
+                "train_sar": 0.0
+              },
+              {
+                "round": 33,
+                "clients": 9,
+                "macro_pre": 0.3927020833208458,
+                "macro_post": 0.35037732343121564,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6483898295296564,
+                "train_sar": 0.0
+              },
+              {
+                "round": 34,
+                "clients": 9,
+                "macro_pre": 0.39570009130887374,
+                "macro_post": 0.3563613513713314,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6208896372053359,
+                "train_sar": 0.0
+              },
+              {
+                "round": 35,
+                "clients": 9,
+                "macro_pre": 0.402366438294582,
+                "macro_post": 0.36835737933542323,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5783482392628987,
+                "train_sar": 0.0
+              },
+              {
+                "round": 36,
+                "clients": 9,
+                "macro_pre": 0.40436444428460394,
+                "macro_post": 0.36933040825256397,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.592654996448093,
+                "train_sar": 0.0
+              },
+              {
+                "round": 37,
+                "clients": 9,
+                "macro_pre": 0.40170310030589473,
+                "macro_post": 0.3589997182811554,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6007667382558186,
+                "train_sar": 0.0
+              },
+              {
+                "round": 38,
+                "clients": 9,
+                "macro_pre": 0.403364442286598,
+                "macro_post": 0.37802373231514946,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5800021886825562,
+                "train_sar": 0.0
+              },
+              {
+                "round": 39,
+                "clients": 9,
+                "macro_pre": 0.40036143928359497,
+                "macro_post": 0.37336038633443824,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5917004611757066,
+                "train_sar": 0.0
+              },
+              {
+                "round": 40,
+                "clients": 9,
+                "macro_pre": 0.4193704682726639,
+                "macro_post": 0.37400674127221034,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5701484945085313,
+                "train_sar": 0.0
+              }
+            ]
+          },
+          "control": {
+            "checkpoints": {
+              "20": {
+                "round": 20,
+                "clients": 21,
+                "macro_pre": 0.3765540561947748,
+                "macro_post": 0.3409889787135296,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.7084238813036965,
+                "train_sar": 0.0
+              },
+              "21": {
+                "round": 21,
+                "clients": 21,
+                "macro_pre": 0.3679766164796105,
+                "macro_post": 0.35540287935497517,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6560288724445162,
+                "train_sar": 0.0
+              },
+              "40": {
+                "round": 40,
+                "clients": 21,
+                "macro_pre": 0.44854478088011024,
+                "macro_post": 0.4143960042163635,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.4638306981041318,
+                "train_sar": 0.0
+              }
+            },
+            "matched_static_r21": {
+              "round": 21,
+              "clients": 21,
+              "macro_pre": 0.3679766164796105,
+              "macro_post": 0.35540287935497517,
+              "trigger_events": 0,
+              "migration_events": 0,
+              "train_ce": 1.6560288724445162,
+              "train_sar": 0.0
+            },
+            "r20post_to_r21pre_drop_pp": -2.6987637766080876,
+            "matched_static_r21pre_minus_drift_r21pre_pp": 0.0,
+            "matched_static_r21pre_exactly_equal_clients": 21,
+            "r21_local_gain_pp": -1.2573737124635331,
+            "r40post_minus_r20post_pp": 7.34070255028339,
+            "r40post_minus_r21pre_pp": 4.641938773675303,
+            "fraction_r20post_to_r21pre_drop_recovered_by_r40post": null,
+            "first_post_round_at_or_above_r20post": 21,
+            "r40post_at_or_above_r20post": true,
+            "r21_to_r40_series": [
+              {
+                "round": 21,
+                "clients": 21,
+                "macro_pre": 0.3679766164796105,
+                "macro_post": 0.35540287935497517,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6560288724445162,
+                "train_sar": 0.0
+              },
+              {
+                "round": 22,
+                "clients": 21,
+                "macro_pre": 0.37282920217051957,
+                "macro_post": 0.35411716250039604,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6638371717362177,
+                "train_sar": 0.0
+              },
+              {
+                "round": 23,
+                "clients": 21,
+                "macro_pre": 0.389688662143752,
+                "macro_post": 0.34455627569400027,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6226307834897722,
+                "train_sar": 0.0
+              },
+              {
+                "round": 24,
+                "clients": 21,
+                "macro_pre": 0.39226480543845815,
+                "macro_post": 0.35839389432203805,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6124162901015509,
+                "train_sar": 0.0
+              },
+              {
+                "round": 25,
+                "clients": 21,
+                "macro_pre": 0.3972595349840859,
+                "macro_post": 0.35940431449413485,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6057238351731074,
+                "train_sar": 0.0
+              },
+              {
+                "round": 26,
+                "clients": 21,
+                "macro_pre": 0.39782682597053853,
+                "macro_post": 0.3762453642693164,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6056432326634724,
+                "train_sar": 0.0
+              },
+              {
+                "round": 27,
+                "clients": 21,
+                "macro_pre": 0.4004029692652447,
+                "macro_post": 0.3711316106525687,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5756066696984428,
+                "train_sar": 0.0
+              },
+              {
+                "round": 28,
+                "clients": 21,
+                "macro_pre": 0.4041184041184041,
+                "macro_post": 0.36811447889292204,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5828677813212078,
+                "train_sar": 0.0
+              },
+              {
+                "round": 29,
+                "clients": 21,
+                "macro_pre": 0.40740355411014095,
+                "macro_post": 0.3778342071755245,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.579449767158145,
+                "train_sar": 0.0
+              },
+              {
+                "round": 30,
+                "clients": 21,
+                "macro_pre": 0.4149735706621934,
+                "macro_post": 0.37212362062661464,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5853603453863234,
+                "train_sar": 0.0
+              },
+              {
+                "round": 31,
+                "clients": 21,
+                "macro_pre": 0.3859852153265327,
+                "macro_post": 0.3621123261841825,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5611011698132469,
+                "train_sar": 0.0
+              },
+              {
+                "round": 32,
+                "clients": 21,
+                "macro_pre": 0.4182664272484632,
+                "macro_post": 0.3851289270450947,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5425405275254023,
+                "train_sar": 0.0
+              },
+              {
+                "round": 33,
+                "clients": 21,
+                "macro_pre": 0.41882986493764934,
+                "macro_post": 0.4101145628091736,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.531216337567284,
+                "train_sar": 0.0
+              },
+              {
+                "round": 34,
+                "clients": 21,
+                "macro_pre": 0.4291181686391267,
+                "macro_post": 0.40412311370395204,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5305208876019432,
+                "train_sar": 0.0
+              },
+              {
+                "round": 35,
+                "clients": 21,
+                "macro_pre": 0.4279797333689549,
+                "macro_post": 0.40484967431075214,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.526656218937465,
+                "train_sar": 0.0
+              },
+              {
+                "round": 36,
+                "clients": 21,
+                "macro_pre": 0.43555274692999246,
+                "macro_post": 0.3863773953594313,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.522720768338158,
+                "train_sar": 0.0
+              },
+              {
+                "round": 37,
+                "clients": 21,
+                "macro_pre": 0.4358400316484149,
+                "macro_post": 0.40812583327553387,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.4842646405810402,
+                "train_sar": 0.0
+              },
+              {
+                "round": 38,
+                "clients": 21,
+                "macro_pre": 0.4404130392154344,
+                "macro_post": 0.41085439588433603,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.4804813407716297,
+                "train_sar": 0.0
+              },
+              {
+                "round": 39,
+                "clients": 21,
+                "macro_pre": 0.4349786056372883,
+                "macro_post": 0.40169767714677895,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.470073660214742,
+                "train_sar": 0.0
+              },
+              {
+                "round": 40,
+                "clients": 21,
+                "macro_pre": 0.44854478088011024,
+                "macro_post": 0.4143960042163635,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.4638306981041318,
+                "train_sar": 0.0
+              }
+            ]
+          },
+          "all": {
+            "checkpoints": {
+              "20": {
+                "round": 20,
+                "clients": 30,
+                "macro_pre": 0.3711930493367619,
+                "macro_post": 0.3350940761120402,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.7173069755236308,
+                "train_sar": 0.0
+              },
+              "21": {
+                "round": 21,
+                "clients": 30,
+                "macro_pre": 0.36119532706359053,
+                "macro_post": 0.335984787182392,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6994714697202047,
+                "train_sar": 0.0
+              },
+              "40": {
+                "round": 40,
+                "clients": 30,
+                "macro_pre": 0.43979248709787633,
+                "macro_post": 0.40227922533311755,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.4957260370254517,
+                "train_sar": 0.0
+              }
+            },
+            "matched_static_r21": {
+              "round": 21,
+              "clients": 30,
+              "macro_pre": 0.36429063794333255,
+              "macro_post": 0.34288809767851686,
+              "trigger_events": 0,
+              "migration_events": 0,
+              "train_ce": 1.6785585204760234,
+              "train_sar": 0.0
+            },
+            "r20post_to_r21pre_drop_pp": -2.610125095155036,
+            "matched_static_r21pre_minus_drift_r21pre_pp": 0.3095310879742019,
+            "matched_static_r21pre_exactly_equal_clients": 21,
+            "r21_local_gain_pp": -2.5210539881198537,
+            "r40post_minus_r20post_pp": 6.718514922107738,
+            "r40post_minus_r21pre_pp": 4.108389826952702,
+            "fraction_r20post_to_r21pre_drop_recovered_by_r40post": null,
+            "first_post_round_at_or_above_r20post": 21,
+            "r40post_at_or_above_r20post": true,
+            "r21_to_r40_series": [
+              {
+                "round": 21,
+                "clients": 30,
+                "macro_pre": 0.36119532706359053,
+                "macro_post": 0.335984787182392,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6994714697202047,
+                "train_sar": 0.0
+              },
+              {
+                "round": 22,
+                "clients": 30,
+                "macro_pre": 0.362692632752513,
+                "macro_post": 0.34878681076285867,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.684477651119232,
+                "train_sar": 0.0
+              },
+              {
+                "round": 23,
+                "clients": 30,
+                "macro_pre": 0.3819918721116326,
+                "macro_post": 0.34038619457781133,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.668183652559916,
+                "train_sar": 0.0
+              },
+              {
+                "round": 24,
+                "clients": 30,
+                "macro_pre": 0.3876957796119473,
+                "macro_post": 0.35138461815108524,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.646796989440918,
+                "train_sar": 0.0
+              },
+              {
+                "round": 25,
+                "clients": 30,
+                "macro_pre": 0.38809348270426114,
+                "macro_post": 0.35178711645777516,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6421969691912333,
+                "train_sar": 0.0
+              },
+              {
+                "round": 26,
+                "clients": 30,
+                "macro_pre": 0.3910883937830046,
+                "macro_post": 0.3707722692752633,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.631517267227173,
+                "train_sar": 0.0
+              },
+              {
+                "round": 27,
+                "clients": 30,
+                "macro_pre": 0.3937928946910983,
+                "macro_post": 0.3626977276677875,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6180999040603639,
+                "train_sar": 0.0
+              },
+              {
+                "round": 28,
+                "clients": 30,
+                "macro_pre": 0.39519249788710864,
+                "macro_post": 0.3589901278524033,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6004923582077026,
+                "train_sar": 0.0
+              },
+              {
+                "round": 29,
+                "clients": 30,
+                "macro_pre": 0.39908860956765146,
+                "macro_post": 0.37058615501729275,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.6112483501434327,
+                "train_sar": 0.0
+              },
+              {
+                "round": 30,
+                "clients": 30,
+                "macro_pre": 0.4072887258516001,
+                "macro_post": 0.3531930133726541,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.606606364250183,
+                "train_sar": 0.0
+              },
+              {
+                "round": 31,
+                "clients": 30,
+                "macro_pre": 0.38069746393099685,
+                "macro_post": 0.3565802329275383,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5818618098894754,
+                "train_sar": 0.0
+              },
+              {
+                "round": 32,
+                "clients": 30,
+                "macro_pre": 0.41149562736389084,
+                "macro_post": 0.3728815641989295,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5729296882947286,
+                "train_sar": 0.0
+              },
+              {
+                "round": 33,
+                "clients": 30,
+                "macro_pre": 0.4109915304526083,
+                "macro_post": 0.3921933909957862,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5663683851559957,
+                "train_sar": 0.0
+              },
+              {
+                "round": 34,
+                "clients": 30,
+                "macro_pre": 0.4190927454400508,
+                "macro_post": 0.38979458500416586,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.557631512482961,
+                "train_sar": 0.0
+              },
+              {
+                "round": 35,
+                "clients": 30,
+                "macro_pre": 0.42029574484664306,
+                "macro_post": 0.3939019858181535,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5421638250350953,
+                "train_sar": 0.0
+              },
+              {
+                "round": 36,
+                "clients": 30,
+                "macro_pre": 0.4261962561363759,
+                "macro_post": 0.38126329922737107,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5437010367711386,
+                "train_sar": 0.0
+              },
+              {
+                "round": 37,
+                "clients": 30,
+                "macro_pre": 0.42559895224565886,
+                "macro_post": 0.3933879987772203,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5192152698834738,
+                "train_sar": 0.0
+              },
+              {
+                "round": 38,
+                "clients": 30,
+                "macro_pre": 0.42929846013678347,
+                "macro_post": 0.40100519681358004,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5103375951449076,
+                "train_sar": 0.0
+              },
+              {
+                "round": 39,
+                "clients": 30,
+                "macro_pre": 0.4245934557311803,
+                "macro_post": 0.3931964899030767,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.5065617005030314,
+                "train_sar": 0.0
+              },
+              {
+                "round": 40,
+                "clients": 30,
+                "macro_pre": 0.43979248709787633,
+                "macro_post": 0.40227922533311755,
+                "trigger_events": 0,
+                "migration_events": 0,
+                "train_ce": 1.4957260370254517,
+                "train_sar": 0.0
+              }
+            ]
+          }
+        },
+        "interpretation": "R21 pre evaluates the switched test domain before local training. R21 post is measured after local training and before the server's R21 migration; same-round post gain is not evidence of benefit from that migration."
+      }
+    },
+    "clusflot_minus_heterofl": {
+      "drift": {
+        "20": {
+          "pre_pp": 1.8712325099550675,
+          "post_pp": 5.000509491527455
+        },
+        "21": {
+          "pre_pp": -8.570946195696694,
+          "post_pp": 0.2672333011654371
+        },
+        "40": {
+          "pre_pp": 2.8335720950491416,
+          "post_pp": 0.5350660041278821
+        }
+      },
+      "control": {
+        "20": {
+          "pre_pp": 8.04303019871882,
+          "post_pp": 4.884439614978536
+        },
+        "21": {
+          "pre_pp": 8.972573942633822,
+          "post_pp": 4.630678582774389
+        },
+        "40": {
+          "pre_pp": 7.144227204107439,
+          "post_pp": 5.060149970329608
+        }
+      },
+      "all": {
+        "20": {
+          "pre_pp": 6.191490892089696,
+          "post_pp": 4.919260577943213
+        },
+        "21": {
+          "pre_pp": 3.709517901134668,
+          "post_pp": 3.321644998291701
+        },
+        "40": {
+          "pre_pp": 5.8510306713899505,
+          "post_pp": 3.702624780469094
+        }
+      }
+    },
+    "detection_and_migration": {
+      "fixed_r20_cluster_semantics": {
+        "mapping_source_round": 20,
+        "cluster_ids": [
+          0,
+          1,
+          2
+        ],
+        "rotation_quarters": [
+          0,
+          1,
+          2
+        ],
+        "cluster_by_rotation_counts": [
+          [
+            9,
+            0,
+            2
+          ],
+          [
+            1,
+            10,
+            1
+          ],
+          [
+            0,
+            0,
+            7
+          ]
+        ],
+        "hungarian_matched_clients": 26,
+        "algorithm": "exhaustive 3! assignment, exactly equivalent to Hungarian maximum matching; lexicographic choice for ties",
+        "number_of_optimal_assignments": 1,
+        "cluster_to_rotation": {
+          "0": 0,
+          "1": 1,
+          "2": 2
+        },
+        "rotation_to_target_cluster": {
+          "0": 0,
+          "1": 1,
+          "2": 2
+        },
+        "target_candidates_across_optimal_assignments": {
+          "0": [
+            0
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ]
+        },
+        "target_ambiguous": {
+          "0": false,
+          "1": false,
+          "2": false
+        },
+        "ambiguity_rule": "multiple optimal target labels or assigned cluster has no unique modal rotation equal to target domain",
+        "mapping_is_frozen_after_r20": true
+      },
+      "per_drift_client": [
+        {
+          "client": "2",
+          "rho": 0.25,
+          "old_rotation": 2,
+          "new_rotation": 0,
+          "r20_cluster": 1,
+          "r21_source_cluster": 1,
+          "target_cluster_frozen_r20": 0,
+          "target_ambiguous": false,
+          "old_domain_already_misassigned_at_r20": true,
+          "already_in_new_target_before_switch": false,
+          "eligible_requires_cluster_change": true,
+          "r21_cluster": 1,
+          "r21_triggered": false,
+          "r21_migrated": false,
+          "r21_detector_eligible": true,
+          "r21_cost": 0.6074143119622022,
+          "r21_threshold": 0.627327226378955,
+          "r21_migration_age": 3,
+          "r21_departed_preexisting_correct_target": false,
+          "r21_target_reached": false,
+          "r21_correct_migration_event": false,
+          "first_detection_round": null,
+          "first_detection_delay_rounds_after_r21": null,
+          "detection_rounds": [],
+          "migration_rounds": [],
+          "target_arrival_status": "not_reached_by_r40",
+          "first_target_arrival_round_frozen_r20": null,
+          "first_observed_in_target_after_switch_round": null,
+          "first_correct_migration_round_frozen_r20": null,
+          "r40_cluster": 1,
+          "r40_in_frozen_target": false
+        },
+        {
+          "client": "7",
+          "rho": 0.75,
+          "old_rotation": 2,
+          "new_rotation": 0,
+          "r20_cluster": 0,
+          "r21_source_cluster": 0,
+          "target_cluster_frozen_r20": 0,
+          "target_ambiguous": false,
+          "old_domain_already_misassigned_at_r20": true,
+          "already_in_new_target_before_switch": true,
+          "eligible_requires_cluster_change": false,
+          "r21_cluster": 1,
+          "r21_triggered": true,
+          "r21_migrated": true,
+          "r21_detector_eligible": true,
+          "r21_cost": 0.6391805387102067,
+          "r21_threshold": 0.6291629569940269,
+          "r21_migration_age": 3,
+          "r21_departed_preexisting_correct_target": true,
+          "r21_target_reached": false,
+          "r21_correct_migration_event": false,
+          "first_detection_round": 21,
+          "first_detection_delay_rounds_after_r21": 0,
+          "detection_rounds": [
+            21
+          ],
+          "migration_rounds": [
+            21
+          ],
+          "target_arrival_status": "already_present_before_switch",
+          "first_target_arrival_round_frozen_r20": null,
+          "first_observed_in_target_after_switch_round": null,
+          "first_correct_migration_round_frozen_r20": null,
+          "r40_cluster": 1,
+          "r40_in_frozen_target": false
+        },
+        {
+          "client": "9",
+          "rho": 0.75,
+          "old_rotation": 0,
+          "new_rotation": 1,
+          "r20_cluster": 0,
+          "r21_source_cluster": 0,
+          "target_cluster_frozen_r20": 1,
+          "target_ambiguous": false,
+          "old_domain_already_misassigned_at_r20": false,
+          "already_in_new_target_before_switch": false,
+          "eligible_requires_cluster_change": true,
+          "r21_cluster": 1,
+          "r21_triggered": true,
+          "r21_migrated": true,
+          "r21_detector_eligible": true,
+          "r21_cost": 0.6787186819128692,
+          "r21_threshold": 0.5996145920008421,
+          "r21_migration_age": 3,
+          "r21_departed_preexisting_correct_target": false,
+          "r21_target_reached": true,
+          "r21_correct_migration_event": true,
+          "first_detection_round": 21,
+          "first_detection_delay_rounds_after_r21": 0,
+          "detection_rounds": [
+            21,
+            40
+          ],
+          "migration_rounds": [
+            21
+          ],
+          "target_arrival_status": "reached_after_switch",
+          "first_target_arrival_round_frozen_r20": 21,
+          "first_observed_in_target_after_switch_round": 21,
+          "first_correct_migration_round_frozen_r20": 21,
+          "r40_cluster": 1,
+          "r40_in_frozen_target": true
+        },
+        {
+          "client": "11",
+          "rho": 0.0,
+          "old_rotation": 1,
+          "new_rotation": 2,
+          "r20_cluster": 1,
+          "r21_source_cluster": 1,
+          "target_cluster_frozen_r20": 2,
+          "target_ambiguous": false,
+          "old_domain_already_misassigned_at_r20": false,
+          "already_in_new_target_before_switch": false,
+          "eligible_requires_cluster_change": true,
+          "r21_cluster": 2,
+          "r21_triggered": true,
+          "r21_migrated": true,
+          "r21_detector_eligible": true,
+          "r21_cost": 0.5630770546558779,
+          "r21_threshold": 0.5281086278569419,
+          "r21_migration_age": 3,
+          "r21_departed_preexisting_correct_target": false,
+          "r21_target_reached": true,
+          "r21_correct_migration_event": true,
+          "first_detection_round": 21,
+          "first_detection_delay_rounds_after_r21": 0,
+          "detection_rounds": [
+            21
+          ],
+          "migration_rounds": [
+            21
+          ],
+          "target_arrival_status": "reached_after_switch",
+          "first_target_arrival_round_frozen_r20": 21,
+          "first_observed_in_target_after_switch_round": 21,
+          "first_correct_migration_round_frozen_r20": 21,
+          "r40_cluster": 2,
+          "r40_in_frozen_target": true
+        },
+        {
+          "client": "18",
+          "rho": 0.5,
+          "old_rotation": 2,
+          "new_rotation": 0,
+          "r20_cluster": 2,
+          "r21_source_cluster": 2,
+          "target_cluster_frozen_r20": 0,
+          "target_ambiguous": false,
+          "old_domain_already_misassigned_at_r20": false,
+          "already_in_new_target_before_switch": false,
+          "eligible_requires_cluster_change": true,
+          "r21_cluster": 0,
+          "r21_triggered": true,
+          "r21_migrated": true,
+          "r21_detector_eligible": true,
+          "r21_cost": 0.6258775759488344,
+          "r21_threshold": 0.5830212714988738,
+          "r21_migration_age": 3,
+          "r21_departed_preexisting_correct_target": false,
+          "r21_target_reached": true,
+          "r21_correct_migration_event": true,
+          "first_detection_round": 21,
+          "first_detection_delay_rounds_after_r21": 0,
+          "detection_rounds": [
+            21,
+            36
+          ],
+          "migration_rounds": [
+            21
+          ],
+          "target_arrival_status": "reached_after_switch",
+          "first_target_arrival_round_frozen_r20": 21,
+          "first_observed_in_target_after_switch_round": 21,
+          "first_correct_migration_round_frozen_r20": 21,
+          "r40_cluster": 0,
+          "r40_in_frozen_target": true
+        },
+        {
+          "client": "22",
+          "rho": 0.75,
+          "old_rotation": 1,
+          "new_rotation": 2,
+          "r20_cluster": 1,
+          "r21_source_cluster": 1,
+          "target_cluster_frozen_r20": 2,
+          "target_ambiguous": false,
+          "old_domain_already_misassigned_at_r20": false,
+          "already_in_new_target_before_switch": false,
+          "eligible_requires_cluster_change": true,
+          "r21_cluster": 1,
+          "r21_triggered": false,
+          "r21_migrated": false,
+          "r21_detector_eligible": true,
+          "r21_cost": 0.6139866791199893,
+          "r21_threshold": 0.6425544742681086,
+          "r21_migration_age": 8,
+          "r21_departed_preexisting_correct_target": false,
+          "r21_target_reached": false,
+          "r21_correct_migration_event": false,
+          "first_detection_round": null,
+          "first_detection_delay_rounds_after_r21": null,
+          "detection_rounds": [],
+          "migration_rounds": [],
+          "target_arrival_status": "not_reached_by_r40",
+          "first_target_arrival_round_frozen_r20": null,
+          "first_observed_in_target_after_switch_round": null,
+          "first_correct_migration_round_frozen_r20": null,
+          "r40_cluster": 1,
+          "r40_in_frozen_target": false
+        },
+        {
+          "client": "27",
+          "rho": 0.75,
+          "old_rotation": 0,
+          "new_rotation": 1,
+          "r20_cluster": 1,
+          "r21_source_cluster": 1,
+          "target_cluster_frozen_r20": 1,
+          "target_ambiguous": false,
+          "old_domain_already_misassigned_at_r20": true,
+          "already_in_new_target_before_switch": true,
+          "eligible_requires_cluster_change": false,
+          "r21_cluster": 2,
+          "r21_triggered": true,
+          "r21_migrated": true,
+          "r21_detector_eligible": true,
+          "r21_cost": 0.6667828760109842,
+          "r21_threshold": 0.647789235027507,
+          "r21_migration_age": 3,
+          "r21_departed_preexisting_correct_target": true,
+          "r21_target_reached": false,
+          "r21_correct_migration_event": false,
+          "first_detection_round": 21,
+          "first_detection_delay_rounds_after_r21": 0,
+          "detection_rounds": [
+            21
+          ],
+          "migration_rounds": [
+            21
+          ],
+          "target_arrival_status": "already_present_before_switch",
+          "first_target_arrival_round_frozen_r20": null,
+          "first_observed_in_target_after_switch_round": null,
+          "first_correct_migration_round_frozen_r20": null,
+          "r40_cluster": 2,
+          "r40_in_frozen_target": false
+        },
+        {
+          "client": "28",
+          "rho": 0.5,
+          "old_rotation": 0,
+          "new_rotation": 1,
+          "r20_cluster": 0,
+          "r21_source_cluster": 0,
+          "target_cluster_frozen_r20": 1,
+          "target_ambiguous": false,
+          "old_domain_already_misassigned_at_r20": false,
+          "already_in_new_target_before_switch": false,
+          "eligible_requires_cluster_change": true,
+          "r21_cluster": 1,
+          "r21_triggered": true,
+          "r21_migrated": true,
+          "r21_detector_eligible": true,
+          "r21_cost": 0.656248957850039,
+          "r21_threshold": 0.6183261347077786,
+          "r21_migration_age": 6,
+          "r21_departed_preexisting_correct_target": false,
+          "r21_target_reached": true,
+          "r21_correct_migration_event": true,
+          "first_detection_round": 21,
+          "first_detection_delay_rounds_after_r21": 0,
+          "detection_rounds": [
+            21
+          ],
+          "migration_rounds": [
+            21
+          ],
+          "target_arrival_status": "reached_after_switch",
+          "first_target_arrival_round_frozen_r20": 21,
+          "first_observed_in_target_after_switch_round": 21,
+          "first_correct_migration_round_frozen_r20": 21,
+          "r40_cluster": 1,
+          "r40_in_frozen_target": true
+        },
+        {
+          "client": "29",
+          "rho": 0.25,
+          "old_rotation": 1,
+          "new_rotation": 2,
+          "r20_cluster": 1,
+          "r21_source_cluster": 1,
+          "target_cluster_frozen_r20": 2,
+          "target_ambiguous": false,
+          "old_domain_already_misassigned_at_r20": false,
+          "already_in_new_target_before_switch": false,
+          "eligible_requires_cluster_change": true,
+          "r21_cluster": 1,
+          "r21_triggered": false,
+          "r21_migrated": false,
+          "r21_detector_eligible": false,
+          "r21_cost": 0.5601500121410936,
+          "r21_threshold": null,
+          "r21_migration_age": 0,
+          "r21_departed_preexisting_correct_target": false,
+          "r21_target_reached": false,
+          "r21_correct_migration_event": false,
+          "first_detection_round": null,
+          "first_detection_delay_rounds_after_r21": null,
+          "detection_rounds": [],
+          "migration_rounds": [],
+          "target_arrival_status": "not_reached_by_r40",
+          "first_target_arrival_round_frozen_r20": null,
+          "first_observed_in_target_after_switch_round": null,
+          "first_correct_migration_round_frozen_r20": null,
+          "r40_cluster": 1,
+          "r40_in_frozen_target": false
+        }
+      ],
+      "summary": {
+        "drift_clients": 9,
+        "ambiguous_target_clients": 0,
+        "old_domain_already_misassigned_r20": 3,
+        "already_in_new_target_r21_source": 2,
+        "eligible_needs_cluster_change": 7,
+        "r21_detected_all9": 6,
+        "r21_target_reached_all9": 4,
+        "r21_target_reached_eligible": 4,
+        "r21_migration_events_all9": 6,
+        "r21_correct_migration_events": 4,
+        "r21_departed_preexisting_correct_target": 2,
+        "r21_departed_preexisting_correct_target_client_ids": [
+          "7",
+          "27"
+        ],
+        "r21_detector_eligible_all9": 8,
+        "r21_detected_among_needs_cluster_change": 4,
+        "detected_by_r40": 6,
+        "not_detected_by_r40": 3,
+        "mean_first_detection_delay_among_detected": 0,
+        "maximum_first_detection_delay_among_detected": 0,
+        "r40_target_reached_all9_frozen_semantics": 4,
+        "r40_target_reached_eligible_frozen_semantics": 4
+      },
+      "cumulative_detection_and_arrival": [
+        {
+          "round": 21,
+          "rounds_since_switch": 0,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 6,
+          "migrated_this_round": 6,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 22,
+          "rounds_since_switch": 1,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 0,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 23,
+          "rounds_since_switch": 2,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 0,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 24,
+          "rounds_since_switch": 3,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 0,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 25,
+          "rounds_since_switch": 4,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 0,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 26,
+          "rounds_since_switch": 5,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 0,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 27,
+          "rounds_since_switch": 6,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 0,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 28,
+          "rounds_since_switch": 7,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 0,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 29,
+          "rounds_since_switch": 8,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 0,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 30,
+          "rounds_since_switch": 9,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 0,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 31,
+          "rounds_since_switch": 10,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 0,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 32,
+          "rounds_since_switch": 11,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 0,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 33,
+          "rounds_since_switch": 12,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 0,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 34,
+          "rounds_since_switch": 13,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 0,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 35,
+          "rounds_since_switch": 14,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 0,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 36,
+          "rounds_since_switch": 15,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 1,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 37,
+          "rounds_since_switch": 16,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 0,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 38,
+          "rounds_since_switch": 17,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 0,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 39,
+          "rounds_since_switch": 18,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 0,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        },
+        {
+          "round": 40,
+          "rounds_since_switch": 19,
+          "detected_unique_clients_by_round": 6,
+          "detected_this_round": 1,
+          "migrated_this_round": 0,
+          "all_drift_in_frozen_target_after_round": 4,
+          "eligible_in_frozen_target_after_round": 4
+        }
+      ],
+      "static_pre20_all_clients_false_alarms": {
+        "start_round": 1,
+        "end_round": 20,
+        "clients": 30,
+        "client_rounds": 600,
+        "eligible_opportunities": 409,
+        "trigger_events": 11,
+        "migration_events": 0,
+        "trigger_rate_per_client_round": 0.018333333333333333,
+        "trigger_rate_per_eligible_opportunity": 0.02689486552567237,
+        "unique_triggered_clients": 10,
+        "unique_migrated_clients": 0
+      },
+      "static_pre20_drift_designated_false_alarms": {
+        "start_round": 1,
+        "end_round": 20,
+        "clients": 9,
+        "client_rounds": 180,
+        "eligible_opportunities": 125,
+        "trigger_events": 3,
+        "migration_events": 0,
+        "trigger_rate_per_client_round": 0.016666666666666666,
+        "trigger_rate_per_eligible_opportunity": 0.024,
+        "unique_triggered_clients": 3,
+        "unique_migrated_clients": 0
+      },
+      "post_switch_drift_detection_events": {
+        "start_round": 21,
+        "end_round": 40,
+        "clients": 9,
+        "client_rounds": 180,
+        "eligible_opportunities": 141,
+        "trigger_events": 8,
+        "migration_events": 6,
+        "trigger_rate_per_client_round": 0.044444444444444446,
+        "trigger_rate_per_eligible_opportunity": 0.05673758865248227,
+        "unique_triggered_clients": 6,
+        "unique_migrated_clients": 6
+      },
+      "post_switch_control_false_alarms": {
+        "start_round": 21,
+        "end_round": 40,
+        "clients": 21,
+        "client_rounds": 420,
+        "eligible_opportunities": 377,
+        "trigger_events": 7,
+        "migration_events": 1,
+        "trigger_rate_per_client_round": 0.016666666666666666,
+        "trigger_rate_per_eligible_opportunity": 0.01856763925729443,
+        "unique_triggered_clients": 7,
+        "unique_migrated_clients": 1
+      },
+      "full40_control_false_alarms": {
+        "start_round": 1,
+        "end_round": 40,
+        "clients": 21,
+        "client_rounds": 840,
+        "eligible_opportunities": 661,
+        "trigger_events": 15,
+        "migration_events": 1,
+        "trigger_rate_per_client_round": 0.017857142857142856,
+        "trigger_rate_per_eligible_opportunity": 0.0226928895612708,
+        "unique_triggered_clients": 11,
+        "unique_migrated_clients": 1
+      },
+      "r40_cluster_by_current_rotation_counts": [
+        [
+          8,
+          0,
+          1
+        ],
+        [
+          2,
+          8,
+          2
+        ],
+        [
+          0,
+          2,
+          7
+        ]
+      ],
+      "r40_mapping_caveat": "R40 target arrival uses R20-frozen cluster labels. Cluster contents and model semantics may evolve after drift, so this is not a fresh R40 semantic assignment or evidence that an individual move caused recovery."
+    }
+  },
+  "label_static": {
+    "methods": {
+      "classifier_only": {
+        "r40_overall": {
+          "clients": 30,
+          "test_samples": 10000,
+          "macro_pre": 0.7265356280347046,
+          "macro_post": 0.7401367051837149,
+          "local_gain_pp": 1.3601077149010266,
+          "previous_local_post_to_pre_drop_pp": 1.1277862351309231,
+          "train_ce": 0.5779013233880202,
+          "train_sar": 0.0005002494017996166,
+          "train_total_loss": 0.5784015727898199,
+          "r40_flags": 0,
+          "r40_moves": 0
+        },
+        "r40_by_rho": {
+          "0.0": {
+            "clients": 8,
+            "test_samples": 2205,
+            "macro_pre": 0.7387833256241866,
+            "macro_post": 0.7393220903491661,
+            "local_gain_pp": 0.053876472497949024,
+            "previous_local_post_to_pre_drop_pp": 1.8738257329217411,
+            "train_ce": 0.5280031114816666,
+            "train_sar": 0.0,
+            "train_total_loss": 0.5280031114816666,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 3,
+            "migration_events_40rounds": 2,
+            "client_rounds": 320,
+            "eligible_trigger_opportunities": 265,
+            "trigger_event_rate_all_client_rounds": 0.009375,
+            "trigger_event_rate_eligible_opportunities": 0.011320754716981131
+          },
+          "0.25": {
+            "clients": 8,
+            "test_samples": 2380,
+            "macro_pre": 0.7057438680879812,
+            "macro_post": 0.7309326601177548,
+            "local_gain_pp": 2.5188792029773643,
+            "previous_local_post_to_pre_drop_pp": 0.21243248384459346,
+            "train_ce": 0.5494346730411053,
+            "train_sar": 0.00027920639877265785,
+            "train_total_loss": 0.5497138794398779,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 2,
+            "migration_events_40rounds": 0,
+            "client_rounds": 320,
+            "eligible_trigger_opportunities": 270,
+            "trigger_event_rate_all_client_rounds": 0.00625,
+            "trigger_event_rate_eligible_opportunities": 0.007407407407407408
+          },
+          "0.5": {
+            "clients": 7,
+            "test_samples": 3094,
+            "macro_pre": 0.7771322822333944,
+            "macro_post": 0.7837243338584571,
+            "local_gain_pp": 0.6592051625062711,
+            "previous_local_post_to_pre_drop_pp": 0.4946068082391841,
+            "train_ce": 0.4507290923169681,
+            "train_sar": 0.0008236183013130878,
+            "train_total_loss": 0.4515527106182812,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 1,
+            "migration_events_40rounds": 0,
+            "client_rounds": 280,
+            "eligible_trigger_opportunities": 241,
+            "trigger_event_rate_all_client_rounds": 0.0035714285714285713,
+            "trigger_event_rate_eligible_opportunities": 0.004149377593360996
+          },
+          "0.75": {
+            "clients": 7,
+            "test_samples": 2321,
+            "macro_pre": 0.6857036165300049,
+            "macro_post": 0.7079989735381259,
+            "local_gain_pp": 2.229535700812102,
+            "previous_local_post_to_pre_drop_pp": 1.9544676660175564,
+            "train_ce": 0.7946333970342364,
+            "train_sar": 0.0010012146792308027,
+            "train_total_loss": 0.7956346117134672,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 0,
+            "migration_events_40rounds": 0,
+            "client_rounds": 280,
+            "eligible_trigger_opportunities": 245,
+            "trigger_event_rate_all_client_rounds": 0.0,
+            "trigger_event_rate_eligible_opportunities": 0.0
+          }
+        },
+        "detector": {
+          "status": "static_false_alarm_audit",
+          "total_client_rounds": 1200,
+          "threshold_available": 1021,
+          "eligible_opportunities": 1021,
+          "trigger_events": 6,
+          "migration_events": 2,
+          "trigger_event_rate_all_client_rounds": 0.005,
+          "trigger_event_rate_per_eligible_opportunity": 0.005876591576885406,
+          "eligible_rule": "threshold exists and migration_age >= 3",
+          "rounds_with_flags": [
+            [
+              17,
+              1
+            ],
+            [
+              27,
+              1
+            ],
+            [
+              30,
+              1
+            ],
+            [
+              32,
+              1
+            ],
+            [
+              33,
+              1
+            ],
+            [
+              36,
+              1
+            ]
+          ],
+          "rounds_with_moves": [
+            [
+              17,
+              1
+            ],
+            [
+              32,
+              1
+            ]
+          ],
+          "first_round_with_eligible_clients": 6,
+          "initial_round_scores_in_history": 30
+        },
+        "emd_solves": 1028,
+        "mean_server_s": 0.4711273324872309,
+        "mean_receive_s": 0.3911580124986358
+      },
+      "step12_C": {
+        "r40_overall": {
+          "clients": 30,
+          "test_samples": 10000,
+          "macro_pre": 0.7097932586545912,
+          "macro_post": 0.7213763698297835,
+          "local_gain_pp": 1.1583111175192284,
+          "previous_local_post_to_pre_drop_pp": 2.723958119598202,
+          "train_ce": 0.5890751938025157,
+          "train_sar": 0.0005527612045019244,
+          "train_total_loss": 0.5896279550070176,
+          "r40_flags": 0,
+          "r40_moves": 0
+        },
+        "r40_by_rho": {
+          "0.0": {
+            "clients": 8,
+            "test_samples": 2205,
+            "macro_pre": 0.7196069691417525,
+            "macro_post": 0.7199250923395623,
+            "local_gain_pp": 0.031812319780977205,
+            "previous_local_post_to_pre_drop_pp": 0.9022139334722401,
+            "train_ce": 0.48517520539462566,
+            "train_sar": 0.0,
+            "train_total_loss": 0.48517520539462566,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 1,
+            "migration_events_40rounds": 1,
+            "client_rounds": 320,
+            "eligible_trigger_opportunities": 275,
+            "trigger_event_rate_all_client_rounds": 0.003125,
+            "trigger_event_rate_eligible_opportunities": 0.0036363636363636364
+          },
+          "0.25": {
+            "clients": 8,
+            "test_samples": 2380,
+            "macro_pre": 0.7072061929939101,
+            "macro_post": 0.7040901697797485,
+            "local_gain_pp": -0.31160232141616007,
+            "previous_local_post_to_pre_drop_pp": 1.6714027253459052,
+            "train_ce": 0.5751539804041386,
+            "train_sar": 0.0002925108165072743,
+            "train_total_loss": 0.5754464912206458,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 0,
+            "migration_events_40rounds": 0,
+            "client_rounds": 320,
+            "eligible_trigger_opportunities": 280,
+            "trigger_event_rate_all_client_rounds": 0.0,
+            "trigger_event_rate_eligible_opportunities": 0.0
+          },
+          "0.5": {
+            "clients": 7,
+            "test_samples": 3094,
+            "macro_pre": 0.7886281720835,
+            "macro_post": 0.7770361471564502,
+            "local_gain_pp": -1.1592024927049804,
+            "previous_local_post_to_pre_drop_pp": 0.5928450592529111,
+            "train_ce": 0.46095508124147144,
+            "train_sar": 0.0007991205950799797,
+            "train_total_loss": 0.4617542018365514,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 0,
+            "migration_events_40rounds": 0,
+            "client_rounds": 280,
+            "eligible_trigger_opportunities": 245,
+            "trigger_event_rate_all_client_rounds": 0.0,
+            "trigger_event_rate_eligible_opportunities": 0.0
+          },
+          "0.75": {
+            "clients": 7,
+            "test_samples": 2321,
+            "macro_pre": 0.622699322566848,
+            "macro_post": 0.687130852549124,
+            "local_gain_pp": 6.443152998227597,
+            "previous_local_post_to_pre_drop_pp": 8.139984986090077,
+            "train_ce": 0.8518481084278652,
+            "train_sar": 0.00123555791963424,
+            "train_total_loss": 0.8530836663474994,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 0,
+            "migration_events_40rounds": 0,
+            "client_rounds": 280,
+            "eligible_trigger_opportunities": 245,
+            "trigger_event_rate_all_client_rounds": 0.0,
+            "trigger_event_rate_eligible_opportunities": 0.0
+          }
+        },
+        "detector": {
+          "status": "static_false_alarm_audit",
+          "total_client_rounds": 1200,
+          "threshold_available": 1045,
+          "eligible_opportunities": 1045,
+          "trigger_events": 1,
+          "migration_events": 1,
+          "trigger_event_rate_all_client_rounds": 0.0008333333333333334,
+          "trigger_event_rate_per_eligible_opportunity": 0.0009569377990430622,
+          "eligible_rule": "threshold exists and migration_age >= 3",
+          "rounds_with_flags": [
+            [
+              32,
+              1
+            ]
+          ],
+          "rounds_with_moves": [
+            [
+              32,
+              1
+            ]
+          ],
+          "first_round_with_eligible_clients": 6,
+          "initial_round_scores_in_history": 30
+        },
+        "emd_solves": 972,
+        "mean_server_s": 0.4706024925042584,
+        "mean_receive_s": 0.3906619174995285
+      },
+      "step12_heterofl": {
+        "r40_overall": {
+          "clients": 30,
+          "test_samples": 10000,
+          "macro_pre": 0.544865728094215,
+          "macro_post": 0.7419807748078547,
+          "local_gain_pp": 19.711504671363976,
+          "previous_local_post_to_pre_drop_pp": 18.990219091571614,
+          "train_ce": 0.7698619782924652,
+          "train_sar": 0.0,
+          "train_total_loss": 0.7698619782924652,
+          "r40_flags": 0,
+          "r40_moves": 0
+        },
+        "r40_by_rho": {
+          "0.0": {
+            "clients": 8,
+            "test_samples": 2205,
+            "macro_pre": 0.57234305494989,
+            "macro_post": 0.7548785708663273,
+            "local_gain_pp": 18.253551591643724,
+            "previous_local_post_to_pre_drop_pp": 16.24785420608834,
+            "train_ce": 0.6868369057774544,
+            "train_sar": 0.0,
+            "train_total_loss": 0.6868369057774544,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 0,
+            "migration_events_40rounds": 0,
+            "client_rounds": 320,
+            "eligible_trigger_opportunities": null,
+            "trigger_event_rate_all_client_rounds": null,
+            "trigger_event_rate_eligible_opportunities": null
+          },
+          "0.25": {
+            "clients": 8,
+            "test_samples": 2380,
+            "macro_pre": 0.6059700569259285,
+            "macro_post": 0.7311537136810133,
+            "local_gain_pp": 12.51836567550848,
+            "previous_local_post_to_pre_drop_pp": 12.787274622929257,
+            "train_ce": 0.7338976860046387,
+            "train_sar": 0.0,
+            "train_total_loss": 0.7338976860046387,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 0,
+            "migration_events_40rounds": 0,
+            "client_rounds": 320,
+            "eligible_trigger_opportunities": null,
+            "trigger_event_rate_all_client_rounds": null,
+            "trigger_event_rate_eligible_opportunities": null
+          },
+          "0.5": {
+            "clients": 7,
+            "test_samples": 3094,
+            "macro_pre": 0.5195466729445193,
+            "macro_post": 0.7819331906893618,
+            "local_gain_pp": 26.238651774484257,
+            "previous_local_post_to_pre_drop_pp": 26.569256328460213,
+            "train_ce": 0.7246528949056353,
+            "train_sar": 0.0,
+            "train_total_loss": 0.7246528949056353,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 0,
+            "migration_events_40rounds": 0,
+            "client_rounds": 280,
+            "eligible_trigger_opportunities": null,
+            "trigger_event_rate_all_client_rounds": null,
+            "trigger_event_rate_eligible_opportunities": null
+          },
+          "0.75": {
+            "clients": 7,
+            "test_samples": 2321,
+            "macro_pre": 0.4689486053154668,
+            "macro_post": 0.6996618047187693,
+            "local_gain_pp": 23.07131994033025,
+            "previous_local_post_to_pre_drop_pp": 21.634392545112256,
+            "train_ce": 0.9510589071682521,
+            "train_sar": 0.0,
+            "train_total_loss": 0.9510589071682521,
+            "r40_flags": 0,
+            "r40_moves": 0,
+            "trigger_events_40rounds": 0,
+            "migration_events_40rounds": 0,
+            "client_rounds": 280,
+            "eligible_trigger_opportunities": null,
+            "trigger_event_rate_all_client_rounds": null,
+            "trigger_event_rate_eligible_opportunities": null
+          }
+        },
+        "detector": {
+          "status": "not_applicable_no_detector",
+          "total_client_rounds": 1200,
+          "threshold_available": null,
+          "eligible_opportunities": null,
+          "trigger_events": 0,
+          "migration_events": 0,
+          "trigger_event_rate_all_client_rounds": null,
+          "trigger_event_rate_per_eligible_opportunity": null,
+          "eligible_rule": null,
+          "rounds_with_flags": [],
+          "rounds_with_moves": [],
+          "first_round_with_eligible_clients": null,
+          "initial_round_scores_in_history": null
+        },
+        "emd_solves": 0,
+        "mean_server_s": 0.18089418999152257,
+        "mean_receive_s": 0.09265045999927679
+      }
+    },
+    "classifier_only_minus_reference": {
+      "step12_C": {
+        "pre_pp": 1.674236938011342,
+        "post_pp": 1.87603353539314
+      },
+      "step12_heterofl": {
+        "pre_pp": 18.166989994048965,
+        "post_pp": -0.18440696241398546
+      }
+    },
+    "r1_same_input_audit": {
+      "same_input_sha256_clients": 30,
+      "same_all_raw_and_C_normalized_branch_diagnostics_clients": 30,
+      "same_pre_post_training_detector_and_budgets_clients": 30,
+      "changed_cluster_assignments": 15,
+      "classifier_only_is_step11_panel_A": false,
+      "definition": "Only C's conv branch is removed; global head centering and per-client L2 normalization are retained"
+    },
+    "r1_conditioned_label_association": {
+      "classifier_only": {
+        "label_association": {
+          "distance": "squared Hellinger on per-client normalized training label frequencies",
+          "within_cluster_mean": 0.3532225167955318,
+          "between_cluster_mean": 0.49908359444748435,
+          "between_minus_within": 0.14586107765195255,
+          "within_cluster_pairs": 160,
+          "between_cluster_pairs": 275,
+          "conditional_null_mean": -0.005472065431108358,
+          "above_conditional_null": 0.15133314308306092,
+          "conditional_permutations": 9999,
+          "null_as_or_more_extreme": 0,
+          "conditional_one_sided_p": 0.0001,
+          "permutation_seed": 42,
+          "conditional_permutation_space": 138297600,
+          "null": "permute cluster labels within pruning-rate strata, preserving cluster-by-rho contingency"
+        },
+        "pruning_contingency": {
+          "cluster_ids": [
+            0,
+            1,
+            2
+          ],
+          "rho_columns": [
+            0.0,
+            0.25,
+            0.5,
+            0.75
+          ],
+          "sizes": [
+            10,
+            15,
+            5
+          ],
+          "rho_counts": [
+            [
+              5,
+              3,
+              1,
+              1
+            ],
+            [
+              3,
+              3,
+              5,
+              4
+            ],
+            [
+              0,
+              2,
+              1,
+              2
+            ]
+          ],
+          "every_cluster_has_multiple_pruning_rates": true,
+          "every_r1_cluster_represents_all_four_rho": false,
+          "adjusted_rand_index_cluster_vs_rho": 0.01026338568072216
+        }
+      },
+      "step12_C": {
+        "label_association": {
+          "distance": "squared Hellinger on per-client normalized training label frequencies",
+          "within_cluster_mean": 0.42398279933737343,
+          "between_cluster_mean": 0.45816255555929963,
+          "between_minus_within": 0.034179756221926205,
+          "within_cluster_pairs": 162,
+          "between_cluster_pairs": 273,
+          "conditional_null_mean": 0.0020527132647608225,
+          "above_conditional_null": 0.03212704295716538,
+          "conditional_permutations": 9999,
+          "null_as_or_more_extreme": 718,
+          "conditional_one_sided_p": 0.0719,
+          "permutation_seed": 42,
+          "conditional_permutation_space": 230496000,
+          "null": "permute cluster labels within pruning-rate strata, preserving cluster-by-rho contingency"
+        },
+        "pruning_contingency": {
+          "cluster_ids": [
+            0,
+            1,
+            2
+          ],
+          "rho_columns": [
+            0.0,
+            0.25,
+            0.5,
+            0.75
+          ],
+          "sizes": [
+            7,
+            16,
+            7
+          ],
+          "rho_counts": [
+            [
+              3,
+              3,
+              0,
+              1
+            ],
+            [
+              3,
+              4,
+              4,
+              5
+            ],
+            [
+              2,
+              1,
+              3,
+              1
+            ]
+          ],
+          "every_cluster_has_multiple_pruning_rates": true,
+          "every_r1_cluster_represents_all_four_rho": false,
+          "adjusted_rand_index_cluster_vs_rho": -0.016005310517775474
+        }
+      }
+    },
+    "label_histograms_use": "post-hoc evaluation on fixed training histograms only; not a training/clustering input",
+    "conditional_p_scope": "fresh 9999-permutation within-rho test, seed 42; no Step11 A p-value is imported"
+  },
+  "limitations": [
+    "One fixed seed and three new cells; descriptive differences do not establish unique causal attribution.",
+    "Post-training accuracy is measured before that round's server migration.",
+    "Migration targets use the R20-frozen cluster semantics, not a retrospectively optimized R40 mapping."
+  ]
+}

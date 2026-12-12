@@ -1,0 +1,345 @@
+--- a/clusflot/core/client.py
++++ b/clusflot/core/client.py
+@@ -88,7 +88,8 @@
+     optimizer: str = "adam",
+     shuffle_generator: torch.Generator | None = None,
+     vision_fast_path: bool = False,
+-) -> tuple[nn.Module, dict[str, float | int]]:
++    conv1_gradient_prefix: int | None = None,
++) -> tuple[nn.Module, dict]:
+     """Train a copy and return it on CPU, preserving the downloaded anchor model."""
+     if not 0.0 <= rho <= 1.0:
+         raise ValueError("rho must be in [0, 1]")
+@@ -109,6 +110,13 @@
+     local_model = deepcopy(model).to(device).train()
+     if tensor_device is not None:
+         local_model.to(memory_format=torch.channels_last)
++    monitored_conv = None
++    if conv1_gradient_prefix is not None:
++        monitored_conv = next(layer for layer in local_model.modules() if isinstance(layer, (nn.Conv1d, nn.Conv2d)))
++        if not 1 <= conv1_gradient_prefix <= monitored_conv.out_channels:
++            raise ValueError("Gradient prefix must fit the first convolution")
++    gradient_totals = torch.zeros(3, dtype=torch.float64, device=device)
++    gradient_steps = 0
+     weights = tuple(parameter for parameter in local_model.parameters() if parameter.requires_grad)
+     private_ids = {id(parameter) for layer in local_batchnorm_layers(local_model)
+                    for parameter in layer.parameters()}
+@@ -137,6 +145,16 @@
+                 )
+                 sar_loss = sar_weight * squared_distance
+             (ce_loss + sar_loss).backward()
++            if monitored_conv is not None:
++                gradients = [monitored_conv.weight.grad[:conv1_gradient_prefix].flatten()]
++                if monitored_conv.bias is not None:
++                    gradients.append(monitored_conv.bias.grad[:conv1_gradient_prefix].flatten())
++                grad_l2 = torch.linalg.vector_norm(torch.cat(gradients).to(torch.float64))
++                if gradient_steps == 0:
++                    gradient_totals[0].copy_(grad_l2)
++                gradient_totals[1] += grad_l2
++                gradient_totals[2] += grad_l2.square()
++                gradient_steps += 1
+             stepper.step()
+             totals += torch.stack((ce_loss.detach(), sar_loss.detach())) * len(windows)
+ 
+@@ -157,6 +175,17 @@
+         "examples_seen": examples_seen,
+         "steps": len(batches) * local_epochs,
+     }
++    if monitored_conv is not None:
++        first, total_l2, total_squared = gradient_totals.cpu().tolist()
++        elements = monitored_conv.weight[:conv1_gradient_prefix].numel()
++        if monitored_conv.bias is not None:
++            elements += conv1_gradient_prefix
++        metrics["conv1_gradients"] = {
++            "prefix_channels": conv1_gradient_prefix, "parameter_elements": elements,
++            "first_step_l2": first, "mean_step_l2": total_l2 / gradient_steps,
++            "rms_step_l2": math.sqrt(total_squared / gradient_steps), "steps": gradient_steps,
++            "scope": "loss_gradient_before_optimizer_step", "first_step_ce_equivalent": True,
++        }
+     return local_model.cpu(), metrics
+ 
+ 
+--- a/clusflot/core/server.py
++++ b/clusflot/core/server.py
+@@ -4,6 +4,7 @@
+ 
+ from copy import deepcopy
+ from dataclasses import dataclass
++from hashlib import sha256
+ from math import isfinite
+ 
+ import numpy as np
+@@ -220,6 +221,39 @@
+     return vectors, diagnostics
+ 
+ 
++def _warmup_embedding_panel(parts: list[tuple[torch.Tensor, ...]], rhos: list[float]
++                            ) -> tuple[dict[str, list[torch.Tensor]], list[dict]]:
++    """Compare three predeclared representations from identical raw updates."""
++    if not parts or len(parts) != len(rhos) or any(len(row) != 2 for row in parts):
++        raise ValueError("Expected conv/head updates and pruning rates")
++    conv, head = [torch.stack(layer).to(torch.float64) for layer in zip(*parts, strict=True)]
++    centered_conv = conv.clone()
++    groups = {rho: [i for i, r in enumerate(rhos) if r == rho] for rho in sorted(set(rhos))}
++    for indices in groups.values():
++        centered_conv[indices] -= conv[indices].mean(dim=0)
++    centered_head = head - head.mean(dim=0)
++    unit_conv, unit_head = normalize(centered_conv, dim=1), normalize(centered_head, dim=1)
++    vectors = {"A": list(head.unbind(0)), "B": list(centered_conv.unbind(0)),
++               "C": list(torch.cat((unit_conv, unit_head), dim=1).unbind(0))}
++    diagnostics = []
++    for i, rho in enumerate(rhos):
++        digest = sha256()
++        for part in (conv[i], head[i]):
++            digest.update(part.numel().to_bytes(8, "little"))
++            digest.update(part.detach().contiguous().cpu().numpy().tobytes())
++        diagnostics.append({
++            "raw_l2": [float(conv[i].norm()), float(head[i].norm())],
++            "centered_l2": [float(centered_conv[i].norm()), float(centered_head[i].norm())],
++            "c_unit_l2": [float(unit_conv[i].norm()), float(unit_head[i].norm())],
++            "rho_group_size": len(groups[rho]),
++            "conv_group_centered_mean_l2": float(centered_conv[groups[rho]].mean(dim=0).norm()),
++            "head_global_centered_mean_l2": float(centered_head.mean(dim=0).norm()),
++            "input_sha256": digest.hexdigest(),
++            "vector_dimensions": {name: values[i].numel() for name, values in vectors.items()},
++        })
++    return vectors, diagnostics
++
++
+ def _layer_cosine(update: tuple[torch.Tensor, ...], direction: tuple[torch.Tensor, ...]) -> float:
+     scores = [cosine_similarity(delta, reference, dim=0, eps=1e-12)
+               for delta, reference in zip(update, direction, strict=True)]
+@@ -296,7 +330,8 @@
+                  clusters: int = 3, cache_period: int = 5, window: int = 5,
+                  kappa: float = 2.0, alpha: float = 0.5,
+                  warmup_rounds: int = 1, width_centering: bool = False,
+-                 layerwise_centering: bool = False, bias_rms_embedding: bool = False) -> None:
++                 layerwise_centering: bool = False, bias_rms_embedding: bool = False,
++                 embedding_panel: bool = False) -> None:
+         if not 1 <= clusters <= len(pruning_rates) or cache_period < 1 or window < 2:
+             raise ValueError("Invalid cluster, cache period, or monitoring window configuration")
+         if not 0.0 <= alpha <= 1.0:
+@@ -325,6 +360,10 @@
+             raise ValueError("Bias/RMS embedding requires width centering without layerwise centering")
+         self.layerwise_centering = layerwise_centering
+         self.bias_rms_embedding = bias_rms_embedding
++        if embedding_panel and (warmup_rounds < 2 or not width_centering or layerwise_centering
++                                or bias_rms_embedding or not getattr(reference, "group_norms", ())):
++            raise ValueError("Embedding panel requires GroupNorm shared warm-up without other embedding variants")
++        self.embedding_panel = embedding_panel
+ 
+     def _anchor_delta(self, aligned: nn.Module, download: nn.Module,
+                       reference: nn.Module, cache: PlanCache) -> tuple[torch.Tensor, ...]:
+@@ -387,7 +426,7 @@
+                 if self.bias_rms_embedding:
+                     bias = local.classifier.bias.detach() - anchor.classifier.bias.detach()
+                     parts.append((prefix_parts[0], bias))
+-                elif self.layerwise_centering:
++                elif self.layerwise_centering or self.embedding_panel:
+                     aligned, cache, _ = ot_align_upload(local, reference, sparse=True)
+                     # Upload and actual dispatch anchor use the same fresh map.
+                     head = _projected_uplink_delta(aligned, anchor, cache, sparse=True)[-1]
+@@ -396,16 +435,25 @@
+                 else:
+                     parts.append(prefix_parts)
+             rates = [self.pruning_rates[i] for i in client_ids]
+-            if self.bias_rms_embedding:
++            if self.embedding_panel:
++                panel, statistics = _warmup_embedding_panel(parts, rates)
++                panel_labels = {name: _cosine_clusters(vectors, self.cluster_count, ward=True)
++                                for name, vectors in panel.items()}
++                labels = panel_labels["C"]
++                for i, stats in enumerate(statistics):
++                    stats.update(panel_clusters={name: values[i] for name, values in panel_labels.items()},
++                                 applied_panel="C" if applied else None)
++            elif self.bias_rms_embedding:
+                 vectors, statistics = _bias_rms_embeddings(parts, rates)
+             elif self.layerwise_centering:
+                 vectors, statistics = _layerwise_centered_embeddings(parts, rates)
+             else:
+                 vectors, statistics = _width_centered_embeddings(parts, rates, center=self.width_centering)
+-            labels = _cosine_clusters(vectors, self.cluster_count, ward=True)
++            if not self.embedding_panel:
++                labels = _cosine_clusters(vectors, self.cluster_count, ward=True)
+             if self.bias_rms_embedding:
+                 dimensions = {"conv_prefix_width": first_width, "bias_dimensions": reference.classifier.out_features}
+-            elif self.layerwise_centering:
++            elif self.layerwise_centering or self.embedding_panel:
+                 dimensions = {"conv_prefix_width": first_width, "head_reference_width": reference.classifier.in_features}
+             else:
+                 dimensions = {"prefix_widths": [first_width, last_width]}
+@@ -437,7 +485,7 @@
+                 "candidate_similarities": {}, "warmup_phase": True,
+                 "warmup_diagnostic": diagnostic.get(client_id), "warmup_cache_transport_cost": cache_cost,
+             }
+-            if self.layerwise_centering or self.bias_rms_embedding:
++            if self.layerwise_centering or self.bias_rms_embedding or self.embedding_panel:
+                 records[client_id].update(warmup_diagnostic_emd_solves=diagnostic_solves.get(client_id, 0),
+                                           warmup_transition_emd_solves=len(cache.plans) if cache else 0)
+         self.models, self.clients, self.completed_round = models, states, round_id
+--- a/clusflot/models/prunable_models.py
++++ b/clusflot/models/prunable_models.py
+@@ -18,8 +18,11 @@
+ class CIFAR10CNN(nn.Module):
+     """Classify CIFAR-10 images with four width-scaled convolutional blocks."""
+ 
+-    def __init__(self, width: int = 32, *, local_batchnorm: bool = False) -> None:
++    def __init__(self, width: int = 32, *, local_batchnorm: bool = False,
++                 groupnorm: bool = False) -> None:
+         super().__init__()
++        if local_batchnorm and groupnorm:
++            raise ValueError("Local BatchNorm and GroupNorm are mutually exclusive")
+         self.features = nn.Sequential(
+             nn.Conv2d(3, width, kernel_size=3, padding=1),
+             nn.ReLU(),
+@@ -35,13 +38,17 @@
+             nn.AdaptiveAvgPool2d(1),
+         )
+         self.classifier = nn.Linear(8 * width, 10)
+-        widths = (width, 2 * width, 4 * width, 8 * width) if local_batchnorm else ()
+-        self.local_norms = nn.ModuleList(nn.BatchNorm2d(channels) for channels in widths)
++        widths = (width, 2 * width, 4 * width, 8 * width)
++        self.local_norms = nn.ModuleList(nn.BatchNorm2d(channels)
++                                         for channels in (widths if local_batchnorm else ()))
++        self.group_norms = nn.ModuleList(nn.GroupNorm(1, channels, affine=False)
++                                         for channels in (widths if groupnorm else ()))
+ 
+     def forward(self, images: torch.Tensor) -> torch.Tensor:
+-        if not self.local_norms:
++        normalizers = self.local_norms or self.group_norms
++        if not normalizers:
+             return self.classifier(self.features(images).flatten(1))
+-        norms = iter(self.local_norms)
++        norms = iter(normalizers)
+         for layer in self.features:
+             images = layer(images)
+             if isinstance(layer, nn.Conv2d):
+@@ -181,7 +188,8 @@
+     source_norms = local_batchnorm_layers(cluster_model)
+     with torch.device("meta"):
+         if isinstance(cluster_model, CIFAR10CNN):
+-            submodel = type(cluster_model)(width=widths[0], local_batchnorm=bool(source_norms))
++            submodel = type(cluster_model)(width=widths[0], local_batchnorm=bool(source_norms),
++                                           groupnorm=bool(cluster_model.group_norms))
+         else:
+             submodel = type(cluster_model)(width=widths[0])
+     submodel.to_empty(device=first_parameter.device)
+--- a/run_cifar_bench.py
++++ b/run_cifar_bench.py
+@@ -12,7 +12,7 @@
+ from clusflot.baselines.accounting import model_params
+ from clusflot.cifar_split import load_cifar10_clients
+ from clusflot.core.client import SGD_MOMENTUM, SGD_WEIGHT_DECAY
+-from clusflot.models.prunable_models import CIFAR10CNN
++from clusflot.models.prunable_models import CIFAR10CNN, retained_channel_widths
+ from run_har_bench import ADAM, METHODS, PROTOCOL_SEED, _digest, _model_digest, _server, _write_run
+ from run_har_smoke import DriftScenario, _assign_clients
+ 
+@@ -42,6 +42,9 @@
+     parser.add_argument("--width-centering", action="store_true")
+     parser.add_argument("--layerwise-centering", action="store_true")
+     parser.add_argument("--bias-rms-embedding", action="store_true")
++    parser.add_argument("--groupnorm", action="store_true")
++    parser.add_argument("--embedding-panel", action="store_true")
++    parser.add_argument("--record-conv1-gradients", action="store_true")
+     parser.add_argument("--local-batchnorm", action="store_true")
+     parser.add_argument("--beta", type=float, default=0.3)
+     args = parser.parse_args()
+@@ -57,6 +60,13 @@
+         parser.error("Layerwise centering requires --width-centering")
+     if args.bias_rms_embedding and (not args.width_centering or args.layerwise_centering):
+         parser.error("Bias/RMS embedding requires --width-centering without --layerwise-centering")
++    if args.groupnorm and args.local_batchnorm:
++        parser.error("GroupNorm and Local BatchNorm are mutually exclusive")
++    if args.embedding_panel and (not args.groupnorm or not args.width_centering or args.warmup_rounds < 2
++                                 or args.bias_rms_embedding or args.layerwise_centering):
++        parser.error("Embedding panel requires GroupNorm shared warm-up without other embedding variants")
++    if args.record_conv1_gradients and args.method != "clusflot":
++        parser.error("This gradient diagnostic is scoped to ClusFLOT")
+     if (args.warmup_rounds > 1 or args.width_centering) and args.method != "clusflot":
+         parser.error("Shared warm-up and width centering apply only to ClusFLOT")
+     if args.scenario in ("feature-drift", "feature-pair") and not 1 <= args.drift_after < args.rounds:
+@@ -100,13 +110,16 @@
+     pruning, domain = _assign_clients(list(clients), PROTOCOL_SEED)
+     if label:
+         domain = DriftScenario(dict.fromkeys(clients, 0), set())
+-    initial_model = CIFAR10CNN(local_batchnorm=args.local_batchnorm)
++    initial_model = CIFAR10CNN(local_batchnorm=args.local_batchnorm, groupnorm=args.groupnorm)
++    args.conv1_gradient_prefix = (min(retained_channel_widths(initial_model, rho)[0] for rho in pruning.values())
++                                  if args.record_conv1_gradients else None)
+     reference_hash = _model_digest(initial_model)
+     server, method_settings = _server(args.method, initial_model, pruning, clusflot_alpha=args.alpha,
+                                       clusflot_warmup_rounds=args.warmup_rounds,
+                                       clusflot_width_centering=args.width_centering,
+                                       clusflot_layerwise_centering=args.layerwise_centering,
+-                                      clusflot_bias_rms_embedding=args.bias_rms_embedding)
++                                      clusflot_bias_rms_embedding=args.bias_rms_embedding,
++                                      clusflot_embedding_panel=args.embedding_panel)
+     if args.method in ("clusflot", "subflot"):
+         method_settings.update(sar_lambda=args.sar_lambda, ot_projection_dtype="float32",
+                                emd_cost_dtype="float64")
+@@ -151,6 +164,18 @@
+                 warmup_zero_rms_policy="keep_zero_residual_scale_zero",
+                 warmup_rms_target="all_clients_equal_weight_centered_conv_rms_before_scaling",
+                 warmup_embedding_dtype="float64", warmup_diagnostic_ot="none",
++            )
++        if args.embedding_panel:
++            method_settings.update(
++                embedding_panel=True, layerwise_centering=False, bias_rms_embedding=False,
++                warmup_embedding="same_snapshot_ABC_panel", warmup_applied_panel="C",
++                warmup_panel_definitions={"A": "raw_full_ot_classifier_update",
++                                          "B": "raw_conv_prefix_centered_within_rho",
++                                          "C": "unit_rho_centered_conv_plus_unit_global_centered_full_ot_classifier"},
++                warmup_head_projection="sparse_ot_same_plan_upload_minus_dispatch",
++                warmup_head_reference="shared_model_before_round_aggregation",
++                warmup_singleton_centering="zero_conv_residual", warmup_embedding_dtype="float64",
++                warmup_diagnostic_ot="fresh_per_client_once_shared_by_three_panels",
+             )
+     if args.method == "mscfl":
+         method_settings.update(pre_epochs=args.mscfl_pre_epochs,
+@@ -193,6 +218,17 @@
+         config["architecture"] = "CIFAR10CNN+LocalBatchNorm"
+         config["batchnorm_policy"] = "client_local_affine_and_running_statistics"
+         config["initial_shared_model_sha256"] = _model_digest(initial_model, shared_only=True)
++    if args.groupnorm:
++        config.update(architecture="CIFAR10CNN+GroupNorm", groupnorm=True,
++                      normalization={"type": "GroupNorm", "num_groups": 1, "affine": False,
++                                     "eps": 1e-5, "placement": "after_each_conv_before_relu"})
++    if args.record_conv1_gradients:
++        config["conv1_gradient_monitor"] = {
++            "prefix_channels": args.conv1_gradient_prefix,
++            "parameters": "first_conv_prefix_weight_and_bias",
++            "scope": "loss_gradient_before_optimizer_step",
++            "step_averaging": "equal_optimizer_steps", "first_step_ce_equivalent": True,
++        }
+     if paired:
+         static = copy(args)
+         static.scenario = "feature-static"
+--- a/run_har_bench.py
++++ b/run_har_bench.py
+@@ -52,7 +52,7 @@
+ 
+ def _server(method, model, rates, *, clusflot_alpha=0.5,
+             clusflot_warmup_rounds=1, clusflot_width_centering=False, clusflot_layerwise_centering=False,
+-            clusflot_bias_rms_embedding=False):
++            clusflot_bias_rms_embedding=False, clusflot_embedding_panel=False):
+     if method in ("heterofl", "fedrolex"):
+         rolling = method == "fedrolex"
+         return SlicingServer(model, rates, rolling=rolling), {
+@@ -68,7 +68,7 @@
+                                             "transport": "independent_full_otp_and_ota"}
+     return ClusFLOTServer(model, rates, alpha=clusflot_alpha, warmup_rounds=clusflot_warmup_rounds,
+                          width_centering=clusflot_width_centering, layerwise_centering=clusflot_layerwise_centering,
+-                         bias_rms_embedding=clusflot_bias_rms_embedding), {
++                         bias_rms_embedding=clusflot_bias_rms_embedding, embedding_panel=clusflot_embedding_panel), {
+         "clusters": 3, "alpha": clusflot_alpha, "alpha_reset": 0.9,
+         "sar_lambda": 1.0, "cache_period": 5, "window": 5, "kappa": 2.0,
+     }
+@@ -97,6 +97,7 @@
+             local_epochs=args.local_epochs, batch_size=args.batch_size, lr=args.lr, seed=seed,
+             sar_lambda=sar_lambda, optimizer=optimizer,
+             vision_fast_path=fast,
++            conv1_gradient_prefix=getattr(args, "conv1_gradient_prefix", None),
+         )
+         upload = Upload(trained, len(train[1]))
+         train_flops = conv_linear_training_flops(upload.model) * training["examples_seen"]

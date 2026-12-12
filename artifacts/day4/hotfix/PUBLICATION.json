@@ -1,0 +1,74 @@
+{
+  "step11/groupnorm-health/reproducibility/clusflot_groupnorm_health_collect.py": {
+    "original_sha256": "b61537011f589f2565b3d4f7ca56d655d4a8e136b310c920fbfcd8399456a964",
+    "public_sha256": "241ecfdf530670a3d9abf1395f68f31ab69cdf0d6eb9b37ea42f91d8dd81d885"
+  },
+  "step11/groupnorm-health/reproducibility/clusflot_groupnorm_health_launch.py": {
+    "original_sha256": "7fc24406ebdc887993af16b19b6faa7c1d8f660f659146e6345f9bd925c3d201",
+    "public_sha256": "a409126c1bbca17d040f0af1a04f4cbabceef24c63464612bdc1cfd47d8351b8"
+  },
+  "step11/groupnorm-health/reproducibility/source-provenance.json": {
+    "original_sha256": "42134a23236259a3cf36da59a0c6a9c989e86989450437b489941d93cafcde28",
+    "public_sha256": "1dc3c7dc855c265d9828f92d92d59ff8a692b29b08796727e5f318fb53149308"
+  },
+  "step12/groupnorm-r1-40/reproducibility/clusflot_groupnorm_r1_compare_collect.py": {
+    "original_sha256": "d6f123cbe70aa531c1e3cc0231ad895a566f07f44b7710994e81f5a68d8ddef6",
+    "public_sha256": "2e8c2a476297ae2fe1ab1f8f4147a4d69340f1547a8fe9cc6f35928db7b3718f"
+  },
+  "step12/groupnorm-r1-40/reproducibility/clusflot_groupnorm_r1_compare_launch.py": {
+    "original_sha256": "a3e38ad17f54a18435ef435843317ee95d9a23d77cada726ae87ed1c61298d74",
+    "public_sha256": "98978390a8c473cc9d50a6275594a35bf2b7516ce0a65ada17a9902a246e8803"
+  },
+  "step12/groupnorm-r1-40/reproducibility/source-provenance.json": {
+    "original_sha256": "e74ea83b3197e6156e2d86c4740460960f95a19d922507d7121108e49187ac2b",
+    "public_sha256": "8122250faa8636e2ec3a2230120f904bca05a45af5d5f9c5044b17a36316b0b7"
+  },
+  "step13/groupnorm-drift-head/integrity.json": {
+    "original_sha256": "285f1690d466645f3ae9317418438c2797efaa09b655865ad9a3891a192d320b",
+    "public_sha256": "a1c6c18b8fd6fd51dd6bd2995840d03ec694da249c81cfeff3d1b4114dbffc23"
+  },
+  "step13/groupnorm-drift-head/reproducibility/clusflot_groupnorm_drift_head_collect.py": {
+    "original_sha256": "07e96d1d0602d37757b1fce902581a5884d24a782065bf72580700c36a57a8e1",
+    "public_sha256": "dff9a9ccfb8c4f7d9ba82d570db7fe262ede754efc8cff46e824c0a1fb560173"
+  },
+  "step13/groupnorm-drift-head/reproducibility/clusflot_groupnorm_drift_head_launch.py": {
+    "original_sha256": "a9c2a6c6c78e5aded5af8bf33911d50be0f4a40569030f42e8ef921d4fbcac0f",
+    "public_sha256": "b611678d1dd9e174cf35b2afe3f99dfead4b8b4b02165f6ea7a1827ebbff34ce"
+  },
+  "step13/groupnorm-drift-head/reproducibility/source-provenance.json": {
+    "original_sha256": "172af0c2866641d8fa247613d1f2d7a16ab9bcdb4e11a08e1c25a68b238afd7a",
+    "public_sha256": "4b2351181cfe57a02e95b868e009e4accaa1732c54f3ab9a7530949b64868cba"
+  },
+  "step14/active-direction/reproducibility/clusflot_active_direction_collect.py": {
+    "original_sha256": "2a0e71243793180f70e1b1235869e65334484e11a745c78579dbcc611c929a9c",
+    "public_sha256": "9192a59718341e9d1598ab4c7c6a3e8ba4d0ccf4728c5063951f71ca9b852f0e"
+  },
+  "step14/active-direction/reproducibility/clusflot_active_direction_launch.py": {
+    "original_sha256": "ee46a6eea40368197071686800d2725ec737fb7ad4112964a9e2e4a3e40b4b52",
+    "public_sha256": "eb2d752a793cfe2f8205754f330f953719173a2cfdf0ab2c1f95dbb347076a63"
+  },
+  "step14/active-direction/reproducibility/run.log": {
+    "original_sha256": "38a5f0438cecfde04a13fec036b1c700b5f23cc5cfd001a3c3370e77133e0c48",
+    "public_sha256": "7a579f24e488f26bf7a129611b4d68afeb875caf3b7fb186422a9650c2e0fb9b"
+  },
+  "step14/active-direction/reproducibility/source-provenance.json": {
+    "original_sha256": "3f20b1d2ad384d53f14d637e7c0236fc4a2acd719f31acaac26469ca45d8dd96",
+    "public_sha256": "9cde9df797f33fe617858728d8199bd1440dea72485c4dde1aa4d285fb29f0c6"
+  },
+  "step15/cluster-mean-direction/integrity.json": {
+    "original_sha256": "a8c8b604613e19333d196cbc9c0da2276a257c922617100e85d7c11a753c34c8",
+    "public_sha256": "d4bfc96173d65e324869129da52220ddd1eac1d748d05a33ed61e73d68a13ec1"
+  },
+  "step15/cluster-mean-direction/reproducibility/clusflot_cluster_mean_direction_collect.py": {
+    "original_sha256": "ac8135d023f4fa91e6cb9268db0a18fc9f2fc52e0b88fe9ca6620ff99218254d",
+    "public_sha256": "3baeae4f8b52aedd0f7c9ef26e7b08c8cb4236faa7fd9c456de9045bda1c10bc"
+  },
+  "step15/cluster-mean-direction/reproducibility/clusflot_cluster_mean_direction_launch.py": {
+    "original_sha256": "1bf13b7ba9441e6e6f31402dc3f714527a124cee86e105daa3f72a82ea82f7e3",
+    "public_sha256": "a604246c0fd5db614f392479c60fc0d2c206634177708bd861bbb8308f1e3287"
+  },
+  "step15/cluster-mean-direction/reproducibility/source-provenance.json": {
+    "original_sha256": "f93727a187087ed160e58f894f08958538c1bc994373d90e75691ad905e2e09c",
+    "public_sha256": "45c6617fde9fd7a8f20e55d28264f7d8f7b523298e1ed185043506d0ec49e33c"
+  }
+}

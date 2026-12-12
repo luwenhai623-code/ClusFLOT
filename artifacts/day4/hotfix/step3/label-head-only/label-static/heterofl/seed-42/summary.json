@@ -1,0 +1,31 @@
+{
+  "rounds_completed": 15,
+  "last_round": {
+    "round": 15,
+    "after_shift": false,
+    "clients": 30,
+    "macro_accuracy_pre": 0.43377995725096063,
+    "macro_accuracy": 0.6953484384999193,
+    "shift_group_accuracy_pre": null,
+    "shift_group_accuracy": null,
+    "control_accuracy": 0.6953484384999193,
+    "triggered": 0,
+    "migrated": 0,
+    "shift_group_triggered": 0,
+    "shift_group_migrated": 0,
+    "reclustered": false,
+    "cluster_sizes": "{\"0\": 30}",
+    "download_bytes": 23042288,
+    "upload_bytes": 23042288,
+    "train_conv_linear_flops": 6015481668864,
+    "peak_model_params": 391946,
+    "peak_model_params_mean": 192635.06666666668,
+    "dispatch_s": 0.09895909987972118,
+    "receive_s": 0.12906189999193884,
+    "server_s": 0.22802099987166002,
+    "client_s": 4.193397800117964,
+    "emd_solves": 0,
+    "strategy": "position_average"
+  },
+  "total_emd_solves": 0
+}

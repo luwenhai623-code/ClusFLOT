@@ -1,0 +1,8 @@
+Offline synthetic fixtures derived from Step 12; not Step 13 training results.
+No network or training calls.
+
+Verified source overlay: clusflot/core/server.py, run_cifar_bench.py, run_har_bench.py
+Stream ended with missing blocks for label-head, retrying
+SHA-256 mismatch for label-head, restarting its stream
+Collected and verified label-head (169567 bytes, SHA-256 cc3e6af33e3fa59eea16c1af1f42b2c10022dded9968e9005d64c8cac13d9d98)
+PASS: three config/phase/diagnostic schemas; stable source hash; 600-block compressed resume command; missing/corrupt/resumed archive handling; installed-file byte verification. No network or training calls.

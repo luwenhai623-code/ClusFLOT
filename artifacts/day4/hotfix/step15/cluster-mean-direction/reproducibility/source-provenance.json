@@ -1,0 +1,31 @@
+{
+  "step": 15,
+  "job": "cluster-mean-direction",
+  "runtime_archive_sha256": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028",
+  "runtime_source_files": 17,
+  "step14_base_archive_sha256": "ae2c06a3162d4a81d4207ef05876cf0e5d20dd9c2493f7995330a379e59f0237",
+  "source_delta_paths": [
+    "clusflot/core/server.py",
+    "run_cifar_bench.py",
+    "run_har_bench.py"
+  ],
+  "overlay_before_tree_sha256": "266303155a90f49aaa4172315545a619e18de6c6d88a85448a329d4a97903c7d",
+  "overlay_after_tree_sha256": "c29870dc967324adca1961c90e0ada569d43fbdc5edc67cb0460e015b7117942",
+  "source_patch_reconstructed_exact_archive_contents": true,
+  "tests": "tests-metadata.json",
+  "helper_sha256": {
+    "clusflot_cluster_mean_direction_launch.py": "a604246c0fd5db614f392479c60fc0d2c206634177708bd861bbb8308f1e3287",
+    "clusflot_cluster_mean_direction_collect.py": "3baeae4f8b52aedd0f7c9ef26e7b08c8cb4236faa7fd9c456de9045bda1c10bc",
+    "clusflot_cluster_mean_direction_repro_archive.py": "26220ad6b915ae55b29fe83d8a7ec2cdd09d566bcb82787249cdb72caeab8c24"
+  },
+  "observed_start_source_sha256": {
+    "drift-clusflot": "d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028"
+  },
+  "observed_done_archive_sha256": {
+    "drift-clusflot": "fbb33d5e0f45c25585ded535bdb7810a8420b995dbb6f61565624bab32e77b88"
+  },
+  "run_complete": true,
+  "run_log_sha256": "4edc74afbd67410ad58cd8de9c71c5666974c9e3ebf16cb808bbf919e1935f93",
+  "observed_done_archive_hash_scope": "ZIP hashes reported by the worker on completion; collector verifies raw archive bytes before installation",
+  "runtime_worker_verified_overlay": true
+}

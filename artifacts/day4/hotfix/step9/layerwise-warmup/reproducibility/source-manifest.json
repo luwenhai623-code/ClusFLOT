@@ -1,0 +1,19 @@
+{
+  "clusflot/baselines/__init__.py": "3f3f2028b1e7f387da6c6812928b0b002f4618290aba192d7cbe74865d81acb3",
+  "clusflot/baselines/accounting.py": "8df0dbec9ddc48d7ba54790e5f7e6861c5667d69ab43b80cbd0f02f9d3d5119f",
+  "clusflot/baselines/day4_report.py": "8892587d4dd033ef223f8a96cca3063de3380577b3a3821be0caf47d65e030df",
+  "clusflot/baselines/mscfl.py": "c720c94f529f12caaa6429bbf9d756ad1701be893b4fca8a063f431f174c2a56",
+  "clusflot/baselines/report.py": "0c6734e4fd9451460e5ce650f5a7763ab80fbdbc6964f3b3323b5cf744376b98",
+  "clusflot/baselines/slicing.py": "f8a38b303e557c578310c494c07e5582979ea07842fe897b933e28968b14d2d3",
+  "clusflot/baselines/subflot.py": "513d436976286f1bef8e0ba5603cd813f8cc66cc2fa9a3f54ff00521ff8348fb",
+  "clusflot/cifar_split.py": "7351de3e3f01dbcc9114d851f13d8d5bf72700763db6a1a36c11e05b075e2a34",
+  "clusflot/core/client.py": "d74e24b53da2298f817db7bd9b8f522c47e0ee0fb4d05e82d4df1ca06630596f",
+  "clusflot/core/ot_align.py": "136e3bbf6f6362ff8f06335ddf139d3e55839a50ad40b49e0d6931df3e9a8d0e",
+  "clusflot/core/server.py": "d8470702fe0a4d80fdb1231c50c8008cefbe86cb6a0046a494443051d5998545",
+  "clusflot/har.py": "7c1199e712885a762a0a14d5d665c2eafe6bc38c83a5098fbd867b6c5a5087e5",
+  "clusflot/har_split.py": "b55efce4b37b3787f50241a52b8f15fd7663b44ddca7cfd7b31fdebde3e5ec01",
+  "clusflot/models/prunable_models.py": "bf54d4e93a7214207a721129a665b2e31156629d8e3f232c250911264704f5fa",
+  "run_cifar_bench.py": "b96e5485ded7746f1a263debb500d61237ed6979a180233df2b8eb55c9e011fe",
+  "run_har_bench.py": "b819ab7966516a251b18cf110e7c3bdd535aa588bac22f6cfd92d594827cf7e4",
+  "run_har_smoke.py": "22f2f759c8c88744027de04da615b429bbd25bd56d4094eaddcee72abc2ad331"
+}

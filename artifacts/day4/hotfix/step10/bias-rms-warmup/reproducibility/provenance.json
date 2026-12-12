@@ -1,0 +1,53 @@
+{
+  "source_archive_sha256": "c92b27e3309bdfe99c1e992eac1a2a5552e649f3f1e4da414582853d00d48e45",
+  "output_zip_sha256": {
+    "feature-static": "d58f795ee60b867041bc8a4e2aaed6ed56f88df37a5fb1fafdb5917d59863ee1",
+    "label-static": "72d545eee40ed6575d9ee395f9cc4801e5775c4fcbd9c42a7a749ed1359d9b25"
+  },
+  "regression_tests": {
+    "total": 38,
+    "new_bias_rms_tests": 3,
+    "passed": true
+  },
+  "rounds_per_scenario": 5,
+  "diagnostic_rounds": [
+    1,
+    5
+  ],
+  "applied_partition_round": 5,
+  "embedding": {
+    "conv_prefix_width": 8,
+    "bias_dimensions": 10,
+    "dimensions": [
+      224,
+      10
+    ],
+    "dtype": "float64",
+    "individual_normalization": false,
+    "conv_centering": "equal-client mean within rho",
+    "rms_all": "sqrt(mean all centered-conv squared norms before scaling)",
+    "positive_rms_scale": "rms_all/rms_group",
+    "zero_rms_scale": 0,
+    "bias_centering": "equal-client global mean",
+    "final_normalization": false
+  },
+  "emd_solves_per_scenario": [
+    0,
+    0,
+    0,
+    0,
+    120
+  ],
+  "drift_monitoring_during_warmup": false,
+  "feature_acceptance_reference": {
+    "step": 8,
+    "matched": 25,
+    "clients": 30,
+    "ari": 0.5386840202458424,
+    "strictly_greater": true
+  },
+  "commands": {
+    "feature-static": "python run_cifar_bench.py --scenario feature-static --method clusflot --rounds 5 --warmup-rounds 5 --width-centering --bias-rms-embedding --seed 42 --beta 0.3 --device cuda --local-epochs 3 --batch-size 128 --optimizer sgd --lr 0.01 --sar-lambda 0.01 --alpha 0.7 --archive <cifar-10-python.tar.gz> --output <results>",
+    "label-static": "python run_cifar_bench.py --scenario label-static --method clusflot --rounds 5 --warmup-rounds 5 --width-centering --bias-rms-embedding --seed 42 --beta 0.3 --device cuda --local-epochs 3 --batch-size 128 --optimizer sgd --lr 0.01 --sar-lambda 0.01 --alpha 0.7 --archive <cifar-10-python.tar.gz> --output <results>"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "source_archive_sha256": "2d64a6ef0696277c10716a63258faeb0e4d16ad870ef887537e13d391ea9a332",
+  "output_zip_sha256": {
+    "feature-static": "f2a143774e950d226bb0ce283e39a32de1c8928419dced2f6b80c0b8231be3db",
+    "label-static": "8d42b8edbd271875b0e0b8b7294a5d06c4eaa866e63811aadb33042933d35a35"
+  },
+  "regression_tests": {
+    "existing_suite": 31,
+    "new_visual_warmup": 2,
+    "all_passed": true
+  },
+  "requested_rounds_per_scenario": 5,
+  "diagnostic_rounds": [
+    1,
+    5
+  ],
+  "applied_partition_round": 5,
+  "actual_warmup_aggregation": "single shared model, every round all 30 clients, matched prefix coordinates",
+  "drift_monitoring_during_warmup": false,
+  "alpha_during_warmup": 0.7,
+  "changed_runtime_files": [
+    "clusflot/core/server.py",
+    "run_cifar_bench.py",
+    "run_har_bench.py"
+  ],
+  "common_prefix": {
+    "conv1_out": 8,
+    "classifier_in": 64,
+    "vector_dimensions": [
+      224,
+      650
+    ]
+  },
+  "commands": {
+    "feature-static": "python run_cifar_bench.py --scenario feature-static --method clusflot --rounds 5 --warmup-rounds 5 --width-centering --seed 42 --beta 0.3 --device cuda --local-epochs 3 --batch-size 128 --optimizer sgd --lr 0.01 --sar-lambda 0.01 --alpha 0.7 --archive <cifar-10-python.tar.gz> --output <results>",
+    "label-static": "python run_cifar_bench.py --scenario label-static --method clusflot --rounds 5 --warmup-rounds 5 --width-centering --seed 42 --beta 0.3 --device cuda --local-epochs 3 --batch-size 128 --optimizer sgd --lr 0.01 --sar-lambda 0.01 --alpha 0.7 --archive <cifar-10-python.tar.gz> --output <results>"
+  }
+}

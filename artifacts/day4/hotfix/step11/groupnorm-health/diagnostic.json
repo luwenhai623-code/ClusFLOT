@@ -1,0 +1,2597 @@
+{
+  "seed": 42,
+  "applied_partition": "C preselected",
+  "scenarios": {
+    "feature-static": {
+      "split_sha256": "3f6f27637a51b4fd22dceafdc8f1aa6165151342fe1dcf556b287ebd08abec04",
+      "settings_changes_vs_step10": {
+        "warmup_zero_rms_policy": [
+          "keep_zero_residual_scale_zero",
+          null
+        ],
+        "warmup_applied_panel": [
+          null,
+          "C"
+        ],
+        "warmup_head_reference": [
+          "class_coordinates_no_transport",
+          "shared_model_before_round_aggregation"
+        ],
+        "bias_rms_embedding": [
+          true,
+          false
+        ],
+        "warmup_rms_target": [
+          "all_clients_equal_weight_centered_conv_rms_before_scaling",
+          null
+        ],
+        "warmup_panel_definitions": [
+          null,
+          {
+            "A": "raw_full_ot_classifier_update",
+            "B": "raw_conv_prefix_centered_within_rho",
+            "C": "unit_rho_centered_conv_plus_unit_global_centered_full_ot_classifier"
+          }
+        ],
+        "warmup_head_projection": [
+          "raw_bias_upload_minus_actual_dispatch",
+          "sparse_ot_same_plan_upload_minus_dispatch"
+        ],
+        "warmup_embedding_renormalize": [
+          false,
+          null
+        ],
+        "warmup_diagnostic_ot": [
+          "none",
+          "fresh_per_client_once_shared_by_three_panels"
+        ],
+        "warmup_embedding_unit_normalize": [
+          false,
+          null
+        ],
+        "embedding_panel": [
+          null,
+          true
+        ],
+        "warmup_embedding": [
+          "raw_conv_prefix_rho_centered_rms_matched_and_raw_bias_global_centered",
+          "same_snapshot_ABC_panel"
+        ]
+      },
+      "integrity": {
+        "verified_rounds": 5,
+        "verified_clients": 150,
+        "static_trigger_events": 0,
+        "static_migration_events": 0,
+        "total_emd_solves": 360,
+        "rounds": [
+          {
+            "round": 1,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "shared_diagnostic_emd_solves": 120,
+            "transition_emd_solves": 0,
+            "applied_partition": null
+          },
+          {
+            "round": 2,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "shared_diagnostic_emd_solves": 0,
+            "transition_emd_solves": 0,
+            "applied_partition": null
+          },
+          {
+            "round": 3,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "shared_diagnostic_emd_solves": 0,
+            "transition_emd_solves": 0,
+            "applied_partition": null
+          },
+          {
+            "round": 4,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "shared_diagnostic_emd_solves": 0,
+            "transition_emd_solves": 0,
+            "applied_partition": null
+          },
+          {
+            "round": 5,
+            "actual_cluster_sizes": {
+              "0": 19,
+              "1": 9,
+              "2": 2
+            },
+            "shared_diagnostic_emd_solves": 120,
+            "transition_emd_solves": 120,
+            "applied_partition": "C"
+          }
+        ]
+      },
+      "diagnostic_rounds": {
+        "1": {
+          "applied": null,
+          "candidates": {
+            "A": {
+              "cluster_pruning_contingency": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rho_columns": [
+                  0.0,
+                  0.25,
+                  0.5,
+                  0.75
+                ],
+                "sizes": [
+                  8,
+                  3,
+                  19
+                ],
+                "rho_counts": [
+                  [
+                    8,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    2,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    6,
+                    6,
+                    7
+                  ]
+                ],
+                "every_cluster_has_multiple_pruning_rates": false,
+                "every_r1_cluster_represents_all_four_rho": false,
+                "adjusted_rand_index_cluster_vs_rho": 0.3300919611035333
+              },
+              "rotation": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rotation_degree_columns": [
+                  0,
+                  90,
+                  180
+                ],
+                "cluster_by_rotation_counts": [
+                  [
+                    3,
+                    3,
+                    2
+                  ],
+                  [
+                    0,
+                    2,
+                    1
+                  ],
+                  [
+                    7,
+                    5,
+                    7
+                  ]
+                ],
+                "cluster_sizes": [
+                  8,
+                  3,
+                  19
+                ],
+                "hungarian_matched_clients": 12,
+                "hungarian_total_clients": 30,
+                "hungarian_matching_accuracy": 0.4,
+                "hungarian_cluster_to_rotation": {
+                  "0": 0,
+                  "1": 90,
+                  "2": 180
+                },
+                "adjusted_rand_index": -0.02541958611699528,
+                "normalized_mutual_information": 0.0587582770300751,
+                "pruning_contingency": {
+                  "cluster_ids": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "rho_columns": [
+                    0.0,
+                    0.25,
+                    0.5,
+                    0.75
+                  ],
+                  "sizes": [
+                    8,
+                    3,
+                    19
+                  ],
+                  "rho_counts": [
+                    [
+                      8,
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      2,
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      6,
+                      6,
+                      7
+                    ]
+                  ],
+                  "every_cluster_has_multiple_pruning_rates": false
+                }
+              }
+            },
+            "B": {
+              "cluster_pruning_contingency": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rho_columns": [
+                  0.0,
+                  0.25,
+                  0.5,
+                  0.75
+                ],
+                "sizes": [
+                  21,
+                  8,
+                  1
+                ],
+                "rho_counts": [
+                  [
+                    5,
+                    5,
+                    6,
+                    5
+                  ],
+                  [
+                    3,
+                    3,
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "every_cluster_has_multiple_pruning_rates": false,
+                "every_r1_cluster_represents_all_four_rho": false,
+                "adjusted_rand_index_cluster_vs_rho": -0.014149047351073247
+              },
+              "rotation": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rotation_degree_columns": [
+                  0,
+                  90,
+                  180
+                ],
+                "cluster_by_rotation_counts": [
+                  [
+                    10,
+                    1,
+                    10
+                  ],
+                  [
+                    0,
+                    8,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "cluster_sizes": [
+                  21,
+                  8,
+                  1
+                ],
+                "hungarian_matched_clients": 18,
+                "hungarian_total_clients": 30,
+                "hungarian_matching_accuracy": 0.6,
+                "hungarian_cluster_to_rotation": {
+                  "0": 0,
+                  "1": 90,
+                  "2": 180
+                },
+                "adjusted_rand_index": 0.3918567273840502,
+                "normalized_mutual_information": 0.5539893592074095,
+                "pruning_contingency": {
+                  "cluster_ids": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "rho_columns": [
+                    0.0,
+                    0.25,
+                    0.5,
+                    0.75
+                  ],
+                  "sizes": [
+                    21,
+                    8,
+                    1
+                  ],
+                  "rho_counts": [
+                    [
+                      5,
+                      5,
+                      6,
+                      5
+                    ],
+                    [
+                      3,
+                      3,
+                      0,
+                      2
+                    ],
+                    [
+                      0,
+                      0,
+                      1,
+                      0
+                    ]
+                  ],
+                  "every_cluster_has_multiple_pruning_rates": false
+                }
+              }
+            },
+            "C": {
+              "cluster_pruning_contingency": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rho_columns": [
+                  0.0,
+                  0.25,
+                  0.5,
+                  0.75
+                ],
+                "sizes": [
+                  11,
+                  12,
+                  7
+                ],
+                "rho_counts": [
+                  [
+                    3,
+                    1,
+                    3,
+                    4
+                  ],
+                  [
+                    3,
+                    5,
+                    1,
+                    3
+                  ],
+                  [
+                    2,
+                    2,
+                    3,
+                    0
+                  ]
+                ],
+                "every_cluster_has_multiple_pruning_rates": true,
+                "every_r1_cluster_represents_all_four_rho": false,
+                "adjusted_rand_index_cluster_vs_rho": 0.011466931355135303
+              },
+              "rotation": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rotation_degree_columns": [
+                  0,
+                  90,
+                  180
+                ],
+                "cluster_by_rotation_counts": [
+                  [
+                    9,
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    10,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    7
+                  ]
+                ],
+                "cluster_sizes": [
+                  11,
+                  12,
+                  7
+                ],
+                "hungarian_matched_clients": 26,
+                "hungarian_total_clients": 30,
+                "hungarian_matching_accuracy": 0.8666666666666667,
+                "hungarian_cluster_to_rotation": {
+                  "0": 0,
+                  "1": 90,
+                  "2": 180
+                },
+                "adjusted_rand_index": 0.6240642687602702,
+                "normalized_mutual_information": 0.6428570161195757,
+                "pruning_contingency": {
+                  "cluster_ids": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "rho_columns": [
+                    0.0,
+                    0.25,
+                    0.5,
+                    0.75
+                  ],
+                  "sizes": [
+                    11,
+                    12,
+                    7
+                  ],
+                  "rho_counts": [
+                    [
+                      3,
+                      1,
+                      3,
+                      4
+                    ],
+                    [
+                      3,
+                      5,
+                      1,
+                      3
+                    ],
+                    [
+                      2,
+                      2,
+                      3,
+                      0
+                    ]
+                  ],
+                  "every_cluster_has_multiple_pruning_rates": true
+                }
+              }
+            }
+          },
+          "gradient_and_update_health": {
+            "groups": {
+              "0.0": {
+                "clients": 8,
+                "conv_rho_group_centered_mean_l2": 0.0,
+                "first_step_CE_common_conv1_gradient_norm": {
+                  "min": 0.05983613060980212,
+                  "mean": 0.07696768904280274,
+                  "median": 0.06879061418684504,
+                  "max": 0.10864650437301208,
+                  "rms": 0.07905911786408945
+                },
+                "step_mean_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.2274076917379875,
+                  "mean": 0.3166646474167722,
+                  "median": 0.335748995626439,
+                  "max": 0.37897225993084555,
+                  "rms": 0.32027586127900076
+                },
+                "step_rms_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.32470120675310404,
+                  "mean": 0.4299978996777112,
+                  "median": 0.42188879502683563,
+                  "max": 0.5664748391494853,
+                  "rms": 0.4369211297750969
+                },
+                "raw_common_conv1_parameter_update_norm": {
+                  "min": 0.1424837830489249,
+                  "mean": 0.19411320748143732,
+                  "median": 0.20375451987279614,
+                  "max": 0.23185037373757147,
+                  "rms": 0.1962580031199396
+                },
+                "rho_centered_common_conv1_parameter_update_norm": {
+                  "min": 0.08559887838554078,
+                  "mean": 0.1039061288138591,
+                  "median": 0.10257282920735453,
+                  "max": 0.12313026731646831,
+                  "rms": 0.1045973261881589
+                }
+              },
+              "0.25": {
+                "clients": 8,
+                "conv_rho_group_centered_mean_l2": 0.0,
+                "first_step_CE_common_conv1_gradient_norm": {
+                  "min": 0.042729139028455945,
+                  "mean": 0.060184351335237606,
+                  "median": 0.061952897623555825,
+                  "max": 0.0724156088713774,
+                  "rms": 0.06073719775983637
+                },
+                "step_mean_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.1243928320569591,
+                  "mean": 0.28536152418417365,
+                  "median": 0.28750457977842064,
+                  "max": 0.3984311025794457,
+                  "rms": 0.2945981828247027
+                },
+                "step_rms_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.22592195797988643,
+                  "mean": 0.44473940302107046,
+                  "median": 0.4168931172149784,
+                  "max": 0.7665139906413823,
+                  "rms": 0.4712627657813952
+                },
+                "raw_common_conv1_parameter_update_norm": {
+                  "min": 0.15646188047003903,
+                  "mean": 0.2121956501079415,
+                  "median": 0.19452284626953828,
+                  "max": 0.3647873858735163,
+                  "rms": 0.22085818561860593
+                },
+                "rho_centered_common_conv1_parameter_update_norm": {
+                  "min": 0.08814901109235891,
+                  "mean": 0.11626302112361846,
+                  "median": 0.10513113497937233,
+                  "max": 0.22141495618165336,
+                  "rms": 0.12333050987594496
+                }
+              },
+              "0.5": {
+                "clients": 7,
+                "conv_rho_group_centered_mean_l2": 9.68741200440586e-18,
+                "first_step_CE_common_conv1_gradient_norm": {
+                  "min": 0.05360957762712884,
+                  "mean": 0.0837370349106968,
+                  "median": 0.08157979624259029,
+                  "max": 0.11107633130360958,
+                  "rms": 0.0856093074670288
+                },
+                "step_mean_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.237023567936152,
+                  "mean": 0.3252234649428845,
+                  "median": 0.32764289129392454,
+                  "max": 0.3796806276203302,
+                  "rms": 0.3280275683135681
+                },
+                "step_rms_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.34248936987877243,
+                  "mean": 0.5191232448244893,
+                  "median": 0.4910707484127232,
+                  "max": 0.8097779992764799,
+                  "rms": 0.5369345636087753
+                },
+                "raw_common_conv1_parameter_update_norm": {
+                  "min": 0.17494404100280836,
+                  "mean": 0.20490306225894084,
+                  "median": 0.18250747719086716,
+                  "max": 0.33632181591700044,
+                  "rms": 0.2118828142079705
+                },
+                "rho_centered_common_conv1_parameter_update_norm": {
+                  "min": 0.07744969998600901,
+                  "mean": 0.12776152906726446,
+                  "median": 0.11160653811880561,
+                  "max": 0.28680260977104166,
+                  "rms": 0.14417192928080547
+                }
+              },
+              "0.75": {
+                "clients": 7,
+                "conv_rho_group_centered_mean_l2": 8.554982037563454e-18,
+                "first_step_CE_common_conv1_gradient_norm": {
+                  "min": 0.036396339700112884,
+                  "mean": 0.04454832765238811,
+                  "median": 0.04424215295110211,
+                  "max": 0.0530430167207268,
+                  "rms": 0.04498586067996862
+                },
+                "step_mean_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.07054957422983348,
+                  "mean": 0.30155869759688436,
+                  "median": 0.28426768174199296,
+                  "max": 0.5433086728367994,
+                  "rms": 0.328881073584824
+                },
+                "step_rms_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.12239622693276905,
+                  "mean": 0.5488240418435559,
+                  "median": 0.5072183064224403,
+                  "max": 0.9963843413585193,
+                  "rms": 0.6047956535502659
+                },
+                "raw_common_conv1_parameter_update_norm": {
+                  "min": 0.08984314873175192,
+                  "mean": 0.18130355462701478,
+                  "median": 0.1985799032383434,
+                  "max": 0.22550432662466627,
+                  "rms": 0.18608136771962183
+                },
+                "rho_centered_common_conv1_parameter_update_norm": {
+                  "min": 0.06580561230867055,
+                  "mean": 0.10526931768395632,
+                  "median": 0.11154044652079814,
+                  "max": 0.14356680446737996,
+                  "rms": 0.10764125633660834
+                }
+              }
+            },
+            "fullwidth_to_rho075": {
+              "first_step_CE_common_conv1_gradient_norm": {
+                "mean": 1.7277346445726054,
+                "rms": 1.7574214801961772
+              },
+              "step_mean_total_loss_common_conv1_gradient_norm": {
+                "mean": 1.0500929004544284,
+                "rms": 0.9738348813690436
+              },
+              "step_rms_total_loss_common_conv1_gradient_norm": {
+                "mean": 0.7834895465462927,
+                "rms": 0.7224276947267834
+              },
+              "raw_common_conv1_parameter_update_norm": {
+                "mean": 1.0706530706514557,
+                "rms": 1.054689169179213
+              },
+              "rho_centered_common_conv1_parameter_update_norm": {
+                "mean": 0.9870504635150212,
+                "rms": 0.9717215289746277
+              }
+            },
+            "head_global_centered_mean_l2": 3.199475438156396e-17,
+            "distinct_raw_input_digests": 30
+          },
+          "embedding_branch_energy": {
+            "branch_order": [
+              "conv1_common_prefix",
+              "full_OT_classifier"
+            ],
+            "centered_raw": {
+              "summed_squared_norm": [
+                0.43581341930369233,
+                7.016627739558344
+              ],
+              "energy_fractions": [
+                0.058479283501010504,
+                0.9415207164989895
+              ]
+            },
+            "C_post_unit_normalization": {
+              "summed_squared_norm": [
+                30.0,
+                30.000000000000004
+              ],
+              "energy_fractions": [
+                0.5,
+                0.5000000000000001
+              ]
+            }
+          },
+          "step10_no_norm_parameter_update_reference": {
+            "groups": {
+              "0.0": {
+                "raw_l2": {
+                  "min": 0.008909590375268192,
+                  "mean": 0.0110374170721012,
+                  "median": 0.011114265831973568,
+                  "max": 0.0125965844308167,
+                  "rms": 0.011098590865957757
+                },
+                "centered_l2": {
+                  "min": 0.003448855943856902,
+                  "mean": 0.004298255066820376,
+                  "median": 0.004076584401358711,
+                  "max": 0.006306251502444528,
+                  "rms": 0.00439466453716967
+                }
+              },
+              "0.25": {
+                "raw_l2": {
+                  "min": 0.005923097715986209,
+                  "mean": 0.007262669625686323,
+                  "median": 0.007052528684974711,
+                  "max": 0.008376794529390493,
+                  "rms": 0.007315382771589095
+                },
+                "centered_l2": {
+                  "min": 0.0017269259652042226,
+                  "mean": 0.0026019658599849877,
+                  "median": 0.002606585675865975,
+                  "max": 0.0033330100855570467,
+                  "rms": 0.002646781828855348
+                }
+              },
+              "0.5": {
+                "raw_l2": {
+                  "min": 0.0036717794742081988,
+                  "mean": 0.0039658992347047384,
+                  "median": 0.003981963456975959,
+                  "max": 0.0042916168821938395,
+                  "rms": 0.003970970566278565
+                },
+                "centered_l2": {
+                  "min": 0.0010338950867868264,
+                  "mean": 0.0014909096760851806,
+                  "median": 0.0014372231773043707,
+                  "max": 0.002065444588837128,
+                  "rms": 0.0015417299771442025
+                }
+              },
+              "0.75": {
+                "raw_l2": {
+                  "min": 0.002625596516239698,
+                  "mean": 0.002694623002022051,
+                  "median": 0.002684805240453532,
+                  "max": 0.0027859104160669,
+                  "rms": 0.0026950210818112055
+                },
+                "centered_l2": {
+                  "min": 0.0003166429613301586,
+                  "mean": 0.0005443239722408479,
+                  "median": 0.0005301477576848416,
+                  "max": 0.0007804230979604396,
+                  "rms": 0.0005639273236455662
+                }
+              }
+            },
+            "fullwidth_to_rho075": {
+              "raw_l2": {
+                "mean": 4.09608953230886,
+                "rms": 4.118183319923746
+              },
+              "centered_l2": {
+                "mean": 7.896501506493489,
+                "rms": 7.79296259092379
+              }
+            },
+            "measured_gradients_available": false
+          }
+        },
+        "5": {
+          "applied": "C",
+          "candidates": {
+            "A": {
+              "cluster_pruning_contingency": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rho_columns": [
+                  0.0,
+                  0.25,
+                  0.5,
+                  0.75
+                ],
+                "sizes": [
+                  23,
+                  6,
+                  1
+                ],
+                "rho_counts": [
+                  [
+                    8,
+                    8,
+                    6,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    6
+                  ],
+                  [
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "every_cluster_has_multiple_pruning_rates": false,
+                "every_r1_cluster_represents_all_four_rho": false,
+                "adjusted_rand_index_cluster_vs_rho": 0.20895746236478505
+              },
+              "rotation": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rotation_degree_columns": [
+                  0,
+                  90,
+                  180
+                ],
+                "cluster_by_rotation_counts": [
+                  [
+                    7,
+                    9,
+                    7
+                  ],
+                  [
+                    3,
+                    1,
+                    2
+                  ],
+                  [
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                "cluster_sizes": [
+                  23,
+                  6,
+                  1
+                ],
+                "hungarian_matched_clients": 13,
+                "hungarian_total_clients": 30,
+                "hungarian_matching_accuracy": 0.43333333333333335,
+                "hungarian_cluster_to_rotation": {
+                  "0": 90,
+                  "1": 0,
+                  "2": 180
+                },
+                "adjusted_rand_index": -0.009908203409587615,
+                "normalized_mutual_information": 0.06872932643294023,
+                "pruning_contingency": {
+                  "cluster_ids": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "rho_columns": [
+                    0.0,
+                    0.25,
+                    0.5,
+                    0.75
+                  ],
+                  "sizes": [
+                    23,
+                    6,
+                    1
+                  ],
+                  "rho_counts": [
+                    [
+                      8,
+                      8,
+                      6,
+                      1
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      6
+                    ],
+                    [
+                      0,
+                      0,
+                      1,
+                      0
+                    ]
+                  ],
+                  "every_cluster_has_multiple_pruning_rates": false
+                }
+              }
+            },
+            "B": {
+              "cluster_pruning_contingency": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rho_columns": [
+                  0.0,
+                  0.25,
+                  0.5,
+                  0.75
+                ],
+                "sizes": [
+                  20,
+                  9,
+                  1
+                ],
+                "rho_counts": [
+                  [
+                    5,
+                    4,
+                    6,
+                    5
+                  ],
+                  [
+                    3,
+                    4,
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                "every_cluster_has_multiple_pruning_rates": false,
+                "every_r1_cluster_represents_all_four_rho": false,
+                "adjusted_rand_index_cluster_vs_rho": -0.008236414055709589
+              },
+              "rotation": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rotation_degree_columns": [
+                  0,
+                  90,
+                  180
+                ],
+                "cluster_by_rotation_counts": [
+                  [
+                    10,
+                    0,
+                    10
+                  ],
+                  [
+                    0,
+                    9,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "cluster_sizes": [
+                  20,
+                  9,
+                  1
+                ],
+                "hungarian_matched_clients": 19,
+                "hungarian_total_clients": 30,
+                "hungarian_matching_accuracy": 0.6333333333333333,
+                "hungarian_cluster_to_rotation": {
+                  "0": 0,
+                  "1": 90,
+                  "2": 180
+                },
+                "adjusted_rand_index": 0.5061709107951883,
+                "normalized_mutual_information": 0.690554382622042,
+                "pruning_contingency": {
+                  "cluster_ids": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "rho_columns": [
+                    0.0,
+                    0.25,
+                    0.5,
+                    0.75
+                  ],
+                  "sizes": [
+                    20,
+                    9,
+                    1
+                  ],
+                  "rho_counts": [
+                    [
+                      5,
+                      4,
+                      6,
+                      5
+                    ],
+                    [
+                      3,
+                      4,
+                      1,
+                      1
+                    ],
+                    [
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  ],
+                  "every_cluster_has_multiple_pruning_rates": false
+                }
+              }
+            },
+            "C": {
+              "cluster_pruning_contingency": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rho_columns": [
+                  0.0,
+                  0.25,
+                  0.5,
+                  0.75
+                ],
+                "sizes": [
+                  19,
+                  9,
+                  2
+                ],
+                "rho_counts": [
+                  [
+                    5,
+                    4,
+                    5,
+                    5
+                  ],
+                  [
+                    3,
+                    4,
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    1,
+                    1
+                  ]
+                ],
+                "every_cluster_has_multiple_pruning_rates": true,
+                "every_r1_cluster_represents_all_four_rho": false,
+                "adjusted_rand_index_cluster_vs_rho": -0.017521821056507323
+              },
+              "rotation": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rotation_degree_columns": [
+                  0,
+                  90,
+                  180
+                ],
+                "cluster_by_rotation_counts": [
+                  [
+                    10,
+                    0,
+                    9
+                  ],
+                  [
+                    0,
+                    9,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    1
+                  ]
+                ],
+                "cluster_sizes": [
+                  19,
+                  9,
+                  2
+                ],
+                "hungarian_matched_clients": 20,
+                "hungarian_total_clients": 30,
+                "hungarian_matching_accuracy": 0.6666666666666666,
+                "hungarian_cluster_to_rotation": {
+                  "0": 0,
+                  "1": 90,
+                  "2": 180
+                },
+                "adjusted_rand_index": 0.4904078671610511,
+                "normalized_mutual_information": 0.6366916806878021,
+                "pruning_contingency": {
+                  "cluster_ids": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "rho_columns": [
+                    0.0,
+                    0.25,
+                    0.5,
+                    0.75
+                  ],
+                  "sizes": [
+                    19,
+                    9,
+                    2
+                  ],
+                  "rho_counts": [
+                    [
+                      5,
+                      4,
+                      5,
+                      5
+                    ],
+                    [
+                      3,
+                      4,
+                      1,
+                      1
+                    ],
+                    [
+                      0,
+                      0,
+                      1,
+                      1
+                    ]
+                  ],
+                  "every_cluster_has_multiple_pruning_rates": true
+                }
+              }
+            }
+          },
+          "gradient_and_update_health": {
+            "groups": {
+              "0.0": {
+                "clients": 8,
+                "conv_rho_group_centered_mean_l2": 0.0,
+                "first_step_CE_common_conv1_gradient_norm": {
+                  "min": 0.24001001113204198,
+                  "mean": 0.6795573845910388,
+                  "median": 0.6202438404221844,
+                  "max": 1.2594720072963483,
+                  "rms": 0.7536977211209425
+                },
+                "step_mean_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.5378419766048159,
+                  "mean": 0.7253557006728547,
+                  "median": 0.7159137848234536,
+                  "max": 0.9184375430027858,
+                  "rms": 0.7364868520436634
+                },
+                "step_rms_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.5947030850042506,
+                  "mean": 0.9071346281340448,
+                  "median": 0.9246871059650206,
+                  "max": 1.1604802149629634,
+                  "rms": 0.9287018525300583
+                },
+                "raw_common_conv1_parameter_update_norm": {
+                  "min": 0.16119499565035766,
+                  "mean": 0.1940573190568186,
+                  "median": 0.20175487555564528,
+                  "max": 0.21957541052325624,
+                  "rms": 0.19512882658528638
+                },
+                "rho_centered_common_conv1_parameter_update_norm": {
+                  "min": 0.11743518607081438,
+                  "mean": 0.16595534591967967,
+                  "median": 0.1745047964906746,
+                  "max": 0.19617027426041983,
+                  "rms": 0.16813446356897827
+                }
+              },
+              "0.25": {
+                "clients": 8,
+                "conv_rho_group_centered_mean_l2": 0.0,
+                "first_step_CE_common_conv1_gradient_norm": {
+                  "min": 0.3082961133013676,
+                  "mean": 0.4849451940454287,
+                  "median": 0.3932221356082452,
+                  "max": 0.9880357194016594,
+                  "rms": 0.5356432694205332
+                },
+                "step_mean_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.6108732909790262,
+                  "mean": 0.7765757365108791,
+                  "median": 0.7590230315775782,
+                  "max": 1.046884294784108,
+                  "rms": 0.7882766125516474
+                },
+                "step_rms_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.7113976118448088,
+                  "mean": 0.9936679232559024,
+                  "median": 1.0180822039952033,
+                  "max": 1.2811559355686233,
+                  "rms": 1.0134458235822732
+                },
+                "raw_common_conv1_parameter_update_norm": {
+                  "min": 0.19142249861811442,
+                  "mean": 0.2087640359733749,
+                  "median": 0.2123415024415738,
+                  "max": 0.23462707465265722,
+                  "rms": 0.20923625995709813
+                },
+                "rho_centered_common_conv1_parameter_update_norm": {
+                  "min": 0.1633094490591225,
+                  "mean": 0.18831732868703188,
+                  "median": 0.18642343182243165,
+                  "max": 0.22522716000242413,
+                  "rms": 0.1892435604821127
+                }
+              },
+              "0.5": {
+                "clients": 7,
+                "conv_rho_group_centered_mean_l2": 1.570788666939114e-17,
+                "first_step_CE_common_conv1_gradient_norm": {
+                  "min": 0.31283015466322,
+                  "mean": 0.9786545411895482,
+                  "median": 0.7814312250826366,
+                  "max": 2.3049695566326793,
+                  "rms": 1.1781335278505507
+                },
+                "step_mean_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.5468128366271979,
+                  "mean": 0.8391661861860596,
+                  "median": 0.8680981474137957,
+                  "max": 0.9554354938026474,
+                  "rms": 0.8488559138105032
+                },
+                "step_rms_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.9574564155033509,
+                  "mean": 1.1073873815688464,
+                  "median": 1.1111755768499576,
+                  "max": 1.296734482359458,
+                  "rms": 1.112002468253995
+                },
+                "raw_common_conv1_parameter_update_norm": {
+                  "min": 0.19132247164484004,
+                  "mean": 0.28917995630435084,
+                  "median": 0.2339092005304132,
+                  "max": 0.6383543961220861,
+                  "rms": 0.3243406904058481
+                },
+                "rho_centered_common_conv1_parameter_update_norm": {
+                  "min": 0.14195209601966716,
+                  "mean": 0.24259119773959603,
+                  "median": 0.1868120695120322,
+                  "max": 0.516626156385453,
+                  "rms": 0.27255228273264137
+                }
+              },
+              "0.75": {
+                "clients": 7,
+                "conv_rho_group_centered_mean_l2": 2.2241374274473773e-17,
+                "first_step_CE_common_conv1_gradient_norm": {
+                  "min": 0.4895221977279796,
+                  "mean": 0.8045088135916507,
+                  "median": 0.8227279258421304,
+                  "max": 1.1521234673553706,
+                  "rms": 0.8305034319797525
+                },
+                "step_mean_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.7624222117455377,
+                  "mean": 1.1876947944626668,
+                  "median": 1.1290985243069056,
+                  "max": 1.6250720355880144,
+                  "rms": 1.2225422755669875
+                },
+                "step_rms_total_loss_common_conv1_gradient_norm": {
+                  "min": 1.1106851911729363,
+                  "mean": 1.6017252641584852,
+                  "median": 1.646947093715643,
+                  "max": 2.118582481103128,
+                  "rms": 1.6437650897519844
+                },
+                "raw_common_conv1_parameter_update_norm": {
+                  "min": 0.23149015701788742,
+                  "mean": 0.42884831657416117,
+                  "median": 0.3361453557208636,
+                  "max": 1.0739257586158275,
+                  "rms": 0.5056242102093115
+                },
+                "rho_centered_common_conv1_parameter_update_norm": {
+                  "min": 0.20227354995811533,
+                  "mean": 0.3882908183610151,
+                  "median": 0.3272627773519412,
+                  "max": 0.9299665208491009,
+                  "rms": 0.45026111258024204
+                }
+              }
+            },
+            "fullwidth_to_rho075": {
+              "first_step_CE_common_conv1_gradient_norm": {
+                "mean": 0.8446860657215444,
+                "rms": 0.9075190927559195
+              },
+              "step_mean_total_loss_common_conv1_gradient_norm": {
+                "mean": 0.6107256713211561,
+                "rms": 0.6024224002414128
+              },
+              "step_rms_total_loss_common_conv1_gradient_norm": {
+                "mean": 0.566348454652512,
+                "rms": 0.5649845335687128
+              },
+              "raw_common_conv1_parameter_update_norm": {
+                "mean": 0.4525080583434215,
+                "rms": 0.3859166998837132
+              },
+              "rho_centered_common_conv1_parameter_update_norm": {
+                "mean": 0.4273996140835397,
+                "rms": 0.3734154668731572
+              }
+            },
+            "head_global_centered_mean_l2": 2.0810668838253187e-17,
+            "distinct_raw_input_digests": 30
+          },
+          "embedding_branch_energy": {
+            "branch_order": [
+              "conv1_common_prefix",
+              "full_OT_classifier"
+            ],
+            "centered_raw": {
+              "summed_squared_norm": [
+                2.4517972984619987,
+                4.439689110838067
+              ],
+              "energy_fractions": [
+                0.3557719123052026,
+                0.6442280876947973
+              ]
+            },
+            "C_post_unit_normalization": {
+              "summed_squared_norm": [
+                30.0,
+                30.0
+              ],
+              "energy_fractions": [
+                0.5,
+                0.5
+              ]
+            }
+          },
+          "step10_no_norm_parameter_update_reference": {
+            "groups": {
+              "0.0": {
+                "raw_l2": {
+                  "min": 0.11684993432728778,
+                  "mean": 0.13831837374172015,
+                  "median": 0.14177974421351702,
+                  "max": 0.15204767969789745,
+                  "rms": 0.13873032259035598
+                },
+                "centered_l2": {
+                  "min": 0.0900840794320736,
+                  "mean": 0.10384542871485906,
+                  "median": 0.10480189134776477,
+                  "max": 0.12568536069869696,
+                  "rms": 0.10451503496575175
+                }
+              },
+              "0.25": {
+                "raw_l2": {
+                  "min": 0.11489022804016202,
+                  "mean": 0.13246417262053514,
+                  "median": 0.13110812576384412,
+                  "max": 0.15202847657533364,
+                  "rms": 0.13313267780187243
+                },
+                "centered_l2": {
+                  "min": 0.0345008468989317,
+                  "mean": 0.04039506870926905,
+                  "median": 0.03802134544097742,
+                  "max": 0.049665898273768744,
+                  "rms": 0.0407500663565329
+                }
+              },
+              "0.5": {
+                "raw_l2": {
+                  "min": 0.040731833133087085,
+                  "mean": 0.046222976390725014,
+                  "median": 0.046195785013482385,
+                  "max": 0.05203641434999449,
+                  "rms": 0.04637071621545043
+                },
+                "centered_l2": {
+                  "min": 0.006976808737659682,
+                  "mean": 0.00930317360141667,
+                  "median": 0.008821775932063536,
+                  "max": 0.012745693671557716,
+                  "rms": 0.009526701779240518
+                }
+              },
+              "0.75": {
+                "raw_l2": {
+                  "min": 0.003878160728053828,
+                  "mean": 0.004576316088267326,
+                  "median": 0.00469633167221472,
+                  "max": 0.005401478589721318,
+                  "rms": 0.0046034895167106835
+                },
+                "centered_l2": {
+                  "min": 0.000780182041990931,
+                  "mean": 0.0011559587798655947,
+                  "median": 0.0011637489895771032,
+                  "max": 0.0015158511294109103,
+                  "rms": 0.0011856015149298684
+                }
+              }
+            },
+            "fullwidth_to_rho075": {
+              "raw_l2": {
+                "mean": 30.22482955151158,
+                "rms": 30.135904966605096
+              },
+              "centered_l2": {
+                "mean": 89.83488903205817,
+                "rms": 88.1535943144726
+              }
+            },
+            "measured_gradients_available": false
+          }
+        }
+      },
+      "macro_accuracy_vs_step10_before_partition_application": {
+        "1": {
+          "groupnorm": {
+            "pre": 0.09649919380458302,
+            "post": 0.1860890830950711
+          },
+          "step10_no_normalization": {
+            "pre": 0.1011002019984056,
+            "post": 0.10489951028873185
+          },
+          "groupnorm_minus_step10_pp": {
+            "pre": -0.4601008193822573,
+            "post": 8.118957280633927
+          }
+        },
+        "5": {
+          "groupnorm": {
+            "pre": 0.2726786666906427,
+            "post": 0.23658119197041352
+          },
+          "step10_no_normalization": {
+            "pre": 0.15298681915448384,
+            "post": 0.16159812507117896
+          },
+          "groupnorm_minus_step10_pp": {
+            "pre": 11.969184753615888,
+            "post": 7.4983066899234565
+          }
+        }
+      },
+      "step10_rms_reference": {
+        "step10_r5_rho075_gain": 49.01640123956325,
+        "step10_r5_global_target_rms": 0.05811391956603647,
+        "step10_r5_fullwidth_centered_conv_update_rms": 0.10451503496575175,
+        "step10_r5_rho075_centered_conv_update_rms": 0.0011856015149298684,
+        "step10_r5_actual_fullwidth_to_rho075_centered_rms_ratio": 88.1535943144726
+      }
+    },
+    "label-static": {
+      "split_sha256": "85202d61be0c98a2c335ee4344db2d7ca92c39cdeba5e7e6b46c6fcde49a8e69",
+      "settings_changes_vs_step10": {
+        "warmup_zero_rms_policy": [
+          "keep_zero_residual_scale_zero",
+          null
+        ],
+        "warmup_applied_panel": [
+          null,
+          "C"
+        ],
+        "warmup_head_reference": [
+          "class_coordinates_no_transport",
+          "shared_model_before_round_aggregation"
+        ],
+        "bias_rms_embedding": [
+          true,
+          false
+        ],
+        "warmup_rms_target": [
+          "all_clients_equal_weight_centered_conv_rms_before_scaling",
+          null
+        ],
+        "warmup_panel_definitions": [
+          null,
+          {
+            "A": "raw_full_ot_classifier_update",
+            "B": "raw_conv_prefix_centered_within_rho",
+            "C": "unit_rho_centered_conv_plus_unit_global_centered_full_ot_classifier"
+          }
+        ],
+        "warmup_head_projection": [
+          "raw_bias_upload_minus_actual_dispatch",
+          "sparse_ot_same_plan_upload_minus_dispatch"
+        ],
+        "warmup_embedding_renormalize": [
+          false,
+          null
+        ],
+        "warmup_diagnostic_ot": [
+          "none",
+          "fresh_per_client_once_shared_by_three_panels"
+        ],
+        "warmup_embedding_unit_normalize": [
+          false,
+          null
+        ],
+        "embedding_panel": [
+          null,
+          true
+        ],
+        "warmup_embedding": [
+          "raw_conv_prefix_rho_centered_rms_matched_and_raw_bias_global_centered",
+          "same_snapshot_ABC_panel"
+        ]
+      },
+      "integrity": {
+        "verified_rounds": 5,
+        "verified_clients": 150,
+        "static_trigger_events": 0,
+        "static_migration_events": 0,
+        "total_emd_solves": 360,
+        "rounds": [
+          {
+            "round": 1,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "shared_diagnostic_emd_solves": 120,
+            "transition_emd_solves": 0,
+            "applied_partition": null
+          },
+          {
+            "round": 2,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "shared_diagnostic_emd_solves": 0,
+            "transition_emd_solves": 0,
+            "applied_partition": null
+          },
+          {
+            "round": 3,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "shared_diagnostic_emd_solves": 0,
+            "transition_emd_solves": 0,
+            "applied_partition": null
+          },
+          {
+            "round": 4,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "shared_diagnostic_emd_solves": 0,
+            "transition_emd_solves": 0,
+            "applied_partition": null
+          },
+          {
+            "round": 5,
+            "actual_cluster_sizes": {
+              "0": 14,
+              "1": 10,
+              "2": 6
+            },
+            "shared_diagnostic_emd_solves": 120,
+            "transition_emd_solves": 120,
+            "applied_partition": "C"
+          }
+        ]
+      },
+      "diagnostic_rounds": {
+        "1": {
+          "applied": null,
+          "candidates": {
+            "A": {
+              "cluster_pruning_contingency": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rho_columns": [
+                  0.0,
+                  0.25,
+                  0.5,
+                  0.75
+                ],
+                "sizes": [
+                  23,
+                  6,
+                  1
+                ],
+                "rho_counts": [
+                  [
+                    8,
+                    8,
+                    3,
+                    4
+                  ],
+                  [
+                    0,
+                    0,
+                    4,
+                    2
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                "every_cluster_has_multiple_pruning_rates": false,
+                "every_r1_cluster_represents_all_four_rho": false,
+                "adjusted_rand_index_cluster_vs_rho": 0.09478637445867155
+              },
+              "label_association": {
+                "distance": "squared Hellinger on per-client normalized training label frequencies",
+                "within_cluster_mean": 0.43286770176839734,
+                "between_cluster_mean": 0.46559908434977715,
+                "between_minus_within": 0.03273138258137981,
+                "within_cluster_pairs": 268,
+                "between_cluster_pairs": 167,
+                "conditional_null_mean": 0.019641030511749778,
+                "above_conditional_null": 0.01309035206963003,
+                "conditional_permutations": 9999,
+                "null_as_or_more_extreme": 3036,
+                "conditional_one_sided_p": 0.3037,
+                "permutation_seed": 42,
+                "conditional_permutation_space": 3675,
+                "null": "permute cluster labels within pruning-rate strata, preserving cluster-by-rho contingency"
+              }
+            },
+            "B": {
+              "cluster_pruning_contingency": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rho_columns": [
+                  0.0,
+                  0.25,
+                  0.5,
+                  0.75
+                ],
+                "sizes": [
+                  19,
+                  10,
+                  1
+                ],
+                "rho_counts": [
+                  [
+                    5,
+                    5,
+                    4,
+                    5
+                  ],
+                  [
+                    3,
+                    3,
+                    2,
+                    2
+                  ],
+                  [
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "every_cluster_has_multiple_pruning_rates": false,
+                "every_r1_cluster_represents_all_four_rho": false,
+                "adjusted_rand_index_cluster_vs_rho": -0.04303265643898404
+              },
+              "label_association": {
+                "distance": "squared Hellinger on per-client normalized training label frequencies",
+                "within_cluster_mean": 0.44903284034565577,
+                "between_cluster_mean": 0.44188355089352355,
+                "between_minus_within": -0.007149289452132224,
+                "within_cluster_pairs": 216,
+                "between_cluster_pairs": 219,
+                "conditional_null_mean": 0.005037560626452936,
+                "above_conditional_null": -0.01218685007858516,
+                "conditional_permutations": 9999,
+                "null_as_or_more_extreme": 6622,
+                "conditional_one_sided_p": 0.6623,
+                "permutation_seed": 42,
+                "conditional_permutation_space": 6914880,
+                "null": "permute cluster labels within pruning-rate strata, preserving cluster-by-rho contingency"
+              }
+            },
+            "C": {
+              "cluster_pruning_contingency": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rho_columns": [
+                  0.0,
+                  0.25,
+                  0.5,
+                  0.75
+                ],
+                "sizes": [
+                  7,
+                  16,
+                  7
+                ],
+                "rho_counts": [
+                  [
+                    3,
+                    3,
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    4,
+                    4,
+                    5
+                  ],
+                  [
+                    2,
+                    1,
+                    3,
+                    1
+                  ]
+                ],
+                "every_cluster_has_multiple_pruning_rates": true,
+                "every_r1_cluster_represents_all_four_rho": false,
+                "adjusted_rand_index_cluster_vs_rho": -0.016005310517775474
+              },
+              "label_association": {
+                "distance": "squared Hellinger on per-client normalized training label frequencies",
+                "within_cluster_mean": 0.42398279933737343,
+                "between_cluster_mean": 0.45816255555929963,
+                "between_minus_within": 0.034179756221926205,
+                "within_cluster_pairs": 162,
+                "between_cluster_pairs": 273,
+                "conditional_null_mean": 0.0020527132647608225,
+                "above_conditional_null": 0.03212704295716538,
+                "conditional_permutations": 9999,
+                "null_as_or_more_extreme": 718,
+                "conditional_one_sided_p": 0.0719,
+                "permutation_seed": 42,
+                "conditional_permutation_space": 230496000,
+                "null": "permute cluster labels within pruning-rate strata, preserving cluster-by-rho contingency"
+              }
+            }
+          },
+          "gradient_and_update_health": {
+            "groups": {
+              "0.0": {
+                "clients": 8,
+                "conv_rho_group_centered_mean_l2": 0.0,
+                "first_step_CE_common_conv1_gradient_norm": {
+                  "min": 0.13562213853641217,
+                  "mean": 0.18554825617697274,
+                  "median": 0.17992122148554424,
+                  "max": 0.2416732363945901,
+                  "rms": 0.18815792337648432
+                },
+                "step_mean_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.01586881783750315,
+                  "mean": 0.11034522823568631,
+                  "median": 0.09838859083711668,
+                  "max": 0.25038836666674796,
+                  "rms": 0.13085820626860067
+                },
+                "step_rms_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.037255802895378436,
+                  "mean": 0.1397973303564884,
+                  "median": 0.11286607421697695,
+                  "max": 0.33626134408945674,
+                  "rms": 0.16577815059969542
+                },
+                "raw_common_conv1_parameter_update_norm": {
+                  "min": 0.02939044861136865,
+                  "mean": 0.08658890909655628,
+                  "median": 0.07939577840348869,
+                  "max": 0.14547630991393196,
+                  "rms": 0.0950265335792362
+                },
+                "rho_centered_common_conv1_parameter_update_norm": {
+                  "min": 0.038198318325297326,
+                  "mean": 0.05891621623203707,
+                  "median": 0.05176399950215782,
+                  "max": 0.08388349992491018,
+                  "rms": 0.06130704427343965
+                }
+              },
+              "0.25": {
+                "clients": 8,
+                "conv_rho_group_centered_mean_l2": 0.0,
+                "first_step_CE_common_conv1_gradient_norm": {
+                  "min": 0.08995291823569959,
+                  "mean": 0.14502795639074093,
+                  "median": 0.13708676379018564,
+                  "max": 0.2407238534258277,
+                  "rms": 0.15111388896122863
+                },
+                "step_mean_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.0350794296014868,
+                  "mean": 0.16096966716245661,
+                  "median": 0.12718964096425633,
+                  "max": 0.41342208428529315,
+                  "rms": 0.20614172430205352
+                },
+                "step_rms_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.04025962317378588,
+                  "mean": 0.20931455133066987,
+                  "median": 0.15876862906011557,
+                  "max": 0.5465628970429331,
+                  "rms": 0.2717293355568231
+                },
+                "raw_common_conv1_parameter_update_norm": {
+                  "min": 0.030627490747846462,
+                  "mean": 0.11953566770646966,
+                  "median": 0.09439338524153686,
+                  "max": 0.3224890689704503,
+                  "rms": 0.1514176629049773
+                },
+                "rho_centered_common_conv1_parameter_update_norm": {
+                  "min": 0.06183646128072934,
+                  "mean": 0.10136530341609125,
+                  "median": 0.0836847989829494,
+                  "max": 0.23629911527719724,
+                  "rms": 0.11383046244078905
+                }
+              },
+              "0.5": {
+                "clients": 7,
+                "conv_rho_group_centered_mean_l2": 7.107180299968506e-18,
+                "first_step_CE_common_conv1_gradient_norm": {
+                  "min": 0.11745973991605149,
+                  "mean": 0.16850455618249455,
+                  "median": 0.14120966438130103,
+                  "max": 0.2761144470451183,
+                  "rms": 0.17598721999308822
+                },
+                "step_mean_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.025741127279559666,
+                  "mean": 0.19316810381912147,
+                  "median": 0.10575972944551966,
+                  "max": 0.7845064887932459,
+                  "rms": 0.3149635862271538
+                },
+                "step_rms_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.03722518145827526,
+                  "mean": 0.2835404146836345,
+                  "median": 0.1444325711730361,
+                  "max": 1.0724822387196642,
+                  "rms": 0.443786955030037
+                },
+                "raw_common_conv1_parameter_update_norm": {
+                  "min": 0.018738765636781597,
+                  "mean": 0.13163283699167236,
+                  "median": 0.06722081556036123,
+                  "max": 0.47408224963863127,
+                  "rms": 0.19585867011669789
+                },
+                "rho_centered_common_conv1_parameter_update_norm": {
+                  "min": 0.08047528358319717,
+                  "mean": 0.13155061244613817,
+                  "median": 0.08934591627143225,
+                  "max": 0.3827760541649685,
+                  "rms": 0.1669531175735296
+                }
+              },
+              "0.75": {
+                "clients": 7,
+                "conv_rho_group_centered_mean_l2": 3.698404548484645e-18,
+                "first_step_CE_common_conv1_gradient_norm": {
+                  "min": 0.09201900519480863,
+                  "mean": 0.10434706296257859,
+                  "median": 0.09921819557493675,
+                  "max": 0.12760786989206419,
+                  "rms": 0.1051132034836436
+                },
+                "step_mean_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.02791356470163839,
+                  "mean": 0.07357182902360572,
+                  "median": 0.051190937325489926,
+                  "max": 0.18122424110699403,
+                  "rms": 0.09129837284997916
+                },
+                "step_rms_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.036925206754616004,
+                  "mean": 0.12925974135222162,
+                  "median": 0.08815321218796172,
+                  "max": 0.43005366842664317,
+                  "rms": 0.18414266806426616
+                },
+                "raw_common_conv1_parameter_update_norm": {
+                  "min": 0.03313226655709223,
+                  "mean": 0.08228897147220189,
+                  "median": 0.0698171084939651,
+                  "max": 0.16419915566675686,
+                  "rms": 0.09417137642877164
+                },
+                "rho_centered_common_conv1_parameter_update_norm": {
+                  "min": 0.03847455524843612,
+                  "mean": 0.06421437045840046,
+                  "median": 0.05229631765330455,
+                  "max": 0.11357795566685364,
+                  "rms": 0.0685441386902532
+                }
+              }
+            },
+            "fullwidth_to_rho075": {
+              "first_step_CE_common_conv1_gradient_norm": {
+                "mean": 1.778183792710245,
+                "rms": 1.790050318519339
+              },
+              "step_mean_total_loss_common_conv1_gradient_norm": {
+                "mean": 1.4998298900559037,
+                "rms": 1.433302721436514
+              },
+              "step_rms_total_loss_common_conv1_gradient_norm": {
+                "mean": 1.0815225908239499,
+                "rms": 0.9002701673782554
+              },
+              "raw_common_conv1_parameter_update_norm": {
+                "mean": 1.0522541179872076,
+                "rms": 1.0090808606913733
+              },
+              "rho_centered_common_conv1_parameter_update_norm": {
+                "mean": 0.9174927015784472,
+                "rms": 0.8944170201114126
+              }
+            },
+            "head_global_centered_mean_l2": 3.66280376993787e-17,
+            "distinct_raw_input_digests": 30
+          },
+          "embedding_branch_energy": {
+            "branch_order": [
+              "conv1_common_prefix",
+              "full_OT_classifier"
+            ],
+            "centered_raw": {
+              "summed_squared_norm": [
+                0.36172891977040134,
+                16.489380167716874
+              ],
+              "energy_fractions": [
+                0.021466178747783535,
+                0.9785338212522166
+              ]
+            },
+            "C_post_unit_normalization": {
+              "summed_squared_norm": [
+                30.0,
+                30.000000000000004
+              ],
+              "energy_fractions": [
+                0.5,
+                0.5000000000000001
+              ]
+            }
+          },
+          "step10_no_norm_parameter_update_reference": {
+            "groups": {
+              "0.0": {
+                "raw_l2": {
+                  "min": 0.002956164108941454,
+                  "mean": 0.06226413584389867,
+                  "median": 0.05098926098892077,
+                  "max": 0.17576765755359738,
+                  "rms": 0.07799791930996147
+                },
+                "centered_l2": {
+                  "min": 0.02368169163299008,
+                  "mean": 0.05537986277629108,
+                  "median": 0.04169609905550758,
+                  "max": 0.16056579448638336,
+                  "rms": 0.0688634838118022
+                }
+              },
+              "0.25": {
+                "raw_l2": {
+                  "min": 0.028644845395526492,
+                  "mean": 0.0624652771513861,
+                  "median": 0.06652687900803812,
+                  "max": 0.09387129468653306,
+                  "rms": 0.06585107343804654
+                },
+                "centered_l2": {
+                  "min": 0.02174333850873299,
+                  "mean": 0.0388316249953873,
+                  "median": 0.032940700571267655,
+                  "max": 0.08496154033691697,
+                  "rms": 0.04300789186885701
+                }
+              },
+              "0.5": {
+                "raw_l2": {
+                  "min": 0.0015773540613488006,
+                  "mean": 0.057237508505939554,
+                  "median": 0.06823543909744001,
+                  "max": 0.09592190209608215,
+                  "rms": 0.06548088176264345
+                },
+                "centered_l2": {
+                  "min": 0.025111434252730977,
+                  "mean": 0.039451358426246114,
+                  "median": 0.03881163752950308,
+                  "max": 0.06103351930914886,
+                  "rms": 0.04132163484943065
+                }
+              },
+              "0.75": {
+                "raw_l2": {
+                  "min": 0.003442172662909563,
+                  "mean": 0.008859417499450992,
+                  "median": 0.009302751895201907,
+                  "max": 0.015845359570020378,
+                  "rms": 0.010143962576250961
+                },
+                "centered_l2": {
+                  "min": 0.00369411218043241,
+                  "mean": 0.006656132275610222,
+                  "median": 0.006199938385418422,
+                  "max": 0.00992602765532137,
+                  "rms": 0.006954053152055799
+                }
+              }
+            },
+            "fullwidth_to_rho075": {
+              "raw_l2": {
+                "mean": 7.0280168925053035,
+                "rms": 7.689097699608055
+              },
+              "centered_l2": {
+                "mean": 8.32012653642974,
+                "rms": 9.902639842700133
+              }
+            },
+            "measured_gradients_available": false
+          }
+        },
+        "5": {
+          "applied": "C",
+          "candidates": {
+            "A": {
+              "cluster_pruning_contingency": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rho_columns": [
+                  0.0,
+                  0.25,
+                  0.5,
+                  0.75
+                ],
+                "sizes": [
+                  24,
+                  5,
+                  1
+                ],
+                "rho_counts": [
+                  [
+                    8,
+                    7,
+                    3,
+                    6
+                  ],
+                  [
+                    0,
+                    1,
+                    4,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                ],
+                "every_cluster_has_multiple_pruning_rates": false,
+                "every_r1_cluster_represents_all_four_rho": false,
+                "adjusted_rand_index_cluster_vs_rho": 0.06716283428241913
+              },
+              "label_association": {
+                "distance": "squared Hellinger on per-client normalized training label frequencies",
+                "within_cluster_mean": 0.4359944608867831,
+                "between_cluster_mean": 0.4635515123941162,
+                "between_minus_within": 0.027557051507333064,
+                "within_cluster_pairs": 286,
+                "between_cluster_pairs": 149,
+                "conditional_null_mean": 0.018175216046942826,
+                "above_conditional_null": 0.009381835460390238,
+                "conditional_permutations": 9999,
+                "null_as_or_more_extreme": 3905,
+                "conditional_one_sided_p": 0.3906,
+                "permutation_seed": 42,
+                "conditional_permutation_space": 1960,
+                "null": "permute cluster labels within pruning-rate strata, preserving cluster-by-rho contingency"
+              }
+            },
+            "B": {
+              "cluster_pruning_contingency": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rho_columns": [
+                  0.0,
+                  0.25,
+                  0.5,
+                  0.75
+                ],
+                "sizes": [
+                  21,
+                  7,
+                  2
+                ],
+                "rho_counts": [
+                  [
+                    6,
+                    6,
+                    4,
+                    5
+                  ],
+                  [
+                    2,
+                    2,
+                    2,
+                    1
+                  ],
+                  [
+                    0,
+                    0,
+                    1,
+                    1
+                  ]
+                ],
+                "every_cluster_has_multiple_pruning_rates": true,
+                "every_r1_cluster_represents_all_four_rho": false,
+                "adjusted_rand_index_cluster_vs_rho": -0.028976936723832045
+              },
+              "label_association": {
+                "distance": "squared Hellinger on per-client normalized training label frequencies",
+                "within_cluster_mean": 0.4352369137535038,
+                "between_cluster_mean": 0.45708683334744055,
+                "between_minus_within": 0.02184991959393673,
+                "within_cluster_pairs": 232,
+                "between_cluster_pairs": 203,
+                "conditional_null_mean": 0.007338308491170923,
+                "above_conditional_null": 0.014511611102765805,
+                "conditional_permutations": 9999,
+                "null_as_or_more_extreme": 3016,
+                "conditional_one_sided_p": 0.3017,
+                "permutation_seed": 42,
+                "conditional_permutation_space": 3457440,
+                "null": "permute cluster labels within pruning-rate strata, preserving cluster-by-rho contingency"
+              }
+            },
+            "C": {
+              "cluster_pruning_contingency": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rho_columns": [
+                  0.0,
+                  0.25,
+                  0.5,
+                  0.75
+                ],
+                "sizes": [
+                  14,
+                  10,
+                  6
+                ],
+                "rho_counts": [
+                  [
+                    4,
+                    4,
+                    3,
+                    3
+                  ],
+                  [
+                    2,
+                    3,
+                    3,
+                    2
+                  ],
+                  [
+                    2,
+                    1,
+                    1,
+                    2
+                  ]
+                ],
+                "every_cluster_has_multiple_pruning_rates": true,
+                "every_r1_cluster_represents_all_four_rho": true,
+                "adjusted_rand_index_cluster_vs_rho": -0.06651507260000762
+              },
+              "label_association": {
+                "distance": "squared Hellinger on per-client normalized training label frequencies",
+                "within_cluster_mean": 0.39429823596106284,
+                "between_cluster_mean": 0.47262168144444644,
+                "between_minus_within": 0.0783234454833836,
+                "within_cluster_pairs": 151,
+                "between_cluster_pairs": 284,
+                "conditional_null_mean": 0.002158119100580046,
+                "above_conditional_null": 0.07616532638280356,
+                "conditional_permutations": 9999,
+                "null_as_or_more_extreme": 4,
+                "conditional_one_sided_p": 0.0005,
+                "permutation_seed": 42,
+                "conditional_permutation_space": 3457440000,
+                "null": "permute cluster labels within pruning-rate strata, preserving cluster-by-rho contingency"
+              }
+            }
+          },
+          "gradient_and_update_health": {
+            "groups": {
+              "0.0": {
+                "clients": 8,
+                "conv_rho_group_centered_mean_l2": 0.0,
+                "first_step_CE_common_conv1_gradient_norm": {
+                  "min": 0.3736715324512395,
+                  "mean": 0.864077195038267,
+                  "median": 0.9496304519311631,
+                  "max": 1.2726478829302363,
+                  "rms": 0.9147654459077667
+                },
+                "step_mean_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.2509374140796659,
+                  "mean": 0.6187845471438298,
+                  "median": 0.616199619655373,
+                  "max": 1.0106225619056035,
+                  "rms": 0.6556141760365587
+                },
+                "step_rms_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.3127513376112853,
+                  "mean": 0.7251915552181443,
+                  "median": 0.6956293079199161,
+                  "max": 1.3506885117174203,
+                  "rms": 0.7824509182392867
+                },
+                "raw_common_conv1_parameter_update_norm": {
+                  "min": 0.03568259146476277,
+                  "mean": 0.10260709526273916,
+                  "median": 0.09843200204337993,
+                  "max": 0.17063617762998134,
+                  "rms": 0.11001737701810371
+                },
+                "rho_centered_common_conv1_parameter_update_norm": {
+                  "min": 0.05733424607633144,
+                  "mean": 0.08725306289590852,
+                  "median": 0.07926624091176976,
+                  "max": 0.13796374921284266,
+                  "rms": 0.09102071232119484
+                }
+              },
+              "0.25": {
+                "clients": 8,
+                "conv_rho_group_centered_mean_l2": 0.0,
+                "first_step_CE_common_conv1_gradient_norm": {
+                  "min": 0.3207590629836355,
+                  "mean": 0.6842490474415786,
+                  "median": 0.6913805837788904,
+                  "max": 1.0152398207785134,
+                  "rms": 0.7214915565251473
+                },
+                "step_mean_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.643267159223744,
+                  "mean": 0.8538282230451406,
+                  "median": 0.8644807498325591,
+                  "max": 0.965286733364892,
+                  "rms": 0.859448235132525
+                },
+                "step_rms_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.7249612025007487,
+                  "mean": 0.9401008169939052,
+                  "median": 0.9520688943582594,
+                  "max": 1.0701932479461183,
+                  "rms": 0.946247707253627
+                },
+                "raw_common_conv1_parameter_update_norm": {
+                  "min": 0.07202300689694792,
+                  "mean": 0.11021319814697841,
+                  "median": 0.10402205859177521,
+                  "max": 0.16422210007228985,
+                  "rms": 0.11463534844081191
+                },
+                "rho_centered_common_conv1_parameter_update_norm": {
+                  "min": 0.06648280177819361,
+                  "mean": 0.08908715061672284,
+                  "median": 0.08625018242877286,
+                  "max": 0.11606783455621586,
+                  "rms": 0.0908072732360266
+                }
+              },
+              "0.5": {
+                "clients": 7,
+                "conv_rho_group_centered_mean_l2": 8.076444836173226e-18,
+                "first_step_CE_common_conv1_gradient_norm": {
+                  "min": 0.3194867800026849,
+                  "mean": 0.6587421239497755,
+                  "median": 0.742993611074072,
+                  "max": 1.011917518769758,
+                  "rms": 0.6987408218466438
+                },
+                "step_mean_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.26989710494632785,
+                  "mean": 1.0037967871208808,
+                  "median": 1.135832410059476,
+                  "max": 1.2803621611649434,
+                  "rms": 1.0539496220253675
+                },
+                "step_rms_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.44072135419655095,
+                  "mean": 1.1519641461016799,
+                  "median": 1.2670808999041285,
+                  "max": 1.483026421708169,
+                  "rms": 1.200029150319732
+                },
+                "raw_common_conv1_parameter_update_norm": {
+                  "min": 0.05709544734602942,
+                  "mean": 0.1965229882690255,
+                  "median": 0.20950399756655094,
+                  "max": 0.35422132321219313,
+                  "rms": 0.2150164621839453
+                },
+                "rho_centered_common_conv1_parameter_update_norm": {
+                  "min": 0.11569942016889426,
+                  "mean": 0.1518954658903009,
+                  "median": 0.13886488138887687,
+                  "max": 0.2516970772650273,
+                  "rms": 0.15762347137440127
+                }
+              },
+              "0.75": {
+                "clients": 7,
+                "conv_rho_group_centered_mean_l2": 1.0958897710811942e-17,
+                "first_step_CE_common_conv1_gradient_norm": {
+                  "min": 0.375464736526962,
+                  "mean": 0.976966362648728,
+                  "median": 1.1107274606353992,
+                  "max": 1.4015219282114006,
+                  "rms": 1.0241712743813456
+                },
+                "step_mean_total_loss_common_conv1_gradient_norm": {
+                  "min": 0.9676916182435219,
+                  "mean": 1.4329031732482278,
+                  "median": 1.3881101092531745,
+                  "max": 2.255965556260118,
+                  "rms": 1.4861737859515307
+                },
+                "step_rms_total_loss_common_conv1_gradient_norm": {
+                  "min": 1.0783282049725849,
+                  "mean": 1.6173364908244183,
+                  "median": 1.4998500159844796,
+                  "max": 2.5844467198549377,
+                  "rms": 1.6803999718966351
+                },
+                "raw_common_conv1_parameter_update_norm": {
+                  "min": 0.19405851235840055,
+                  "mean": 0.25695237123231984,
+                  "median": 0.23684606541370173,
+                  "max": 0.3376405238823471,
+                  "rms": 0.2623418992701514
+                },
+                "rho_centered_common_conv1_parameter_update_norm": {
+                  "min": 0.14959669393556468,
+                  "mean": 0.18443689757625858,
+                  "median": 0.16911606050554218,
+                  "max": 0.2667758557406792,
+                  "rms": 0.18826855541093385
+                }
+              }
+            },
+            "fullwidth_to_rho075": {
+              "first_step_CE_common_conv1_gradient_norm": {
+                "mean": 0.884449278986025,
+                "rms": 0.8931762379884498
+              },
+              "step_mean_total_loss_common_conv1_gradient_norm": {
+                "mean": 0.43183974932591984,
+                "rms": 0.44114233626910476
+              },
+              "step_rms_total_loss_common_conv1_gradient_norm": {
+                "mean": 0.4483863186988914,
+                "rms": 0.4656337368038333
+              },
+              "raw_common_conv1_parameter_update_norm": {
+                "mean": 0.39932340289620605,
+                "rms": 0.4193663967676444
+              },
+              "rho_centered_common_conv1_parameter_update_norm": {
+                "mean": 0.4730781315589645,
+                "rms": 0.4834621061521606
+              }
+            },
+            "head_global_centered_mean_l2": 2.2674477062488622e-17,
+            "distinct_raw_input_digests": 30
+          },
+          "embedding_branch_energy": {
+            "branch_order": [
+              "conv1_common_prefix",
+              "full_OT_classifier"
+            ],
+            "centered_raw": {
+              "summed_squared_norm": [
+                0.5542773013446167,
+                4.935893978564484
+              ],
+              "energy_fractions": [
+                0.10095810733136067,
+                0.8990418926686393
+              ]
+            },
+            "C_post_unit_normalization": {
+              "summed_squared_norm": [
+                30.0,
+                30.0
+              ],
+              "energy_fractions": [
+                0.5,
+                0.5
+              ]
+            }
+          },
+          "step10_no_norm_parameter_update_reference": {
+            "groups": {
+              "0.0": {
+                "raw_l2": {
+                  "min": 0.02213898571082734,
+                  "mean": 0.10389563165652844,
+                  "median": 0.0979324602969308,
+                  "max": 0.19065652709688247,
+                  "rms": 0.1138662440881264
+                },
+                "centered_l2": {
+                  "min": 0.059904399210990014,
+                  "mean": 0.0826623919578853,
+                  "median": 0.07334564759446126,
+                  "max": 0.15036119232011094,
+                  "rms": 0.087239008384927
+                }
+              },
+              "0.25": {
+                "raw_l2": {
+                  "min": 0.05852789434546714,
+                  "mean": 0.1346789930565799,
+                  "median": 0.12318188533994351,
+                  "max": 0.29595842837110736,
+                  "rms": 0.15401445235920114
+                },
+                "centered_l2": {
+                  "min": 0.06068953105156456,
+                  "mean": 0.10331731794520113,
+                  "median": 0.08366731465764185,
+                  "max": 0.2234063250041456,
+                  "rms": 0.11470708765532699
+                }
+              },
+              "0.5": {
+                "raw_l2": {
+                  "min": 0.10158488273927144,
+                  "mean": 0.20651720253585346,
+                  "median": 0.18324718624226313,
+                  "max": 0.46240909847476885,
+                  "rms": 0.235064275063601
+                },
+                "centered_l2": {
+                  "min": 0.10276388661716096,
+                  "mean": 0.15310095815640354,
+                  "median": 0.12657968177601325,
+                  "max": 0.3504660393821116,
+                  "rms": 0.17351314690200573
+                }
+              },
+              "0.75": {
+                "raw_l2": {
+                  "min": 0.06981685200190028,
+                  "mean": 0.17104017031203256,
+                  "median": 0.16884025581022627,
+                  "max": 0.3600767630232582,
+                  "rms": 0.1930893036888169
+                },
+                "centered_l2": {
+                  "min": 0.07341809902116148,
+                  "mean": 0.1596467372495659,
+                  "median": 0.14048038286647496,
+                  "max": 0.31674447442448384,
+                  "rms": 0.17797662478758217
+                }
+              }
+            },
+            "fullwidth_to_rho075": {
+              "raw_l2": {
+                "mean": 0.6074340984751666,
+                "rms": 0.589707673666033
+              },
+              "centered_l2": {
+                "mean": 0.5177831591300502,
+                "rms": 0.49017115865102
+              }
+            },
+            "measured_gradients_available": false
+          }
+        }
+      },
+      "macro_accuracy_vs_step10_before_partition_application": {
+        "1": {
+          "groupnorm": {
+            "pre": 0.10254765150936443,
+            "post": 0.5114292394612752
+          },
+          "step10_no_normalization": {
+            "pre": 0.09418256061879376,
+            "post": 0.42752221936616847
+          },
+          "groupnorm_minus_step10_pp": {
+            "pre": 0.8365090890570664,
+            "post": 8.39070200951067
+          }
+        },
+        "5": {
+          "groupnorm": {
+            "pre": 0.5783520144173067,
+            "post": 0.6082750187691168
+          },
+          "step10_no_normalization": {
+            "pre": 0.47626584283849216,
+            "post": 0.5154547927558083
+          },
+          "groupnorm_minus_step10_pp": {
+            "pre": 10.20861715788145,
+            "post": 9.282022601330853
+          }
+        }
+      },
+      "step10_rms_reference": {
+        "step10_r5_rho075_gain": 0.7936948921356983,
+        "step10_r5_global_target_rms": 0.1412591380134557,
+        "step10_r5_fullwidth_centered_conv_update_rms": 0.087239008384927,
+        "step10_r5_rho075_centered_conv_update_rms": 0.17797662478758217,
+        "step10_r5_actual_fullwidth_to_rho075_centered_rms_ratio": 0.49017115865102
+      }
+    }
+  },
+  "verified_total_client_records": 300
+}

@@ -1,0 +1,13 @@
+{
+  "clusflot_cluster_mean_direction_audit.py": "e6aad77af437b6f244a8f28a53b89933441d34069b9aa6fd7a6d7e4b079e7a8d",
+  "clusflot_active_direction_audit.py": "5869199cc53b604fad8e04be5d383ff3661829828f3d9552b526a8e22f6caa44",
+  "clusflot_groupnorm_drift_head_audit.py": "6206d95e6c5198aaff8966e9c51d8baefebb333ea52347eb16679659347c57dc",
+  "clusflot_groupnorm_r1_compare_audit.py": "f2ad0db5f69044e3762b264a62164d0e5292342d221888e1e4d82d92a9d53f3f",
+  "clusflot_groupnorm_health_audit.py": "7c06b834fb5a9dac1fcb137bb92734ca6f7746801bd3ecf5a1a3676b4f610452",
+  "clusflot_bias_rms_warmup_audit.py": "ba7e68b614bc91f65b13b29a2fc8d454b77319c2d841888141acbf0e372abf6f",
+  "clusflot_layerwise_warmup_audit.py": "73a53cb28e0761967b291a7f90c3fb1be3411c7d8150092e3387c392040e3481",
+  "clusflot_centered_warmup_audit.py": "b59a9a43520a6ef065c9c5bcf60bc16f9de0b5d824765af8538ce732bc11b3d1",
+  "clusflot_common_prefix_audit.py": "5786bcfd636f6932ea2a53f8ce8e7f2d028aed9749db1b5ef5fa95f1057763be",
+  "clusflot_sparse_validation_audit.py": "3cb72aa60c9609bf8026a69cfc2f4c673462eb3942c1f89c86fdd6c5129ac792",
+  "clusflot_sparse_audit.py": "7c6f738d704067ba3be3878488d9633114e65ad3f0b8e2cfae1ef393fd0c4dcc"
+}

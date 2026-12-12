@@ -1,0 +1,16 @@
+OFFLINE SYNTHETIC TRANSPORT FIXTURES ONLY; no training, no network, no numerical embedding claims.
+
+Stream ended with missing blocks for feature-r1, retrying
+SHA-256 mismatch for feature-r1, restarting its stream
+Collected and verified feature-r1 (15212 bytes, SHA-256 72995d1d27b399d93eebabc7e7bce8a1832c127c11e852653e58978439b5afe2)
+feature-r1 config, completeness, hash, resume, atomic install and tamper checks PASS
+Stream ended with missing blocks for label-r1, retrying
+SHA-256 mismatch for label-r1, restarting its stream
+Collected and verified label-r1 (16897 bytes, SHA-256 74eeda7fc1bb81126baf29e0702a5b4d38b9e8f654641d1630fb516219b76d3e)
+label-r1 config, completeness, hash, resume, atomic install and tamper checks PASS
+Stream ended with missing blocks for drift-clusflot, retrying
+SHA-256 mismatch for drift-clusflot, restarting its stream
+Collected and verified drift-clusflot (157501 bytes, SHA-256 18fd8f879f15cdbab6eb45bb378f10c57e2defd72f77648990bf6a4091531a02)
+drift-clusflot config, completeness, hash, resume, atomic install and tamper checks PASS
+1800 resume offsets gzip command under limit: 3805 PASS
+ALL OFFLINE SYNTHETIC CHECKS PASSED; network_calls=0 training_calls=0

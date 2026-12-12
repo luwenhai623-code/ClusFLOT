@@ -1,0 +1,44 @@
+{
+  "source_archive_sha256": "afa1461f18765b3e77335718468e2b313c4f8e929862d478fbd52858144754d2",
+  "output_zip_sha256": {
+    "feature-static": "25fbdbfb840054d93c96f784b5984454847c7741223e73e44e4656d416fb2cff",
+    "label-static": "57699cafb940cbb335e77cd2fdc813881ab6f08c02a9ec6d96fe68cabdc90046"
+  },
+  "regression_tests": {
+    "total": 35,
+    "passed": true,
+    "new_layerwise_tests": 2
+  },
+  "requested_rounds_per_scenario": 5,
+  "diagnostic_rounds": [
+    1,
+    5
+  ],
+  "applied_partition_round": 5,
+  "new_embedding": {
+    "normalization_order": "unit -> center -> concatenate",
+    "conv_centering": "within rho, equal client weights",
+    "head_centering": "global, equal client weights",
+    "renormalize": false,
+    "conv_prefix_width": 8,
+    "head_reference_width": 256,
+    "dimensions": [
+      224,
+      2570
+    ],
+    "head_update": "sparse OTA upload minus actual dispatch with same plan",
+    "diagnostic_reference": "shared model before current round aggregation"
+  },
+  "emd_solves_per_scenario": [
+    120,
+    0,
+    0,
+    0,
+    240
+  ],
+  "drift_monitoring_during_warmup": false,
+  "commands": {
+    "feature-static": "python run_cifar_bench.py --scenario feature-static --method clusflot --rounds 5 --warmup-rounds 5 --width-centering --layerwise-centering --seed 42 --beta 0.3 --device cuda --local-epochs 3 --batch-size 128 --optimizer sgd --lr 0.01 --sar-lambda 0.01 --alpha 0.7 --archive <cifar-10-python.tar.gz> --output <results>",
+    "label-static": "python run_cifar_bench.py --scenario label-static --method clusflot --rounds 5 --warmup-rounds 5 --width-centering --layerwise-centering --seed 42 --beta 0.3 --device cuda --local-epochs 3 --batch-size 128 --optimizer sgd --lr 0.01 --sar-lambda 0.01 --alpha 0.7 --archive <cifar-10-python.tar.gz> --output <results>"
+  }
+}

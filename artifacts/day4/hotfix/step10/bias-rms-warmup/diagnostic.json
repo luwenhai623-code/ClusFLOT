@@ -1,0 +1,1765 @@
+{
+  "seed": 42,
+  "verified_total_client_records": 300,
+  "scenarios": {
+    "feature-static": {
+      "split_sha256": "3f6f27637a51b4fd22dceafdc8f1aa6165151342fe1dcf556b287ebd08abec04",
+      "method_settings_changes_vs_step8": {
+        "warmup_embedding_unit_normalize": [
+          null,
+          false
+        ],
+        "warmup_zero_rms_policy": [
+          null,
+          "keep_zero_residual_scale_zero"
+        ],
+        "warmup_embedding_renormalize": [
+          null,
+          false
+        ],
+        "warmup_singleton_centering": [
+          "keep_raw_vector",
+          "zero_conv_residual"
+        ],
+        "bias_rms_embedding": [
+          null,
+          true
+        ],
+        "layerwise_centering": [
+          null,
+          false
+        ],
+        "warmup_embedding": [
+          "width_centered_normalized_raw_common_prefix_conv1_classifier",
+          "raw_conv_prefix_rho_centered_rms_matched_and_raw_bias_global_centered"
+        ],
+        "warmup_diagnostic_ot": [
+          null,
+          "none"
+        ],
+        "warmup_head_projection": [
+          null,
+          "raw_bias_upload_minus_actual_dispatch"
+        ],
+        "warmup_rms_target": [
+          null,
+          "all_clients_equal_weight_centered_conv_rms_before_scaling"
+        ],
+        "warmup_head_reference": [
+          null,
+          "class_coordinates_no_transport"
+        ],
+        "warmup_embedding_dtype": [
+          null,
+          "float64"
+        ]
+      },
+      "integrity": {
+        "verified_rounds": 5,
+        "verified_clients": 150,
+        "trigger_events": 0,
+        "migration_events": 0,
+        "total_emd_solves": 120,
+        "per_round": [
+          {
+            "round": 1,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "diagnostic_emd_solves": 0,
+            "transition_emd_solves": 0
+          },
+          {
+            "round": 2,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "diagnostic_emd_solves": 0,
+            "transition_emd_solves": 0
+          },
+          {
+            "round": 3,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "diagnostic_emd_solves": 0,
+            "transition_emd_solves": 0
+          },
+          {
+            "round": 4,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "diagnostic_emd_solves": 0,
+            "transition_emd_solves": 0
+          },
+          {
+            "round": 5,
+            "actual_cluster_sizes": {
+              "0": 8,
+              "1": 8,
+              "2": 14
+            },
+            "diagnostic_emd_solves": 0,
+            "transition_emd_solves": 120
+          }
+        ]
+      },
+      "client_training_replay_vs_step9": {
+        "fields": [
+          "pre",
+          "post",
+          "training"
+        ],
+        "round_counts": [
+          {
+            "round": 1,
+            "exact_client_records": 30
+          },
+          {
+            "round": 2,
+            "exact_client_records": 30
+          },
+          {
+            "round": 3,
+            "exact_client_records": 30
+          },
+          {
+            "round": 4,
+            "exact_client_records": 30
+          },
+          {
+            "round": 5,
+            "exact_client_records": 30
+          }
+        ],
+        "verified_clients": 150,
+        "exact_client_records": 150,
+        "all_equal": true,
+        "discrepancies": []
+      },
+      "candidate_diagnostics": [
+        {
+          "round": 1,
+          "actual_cluster_sizes": {
+            "0": 30
+          },
+          "pruning_contingency": {
+            "cluster_ids": [
+              0,
+              1,
+              2
+            ],
+            "rho_columns": [
+              0.0,
+              0.25,
+              0.5,
+              0.75
+            ],
+            "sizes": [
+              12,
+              11,
+              7
+            ],
+            "rho_counts": [
+              [
+                3,
+                2,
+                3,
+                4
+              ],
+              [
+                4,
+                3,
+                1,
+                3
+              ],
+              [
+                1,
+                3,
+                3,
+                0
+              ]
+            ],
+            "every_cluster_has_multiple_pruning_rates": true,
+            "every_r1_cluster_represents_all_four_rho": false,
+            "adjusted_rand_index_cluster_vs_rho": -0.011257966774631704
+          },
+          "applied": false,
+          "rotation": {
+            "cluster_ids": [
+              0,
+              1,
+              2
+            ],
+            "rotation_degree_columns": [
+              0,
+              90,
+              180
+            ],
+            "cluster_by_rotation_counts": [
+              [
+                4,
+                2,
+                6
+              ],
+              [
+                4,
+                4,
+                3
+              ],
+              [
+                2,
+                4,
+                1
+              ]
+            ],
+            "cluster_sizes": [
+              12,
+              11,
+              7
+            ],
+            "hungarian_matched_clients": 14,
+            "hungarian_total_clients": 30,
+            "hungarian_matching_accuracy": 0.4666666666666667,
+            "hungarian_cluster_to_rotation": {
+              "0": 180,
+              "1": 0,
+              "2": 90
+            },
+            "adjusted_rand_index": -0.000730326821252526,
+            "normalized_mutual_information": 0.06569666345811277,
+            "pruning_contingency": {
+              "cluster_ids": [
+                0,
+                1,
+                2
+              ],
+              "rho_columns": [
+                0.0,
+                0.25,
+                0.5,
+                0.75
+              ],
+              "sizes": [
+                12,
+                11,
+                7
+              ],
+              "rho_counts": [
+                [
+                  3,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  3,
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  3,
+                  3,
+                  0
+                ]
+              ],
+              "every_cluster_has_multiple_pruning_rates": true
+            }
+          },
+          "rms_energy": {
+            "dims": [
+              224,
+              10
+            ],
+            "branches": [
+              "first_conv_prefix",
+              "classifier_bias"
+            ],
+            "rms_all_from_unscaled_centered_conv": 0.002765338201088482,
+            "by_rho": {
+              "0.0": {
+                "clients": 8,
+                "conv_rms_before_gain": 0.00439466453716967,
+                "conv_rms_after_gain": 0.002765338201088482,
+                "gain": 0.6292489853774969,
+                "zero_conv_rms": false,
+                "conv_group_residual_mean_l2": 6.721199269971066e-20
+              },
+              "0.25": {
+                "clients": 8,
+                "conv_rms_before_gain": 0.002646781828855348,
+                "conv_rms_after_gain": 0.0027653382010884827,
+                "gain": 1.044792650055485,
+                "zero_conv_rms": false,
+                "conv_group_residual_mean_l2": 7.62597106631562e-20
+              },
+              "0.5": {
+                "clients": 7,
+                "conv_rms_before_gain": 0.0015417299771442025,
+                "conv_rms_after_gain": 0.002765338201088482,
+                "gain": 1.7936592283240216,
+                "zero_conv_rms": false,
+                "conv_group_residual_mean_l2": 3.3439407693140285e-19
+              },
+              "0.75": {
+                "clients": 7,
+                "conv_rms_before_gain": 0.0005639273236455662,
+                "conv_rms_after_gain": 0.002765338201088482,
+                "gain": 4.903713803423584,
+                "zero_conv_rms": false,
+                "conv_group_residual_mean_l2": 6.240197020782951e-19
+              }
+            },
+            "gain_range": [
+              0.6292489853774969,
+              4.903713803423584
+            ],
+            "positive_group_clients": 30,
+            "conv_energy_before_gain": 0.00022941286099197844,
+            "conv_energy_after_gain": 0.00022941286099197847,
+            "expected_conv_energy_after_gain_accounting_for_zero_groups": 0.00022941286099197844,
+            "conv_energy_preserved": true,
+            "conv_energy_after_minus_before": 2.710505431213761e-20,
+            "bias_residual_energy": 0.11779911222564617,
+            "reported_branch_energy_fractions": [
+              0.0019437069202006831,
+              0.9980562930797993
+            ],
+            "conv_energy_share": 0.001943706920200683,
+            "bias_energy_share": 0.9980562930797993,
+            "max_conv_group_residual_mean_l2": 6.240197020782951e-19,
+            "bias_global_residual_mean_l2": 2.7707346950842418e-18
+          },
+          "reference_step9": {
+            "round": 1,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "pruning_contingency": {
+              "cluster_ids": [
+                0,
+                1,
+                2
+              ],
+              "rho_columns": [
+                0.0,
+                0.25,
+                0.5,
+                0.75
+              ],
+              "sizes": [
+                14,
+                11,
+                5
+              ],
+              "rho_counts": [
+                [
+                  4,
+                  3,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  3,
+                  4,
+                  3
+                ],
+                [
+                  3,
+                  2,
+                  0,
+                  0
+                ]
+              ],
+              "every_cluster_has_multiple_pruning_rates": true,
+              "every_r1_cluster_represents_all_four_rho": false,
+              "adjusted_rand_index_cluster_vs_rho": -0.012463398153014463
+            },
+            "applied": false,
+            "rotation": {
+              "cluster_ids": [
+                0,
+                1,
+                2
+              ],
+              "rotation_degree_columns": [
+                0,
+                90,
+                180
+              ],
+              "cluster_by_rotation_counts": [
+                [
+                  6,
+                  1,
+                  7
+                ],
+                [
+                  3,
+                  5,
+                  3
+                ],
+                [
+                  1,
+                  4,
+                  0
+                ]
+              ],
+              "cluster_sizes": [
+                14,
+                11,
+                5
+              ],
+              "hungarian_matched_clients": 14,
+              "hungarian_total_clients": 30,
+              "hungarian_matching_accuracy": 0.4666666666666667,
+              "hungarian_cluster_to_rotation": {
+                "0": 180,
+                "1": 0,
+                "2": 90
+              },
+              "adjusted_rand_index": 0.09873912271354998,
+              "normalized_mutual_information": 0.19312052667450244,
+              "pruning_contingency": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rho_columns": [
+                  0.0,
+                  0.25,
+                  0.5,
+                  0.75
+                ],
+                "sizes": [
+                  14,
+                  11,
+                  5
+                ],
+                "rho_counts": [
+                  [
+                    4,
+                    3,
+                    3,
+                    4
+                  ],
+                  [
+                    1,
+                    3,
+                    4,
+                    3
+                  ],
+                  [
+                    3,
+                    2,
+                    0,
+                    0
+                  ]
+                ],
+                "every_cluster_has_multiple_pruning_rates": true
+              }
+            }
+          },
+          "change_vs_step9": {
+            "matched_clients_delta": 0,
+            "rotation_ari_delta": -0.09946944953480251
+          },
+          "reference_step8": {
+            "round": 1,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "pruning_contingency": {
+              "cluster_ids": [
+                0,
+                1,
+                2
+              ],
+              "rho_columns": [
+                0.0,
+                0.25,
+                0.5,
+                0.75
+              ],
+              "sizes": [
+                12,
+                13,
+                5
+              ],
+              "rho_counts": [
+                [
+                  3,
+                  3,
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  4,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  1,
+                  2,
+                  1
+                ]
+              ],
+              "every_cluster_has_multiple_pruning_rates": true,
+              "every_r1_cluster_represents_all_four_rho": true,
+              "adjusted_rand_index_cluster_vs_rho": -0.06236467093005686
+            },
+            "applied": false,
+            "rotation": {
+              "cluster_ids": [
+                0,
+                1,
+                2
+              ],
+              "rotation_degree_columns": [
+                0,
+                90,
+                180
+              ],
+              "cluster_by_rotation_counts": [
+                [
+                  6,
+                  0,
+                  6
+                ],
+                [
+                  3,
+                  7,
+                  3
+                ],
+                [
+                  1,
+                  3,
+                  1
+                ]
+              ],
+              "cluster_sizes": [
+                12,
+                13,
+                5
+              ],
+              "hungarian_matched_clients": 14,
+              "hungarian_total_clients": 30,
+              "hungarian_matching_accuracy": 0.4666666666666667,
+              "hungarian_cluster_to_rotation": {
+                "0": 0,
+                "1": 90,
+                "2": 180
+              },
+              "adjusted_rand_index": 0.12622570868247457,
+              "normalized_mutual_information": 0.21190159709825407,
+              "pruning_contingency": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rho_columns": [
+                  0.0,
+                  0.25,
+                  0.5,
+                  0.75
+                ],
+                "sizes": [
+                  12,
+                  13,
+                  5
+                ],
+                "rho_counts": [
+                  [
+                    3,
+                    3,
+                    3,
+                    3
+                  ],
+                  [
+                    4,
+                    4,
+                    2,
+                    3
+                  ],
+                  [
+                    1,
+                    1,
+                    2,
+                    1
+                  ]
+                ],
+                "every_cluster_has_multiple_pruning_rates": true
+              }
+            }
+          },
+          "change_vs_step8": {
+            "matched_clients_delta": 0,
+            "rotation_ari_delta": -0.12695603550372708
+          }
+        },
+        {
+          "round": 5,
+          "actual_cluster_sizes": {
+            "0": 8,
+            "1": 8,
+            "2": 14
+          },
+          "pruning_contingency": {
+            "cluster_ids": [
+              0,
+              1,
+              2
+            ],
+            "rho_columns": [
+              0.0,
+              0.25,
+              0.5,
+              0.75
+            ],
+            "sizes": [
+              8,
+              8,
+              14
+            ],
+            "rho_counts": [
+              [
+                8,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                8,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                7,
+                7
+              ]
+            ],
+            "every_cluster_has_multiple_pruning_rates": false,
+            "every_r1_cluster_represents_all_four_rho": false,
+            "adjusted_rand_index_cluster_vs_rho": 0.725897920604915
+          },
+          "applied": true,
+          "rotation": {
+            "cluster_ids": [
+              0,
+              1,
+              2
+            ],
+            "rotation_degree_columns": [
+              0,
+              90,
+              180
+            ],
+            "cluster_by_rotation_counts": [
+              [
+                3,
+                3,
+                2
+              ],
+              [
+                1,
+                4,
+                3
+              ],
+              [
+                6,
+                3,
+                5
+              ]
+            ],
+            "cluster_sizes": [
+              8,
+              8,
+              14
+            ],
+            "hungarian_matched_clients": 12,
+            "hungarian_total_clients": 30,
+            "hungarian_matching_accuracy": 0.4,
+            "hungarian_cluster_to_rotation": {
+              "0": 0,
+              "1": 90,
+              "2": 180
+            },
+            "adjusted_rand_index": -0.016992046276211124,
+            "normalized_mutual_information": 0.051039157567765794,
+            "pruning_contingency": {
+              "cluster_ids": [
+                0,
+                1,
+                2
+              ],
+              "rho_columns": [
+                0.0,
+                0.25,
+                0.5,
+                0.75
+              ],
+              "sizes": [
+                8,
+                8,
+                14
+              ],
+              "rho_counts": [
+                [
+                  8,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  8,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  7,
+                  7
+                ]
+              ],
+              "every_cluster_has_multiple_pruning_rates": false
+            }
+          },
+          "rms_energy": {
+            "dims": [
+              224,
+              10
+            ],
+            "branches": [
+              "first_conv_prefix",
+              "classifier_bias"
+            ],
+            "rms_all_from_unscaled_centered_conv": 0.05811391956603647,
+            "by_rho": {
+              "0.0": {
+                "clients": 8,
+                "conv_rms_before_gain": 0.10451503496575175,
+                "conv_rms_after_gain": 0.05811391956603646,
+                "gain": 0.5560340632817055,
+                "zero_conv_rms": false,
+                "conv_group_residual_mean_l2": 1.4860260666474872e-18
+              },
+              "0.25": {
+                "clients": 8,
+                "conv_rms_before_gain": 0.0407500663565329,
+                "conv_rms_after_gain": 0.05811391956603646,
+                "gain": 1.426106133363875,
+                "zero_conv_rms": false,
+                "conv_group_residual_mean_l2": 2.0142090849055344e-18
+              },
+              "0.5": {
+                "clients": 7,
+                "conv_rms_before_gain": 0.009526701779240518,
+                "conv_rms_after_gain": 0.05811391956603647,
+                "gain": 6.100109031718781,
+                "zero_conv_rms": false,
+                "conv_group_residual_mean_l2": 1.2455184767074565e-17
+              },
+              "0.75": {
+                "clients": 7,
+                "conv_rms_before_gain": 0.0011856015149298684,
+                "conv_rms_after_gain": 0.05811391956603646,
+                "gain": 49.01640123956325,
+                "zero_conv_rms": false,
+                "conv_group_residual_mean_l2": 1.0604473683509017e-17
+              }
+            },
+            "gain_range": [
+              0.5560340632817055,
+              49.01640123956325
+            ],
+            "positive_group_clients": 30,
+            "conv_energy_before_gain": 0.10131682941983268,
+            "conv_energy_after_gain": 0.1013168294198327,
+            "expected_conv_energy_after_gain_accounting_for_zero_groups": 0.10131682941983268,
+            "conv_energy_preserved": true,
+            "conv_energy_after_minus_before": 1.3877787807814457e-17,
+            "bias_residual_energy": 0.1644320264392016,
+            "reported_branch_energy_fractions": [
+              0.3812502939752105,
+              0.6187497060247896
+            ],
+            "conv_energy_share": 0.3812502939752106,
+            "bias_energy_share": 0.6187497060247894,
+            "max_conv_group_residual_mean_l2": 1.2455184767074565e-17,
+            "bias_global_residual_mean_l2": 3.570141645378058e-18
+          },
+          "reference_step9": {
+            "round": 5,
+            "actual_cluster_sizes": {
+              "0": 5,
+              "1": 11,
+              "2": 14
+            },
+            "pruning_contingency": {
+              "cluster_ids": [
+                0,
+                1,
+                2
+              ],
+              "rho_columns": [
+                0.0,
+                0.25,
+                0.5,
+                0.75
+              ],
+              "sizes": [
+                5,
+                11,
+                14
+              ],
+              "rho_counts": [
+                [
+                  5,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  8,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  7,
+                  7
+                ]
+              ],
+              "every_cluster_has_multiple_pruning_rates": false,
+              "every_r1_cluster_represents_all_four_rho": false,
+              "adjusted_rand_index_cluster_vs_rho": 0.5209850589383588
+            },
+            "applied": true,
+            "rotation": {
+              "cluster_ids": [
+                0,
+                1,
+                2
+              ],
+              "rotation_degree_columns": [
+                0,
+                90,
+                180
+              ],
+              "cluster_by_rotation_counts": [
+                [
+                  3,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  7,
+                  3
+                ],
+                [
+                  6,
+                  3,
+                  5
+                ]
+              ],
+              "cluster_sizes": [
+                5,
+                11,
+                14
+              ],
+              "hungarian_matched_clients": 15,
+              "hungarian_total_clients": 30,
+              "hungarian_matching_accuracy": 0.5,
+              "hungarian_cluster_to_rotation": {
+                "0": 0,
+                "1": 90,
+                "2": 180
+              },
+              "adjusted_rand_index": 0.0781388740898597,
+              "normalized_mutual_information": 0.16599071154271944,
+              "pruning_contingency": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rho_columns": [
+                  0.0,
+                  0.25,
+                  0.5,
+                  0.75
+                ],
+                "sizes": [
+                  5,
+                  11,
+                  14
+                ],
+                "rho_counts": [
+                  [
+                    5,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    8,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    7,
+                    7
+                  ]
+                ],
+                "every_cluster_has_multiple_pruning_rates": false
+              }
+            }
+          },
+          "change_vs_step9": {
+            "matched_clients_delta": -3,
+            "rotation_ari_delta": -0.09513092036607082
+          },
+          "reference_step8": {
+            "round": 5,
+            "actual_cluster_sizes": {
+              "0": 14,
+              "1": 8,
+              "2": 8
+            },
+            "pruning_contingency": {
+              "cluster_ids": [
+                0,
+                1,
+                2
+              ],
+              "rho_columns": [
+                0.0,
+                0.25,
+                0.5,
+                0.75
+              ],
+              "sizes": [
+                14,
+                8,
+                8
+              ],
+              "rho_counts": [
+                [
+                  3,
+                  1,
+                  4,
+                  6
+                ],
+                [
+                  2,
+                  3,
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  4,
+                  1,
+                  0
+                ]
+              ],
+              "every_cluster_has_multiple_pruning_rates": true,
+              "every_r1_cluster_represents_all_four_rho": false,
+              "adjusted_rand_index_cluster_vs_rho": 0.05462752208633928
+            },
+            "applied": true,
+            "rotation": {
+              "cluster_ids": [
+                0,
+                1,
+                2
+              ],
+              "rotation_degree_columns": [
+                0,
+                90,
+                180
+              ],
+              "cluster_by_rotation_counts": [
+                [
+                  10,
+                  1,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  7
+                ],
+                [
+                  0,
+                  8,
+                  0
+                ]
+              ],
+              "cluster_sizes": [
+                14,
+                8,
+                8
+              ],
+              "hungarian_matched_clients": 25,
+              "hungarian_total_clients": 30,
+              "hungarian_matching_accuracy": 0.8333333333333334,
+              "hungarian_cluster_to_rotation": {
+                "0": 0,
+                "1": 180,
+                "2": 90
+              },
+              "adjusted_rand_index": 0.5386840202458424,
+              "normalized_mutual_information": 0.5964853169646722,
+              "pruning_contingency": {
+                "cluster_ids": [
+                  0,
+                  1,
+                  2
+                ],
+                "rho_columns": [
+                  0.0,
+                  0.25,
+                  0.5,
+                  0.75
+                ],
+                "sizes": [
+                  14,
+                  8,
+                  8
+                ],
+                "rho_counts": [
+                  [
+                    3,
+                    1,
+                    4,
+                    6
+                  ],
+                  [
+                    2,
+                    3,
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    4,
+                    1,
+                    0
+                  ]
+                ],
+                "every_cluster_has_multiple_pruning_rates": true
+              }
+            }
+          },
+          "change_vs_step8": {
+            "matched_clients_delta": -13,
+            "rotation_ari_delta": -0.5556760665220535
+          }
+        }
+      ],
+      "gates": {
+        "r5_every_cluster_represents_all_four_rho": false,
+        "r5_matching_above_step8": false,
+        "r5_ari_above_step8": false,
+        "all_scenario_gates_pass": false
+      }
+    },
+    "label-static": {
+      "split_sha256": "85202d61be0c98a2c335ee4344db2d7ca92c39cdeba5e7e6b46c6fcde49a8e69",
+      "method_settings_changes_vs_step8": {
+        "warmup_embedding_unit_normalize": [
+          null,
+          false
+        ],
+        "warmup_zero_rms_policy": [
+          null,
+          "keep_zero_residual_scale_zero"
+        ],
+        "warmup_embedding_renormalize": [
+          null,
+          false
+        ],
+        "warmup_singleton_centering": [
+          "keep_raw_vector",
+          "zero_conv_residual"
+        ],
+        "bias_rms_embedding": [
+          null,
+          true
+        ],
+        "layerwise_centering": [
+          null,
+          false
+        ],
+        "warmup_embedding": [
+          "width_centered_normalized_raw_common_prefix_conv1_classifier",
+          "raw_conv_prefix_rho_centered_rms_matched_and_raw_bias_global_centered"
+        ],
+        "warmup_diagnostic_ot": [
+          null,
+          "none"
+        ],
+        "warmup_head_projection": [
+          null,
+          "raw_bias_upload_minus_actual_dispatch"
+        ],
+        "warmup_rms_target": [
+          null,
+          "all_clients_equal_weight_centered_conv_rms_before_scaling"
+        ],
+        "warmup_head_reference": [
+          null,
+          "class_coordinates_no_transport"
+        ],
+        "warmup_embedding_dtype": [
+          null,
+          "float64"
+        ]
+      },
+      "integrity": {
+        "verified_rounds": 5,
+        "verified_clients": 150,
+        "trigger_events": 0,
+        "migration_events": 0,
+        "total_emd_solves": 120,
+        "per_round": [
+          {
+            "round": 1,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "diagnostic_emd_solves": 0,
+            "transition_emd_solves": 0
+          },
+          {
+            "round": 2,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "diagnostic_emd_solves": 0,
+            "transition_emd_solves": 0
+          },
+          {
+            "round": 3,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "diagnostic_emd_solves": 0,
+            "transition_emd_solves": 0
+          },
+          {
+            "round": 4,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "diagnostic_emd_solves": 0,
+            "transition_emd_solves": 0
+          },
+          {
+            "round": 5,
+            "actual_cluster_sizes": {
+              "0": 25,
+              "1": 4,
+              "2": 1
+            },
+            "diagnostic_emd_solves": 0,
+            "transition_emd_solves": 120
+          }
+        ]
+      },
+      "client_training_replay_vs_step9": {
+        "fields": [
+          "pre",
+          "post",
+          "training"
+        ],
+        "round_counts": [
+          {
+            "round": 1,
+            "exact_client_records": 30
+          },
+          {
+            "round": 2,
+            "exact_client_records": 30
+          },
+          {
+            "round": 3,
+            "exact_client_records": 30
+          },
+          {
+            "round": 4,
+            "exact_client_records": 30
+          },
+          {
+            "round": 5,
+            "exact_client_records": 30
+          }
+        ],
+        "verified_clients": 150,
+        "exact_client_records": 150,
+        "all_equal": true,
+        "discrepancies": []
+      },
+      "candidate_diagnostics": [
+        {
+          "round": 1,
+          "actual_cluster_sizes": {
+            "0": 30
+          },
+          "pruning_contingency": {
+            "cluster_ids": [
+              0,
+              1,
+              2
+            ],
+            "rho_columns": [
+              0.0,
+              0.25,
+              0.5,
+              0.75
+            ],
+            "sizes": [
+              23,
+              6,
+              1
+            ],
+            "rho_counts": [
+              [
+                7,
+                8,
+                4,
+                4
+              ],
+              [
+                1,
+                0,
+                3,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "every_cluster_has_multiple_pruning_rates": false,
+            "every_r1_cluster_represents_all_four_rho": false,
+            "adjusted_rand_index_cluster_vs_rho": 0.0377008305056148
+          },
+          "applied": false,
+          "label_association": {
+            "distance": "squared Hellinger on per-client normalized training label frequencies",
+            "within_cluster_mean": 0.4238970623362772,
+            "between_cluster_mean": 0.47999508056419765,
+            "between_minus_within": 0.05609801822792043,
+            "within_cluster_pairs": 268,
+            "between_cluster_pairs": 167,
+            "conditional_null_mean": 0.015241752837059168,
+            "above_conditional_null": 0.04085626539086126,
+            "conditional_permutations": 9999,
+            "null_as_or_more_extreme": 817,
+            "conditional_one_sided_p": 0.0818,
+            "permutation_seed": 42,
+            "conditional_permutation_space": 29400,
+            "null": "permute cluster labels within pruning-rate strata, preserving cluster-by-rho contingency"
+          },
+          "rms_energy": {
+            "dims": [
+              224,
+              10
+            ],
+            "branches": [
+              "first_conv_prefix",
+              "classifier_bias"
+            ],
+            "rms_all_from_unscaled_centered_conv": 0.04655667508843825,
+            "by_rho": {
+              "0.0": {
+                "clients": 8,
+                "conv_rms_before_gain": 0.0688634838118022,
+                "conv_rms_after_gain": 0.046556675088438255,
+                "gain": 0.6760720270219485,
+                "zero_conv_rms": false,
+                "conv_group_residual_mean_l2": 1.153303984599624e-18
+              },
+              "0.25": {
+                "clients": 8,
+                "conv_rms_before_gain": 0.04300789186885701,
+                "conv_rms_after_gain": 0.046556675088438255,
+                "gain": 1.082514698241952,
+                "zero_conv_rms": false,
+                "conv_group_residual_mean_l2": 1.4897070954636813e-18
+              },
+              "0.5": {
+                "clients": 7,
+                "conv_rms_before_gain": 0.04132163484943065,
+                "conv_rms_after_gain": 0.04655667508843826,
+                "gain": 1.126690056143307,
+                "zero_conv_rms": false,
+                "conv_group_residual_mean_l2": 2.889861148929836e-18
+              },
+              "0.75": {
+                "clients": 7,
+                "conv_rms_before_gain": 0.006954053152055799,
+                "conv_rms_after_gain": 0.046556675088438255,
+                "gain": 6.694897791322587,
+                "zero_conv_rms": false,
+                "conv_group_residual_mean_l2": 2.8891993585373605e-18
+              }
+            },
+            "gain_range": [
+              0.6760720270219485,
+              6.694897791322587
+            ],
+            "positive_group_clients": 30,
+            "conv_energy_before_gain": 0.06502571985871222,
+            "conv_energy_after_gain": 0.06502571985871221,
+            "expected_conv_energy_after_gain_accounting_for_zero_groups": 0.06502571985871222,
+            "conv_energy_preserved": true,
+            "conv_energy_after_minus_before": -1.3877787807814457e-17,
+            "bias_residual_energy": 22.21810188243363,
+            "reported_branch_energy_fractions": [
+              0.0029181594711158412,
+              0.9970818405288842
+            ],
+            "conv_energy_share": 0.0029181594711158404,
+            "bias_energy_share": 0.9970818405288842,
+            "max_conv_group_residual_mean_l2": 2.889861148929836e-18,
+            "bias_global_residual_mean_l2": 2.0734279877305594e-17
+          },
+          "reference_step9": {
+            "round": 1,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "pruning_contingency": {
+              "cluster_ids": [
+                0,
+                1,
+                2
+              ],
+              "rho_columns": [
+                0.0,
+                0.25,
+                0.5,
+                0.75
+              ],
+              "sizes": [
+                14,
+                14,
+                2
+              ],
+              "rho_counts": [
+                [
+                  6,
+                  4,
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4,
+                  6,
+                  3
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "every_cluster_has_multiple_pruning_rates": true,
+              "every_r1_cluster_represents_all_four_rho": false,
+              "adjusted_rand_index_cluster_vs_rho": 0.06822050088575496
+            },
+            "applied": false,
+            "label_association": {
+              "distance": "squared Hellinger on per-client normalized training label frequencies",
+              "within_cluster_mean": 0.38614427166860965,
+              "between_cluster_mean": 0.48848884700391954,
+              "between_minus_within": 0.10234457533530988,
+              "within_cluster_pairs": 183,
+              "between_cluster_pairs": 252,
+              "conditional_null_mean": 0.0021089207930712855,
+              "above_conditional_null": 0.1002356545422386,
+              "conditional_permutations": 9999,
+              "null_as_or_more_extreme": 0,
+              "conditional_one_sided_p": 0.0001,
+              "permutation_seed": 42,
+              "conditional_permutation_space": 3841600,
+              "null": "permute cluster labels within pruning-rate strata, preserving cluster-by-rho contingency"
+            }
+          },
+          "change_vs_step9": {
+            "between_minus_within_delta": -0.04624655710738945,
+            "conditional_one_sided_p_delta": 0.0817
+          },
+          "reference_step8": {
+            "round": 1,
+            "actual_cluster_sizes": {
+              "0": 30
+            },
+            "pruning_contingency": {
+              "cluster_ids": [
+                0,
+                1,
+                2
+              ],
+              "rho_columns": [
+                0.0,
+                0.25,
+                0.5,
+                0.75
+              ],
+              "sizes": [
+                7,
+                9,
+                14
+              ],
+              "rho_counts": [
+                [
+                  3,
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3,
+                  4,
+                  4
+                ]
+              ],
+              "every_cluster_has_multiple_pruning_rates": true,
+              "every_r1_cluster_represents_all_four_rho": true,
+              "adjusted_rand_index_cluster_vs_rho": -0.05958821568677729
+            },
+            "applied": false,
+            "label_association": {
+              "distance": "squared Hellinger on per-client normalized training label frequencies",
+              "within_cluster_mean": 0.43384532641294826,
+              "between_cluster_mean": 0.4514093479136828,
+              "between_minus_within": 0.01756402150073455,
+              "within_cluster_pairs": 148,
+              "between_cluster_pairs": 287,
+              "conditional_null_mean": -0.0006727187616027552,
+              "above_conditional_null": 0.018236740262337306,
+              "conditional_permutations": 9999,
+              "null_as_or_more_extreme": 1640,
+              "conditional_one_sided_p": 0.1641,
+              "permutation_seed": 42,
+              "conditional_permutation_space": 3457440000,
+              "null": "permute cluster labels within pruning-rate strata, preserving cluster-by-rho contingency"
+            }
+          },
+          "change_vs_step8": {
+            "between_minus_within_delta": 0.03853399672718588,
+            "conditional_one_sided_p_delta": -0.0823
+          }
+        },
+        {
+          "round": 5,
+          "actual_cluster_sizes": {
+            "0": 25,
+            "1": 4,
+            "2": 1
+          },
+          "pruning_contingency": {
+            "cluster_ids": [
+              0,
+              1,
+              2
+            ],
+            "rho_columns": [
+              0.0,
+              0.25,
+              0.5,
+              0.75
+            ],
+            "sizes": [
+              25,
+              4,
+              1
+            ],
+            "rho_counts": [
+              [
+                8,
+                7,
+                6,
+                4
+              ],
+              [
+                0,
+                1,
+                1,
+                2
+              ],
+              [
+                0,
+                0,
+                0,
+                1
+              ]
+            ],
+            "every_cluster_has_multiple_pruning_rates": false,
+            "every_r1_cluster_represents_all_four_rho": false,
+            "adjusted_rand_index_cluster_vs_rho": 0.015497045713693374
+          },
+          "applied": true,
+          "label_association": {
+            "distance": "squared Hellinger on per-client normalized training label frequencies",
+            "within_cluster_mean": 0.4538672457844352,
+            "between_cluster_mean": 0.425428015118652,
+            "between_minus_within": -0.02843923066578319,
+            "within_cluster_pairs": 306,
+            "between_cluster_pairs": 129,
+            "conditional_null_mean": -0.007382589664670331,
+            "above_conditional_null": -0.021056641001112857,
+            "conditional_permutations": 9999,
+            "null_as_or_more_extreme": 7515,
+            "conditional_one_sided_p": 0.7516,
+            "permutation_seed": 42,
+            "conditional_permutation_space": 5880,
+            "null": "permute cluster labels within pruning-rate strata, preserving cluster-by-rho contingency"
+          },
+          "rms_energy": {
+            "dims": [
+              224,
+              10
+            ],
+            "branches": [
+              "first_conv_prefix",
+              "classifier_bias"
+            ],
+            "rms_all_from_unscaled_centered_conv": 0.1412591380134557,
+            "by_rho": {
+              "0.0": {
+                "clients": 8,
+                "conv_rms_before_gain": 0.087239008384927,
+                "conv_rms_after_gain": 0.14125913801345566,
+                "gain": 1.619219895189251,
+                "zero_conv_rms": false,
+                "conv_group_residual_mean_l2": 3.568954413976852e-18
+              },
+              "0.25": {
+                "clients": 8,
+                "conv_rms_before_gain": 0.11470708765532699,
+                "conv_rms_after_gain": 0.14125913801345566,
+                "gain": 1.2314769810729793,
+                "zero_conv_rms": false,
+                "conv_group_residual_mean_l2": 2.8401593924516425e-18
+              },
+              "0.5": {
+                "clients": 7,
+                "conv_rms_before_gain": 0.17351314690200573,
+                "conv_rms_after_gain": 0.14125913801345566,
+                "gain": 0.8141120170751903,
+                "zero_conv_rms": false,
+                "conv_group_residual_mean_l2": 7.265831609208011e-18
+              },
+              "0.75": {
+                "clients": 7,
+                "conv_rms_before_gain": 0.17797662478758217,
+                "conv_rms_after_gain": 0.1412591380134557,
+                "gain": 0.7936948921356983,
+                "zero_conv_rms": false,
+                "conv_group_residual_mean_l2": 5.5759426838005e-18
+              }
+            },
+            "gain_range": [
+              0.7936948921356983,
+              1.619219895189251
+            ],
+            "positive_group_clients": 30,
+            "conv_energy_before_gain": 0.5986243221691356,
+            "conv_energy_after_gain": 0.5986243221691355,
+            "expected_conv_energy_after_gain_accounting_for_zero_groups": 0.5986243221691356,
+            "conv_energy_preserved": true,
+            "conv_energy_after_minus_before": -1.1102230246251565e-16,
+            "bias_residual_energy": 0.6603494506659935,
+            "reported_branch_energy_fractions": [
+              0.4754859355179986,
+              0.5245140644820014
+            ],
+            "conv_energy_share": 0.4754859355179986,
+            "bias_energy_share": 0.5245140644820014,
+            "max_conv_group_residual_mean_l2": 7.265831609208011e-18,
+            "bias_global_residual_mean_l2": 4.473060719465247e-18
+          },
+          "reference_step9": {
+            "round": 5,
+            "actual_cluster_sizes": {
+              "0": 7,
+              "1": 11,
+              "2": 12
+            },
+            "pruning_contingency": {
+              "cluster_ids": [
+                0,
+                1,
+                2
+              ],
+              "rho_columns": [
+                0.0,
+                0.25,
+                0.5,
+                0.75
+              ],
+              "sizes": [
+                7,
+                11,
+                12
+              ],
+              "rho_counts": [
+                [
+                  3,
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  4,
+                  3,
+                  2
+                ]
+              ],
+              "every_cluster_has_multiple_pruning_rates": true,
+              "every_r1_cluster_represents_all_four_rho": true,
+              "adjusted_rand_index_cluster_vs_rho": -0.045345313969282215
+            },
+            "applied": true,
+            "label_association": {
+              "distance": "squared Hellinger on per-client normalized training label frequencies",
+              "within_cluster_mean": 0.35833026414148156,
+              "between_cluster_mean": 0.4876474186083718,
+              "between_minus_within": 0.12931715446689024,
+              "within_cluster_pairs": 142,
+              "between_cluster_pairs": 293,
+              "conditional_null_mean": 0.003535331036184546,
+              "above_conditional_null": 0.12578182343070568,
+              "conditional_permutations": 9999,
+              "null_as_or_more_extreme": 0,
+              "conditional_one_sided_p": 0.0001,
+              "permutation_seed": 42,
+              "conditional_permutation_space": 3457440000,
+              "null": "permute cluster labels within pruning-rate strata, preserving cluster-by-rho contingency"
+            }
+          },
+          "change_vs_step9": {
+            "between_minus_within_delta": -0.15775638513267343,
+            "conditional_one_sided_p_delta": 0.7515000000000001
+          },
+          "reference_step8": {
+            "round": 5,
+            "actual_cluster_sizes": {
+              "0": 14,
+              "1": 8,
+              "2": 8
+            },
+            "pruning_contingency": {
+              "cluster_ids": [
+                0,
+                1,
+                2
+              ],
+              "rho_columns": [
+                0.0,
+                0.25,
+                0.5,
+                0.75
+              ],
+              "sizes": [
+                14,
+                8,
+                8
+              ],
+              "rho_counts": [
+                [
+                  4,
+                  4,
+                  3,
+                  3
+                ],
+                [
+                  1,
+                  3,
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  1,
+                  2,
+                  2
+                ]
+              ],
+              "every_cluster_has_multiple_pruning_rates": true,
+              "every_r1_cluster_represents_all_four_rho": true,
+              "adjusted_rand_index_cluster_vs_rho": -0.05725087766675666
+            },
+            "applied": true,
+            "label_association": {
+              "distance": "squared Hellinger on per-client normalized training label frequencies",
+              "within_cluster_mean": 0.4437303668352344,
+              "between_cluster_mean": 0.44630287234570765,
+              "between_minus_within": 0.002572505510473222,
+              "within_cluster_pairs": 147,
+              "between_cluster_pairs": 288,
+              "conditional_null_mean": 0.0017025525870934212,
+              "above_conditional_null": 0.0008699529233798008,
+              "conditional_permutations": 9999,
+              "null_as_or_more_extreme": 4627,
+              "conditional_one_sided_p": 0.4628,
+              "permutation_seed": 42,
+              "conditional_permutation_space": 3457440000,
+              "null": "permute cluster labels within pruning-rate strata, preserving cluster-by-rho contingency"
+            }
+          },
+          "change_vs_step8": {
+            "between_minus_within_delta": -0.03101173617625641,
+            "conditional_one_sided_p_delta": 0.28880000000000006
+          }
+        }
+      ],
+      "gates": {
+        "r5_every_cluster_represents_all_four_rho": false,
+        "r5_conditional_p_below_0_001": false,
+        "all_scenario_gates_pass": false
+      }
+    }
+  }
+}

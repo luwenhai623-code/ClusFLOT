@@ -1,0 +1,15 @@
+Verified baseline and patched runtime source
+START groupnorm-health feature-static 79878ea444da3c21c33fd7fec6c8760aa824a48e6f1aa23ccc5f6a8195e14921
+feature-static/clusflot/42 r01 acc=0.1861 shift=0.1500 flags=0 moved=0 server=1.132s EMD=120
+feature-static/clusflot/42 r02 acc=0.2101 shift=0.2140 flags=0 moved=0 server=0.204s EMD=0
+feature-static/clusflot/42 r03 acc=0.2113 shift=0.1977 flags=0 moved=0 server=0.215s EMD=0
+feature-static/clusflot/42 r04 acc=0.2250 shift=0.1997 flags=0 moved=0 server=0.199s EMD=0
+feature-static/clusflot/42 r05 acc=0.2366 shift=0.2277 flags=0 moved=0 server=0.911s EMD=240
+DONE groupnorm-health feature-static 1dac9098f793a553ca5f30545fed1472ff42bd3da87aa6e2739f46cd130e4391
+START groupnorm-health label-static 79878ea444da3c21c33fd7fec6c8760aa824a48e6f1aa23ccc5f6a8195e14921
+label-static/clusflot/42 r01 acc=0.5114 shift=n/a flags=0 moved=0 server=1.184s EMD=120
+label-static/clusflot/42 r02 acc=0.5704 shift=n/a flags=0 moved=0 server=0.202s EMD=0
+label-static/clusflot/42 r03 acc=0.5822 shift=n/a flags=0 moved=0 server=0.201s EMD=0
+label-static/clusflot/42 r04 acc=0.6113 shift=n/a flags=0 moved=0 server=0.197s EMD=0
+label-static/clusflot/42 r05 acc=0.6083 shift=n/a flags=0 moved=0 server=0.908s EMD=240
+DONE groupnorm-health label-static b8c20de08404495f477bc4ff6a74b7dfb011e845e0b8cc7b26ad83b0a85dd2bb

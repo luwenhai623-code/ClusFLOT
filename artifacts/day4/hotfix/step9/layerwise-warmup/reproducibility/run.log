@@ -1,0 +1,15 @@
+Verified baseline and patched runtime source
+START layerwise-warmup feature-static afa1461f18765b3e77335718468e2b313c4f8e929862d478fbd52858144754d2
+feature-static/clusflot/42 r01 acc=0.1049 shift=0.1030 flags=0 moved=0 server=1.115s EMD=120
+feature-static/clusflot/42 r02 acc=0.1145 shift=0.1107 flags=0 moved=0 server=0.171s EMD=0
+feature-static/clusflot/42 r03 acc=0.1260 shift=0.1080 flags=0 moved=0 server=0.203s EMD=0
+feature-static/clusflot/42 r04 acc=0.1522 shift=0.1323 flags=0 moved=0 server=0.201s EMD=0
+feature-static/clusflot/42 r05 acc=0.1616 shift=0.1370 flags=0 moved=0 server=0.878s EMD=240
+DONE layerwise-warmup feature-static 25fbdbfb840054d93c96f784b5984454847c7741223e73e44e4656d416fb2cff
+START layerwise-warmup label-static afa1461f18765b3e77335718468e2b313c4f8e929862d478fbd52858144754d2
+label-static/clusflot/42 r01 acc=0.4275 shift=n/a flags=0 moved=0 server=1.093s EMD=120
+label-static/clusflot/42 r02 acc=0.4465 shift=n/a flags=0 moved=0 server=0.182s EMD=0
+label-static/clusflot/42 r03 acc=0.4735 shift=n/a flags=0 moved=0 server=0.212s EMD=0
+label-static/clusflot/42 r04 acc=0.4962 shift=n/a flags=0 moved=0 server=0.273s EMD=0
+label-static/clusflot/42 r05 acc=0.5155 shift=n/a flags=0 moved=0 server=0.858s EMD=240
+DONE layerwise-warmup label-static 57699cafb940cbb335e77cd2fdc813881ab6f08c02a9ec6d96fe68cabdc90046

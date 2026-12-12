@@ -1,0 +1,41 @@
+{
+  "step": 12,
+  "job": "groupnorm-r1-40",
+  "runtime_archive_sha256": "581ddf6fe10d44206246378a9014b63fcdf423b375ef5fc361aff40fb2c1ebd7",
+  "runtime_source_files": 17,
+  "step11_base_archive_sha256": "79878ea444da3c21c33fd7fec6c8760aa824a48e6f1aa23ccc5f6a8195e14921",
+  "source_delta_paths": [
+    "clusflot/core/server.py",
+    "run_cifar_bench.py",
+    "run_har_bench.py"
+  ],
+  "overlay_before_tree_sha256": "a360d1bd5b7e32614012f789dbacb0b0bdd2a229f8000c48825dc3bcaa1382fd",
+  "overlay_after_tree_sha256": "be2f223ce3e16c79fed9d5762bb2270f59774f7441004dac5b5c323594b05932",
+  "source_patch_reconstructed_exact_archive_contents": true,
+  "runtime_worker_verified_overlay": true,
+  "observed_start_source_sha256": {
+    "feature-clusflot": "581ddf6fe10d44206246378a9014b63fcdf423b375ef5fc361aff40fb2c1ebd7",
+    "feature-heterofl": "581ddf6fe10d44206246378a9014b63fcdf423b375ef5fc361aff40fb2c1ebd7",
+    "label-clusflot": "581ddf6fe10d44206246378a9014b63fcdf423b375ef5fc361aff40fb2c1ebd7",
+    "label-heterofl": "581ddf6fe10d44206246378a9014b63fcdf423b375ef5fc361aff40fb2c1ebd7"
+  },
+  "observed_done_archive_sha256": {
+    "feature-clusflot": "87594d703fe4325b1bef6a0bcd8ab0ea0d252fd20459ae46cb76e3351f64845b",
+    "feature-heterofl": "6d84d24c46e68f41aa129d668eabcf580b3fd3ca923ecf6a1623d45858a625c2",
+    "label-clusflot": "1b9a9ab79f5c0272cdfc4329d316e56f60c1ac0df134d39ecf9f7d12c2fc089e",
+    "label-heterofl": "f2d26af076a84a03690becb47c43ff2ab1cc998834a735ef2b96f7f8617c5cca"
+  },
+  "observed_done_archive_hash_scope": "ZIP hashes reported by the worker on completion",
+  "observed_rounds": {
+    "feature-static/clusflot": 40,
+    "feature-static/heterofl": 40,
+    "label-static/clusflot": 40,
+    "label-static/heterofl": 40
+  },
+  "run_log_sha256": "0e67480f2e5b1917f0c7e2247ff9dd39733834a0d305800f57bf4365f3b54a41",
+  "tests": "tests-metadata.json",
+  "launcher_and_collector_sha256": {
+    "clusflot_groupnorm_r1_compare_launch.py": "98978390a8c473cc9d50a6275594a35bf2b7516ce0a65ada17a9902a246e8803",
+    "clusflot_groupnorm_r1_compare_collect.py": "2e8c2a476297ae2fe1ab1f8f4147a4d69340f1547a8fe9cc6f35928db7b3718f"
+  }
+}

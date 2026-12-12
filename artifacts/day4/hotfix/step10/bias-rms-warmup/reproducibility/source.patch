@@ -1,0 +1,193 @@
+--- layerwise-warmup/clusflot/core/server.py
++++ bias-rms-warmup/clusflot/core/server.py
+@@ -171,6 +171,55 @@
+     return vectors, diagnostics
+ 
+ 
++def _bias_rms_embeddings(parts: list[tuple[torch.Tensor, ...]], rhos: list[float]
++                         ) -> tuple[list[torch.Tensor], list[dict]]:
++    """Raw bias and width-centered conv residuals with a common group RMS.
++
++    No client is unit-normalized. A zero-radius group remains zero; it cannot
++    acquire the positive target radius without inventing an update direction.
++    """
++    if not parts or len(parts) != len(rhos) or any(len(row) != 2 for row in parts):
++        raise ValueError("Expected one conv/bias pair and pruning rate per client")
++    raw = [torch.stack(layer).to(torch.float64) for layer in zip(*parts, strict=True)]
++    centered = [layer.clone() for layer in raw]
++    groups = {rho: [i for i, value in enumerate(rhos) if value == rho] for rho in sorted(set(rhos))}
++    for indices in groups.values():
++        centered[0][indices] -= raw[0][indices].mean(dim=0)
++    centered[1] -= raw[1].mean(dim=0)
++    rms_all = centered[0].square().sum(dim=1).mean().sqrt()
++    residual = [layer.clone() for layer in centered]
++    group_rms, scales = {}, {}
++    for rho, indices in groups.items():
++        rms = centered[0][indices].square().sum(dim=1).mean().sqrt()
++        scale = rms_all / rms if rms > 0 else rms.new_zeros(())
++        residual[0][indices] *= scale
++        group_rms[rho], scales[rho] = rms, scale
++    energies = torch.stack([layer.square().sum() for layer in residual])
++    total = energies.sum()
++    fractions = (energies / total).tolist() if total > 0 else [0.0, 0.0]
++    conv_before = float(centered[0].square().sum())
++    vectors = list(torch.cat(residual, dim=1).unbind(0))
++    diagnostics = []
++    for i, rho in enumerate(rhos):
++        indices = groups[rho]
++        diagnostics.append({
++            "rho_group_size": len(indices), "conv_group_centering_applied": True,
++            "raw_l2": [float(layer[i].norm()) for layer in raw],
++            "centered_l2": [float(layer[i].norm()) for layer in centered],
++            "residual_l2": [float(layer[i].norm()) for layer in residual],
++            "conv_rms_before": float(group_rms[rho]),
++            "conv_rms_after": float(residual[0][indices].square().sum(dim=1).mean().sqrt()),
++            "conv_rms_all": float(rms_all), "conv_rms_scale": float(scales[rho]),
++            "conv_zero_rms": bool(group_rms[rho] == 0),
++            "conv_group_residual_mean_l2": float(residual[0][indices].mean(dim=0).norm()),
++            "bias_global_residual_mean_l2": float(residual[1].mean(dim=0).norm()),
++            "conv_energy_before": conv_before, "conv_energy_after": float(energies[0]),
++            "layer_energy_fraction": fractions,
++            "vector_dimensions": [layer.shape[1] for layer in raw],
++        })
++    return vectors, diagnostics
++
++
+ def _layer_cosine(update: tuple[torch.Tensor, ...], direction: tuple[torch.Tensor, ...]) -> float:
+     scores = [cosine_similarity(delta, reference, dim=0, eps=1e-12)
+               for delta, reference in zip(update, direction, strict=True)]
+@@ -247,7 +296,7 @@
+                  clusters: int = 3, cache_period: int = 5, window: int = 5,
+                  kappa: float = 2.0, alpha: float = 0.5,
+                  warmup_rounds: int = 1, width_centering: bool = False,
+-                 layerwise_centering: bool = False) -> None:
++                 layerwise_centering: bool = False, bias_rms_embedding: bool = False) -> None:
+         if not 1 <= clusters <= len(pruning_rates) or cache_period < 1 or window < 2:
+             raise ValueError("Invalid cluster, cache period, or monitoring window configuration")
+         if not 0.0 <= alpha <= 1.0:
+@@ -272,7 +321,10 @@
+         self.width_centering = width_centering
+         if layerwise_centering and not width_centering:
+             raise ValueError("Layerwise centering requires width centering")
++        if bias_rms_embedding and (not width_centering or layerwise_centering):
++            raise ValueError("Bias/RMS embedding requires width centering without layerwise centering")
+         self.layerwise_centering = layerwise_centering
++        self.bias_rms_embedding = bias_rms_embedding
+ 
+     def _anchor_delta(self, aligned: nn.Module, download: nn.Module,
+                       reference: nn.Module, cache: PlanCache) -> tuple[torch.Tensor, ...]:
+@@ -332,7 +384,10 @@
+                     raise ValueError("Shared warm-up requires the actual dispatched anchor")
+                 local = uploads[client_id].model
+                 prefix_parts = _common_prefix_parts(local, anchor, first_width, last_width)
+-                if self.layerwise_centering:
++                if self.bias_rms_embedding:
++                    bias = local.classifier.bias.detach() - anchor.classifier.bias.detach()
++                    parts.append((prefix_parts[0], bias))
++                elif self.layerwise_centering:
+                     aligned, cache, _ = ot_align_upload(local, reference, sparse=True)
+                     # Upload and actual dispatch anchor use the same fresh map.
+                     head = _projected_uplink_delta(aligned, anchor, cache, sparse=True)[-1]
+@@ -341,14 +396,19 @@
+                 else:
+                     parts.append(prefix_parts)
+             rates = [self.pruning_rates[i] for i in client_ids]
+-            if self.layerwise_centering:
++            if self.bias_rms_embedding:
++                vectors, statistics = _bias_rms_embeddings(parts, rates)
++            elif self.layerwise_centering:
+                 vectors, statistics = _layerwise_centered_embeddings(parts, rates)
+             else:
+                 vectors, statistics = _width_centered_embeddings(parts, rates, center=self.width_centering)
+             labels = _cosine_clusters(vectors, self.cluster_count, ward=True)
+-            dimensions = ({"conv_prefix_width": first_width,
+-                           "head_reference_width": reference.classifier.in_features}
+-                          if self.layerwise_centering else {"prefix_widths": [first_width, last_width]})
++            if self.bias_rms_embedding:
++                dimensions = {"conv_prefix_width": first_width, "bias_dimensions": reference.classifier.out_features}
++            elif self.layerwise_centering:
++                dimensions = {"conv_prefix_width": first_width, "head_reference_width": reference.classifier.in_features}
++            else:
++                dimensions = {"prefix_widths": [first_width, last_width]}
+             diagnostic = {client_id: dict(stats, cluster=label, applied=applied, **dimensions)
+                           for client_id, label, stats in zip(client_ids, labels, statistics, strict=True)}
+ 
+@@ -377,7 +437,7 @@
+                 "candidate_similarities": {}, "warmup_phase": True,
+                 "warmup_diagnostic": diagnostic.get(client_id), "warmup_cache_transport_cost": cache_cost,
+             }
+-            if self.layerwise_centering:
++            if self.layerwise_centering or self.bias_rms_embedding:
+                 records[client_id].update(warmup_diagnostic_emd_solves=diagnostic_solves.get(client_id, 0),
+                                           warmup_transition_emd_solves=len(cache.plans) if cache else 0)
+         self.models, self.clients, self.completed_round = models, states, round_id
+--- layerwise-warmup/run_cifar_bench.py
++++ bias-rms-warmup/run_cifar_bench.py
+@@ -41,6 +41,7 @@
+     parser.add_argument("--warmup-rounds", type=int, default=1)
+     parser.add_argument("--width-centering", action="store_true")
+     parser.add_argument("--layerwise-centering", action="store_true")
++    parser.add_argument("--bias-rms-embedding", action="store_true")
+     parser.add_argument("--local-batchnorm", action="store_true")
+     parser.add_argument("--beta", type=float, default=0.3)
+     args = parser.parse_args()
+@@ -54,6 +55,8 @@
+         parser.error("Warm-up rounds must be positive")
+     if args.layerwise_centering and not args.width_centering:
+         parser.error("Layerwise centering requires --width-centering")
++    if args.bias_rms_embedding and (not args.width_centering or args.layerwise_centering):
++        parser.error("Bias/RMS embedding requires --width-centering without --layerwise-centering")
+     if (args.warmup_rounds > 1 or args.width_centering) and args.method != "clusflot":
+         parser.error("Shared warm-up and width centering apply only to ClusFLOT")
+     if args.scenario in ("feature-drift", "feature-pair") and not 1 <= args.drift_after < args.rounds:
+@@ -102,7 +105,8 @@
+     server, method_settings = _server(args.method, initial_model, pruning, clusflot_alpha=args.alpha,
+                                       clusflot_warmup_rounds=args.warmup_rounds,
+                                       clusflot_width_centering=args.width_centering,
+-                                      clusflot_layerwise_centering=args.layerwise_centering)
++                                      clusflot_layerwise_centering=args.layerwise_centering,
++                                      clusflot_bias_rms_embedding=args.bias_rms_embedding)
+     if args.method in ("clusflot", "subflot"):
+         method_settings.update(sar_lambda=args.sar_lambda, ot_projection_dtype="float32",
+                                emd_cost_dtype="float64")
+@@ -135,6 +139,18 @@
+                 warmup_head_reference="shared_model_before_round_aggregation",
+                 warmup_singleton_centering="keep_unit_conv_vector_head_still_global_centered",
+                 warmup_diagnostic_ot="fresh_per_client_at_diagnostic_rounds",
++            )
++        if args.bias_rms_embedding:
++            method_settings.update(
++                bias_rms_embedding=True, layerwise_centering=False,
++                warmup_embedding="raw_conv_prefix_rho_centered_rms_matched_and_raw_bias_global_centered",
++                warmup_embedding_unit_normalize=False, warmup_embedding_renormalize=False,
++                warmup_head_projection="raw_bias_upload_minus_actual_dispatch",
++                warmup_head_reference="class_coordinates_no_transport",
++                warmup_singleton_centering="zero_conv_residual",
++                warmup_zero_rms_policy="keep_zero_residual_scale_zero",
++                warmup_rms_target="all_clients_equal_weight_centered_conv_rms_before_scaling",
++                warmup_embedding_dtype="float64", warmup_diagnostic_ot="none",
+             )
+     if args.method == "mscfl":
+         method_settings.update(pre_epochs=args.mscfl_pre_epochs,
+--- layerwise-warmup/run_har_bench.py
++++ bias-rms-warmup/run_har_bench.py
+@@ -51,7 +51,8 @@
+ 
+ 
+ def _server(method, model, rates, *, clusflot_alpha=0.5,
+-            clusflot_warmup_rounds=1, clusflot_width_centering=False, clusflot_layerwise_centering=False):
++            clusflot_warmup_rounds=1, clusflot_width_centering=False, clusflot_layerwise_centering=False,
++            clusflot_bias_rms_embedding=False):
+     if method in ("heterofl", "fedrolex"):
+         rolling = method == "fedrolex"
+         return SlicingServer(model, rates, rolling=rolling), {
+@@ -66,7 +67,8 @@
+         return SubFLOTServer(model, rates), {"clusters": 1, "alpha": 0.5, "sar_lambda": 1.0,
+                                             "transport": "independent_full_otp_and_ota"}
+     return ClusFLOTServer(model, rates, alpha=clusflot_alpha, warmup_rounds=clusflot_warmup_rounds,
+-                         width_centering=clusflot_width_centering, layerwise_centering=clusflot_layerwise_centering), {
++                         width_centering=clusflot_width_centering, layerwise_centering=clusflot_layerwise_centering,
++                         bias_rms_embedding=clusflot_bias_rms_embedding), {
+         "clusters": 3, "alpha": clusflot_alpha, "alpha_reset": 0.9,
+         "sar_lambda": 1.0, "cache_period": 5, "window": 5, "kappa": 2.0,
+     }

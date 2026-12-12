@@ -1,0 +1,281 @@
+--- common-prefix/clusflot/core/server.py
++++ centered-warmup/clusflot/core/server.py
+@@ -15,7 +15,8 @@
+ 
+ from clusflot.core.ot_align import PlanCache, _project_model, _projected_uplink_delta, ot_align_upload
+ from clusflot.models.prunable_models import (
+-    build_submodel, convolution_layers, parameter_slices, retained_channel_widths, shared_model_state,
++    build_submodel, convolution_layers, copy_local_batchnorm, local_batchnorm_layers,
++    parameter_slices, retained_channel_widths, shared_model_state,
+ )
+ 
+ 
+@@ -69,9 +70,9 @@
+                  for name in layers[-2:])
+ 
+ 
+-def _common_prefix_update(upload: nn.Module, anchor: nn.Module,
+-                          first_width: int, last_width: int) -> torch.Tensor:
+-    """Equal-weight raw updates on the shared initial conv/head coordinates.
++def _common_prefix_parts(upload: nn.Module, anchor: nn.Module,
++                         first_width: int, last_width: int) -> tuple[torch.Tensor, ...]:
++    """Raw updates on shared initial conv/head coordinates, before normalization.
+ 
+     This requires prefix-sliced initialization, before any OT channel remapping.
+     Common coordinates remove padding/selection artifacts; gradients can still
+@@ -92,8 +93,46 @@
+         if key in current:
+             bias_indices = slice(0, first_width) if name == first_name else slice(None)
+             values.append((current[key][bias_indices] - initial[key][bias_indices]).flatten())
+-        parts.append(normalize(torch.cat(values), dim=0))
+-    return torch.cat(parts)
++        parts.append(torch.cat(values))
++    return tuple(parts)
++
++
++def _common_prefix_update(upload: nn.Module, anchor: nn.Module,
++                          first_width: int, last_width: int) -> torch.Tensor:
++    return torch.cat([normalize(part, dim=0) for part in
++                      _common_prefix_parts(upload, anchor, first_width, last_width)])
++
++
++def _width_centered_embeddings(parts: list[tuple[torch.Tensor, ...]], rhos: list[float],
++                               *, center: bool = True) -> tuple[list[torch.Tensor], list[dict]]:
++    """Center each raw layer within a width group, then normalize each client.
++
++    Singletons retain their raw vector. Unit normalization can reintroduce a
++    nonzero group mean; neither operation guarantees independence from width.
++    """
++    if not parts or len(parts) != len(rhos) or len({len(row) for row in parts}) != 1:
++        raise ValueError("Expected matching nonempty client updates and pruning rates")
++    raw = [torch.stack(layer) for layer in zip(*parts, strict=True)]
++    centered = [layer.clone() for layer in raw]
++    groups = {rho: [i for i, value in enumerate(rhos) if value == rho] for rho in sorted(set(rhos))}
++    for indices in groups.values():
++        if center and len(indices) >= 2:
++            for layer in centered:
++                layer[indices] -= layer[indices].mean(dim=0)
++    normalized = [normalize(layer, dim=1) for layer in centered]
++    vectors = list(torch.cat(normalized, dim=1).unbind(0))
++    diagnostics = []
++    for i, rho in enumerate(rhos):
++        indices = groups[rho]
++        diagnostics.append({
++            "rho_group_size": len(indices), "centering_applied": center and len(indices) >= 2,
++            "raw_l2": [float(layer[i].norm()) for layer in raw],
++            "centered_l2": [float(layer[i].norm()) for layer in centered],
++            "normalized_l2": [float(layer[i].norm()) for layer in normalized],
++            "group_centered_mean_l2": [float(layer[indices].mean(dim=0).norm()) for layer in centered],
++            "group_normalized_mean_l2": [float(layer[indices].mean(dim=0).norm()) for layer in normalized],
++        })
++    return vectors, diagnostics
+ 
+ 
+ def _layer_cosine(update: tuple[torch.Tensor, ...], direction: tuple[torch.Tensor, ...]) -> float:
+@@ -121,12 +160,18 @@
+     reference: nn.Module, members: list[Upload], caches: list[PlanCache],
+ ) -> nn.Module:
+     """Average each matched coordinate over clients that actually supply it."""
++    return _coordinate_aggregate(reference, members, [cache.selected for cache in caches])
++
++
++def _coordinate_aggregate(reference: nn.Module, members: list[Upload],
++                          selections: list[tuple[torch.Tensor, ...]]) -> nn.Module:
++    """Sample-weighted averaging only where each compact upload supplies a coordinate."""
+     model = deepcopy(reference)
+     result = shared_model_state(model)
+     sums = {name: torch.zeros_like(value) for name, value in result.items()}
+     samples = {name: torch.zeros_like(value, dtype=torch.long) for name, value in result.items()}
+-    for upload, cache in zip(members, caches, strict=True):
+-        positions = parameter_slices(model, cache.selected)
++    for upload, selected in zip(members, selections, strict=True):
++        positions = parameter_slices(model, selected)
+         local = shared_model_state(upload.model)
+         for name in result:
+             indices = positions[name]
+@@ -164,7 +209,8 @@
+ 
+     def __init__(self, reference: nn.Module, pruning_rates: dict[int, float], *,
+                  clusters: int = 3, cache_period: int = 5, window: int = 5,
+-                 kappa: float = 2.0, alpha: float = 0.5) -> None:
++                 kappa: float = 2.0, alpha: float = 0.5,
++                 warmup_rounds: int = 1, width_centering: bool = False) -> None:
+         if not 1 <= clusters <= len(pruning_rates) or cache_period < 1 or window < 2:
+             raise ValueError("Invalid cluster, cache period, or monitoring window configuration")
+         if not 0.0 <= alpha <= 1.0:
+@@ -180,6 +226,13 @@
+         self.alpha = alpha
+         self.completed_round = 0
+         self._vision = any(isinstance(layer, nn.Conv2d) for layer in reference.modules())
++        if not isinstance(warmup_rounds, int) or warmup_rounds < 1:
++            raise ValueError("Warm-up rounds must be a positive integer")
++        self._shared_warmup = warmup_rounds > 1 or width_centering
++        if self._shared_warmup and not self._vision:
++            raise ValueError("Shared prefix warm-up is supported only for vision models")
++        self.warmup_rounds = warmup_rounds
++        self.width_centering = width_centering
+ 
+     def _anchor_delta(self, aligned: nn.Module, download: nn.Module,
+                       reference: nn.Module, cache: PlanCache) -> tuple[torch.Tensor, ...]:
+@@ -197,6 +250,16 @@
+         rho = self.pruning_rates[client_id]
+         age = 3 if state.reset_round is None else round_id - state.reset_round
+         alpha = 0.9 if age == 0 else self.alpha
++        if self._shared_warmup and round_id <= self.warmup_rounds:
++            indices = tuple(torch.arange(width) for width in retained_channel_widths(reference, rho))
++            model = build_submodel(reference, rho, channel_indices=indices)
++            if state.proxy is not None:
++                previous = shared_model_state(state.proxy)
++                for name, value in shared_model_state(model).items():
++                    value.mul_(alpha).add_(previous[name], alpha=1.0 - alpha)
++                if local_batchnorm_layers(model):
++                    copy_local_batchnorm(local_batchnorm_layers(state.proxy), local_batchnorm_layers(model))
++            return Dispatch(model, 0, rho, alpha, age, deepcopy(model))
+         if state.proxy is None:
+             # Shared warm-up coordinates are required by the visual embedding.
+             indices = (tuple(torch.arange(width) for width in retained_channel_widths(reference, rho))
+@@ -209,6 +272,61 @@
+                                hard_downlink=self._vision)
+         return Dispatch(model, state.cluster, rho, alpha, age)
+ 
++    def _finish_visual_warmup(self, round_id: int, dispatches: dict[int, Dispatch],
++                              uploads: dict[int, Upload]) -> dict:
++        """Train one shared model for every warm-up round; split only at its end."""
++        reference = self.models[0]
++        client_ids = list(self.clients)
++        applied = round_id == self.warmup_rounds
++        diagnose = round_id in (1, self.warmup_rounds)
++        diagnostic = {}
++        if diagnose:
++            first_width = min(convolution_layers(upload.model)[0][1].out_channels
++                              for upload in uploads.values())
++            last_width = min(upload.model.classifier.in_features for upload in uploads.values())
++            parts = []
++            for client_id in client_ids:
++                anchor = dispatches[client_id].warmup_anchor
++                if anchor is None:
++                    raise ValueError("Shared warm-up requires the actual dispatched anchor")
++                parts.append(_common_prefix_parts(uploads[client_id].model, anchor, first_width, last_width))
++            vectors, statistics = _width_centered_embeddings(
++                parts, [self.pruning_rates[i] for i in client_ids], center=self.width_centering,
++            )
++            labels = _cosine_clusters(vectors, self.cluster_count, ward=True)
++            diagnostic = {client_id: dict(stats, cluster=label, applied=applied,
++                                          prefix_widths=[first_width, last_width])
++                          for client_id, label, stats in zip(client_ids, labels, statistics, strict=True)}
++
++        # Every warm-up round aggregates all clients in the unchanged canonical basis.
++        selections = [tuple(torch.arange(width) for width in retained_channel_widths(reference, self.pruning_rates[i]))
++                      for i in client_ids]
++        shared = _coordinate_aggregate(reference, [uploads[i] for i in client_ids], selections)
++        models = ({label: deepcopy(shared) for label in range(self.cluster_count)} if applied else {0: shared})
++        states, records = {}, {}
++        solves = 0
++        sizes = dict.fromkeys(models, 0)
++        for client_id in client_ids:
++            upload, packet = uploads[client_id], dispatches[client_id]
++            destination = diagnostic[client_id]["cluster"] if applied else 0
++            cache, cache_cost = None, None
++            if applied:
++                _, cache, cache_cost = ot_align_upload(upload.model, models[destination], sparse=True)
++                solves += len(cache.plans)
++            states[client_id] = ClientState(destination, upload.model, cache, (), None)
++            sizes[destination] += 1
++            records[client_id] = {
++                "source_cluster": 0, "cluster": destination, "rho": packet.rho,
++                "dispatch_alpha": packet.alpha, "migration_age": packet.migration_age,
++                "triggered": False, "migrated": False, "migration_reason": None,
++                "cost": None, "threshold": None, "transport_cost": None, "direction_cosine": None,
++                "candidate_similarities": {}, "warmup_phase": True,
++                "warmup_diagnostic": diagnostic.get(client_id), "warmup_cache_transport_cost": cache_cost,
++            }
++        self.models, self.clients, self.completed_round = models, states, round_id
++        return {"emd_solves": solves, "strategy": "warmup_split" if applied else "shared_prefix_warmup",
++                "reclustered": False, "cluster_sizes": sizes, "clients": records}
++
+     @torch.no_grad()
+     def finish_round(self, round_id: int, dispatches: dict[int, Dispatch],
+                      uploads: dict[int, Upload]) -> dict:
+@@ -218,6 +336,8 @@
+             raise ValueError("This full-participation protocol requires an upload from each client")
+         if any(upload.samples < 1 for upload in uploads.values()):
+             raise ValueError("Every upload must contain at least one training example")
++        if self._shared_warmup and round_id <= self.warmup_rounds:
++            return self._finish_visual_warmup(round_id, dispatches, uploads)
+ 
+         warmup = round_id == 1
+         scheduled = (round_id - 1) % self.cache_period == 0
+--- common-prefix/run_cifar_bench.py
++++ centered-warmup/run_cifar_bench.py
+@@ -38,6 +38,8 @@
+     parser.add_argument("--lr", type=float)
+     parser.add_argument("--sar-lambda", type=float)
+     parser.add_argument("--alpha", type=float, help="ClusFLOT weight on the cluster projection (default: 0.5)")
++    parser.add_argument("--warmup-rounds", type=int, default=1)
++    parser.add_argument("--width-centering", action="store_true")
+     parser.add_argument("--local-batchnorm", action="store_true")
+     parser.add_argument("--beta", type=float, default=0.3)
+     args = parser.parse_args()
+@@ -47,6 +49,10 @@
+         parser.error("Learning rate must be finite and positive")
+     if args.rounds < 1:
+         parser.error("Require at least one round")
++    if args.warmup_rounds < 1:
++        parser.error("Warm-up rounds must be positive")
++    if (args.warmup_rounds > 1 or args.width_centering) and args.method != "clusflot":
++        parser.error("Shared warm-up and width centering apply only to ClusFLOT")
+     if args.scenario in ("feature-drift", "feature-pair") and not 1 <= args.drift_after < args.rounds:
+         parser.error("Drift scenarios require 1 <= drift-after < rounds")
+     if args.seed < 0 or not 1 <= args.mscfl_pre_epochs < args.local_epochs or args.batch_size < 1:
+@@ -90,7 +96,9 @@
+         domain = DriftScenario(dict.fromkeys(clients, 0), set())
+     initial_model = CIFAR10CNN(local_batchnorm=args.local_batchnorm)
+     reference_hash = _model_digest(initial_model)
+-    server, method_settings = _server(args.method, initial_model, pruning, clusflot_alpha=args.alpha)
++    server, method_settings = _server(args.method, initial_model, pruning, clusflot_alpha=args.alpha,
++                                      clusflot_warmup_rounds=args.warmup_rounds,
++                                      clusflot_width_centering=args.width_centering)
+     if args.method in ("clusflot", "subflot"):
+         method_settings.update(sar_lambda=args.sar_lambda, ot_projection_dtype="float32",
+                                emd_cost_dtype="float64")
+@@ -102,6 +110,18 @@
+                                uplink_projection="sparse_scatter",
+                                aggregation="sample_weighted_matched_coordinates",
+                                channel_assignment="linear_sum_assignment_on_ot_mass")
++        if args.warmup_rounds > 1 or args.width_centering:
++            method_settings.update(
++                warmup_rounds=args.warmup_rounds, width_centering=args.width_centering,
++                warmup_embedding=("width_centered_normalized_raw_common_prefix_conv1_classifier"
++                                  if args.width_centering else "normalized_raw_common_prefix_conv1_classifier"),
++                warmup_initialization="fixed_prefix_each_warmup_round_with_history_fusion",
++                warmup_aggregation="all_clients_sample_weighted_available_prefix_coordinates",
++                warmup_cluster_initialization="clone_final_shared_aggregate",
++                warmup_diagnostic_rounds=sorted({1, args.warmup_rounds}),
++                warmup_drift_monitoring="disabled_history_cleared_at_split",
++                warmup_singleton_centering="keep_raw_vector",
++            )
+     if args.method == "mscfl":
+         method_settings.update(pre_epochs=args.mscfl_pre_epochs,
+                                post_epochs=args.local_epochs - args.mscfl_pre_epochs)
+--- common-prefix/run_har_bench.py
++++ centered-warmup/run_har_bench.py
+@@ -50,7 +50,8 @@
+     return digest.hexdigest()
+ 
+ 
+-def _server(method, model, rates, *, clusflot_alpha=0.5):
++def _server(method, model, rates, *, clusflot_alpha=0.5,
++            clusflot_warmup_rounds=1, clusflot_width_centering=False):
+     if method in ("heterofl", "fedrolex"):
+         rolling = method == "fedrolex"
+         return SlicingServer(model, rates, rolling=rolling), {
+@@ -64,7 +65,8 @@
+     if method == "subflot":
+         return SubFLOTServer(model, rates), {"clusters": 1, "alpha": 0.5, "sar_lambda": 1.0,
+                                             "transport": "independent_full_otp_and_ota"}
+-    return ClusFLOTServer(model, rates, alpha=clusflot_alpha), {
++    return ClusFLOTServer(model, rates, alpha=clusflot_alpha, warmup_rounds=clusflot_warmup_rounds,
++                         width_centering=clusflot_width_centering), {
+         "clusters": 3, "alpha": clusflot_alpha, "alpha_reset": 0.9,
+         "sar_lambda": 1.0, "cache_period": 5, "window": 5, "kappa": 2.0,
+     }

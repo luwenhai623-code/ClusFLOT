@@ -1,0 +1,8 @@
+{
+  "scope": "offline synthetic transport fixtures based on Step14 logs with declared config/reference changes; not numerical experiment validation",
+  "script_sha256": "d4171e2538e00d654b2110458c0c1e1efef1679ea523b72d3991ac85225369f2",
+  "log_sha256": "47dca90f364d61730d422976a7d3fe427cd69ec200a0713929d211444fe7cebc",
+  "result": "pass",
+  "network_calls": 0,
+  "training_calls": 0
+}

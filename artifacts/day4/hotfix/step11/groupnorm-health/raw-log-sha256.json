@@ -1,0 +1,10 @@
+{
+  "feature-static/clusflot/seed-42/config.json": "ff1adda25f285ee76fd0796a1e8eee9328f145994c95a756bfd594e5f5006dd8",
+  "feature-static/clusflot/seed-42/rounds.csv": "62d48fce1060eb02d74489b15726c881031c3a9b1dc3a0407aec1c478e886de6",
+  "feature-static/clusflot/seed-42/clients.jsonl": "6012160ec87c803721b60b81cffa754df6c4b2b9efa2e0a9eb3792d2bce28551",
+  "feature-static/clusflot/seed-42/summary.json": "512572ef5519797c301c7e0dc554fe445176b66701104e24c8334a019d7db1ea",
+  "label-static/clusflot/seed-42/config.json": "0b8dd5b70ff7876131783577545f7772676f40fbd9e0c0de5256cb7bb7fa84a1",
+  "label-static/clusflot/seed-42/rounds.csv": "b2eeeb6487b1ae4338b01613b147db205a5ca2c64a7d84bf0a5ffb3672a21bce",
+  "label-static/clusflot/seed-42/clients.jsonl": "e3b6758dd34984701c662b2bc94b669f176c8e789c5685c6dbdcb873b2994bee",
+  "label-static/clusflot/seed-42/summary.json": "3bb69435feab970950de3ffd4bb429d40fc2af8d21dbe829342a421bf572f107"
+}

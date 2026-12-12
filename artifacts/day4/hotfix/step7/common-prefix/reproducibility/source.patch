@@ -1,0 +1,95 @@
+--- previous/clusflot/core/server.py
++++ common-prefix/clusflot/core/server.py
+@@ -14,7 +14,9 @@
+ from torch.nn.functional import cosine_similarity, normalize
+ 
+ from clusflot.core.ot_align import PlanCache, _project_model, _projected_uplink_delta, ot_align_upload
+-from clusflot.models.prunable_models import build_submodel, parameter_slices, shared_model_state
++from clusflot.models.prunable_models import (
++    build_submodel, convolution_layers, parameter_slices, retained_channel_widths, shared_model_state,
++)
+ 
+ 
+ @dataclass(frozen=True)
+@@ -65,6 +67,33 @@
+     return tuple(torch.cat([(current[key] - initial[key]).flatten()
+                             for key in (f"{name}.weight", f"{name}.bias") if key in current])
+                  for name in layers[-2:])
++
++
++def _common_prefix_update(upload: nn.Module, anchor: nn.Module,
++                          first_width: int, last_width: int) -> torch.Tensor:
++    """Equal-weight raw updates on the shared initial conv/head coordinates.
++
++    This requires prefix-sliced initialization, before any OT channel remapping.
++    Common coordinates remove padding/selection artifacts; gradients can still
++    depend on model width through the intervening layers.
++    """
++    first_name, first = convolution_layers(upload)[0]
++    head_name, head = [(name, layer) for name, layer in upload.named_modules()
++                       if isinstance(layer, nn.Linear)][-1]
++    if not 1 <= first_width <= first.out_channels or not 1 <= last_width <= head.in_features:
++        raise ValueError("Common-prefix dimensions must fit every client")
++    current, initial = upload.state_dict(), anchor.state_dict()
++    parts = []
++    for name, indices in ((first_name, (slice(0, first_width),)),
++                          (head_name, (slice(None), slice(0, last_width)))):
++        key = f"{name}.weight"
++        values = [(current[key][indices] - initial[key][indices]).flatten()]
++        key = f"{name}.bias"
++        if key in current:
++            bias_indices = slice(0, first_width) if name == first_name else slice(None)
++            values.append((current[key][bias_indices] - initial[key][bias_indices]).flatten())
++        parts.append(normalize(torch.cat(values), dim=0))
++    return torch.cat(parts)
+ 
+ 
+ def _layer_cosine(update: tuple[torch.Tensor, ...], direction: tuple[torch.Tensor, ...]) -> float:
+@@ -169,7 +198,10 @@
+         age = 3 if state.reset_round is None else round_id - state.reset_round
+         alpha = 0.9 if age == 0 else self.alpha
+         if state.proxy is None:
+-            model = build_submodel(reference, rho)
++            # Shared warm-up coordinates are required by the visual embedding.
++            indices = (tuple(torch.arange(width) for width in retained_channel_widths(reference, rho))
++                       if self._vision else None)
++            model = build_submodel(reference, rho, channel_indices=indices)
+             return Dispatch(model, state.cluster, rho, alpha, age, deepcopy(model))
+         if state.cache is None:
+             raise RuntimeError("A trained client proxy requires a transport cache")
+@@ -197,6 +229,10 @@
+                       for label, model in self.models.items()}
+         warmup_embeddings = []
+         alignment_options = {"sparse": True} if self._vision else {}
++        if warmup and self._vision:
++            first_width = min(convolution_layers(upload.model)[0][1].out_channels
++                              for upload in uploads.values())
++            last_width = min(upload.model.classifier.in_features for upload in uploads.values())
+ 
+         def fresh_alignment(client_id: int, cluster: int):
+             key = (client_id, cluster)
+@@ -219,7 +255,10 @@
+                 raise ValueError("Warm-up aggregation requires the initial dispatched anchors")
+             delta = self._anchor_delta(aligned, download, reference, cache)
+             if warmup:
+-                warmup_embeddings.append(normalize(delta[-1], dim=0) if self._vision else torch.cat(delta))
++                warmup_embeddings.append(
++                    _common_prefix_update(upload.model, download, first_width, last_width)
++                    if self._vision else torch.cat(delta)
++                )
+ 
+             source_affinity = _layer_cosine(delta, directions[state.cluster])
+             score = 0.5 * (transport_cost + 1.0 - source_affinity)
+--- previous/run_cifar_bench.py
++++ common-prefix/run_cifar_bench.py
+@@ -95,7 +95,9 @@
+         method_settings.update(sar_lambda=args.sar_lambda, ot_projection_dtype="float32",
+                                emd_cost_dtype="float64")
+     if args.method == "clusflot":
+-        method_settings.update(anchor_projection_layers=2, warmup_embedding="normalized_aligned_classifier",
++        method_settings.update(anchor_projection_layers=2,
++                               warmup_embedding="normalized_raw_common_prefix_conv1_classifier",
++                               warmup_initialization="prefix_slice",
+                                warmup_linkage="ward", downlink_projection="hard_injective",
+                                uplink_projection="sparse_scatter",
+                                aggregation="sample_weighted_matched_coordinates",

@@ -1,0 +1,281 @@
+--- a/clusflot/core/ot_align.py
++++ b/clusflot/core/ot_align.py
+@@ -236,25 +236,40 @@
+ 
+ def _projected_uplink_delta(
+     aligned_upload: nn.Module, client_anchor: nn.Module, cache: PlanCache,
+-    *, sparse: bool = False,
++    *, sparse: bool = False, layer_indices: tuple[int, ...] | None = None,
++    compact: bool = False,
+ ) -> tuple[torch.Tensor, ...]:
+-    """Subtract the lifted anchor on the final two layers, optionally on observed coordinates only."""
++    """Subtract the lifted anchor, optionally returning only supplied coordinates.
++
++    Compact sparse vectors follow the cache's client channel order. Zero-valued
++    supplied parameters remain included; coverage never depends on value.
++    """
+     layers = _paired_layers(aligned_upload, client_anchor)
+     _check_cache_layers(layers, cache)
++    indices = tuple(range(len(layers) - 2, len(layers))) if layer_indices is None else layer_indices
++    if not indices or len(set(indices)) != len(indices) or any(i < 0 or i >= len(layers) for i in indices):
++        raise ValueError("Expected distinct valid projection layer indices")
++    if compact and not sparse:
++        raise ValueError("Compact projection requires sparse coordinates")
+     if sparse:
+         positions = parameter_slices(aligned_upload, cache.selected)
+         result = []
+-        for name, upload, anchor in layers[-2:]:
++        for index in indices:
++            name, upload, anchor = layers[index]
+             parts = []
+             for parameter in ("weight", "bias"):
+                 current = getattr(upload, parameter)
+                 if current is None:
+                     continue
+                 current = current.detach()
+-                compact = getattr(anchor, parameter).detach().to(current)
++                anchor_value = getattr(anchor, parameter).detach().to(current)
+                 selection = positions[f"{name}.{parameter}"]
+-                delta = torch.zeros_like(current)
+-                delta[selection] = current[selection] - compact
++                observed = current[selection] - anchor_value
++                if compact:
++                    delta = observed
++                else:
++                    delta = torch.zeros_like(current)
++                    delta[selection] = observed
+                 parts.append(delta.flatten())
+             result.append(torch.cat(parts))
+         return tuple(result)
+@@ -262,7 +277,7 @@
+     dtype = _arithmetic_dtype(layers)
+     _, maps, _ = cache.geometry(dtype)
+     result = []
+-    for index in range(len(layers) - 2, len(layers)):
++    for index in indices:
+         _, upload, anchor = layers[index]
+         weight, bias = _project_layer(anchor, maps, index, dtype)
+         target_weight = upload.weight.detach().flatten(1)
+--- a/clusflot/core/server.py
++++ b/clusflot/core/server.py
+@@ -62,13 +62,17 @@
+     return cut_tree(tree, n_clusters=count).ravel().tolist()
+ 
+ 
+-def _aligned_update(aligned: nn.Module, anchor: nn.Module) -> tuple[torch.Tensor, ...]:
++def _aligned_update(aligned: nn.Module, anchor: nn.Module, *,
++                    layer_indices: tuple[int, ...] | None = None,
++                    selected: tuple[torch.Tensor, ...] | None = None) -> tuple[torch.Tensor, ...]:
+     layers = [name for name, layer in aligned.named_modules()
+               if isinstance(layer, (nn.Conv1d, nn.Conv2d, nn.Linear))]
+     current, initial = aligned.state_dict(), anchor.state_dict()
+-    return tuple(torch.cat([(current[key] - initial[key]).flatten()
++    names = layers[-2:] if layer_indices is None else [layers[i] for i in layer_indices]
++    positions = parameter_slices(aligned, selected) if selected is not None else {}
++    return tuple(torch.cat([(current[key][positions.get(key, ())] - initial[key][positions.get(key, ())]).flatten()
+                             for key in (f"{name}.weight", f"{name}.bias") if key in current])
+-                 for name in layers[-2:])
++                 for name in names)
+ 
+ 
+ def _common_prefix_parts(upload: nn.Module, anchor: nn.Module,
+@@ -260,6 +264,24 @@
+     return float(torch.stack(scores).mean().clamp(-1, 1))
+ 
+ 
++def _direction_diagnostic(update: tuple[torch.Tensor, ...], direction: tuple[torch.Tensor, ...],
++                          reference: nn.Module, cache: PlanCache,
++                          indices: tuple[int, ...]) -> dict:
++    layers = [(name, layer) for name, layer in reference.named_modules()
++              if isinstance(layer, (nn.Conv1d, nn.Conv2d, nn.Linear))]
++    return {
++        "layers": [layers[i][0] for i in indices],
++        "active_dimensions": [value.numel() for value in update],
++        "full_dimensions": [sum(p.numel() for p in layers[i][1].parameters()) for i in indices],
++        "layer_cosines": [float(cosine_similarity(a, b, dim=0, eps=1e-12))
++                          for a, b in zip(update, direction, strict=True)],
++        "update_norms": [float(value.norm()) for value in update],
++        "direction_norms": [float(value.norm()) for value in direction],
++        "selected_channels": [value.tolist() for value in cache.selected],
++        "coordinate_rule": "cache_selected_output_input_kernel_and_bias",
++    }
++
++
+ def _weighted_aggregate(reference: nn.Module, members: list[Upload]) -> nn.Module:
+     model = deepcopy(reference)
+     if not members:
+@@ -332,7 +354,8 @@
+                  warmup_rounds: int = 1, width_centering: bool = False,
+                  layerwise_centering: bool = False, bias_rms_embedding: bool = False,
+                  embedding_panel: bool = False, embedding_c: bool = False,
+-                 embedding_classifier_only: bool = False) -> None:
++                 embedding_classifier_only: bool = False,
++                 active_conv1_direction: bool = False) -> None:
+         if not 1 <= clusters <= len(pruning_rates) or cache_period < 1 or window < 2:
+             raise ValueError("Invalid cluster, cache period, or monitoring window configuration")
+         if not 0.0 <= alpha <= 1.0:
+@@ -360,6 +383,13 @@
+                                           or bias_rms_embedding or embedding_panel or embedding_c):
+             raise ValueError("Round-one classifier-only embedding requires a GroupNorm vision model without other warm-up modes")
+         self.embedding_classifier_only = embedding_classifier_only
++        if active_conv1_direction and (not self._vision or not embedding_c):
++            raise ValueError("Active conv1 direction requires a GroupNorm vision model with round-one Embedding C")
++        self.active_conv1_direction = active_conv1_direction
++        layer_count = sum(isinstance(layer, (nn.Conv1d, nn.Conv2d, nn.Linear)) for layer in reference.modules())
++        if active_conv1_direction and layer_count < 3:
++            raise ValueError("Active conv1 direction requires distinct first, final hidden, and classifier layers")
++        self._direction_indices = (0, layer_count - 2, layer_count - 1)
+         self._shared_warmup = warmup_rounds > 1 or width_centering
+         if self._shared_warmup and not self._vision:
+             raise ValueError("Shared prefix warm-up is supported only for vision models")
+@@ -379,7 +409,11 @@
+     def _anchor_delta(self, aligned: nn.Module, download: nn.Module,
+                       reference: nn.Module, cache: PlanCache) -> tuple[torch.Tensor, ...]:
+         if self._vision:
+-            return _projected_uplink_delta(aligned, download, cache, sparse=True)
++            return _projected_uplink_delta(
++                aligned, download, cache, sparse=True,
++                layer_indices=self._direction_indices if self.active_conv1_direction else None,
++                compact=self.active_conv1_direction,
++            )
+         anchor = _project_model(reference, download, cache, downlink=False, alpha=1.0)
+         return _aligned_update(aligned, anchor)
+ 
+@@ -521,7 +555,7 @@
+         source_alignments = {}
+         fresh_alignments = {}
+         destinations = {client_id: state.cluster for client_id, state in self.clients.items()}
+-        directions = {label: _aligned_update(model, self._clustering_reference)
++        directions = {label: (None if self.active_conv1_direction else _aligned_update(model, self._clustering_reference))
+                       for label, model in self.models.items()}
+         warmup_embeddings = []
+         embedding_c_parts = []
+@@ -554,14 +588,20 @@
+             if warmup:
+                 if self.embedding_c or self.embedding_classifier_only:
+                     conv, _ = _common_prefix_parts(upload.model, download, first_width, last_width)
+-                    embedding_c_parts.append((conv, delta[-1]))
++                    # R1 clustering keeps the original full, zero-padded C head.
++                    head = (_projected_uplink_delta(aligned, download, cache, sparse=True)[-1]
++                            if self.active_conv1_direction else delta[-1])
++                    embedding_c_parts.append((conv, head))
+                 else:
+                     warmup_embeddings.append(
+                         _common_prefix_update(upload.model, download, first_width, last_width)
+                         if self._vision else torch.cat(delta)
+                     )
+ 
+-            source_affinity = _layer_cosine(delta, directions[state.cluster])
++            direction = (_aligned_update(reference, self._clustering_reference,
++                                         layer_indices=self._direction_indices, selected=cache.selected)
++                         if self.active_conv1_direction else directions[state.cluster])
++            source_affinity = _layer_cosine(delta, direction)
+             score = 0.5 * (transport_cost + 1.0 - source_affinity)
+             threshold = None
+             if len(state.costs) == self.window:
+@@ -570,13 +610,20 @@
+                 threshold = mean + self.kappa * noise
+             triggered = dispatch.migration_age >= 3 and threshold is not None and score > threshold
+             candidates = {}
++            candidate_diagnostics = {}
+             if triggered:
+                 # Put the source first so an affinity tie keeps the current assignment.
+                 labels = (state.cluster, *(label for label in directions if label != state.cluster))
+                 for label in labels:
+                     aligned_k, cache_k, _ = fresh_alignment(client_id, label)
+                     delta_k = self._anchor_delta(aligned_k, download, self.models[label], cache_k)
+-                    candidates[label] = _layer_cosine(delta_k, directions[label])
++                    direction_k = (_aligned_update(self.models[label], self._clustering_reference,
++                                                   layer_indices=self._direction_indices, selected=cache_k.selected)
++                                   if self.active_conv1_direction else directions[label])
++                    candidates[label] = _layer_cosine(delta_k, direction_k)
++                    if self.active_conv1_direction:
++                        candidate_diagnostics[label] = _direction_diagnostic(
++                            delta_k, direction_k, self.models[label], cache_k, self._direction_indices)
+                 destinations[client_id] = max(candidates, key=candidates.__getitem__)
+ 
+             record = records[client_id] = {
+@@ -586,6 +633,10 @@
+                 "transport_cost": transport_cost, "direction_cosine": source_affinity,
+                 "candidate_similarities": candidates,
+             }
++            if self.active_conv1_direction:
++                record["direction_diagnostic"] = _direction_diagnostic(
++                    delta, direction, reference, cache, self._direction_indices)
++                record["candidate_direction_diagnostics"] = candidate_diagnostics
+             if warmup:
+                 record["norm_check"] = _layer_norms(aligned, reference)
+ 
+--- a/run_cifar_bench.py
++++ b/run_cifar_bench.py
+@@ -47,6 +47,8 @@
+     parser.add_argument("--embedding-c", action="store_true", help="Apply only Embedding C at the round-one split")
+     parser.add_argument("--embedding-classifier-only", action="store_true",
+                         help="Apply only Embedding C's globally centered, unit-normalized classifier at round one")
++    parser.add_argument("--active-conv1-direction", action="store_true",
++                        help="Score conv1, final convolution and classifier only on supplied Sparse OTA coordinates")
+     parser.add_argument("--record-conv1-gradients", action="store_true")
+     parser.add_argument("--local-batchnorm", action="store_true")
+     parser.add_argument("--beta", type=float, default=0.3)
+@@ -59,6 +61,8 @@
+         parser.error("Require at least one round")
+     if args.warmup_rounds < 1:
+         parser.error("Warm-up rounds must be positive")
++    if args.active_conv1_direction and (args.method != "clusflot" or not args.embedding_c or not args.groupnorm):
++        parser.error("--active-conv1-direction requires ClusFLOT, --groupnorm and --embedding-c")
+     if args.embedding_classifier_only and (args.method != "clusflot" or not args.groupnorm
+                                            or args.warmup_rounds != 1 or args.embedding_c
+                                            or args.width_centering or args.layerwise_centering
+@@ -133,7 +137,8 @@
+                                       clusflot_bias_rms_embedding=args.bias_rms_embedding,
+                                       clusflot_embedding_panel=args.embedding_panel,
+                                       clusflot_embedding_c=args.embedding_c,
+-                                      clusflot_embedding_classifier_only=args.embedding_classifier_only)
++                                      clusflot_embedding_classifier_only=args.embedding_classifier_only,
++                                      clusflot_active_conv1_direction=args.active_conv1_direction)
+     if args.method in ("clusflot", "subflot"):
+         method_settings.update(sar_lambda=args.sar_lambda, ot_projection_dtype="float32",
+                                emd_cost_dtype="float64")
+@@ -214,6 +219,17 @@
+                 warmup_embedding_dtype="float64", warmup_diagnostic_rounds=[1],
+                 warmup_diagnostic_ot="reuse_round_one_aggregation_alignment",
+                 warmup_cluster_initialization="per_cluster_sparse_ota",
++            )
++        if args.active_conv1_direction:
++            method_settings.update(
++                active_conv1_direction=True, anchor_projection_layers=3,
++                direction_layers=["features.0", "features.9", "classifier"],
++                direction_layer_weighting="equal_mean_cosine",
++                direction_coordinates="candidate_cache_selected_output_input_kernel_and_bias",
++                direction_unobserved_coordinates="excluded_from_update_and_reference_norms",
++                direction_update="same_cache_sparse_upload_minus_dispatch",
++                direction_reference="candidate_cluster_minus_initial_model_on_same_selected_coordinates",
++                direction_zero_vector_cosine=0.0,
+             )
+     if args.method == "mscfl":
+         method_settings.update(pre_epochs=args.mscfl_pre_epochs,
+--- a/run_har_bench.py
++++ b/run_har_bench.py
+@@ -53,9 +53,11 @@
+ def _server(method, model, rates, *, clusflot_alpha=0.5,
+             clusflot_warmup_rounds=1, clusflot_width_centering=False, clusflot_layerwise_centering=False,
+             clusflot_bias_rms_embedding=False, clusflot_embedding_panel=False, clusflot_embedding_c=False,
+-            clusflot_embedding_classifier_only=False):
++            clusflot_embedding_classifier_only=False, clusflot_active_conv1_direction=False):
+     if clusflot_embedding_classifier_only and method != "clusflot":
+         raise ValueError("Classifier-only embedding requires ClusFLOT")
++    if clusflot_active_conv1_direction and method != "clusflot":
++        raise ValueError("Active conv1 direction requires ClusFLOT")
+     if method in ("heterofl", "fedrolex"):
+         rolling = method == "fedrolex"
+         return SlicingServer(model, rates, rolling=rolling), {
+@@ -73,7 +75,8 @@
+                          width_centering=clusflot_width_centering, layerwise_centering=clusflot_layerwise_centering,
+                          bias_rms_embedding=clusflot_bias_rms_embedding, embedding_panel=clusflot_embedding_panel,
+                          embedding_c=clusflot_embedding_c,
+-                         embedding_classifier_only=clusflot_embedding_classifier_only), {
++                         embedding_classifier_only=clusflot_embedding_classifier_only,
++                         active_conv1_direction=clusflot_active_conv1_direction), {
+         "clusters": 3, "alpha": clusflot_alpha, "alpha_reset": 0.9,
+         "sar_lambda": 1.0, "cache_period": 5, "window": 5, "kappa": 2.0,
+     }

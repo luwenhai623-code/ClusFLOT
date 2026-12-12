@@ -1,0 +1,29 @@
+{
+  "count": 47,
+  "result": "pass",
+  "runtime_archive_sha256": "581ddf6fe10d44206246378a9014b63fcdf423b375ef5fc361aff40fb2c1ebd7",
+  "test_snapshot_files": 11,
+  "new_test_paths": [
+    "tests/test_round1_embedding_c.py"
+  ],
+  "device": "cpu",
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "environment": {
+    "python": "3.11.15",
+    "system": "Darwin",
+    "machine": "arm64",
+    "torch": "2.11.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.9.1",
+    "pot": "0.9.7.post1"
+  }
+}

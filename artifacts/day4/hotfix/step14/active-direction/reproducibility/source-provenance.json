@@ -1,0 +1,49 @@
+{
+  "step": 14,
+  "job": "active-direction",
+  "runtime_archive_sha256": "ae2c06a3162d4a81d4207ef05876cf0e5d20dd9c2493f7995330a379e59f0237",
+  "runtime_source_files": 17,
+  "step13_base_archive_sha256": "84181c10202733061b4c4ee4fbc511f10de066441719a1eabb8ea755a99e54ca",
+  "source_delta_paths": [
+    "clusflot/core/ot_align.py",
+    "clusflot/core/server.py",
+    "run_cifar_bench.py",
+    "run_har_bench.py"
+  ],
+  "overlay_before_tree_sha256": "865d68d11ab028ba4a8b02e52a0938d039361483d5dc45ae4e237bc94084fbb5",
+  "overlay_after_tree_sha256": "266303155a90f49aaa4172315545a619e18de6c6d88a85448a329d4a97903c7d",
+  "source_patch_reconstructed_exact_archive_contents": true,
+  "tests": "tests-metadata.json",
+  "helper_sha256": {
+    "clusflot_active_direction_launch.py": "eb2d752a793cfe2f8205754f330f953719173a2cfdf0ab2c1f95dbb347076a63",
+    "clusflot_active_direction_collect.py": "9192a59718341e9d1598ab4c7c6a3e8ba4d0ccf4728c5063951f71ca9b852f0e",
+    "clusflot_active_direction_repro_archive.py": "ffc66dc12cbae7e17cd791d55fd6a3ddb041ae6c1d187c9f08dc037857edadab",
+    "clusflot_active_direction_transport_check.py": "61bc26ce3568d98b0ef735eb69a13ab0873f6afd6bfad9c99a060476a330e5e4"
+  },
+  "auxiliary_files_sha256": {
+    "clusflot_embedding_weight_capture.py": "4719b4da3b1ec59064fc8b6ca7355f0ab8b0d2e93ae9fb75e2bde6643a0110f7"
+  },
+  "auxiliary_role": "One-round observer wrapper captures raw C inputs while returning original panel outputs unchanged; not included in the 17-file production source archive",
+  "observed_start_source_sha256": {
+    "feature-r1": "ae2c06a3162d4a81d4207ef05876cf0e5d20dd9c2493f7995330a379e59f0237",
+    "label-r1": "ae2c06a3162d4a81d4207ef05876cf0e5d20dd9c2493f7995330a379e59f0237",
+    "drift-clusflot": "ae2c06a3162d4a81d4207ef05876cf0e5d20dd9c2493f7995330a379e59f0237"
+  },
+  "observed_done_archive_sha256": {
+    "feature-r1": "e39f57b2342ade1d6502e76b8c378a6b6de5ef000013792ed8e00376a24b6e16",
+    "label-r1": "55b9607f303f40e76b108a51e8519328aa8547ce9964d259e23e568c3167966e",
+    "drift-clusflot": "b055d6aeddc44268fdba1fc00b47a589ed373cff8a8fcc784f64ed849ef5ddd3"
+  },
+  "run_complete": true,
+  "run_log_sha256": "7a579f24e488f26bf7a129611b4d68afeb875caf3b7fb186422a9650c2e0fb9b",
+  "observed_done_archive_hash_scope": "ZIP hashes reported by the worker on completion; collector verifies raw archive bytes before installation",
+  "runtime_worker_verified_overlay": true,
+  "runtime_worker_verified_capture_sha256": "4719b4da3b1ec59064fc8b6ca7355f0ab8b0d2e93ae9fb75e2bde6643a0110f7",
+  "transport_check": {
+    "result": "pass",
+    "log": "transport-check.log",
+    "network_calls": 0,
+    "training_calls": 0,
+    "fixtures": "synthetic; NPZ byte payload is opaque, full numerical validation performed separately by embedding audit"
+  }
+}

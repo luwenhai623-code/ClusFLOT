@@ -1,0 +1,7 @@
+Verified baseline and patched runtime source
+START common-prefix feature-static b7b03b830fd11f115ae5f5059b6b6c649f4e571bd1049ebb82972f6a04d682f3
+feature-static/clusflot/42 r01 acc=0.1049 shift=0.1030 flags=0 moved=0 server=1.146s EMD=120
+DONE common-prefix feature-static 993f9a8e6da2f445fa5f260cf0f69ccb936fd8f37087104fe2b8d794f8e3bf00
+START common-prefix label-static b7b03b830fd11f115ae5f5059b6b6c649f4e571bd1049ebb82972f6a04d682f3
+label-static/clusflot/42 r01 acc=0.4275 shift=n/a flags=0 moved=0 server=1.242s EMD=120
+DONE common-prefix label-static a1a9dbbec77d8b2ebfb3f5bd7c1d8b541a010dba83dc551a68142b7ddc687892

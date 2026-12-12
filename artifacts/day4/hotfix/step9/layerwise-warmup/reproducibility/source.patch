@@ -1,0 +1,191 @@
+--- centered-warmup/clusflot/core/server.py
++++ layerwise-warmup/clusflot/core/server.py
+@@ -135,6 +135,42 @@
+     return vectors, diagnostics
+ 
+ 
++def _layerwise_centered_embeddings(parts: list[tuple[torch.Tensor, ...]], rhos: list[float]
++                                   ) -> tuple[list[torch.Tensor], list[dict]]:
++    """Unit directions, then width-centered conv and globally centered OT head.
++
++    Residuals are concatenated without further normalization. Directional
++    dispersion determines branch energy, but dispersion is not a noise filter.
++    """
++    if not parts or len(parts) != len(rhos) or any(len(row) != 2 for row in parts):
++        raise ValueError("Expected one conv/head pair and pruning rate per client")
++    raw = [torch.stack(layer) for layer in zip(*parts, strict=True)]
++    unit = [normalize(layer, dim=1) for layer in raw]
++    residual = [layer.clone() for layer in unit]
++    groups = {rho: [i for i, value in enumerate(rhos) if value == rho] for rho in sorted(set(rhos))}
++    for indices in groups.values():
++        if len(indices) >= 2:
++            residual[0][indices] -= unit[0][indices].mean(dim=0)
++    residual[1] -= unit[1].mean(dim=0)
++    energies = torch.stack([layer.square().sum() for layer in residual])
++    fractions = (energies / energies.sum().clamp_min(1e-12)).tolist()
++    vectors = list(torch.cat(residual, dim=1).unbind(0))
++    diagnostics = []
++    for i, rho in enumerate(rhos):
++        indices = groups[rho]
++        diagnostics.append({
++            "rho_group_size": len(indices), "conv_group_centering_applied": len(indices) >= 2,
++            "raw_l2": [float(layer[i].norm()) for layer in raw],
++            "unit_l2": [float(layer[i].norm()) for layer in unit],
++            "residual_l2": [float(layer[i].norm()) for layer in residual],
++            "conv_group_residual_mean_l2": float(residual[0][indices].mean(dim=0).norm()),
++            "head_global_residual_mean_l2": float(residual[1].mean(dim=0).norm()),
++            "layer_energy_fraction": fractions,
++            "vector_dimensions": [layer.shape[1] for layer in raw],
++        })
++    return vectors, diagnostics
++
++
+ def _layer_cosine(update: tuple[torch.Tensor, ...], direction: tuple[torch.Tensor, ...]) -> float:
+     scores = [cosine_similarity(delta, reference, dim=0, eps=1e-12)
+               for delta, reference in zip(update, direction, strict=True)]
+@@ -210,7 +246,8 @@
+     def __init__(self, reference: nn.Module, pruning_rates: dict[int, float], *,
+                  clusters: int = 3, cache_period: int = 5, window: int = 5,
+                  kappa: float = 2.0, alpha: float = 0.5,
+-                 warmup_rounds: int = 1, width_centering: bool = False) -> None:
++                 warmup_rounds: int = 1, width_centering: bool = False,
++                 layerwise_centering: bool = False) -> None:
+         if not 1 <= clusters <= len(pruning_rates) or cache_period < 1 or window < 2:
+             raise ValueError("Invalid cluster, cache period, or monitoring window configuration")
+         if not 0.0 <= alpha <= 1.0:
+@@ -233,6 +270,9 @@
+             raise ValueError("Shared prefix warm-up is supported only for vision models")
+         self.warmup_rounds = warmup_rounds
+         self.width_centering = width_centering
++        if layerwise_centering and not width_centering:
++            raise ValueError("Layerwise centering requires width centering")
++        self.layerwise_centering = layerwise_centering
+ 
+     def _anchor_delta(self, aligned: nn.Module, download: nn.Module,
+                       reference: nn.Module, cache: PlanCache) -> tuple[torch.Tensor, ...]:
+@@ -280,6 +320,7 @@
+         applied = round_id == self.warmup_rounds
+         diagnose = round_id in (1, self.warmup_rounds)
+         diagnostic = {}
++        diagnostic_solves = {}
+         if diagnose:
+             first_width = min(convolution_layers(upload.model)[0][1].out_channels
+                               for upload in uploads.values())
+@@ -289,13 +330,26 @@
+                 anchor = dispatches[client_id].warmup_anchor
+                 if anchor is None:
+                     raise ValueError("Shared warm-up requires the actual dispatched anchor")
+-                parts.append(_common_prefix_parts(uploads[client_id].model, anchor, first_width, last_width))
+-            vectors, statistics = _width_centered_embeddings(
+-                parts, [self.pruning_rates[i] for i in client_ids], center=self.width_centering,
+-            )
++                local = uploads[client_id].model
++                prefix_parts = _common_prefix_parts(local, anchor, first_width, last_width)
++                if self.layerwise_centering:
++                    aligned, cache, _ = ot_align_upload(local, reference, sparse=True)
++                    # Upload and actual dispatch anchor use the same fresh map.
++                    head = _projected_uplink_delta(aligned, anchor, cache, sparse=True)[-1]
++                    parts.append((prefix_parts[0], head))
++                    diagnostic_solves[client_id] = len(cache.plans)
++                else:
++                    parts.append(prefix_parts)
++            rates = [self.pruning_rates[i] for i in client_ids]
++            if self.layerwise_centering:
++                vectors, statistics = _layerwise_centered_embeddings(parts, rates)
++            else:
++                vectors, statistics = _width_centered_embeddings(parts, rates, center=self.width_centering)
+             labels = _cosine_clusters(vectors, self.cluster_count, ward=True)
+-            diagnostic = {client_id: dict(stats, cluster=label, applied=applied,
+-                                          prefix_widths=[first_width, last_width])
++            dimensions = ({"conv_prefix_width": first_width,
++                           "head_reference_width": reference.classifier.in_features}
++                          if self.layerwise_centering else {"prefix_widths": [first_width, last_width]})
++            diagnostic = {client_id: dict(stats, cluster=label, applied=applied, **dimensions)
+                           for client_id, label, stats in zip(client_ids, labels, statistics, strict=True)}
+ 
+         # Every warm-up round aggregates all clients in the unchanged canonical basis.
+@@ -304,7 +358,7 @@
+         shared = _coordinate_aggregate(reference, [uploads[i] for i in client_ids], selections)
+         models = ({label: deepcopy(shared) for label in range(self.cluster_count)} if applied else {0: shared})
+         states, records = {}, {}
+-        solves = 0
++        solves = sum(diagnostic_solves.values())
+         sizes = dict.fromkeys(models, 0)
+         for client_id in client_ids:
+             upload, packet = uploads[client_id], dispatches[client_id]
+@@ -323,6 +377,9 @@
+                 "candidate_similarities": {}, "warmup_phase": True,
+                 "warmup_diagnostic": diagnostic.get(client_id), "warmup_cache_transport_cost": cache_cost,
+             }
++            if self.layerwise_centering:
++                records[client_id].update(warmup_diagnostic_emd_solves=diagnostic_solves.get(client_id, 0),
++                                          warmup_transition_emd_solves=len(cache.plans) if cache else 0)
+         self.models, self.clients, self.completed_round = models, states, round_id
+         return {"emd_solves": solves, "strategy": "warmup_split" if applied else "shared_prefix_warmup",
+                 "reclustered": False, "cluster_sizes": sizes, "clients": records}
+--- centered-warmup/run_cifar_bench.py
++++ layerwise-warmup/run_cifar_bench.py
+@@ -40,6 +40,7 @@
+     parser.add_argument("--alpha", type=float, help="ClusFLOT weight on the cluster projection (default: 0.5)")
+     parser.add_argument("--warmup-rounds", type=int, default=1)
+     parser.add_argument("--width-centering", action="store_true")
++    parser.add_argument("--layerwise-centering", action="store_true")
+     parser.add_argument("--local-batchnorm", action="store_true")
+     parser.add_argument("--beta", type=float, default=0.3)
+     args = parser.parse_args()
+@@ -51,6 +52,8 @@
+         parser.error("Require at least one round")
+     if args.warmup_rounds < 1:
+         parser.error("Warm-up rounds must be positive")
++    if args.layerwise_centering and not args.width_centering:
++        parser.error("Layerwise centering requires --width-centering")
+     if (args.warmup_rounds > 1 or args.width_centering) and args.method != "clusflot":
+         parser.error("Shared warm-up and width centering apply only to ClusFLOT")
+     if args.scenario in ("feature-drift", "feature-pair") and not 1 <= args.drift_after < args.rounds:
+@@ -98,7 +101,8 @@
+     reference_hash = _model_digest(initial_model)
+     server, method_settings = _server(args.method, initial_model, pruning, clusflot_alpha=args.alpha,
+                                       clusflot_warmup_rounds=args.warmup_rounds,
+-                                      clusflot_width_centering=args.width_centering)
++                                      clusflot_width_centering=args.width_centering,
++                                      clusflot_layerwise_centering=args.layerwise_centering)
+     if args.method in ("clusflot", "subflot"):
+         method_settings.update(sar_lambda=args.sar_lambda, ot_projection_dtype="float32",
+                                emd_cost_dtype="float64")
+@@ -121,6 +125,16 @@
+                 warmup_diagnostic_rounds=sorted({1, args.warmup_rounds}),
+                 warmup_drift_monitoring="disabled_history_cleared_at_split",
+                 warmup_singleton_centering="keep_raw_vector",
++            )
++        if args.layerwise_centering:
++            method_settings.update(
++                layerwise_centering=True,
++                warmup_embedding="unit_conv_prefix_rho_centered_and_unit_ot_head_global_centered",
++                warmup_embedding_renormalize=False,
++                warmup_head_projection="sparse_ot_same_plan_upload_minus_dispatch",
++                warmup_head_reference="shared_model_before_round_aggregation",
++                warmup_singleton_centering="keep_unit_conv_vector_head_still_global_centered",
++                warmup_diagnostic_ot="fresh_per_client_at_diagnostic_rounds",
+             )
+     if args.method == "mscfl":
+         method_settings.update(pre_epochs=args.mscfl_pre_epochs,
+--- centered-warmup/run_har_bench.py
++++ layerwise-warmup/run_har_bench.py
+@@ -51,7 +51,7 @@
+ 
+ 
+ def _server(method, model, rates, *, clusflot_alpha=0.5,
+-            clusflot_warmup_rounds=1, clusflot_width_centering=False):
++            clusflot_warmup_rounds=1, clusflot_width_centering=False, clusflot_layerwise_centering=False):
+     if method in ("heterofl", "fedrolex"):
+         rolling = method == "fedrolex"
+         return SlicingServer(model, rates, rolling=rolling), {
+@@ -66,7 +66,7 @@
+         return SubFLOTServer(model, rates), {"clusters": 1, "alpha": 0.5, "sar_lambda": 1.0,
+                                             "transport": "independent_full_otp_and_ota"}
+     return ClusFLOTServer(model, rates, alpha=clusflot_alpha, warmup_rounds=clusflot_warmup_rounds,
+-                         width_centering=clusflot_width_centering), {
++                         width_centering=clusflot_width_centering, layerwise_centering=clusflot_layerwise_centering), {
+         "clusters": 3, "alpha": clusflot_alpha, "alpha_reset": 0.9,
+         "sar_lambda": 1.0, "cache_period": 5, "window": 5, "kappa": 2.0,
+     }

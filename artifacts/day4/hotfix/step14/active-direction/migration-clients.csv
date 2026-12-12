@@ -1,0 +1,19 @@
+method,client,rho,old_rotation,new_rotation,r20_cluster,r21_source_cluster,target_cluster_frozen_r20,target_ambiguous,old_domain_already_misassigned_at_r20,already_in_new_target_before_switch,eligible_requires_cluster_change,r21_cluster,r21_triggered,r21_migrated,r21_detector_eligible,r21_cost,r21_threshold,r21_migration_age,r21_departed_preexisting_correct_target,r21_target_reached,r21_correct_migration_event,first_detection_round,first_detection_delay_rounds_after_r21,detection_rounds,migration_rounds,target_arrival_status,first_target_arrival_round_frozen_r20,first_observed_in_target_after_switch_round,first_correct_migration_round_frozen_r20,r40_cluster,r40_in_frozen_target
+active_conv1,2,0.25,2,0,1,1,0,False,True,False,True,1,False,False,True,0.5701875471277162,0.6117530649788677,3,False,False,False,,,[],[],not_reached_by_r40,,,,1,False
+active_conv1,7,0.75,2,0,0,0,0,False,True,True,False,0,True,False,True,0.5770237371325493,0.574323686024174,3,False,True,False,21,0,"[21, 30]",[],already_present_before_switch,,21,,0,True
+active_conv1,9,0.75,0,1,0,0,1,False,False,False,True,1,True,True,True,0.6736554494127631,0.5231301665995269,11,False,True,True,21,0,"[21, 40]",[21],reached_after_switch,21,21,21,1,True
+active_conv1,11,0.0,1,2,1,1,2,False,False,False,True,2,True,True,True,0.5521740212861914,0.5186969137203414,3,False,True,True,21,0,[21],[21],reached_after_switch,21,21,21,2,True
+active_conv1,18,0.5,2,0,2,2,0,False,False,False,True,0,True,True,True,0.5866838980000466,0.5362571618333459,3,False,True,True,21,0,[21],[21],reached_after_switch,21,21,21,0,True
+active_conv1,22,0.75,1,2,1,1,2,False,False,False,True,1,False,False,False,0.5803699765820056,,2,False,False,False,,,[],[],not_reached_by_r40,,,,1,False
+active_conv1,27,0.75,0,1,1,1,1,False,True,True,False,2,True,True,True,0.643043416319415,0.5949712117929011,3,True,False,False,21,0,[21],[21],already_present_before_switch,,,,2,False
+active_conv1,28,0.5,0,1,0,0,1,False,False,False,True,1,True,True,True,0.6251630920451134,0.5724608296491206,6,False,True,True,21,0,"[21, 32]",[21],reached_after_switch,21,21,21,1,True
+active_conv1,29,0.25,1,2,1,1,2,False,False,False,True,1,False,False,True,0.5544223479228094,0.5687881429418922,3,False,False,False,,,[],[],not_reached_by_r40,,,,1,False
+step13_clusflot,2,0.25,2,0,1,1,0,False,True,False,True,1,False,False,True,0.6074143119622022,0.627327226378955,3,False,False,False,,,[],[],not_reached_by_r40,,,,1,False
+step13_clusflot,7,0.75,2,0,0,0,0,False,True,True,False,1,True,True,True,0.6391805387102067,0.6291629569940269,3,True,False,False,21,0,[21],[21],already_present_before_switch,,,,1,False
+step13_clusflot,9,0.75,0,1,0,0,1,False,False,False,True,1,True,True,True,0.6787186819128692,0.5996145920008421,3,False,True,True,21,0,"[21, 40]",[21],reached_after_switch,21,21,21,1,True
+step13_clusflot,11,0.0,1,2,1,1,2,False,False,False,True,2,True,True,True,0.5630770546558779,0.5281086278569419,3,False,True,True,21,0,[21],[21],reached_after_switch,21,21,21,2,True
+step13_clusflot,18,0.5,2,0,2,2,0,False,False,False,True,0,True,True,True,0.6258775759488344,0.5830212714988738,3,False,True,True,21,0,"[21, 36]",[21],reached_after_switch,21,21,21,0,True
+step13_clusflot,22,0.75,1,2,1,1,2,False,False,False,True,1,False,False,True,0.6139866791199893,0.6425544742681086,8,False,False,False,,,[],[],not_reached_by_r40,,,,1,False
+step13_clusflot,27,0.75,0,1,1,1,1,False,True,True,False,2,True,True,True,0.6667828760109842,0.647789235027507,3,True,False,False,21,0,[21],[21],already_present_before_switch,,,,2,False
+step13_clusflot,28,0.5,0,1,0,0,1,False,False,False,True,1,True,True,True,0.656248957850039,0.6183261347077786,6,False,True,True,21,0,[21],[21],reached_after_switch,21,21,21,1,True
+step13_clusflot,29,0.25,1,2,1,1,2,False,False,False,True,1,False,False,False,0.5601500121410936,,0,False,False,False,,,[],[],not_reached_by_r40,,,,1,False

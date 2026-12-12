@@ -1,0 +1,156 @@
+--- a/clusflot/core/server.py
++++ b/clusflot/core/server.py
+@@ -297,6 +297,18 @@
+     return model
+ 
+ 
++@torch.no_grad()
++def _equal_cluster_mean(models: dict[int, nn.Module]) -> nn.Module:
++    """Freeze an equal-cluster parameter mean in the existing server coordinates."""
++    if not models:
++        raise ValueError("A cluster mean requires at least one model")
++    model = deepcopy(models[min(models)])
++    states = [shared_model_state(models[label]) for label in sorted(models)]
++    for name, value in shared_model_state(model).items():
++        value.copy_(torch.stack([state[name] for state in states]).mean(dim=0))
++    return model
++
++
+ def _sparse_aggregate(
+     reference: nn.Module, members: list[Upload], caches: list[PlanCache],
+ ) -> nn.Module:
+@@ -355,7 +367,8 @@
+                  layerwise_centering: bool = False, bias_rms_embedding: bool = False,
+                  embedding_panel: bool = False, embedding_c: bool = False,
+                  embedding_classifier_only: bool = False,
+-                 active_conv1_direction: bool = False) -> None:
++                 active_conv1_direction: bool = False,
++                 cluster_mean_direction: bool = False) -> None:
+         if not 1 <= clusters <= len(pruning_rates) or cache_period < 1 or window < 2:
+             raise ValueError("Invalid cluster, cache period, or monitoring window configuration")
+         if not 0.0 <= alpha <= 1.0:
+@@ -386,6 +399,9 @@
+         if active_conv1_direction and (not self._vision or not embedding_c):
+             raise ValueError("Active conv1 direction requires a GroupNorm vision model with round-one Embedding C")
+         self.active_conv1_direction = active_conv1_direction
++        if cluster_mean_direction and not active_conv1_direction:
++            raise ValueError("Cluster-mean direction requires active conv1 direction")
++        self.cluster_mean_direction = cluster_mean_direction
+         layer_count = sum(isinstance(layer, (nn.Conv1d, nn.Conv2d, nn.Linear)) for layer in reference.modules())
+         if active_conv1_direction and layer_count < 3:
+             raise ValueError("Active conv1 direction requires distinct first, final hidden, and classifier layers")
+@@ -555,7 +571,10 @@
+         source_alignments = {}
+         fresh_alignments = {}
+         destinations = {client_id: state.cluster for client_id, state in self.clients.items()}
+-        directions = {label: (None if self.active_conv1_direction else _aligned_update(model, self._clustering_reference))
++        use_cluster_mean = self.cluster_mean_direction and len(self.models) > 1
++        direction_reference = (_equal_cluster_mean(self.models) if use_cluster_mean
++                               else self._clustering_reference)
++        directions = {label: (None if self.active_conv1_direction else _aligned_update(model, direction_reference))
+                       for label, model in self.models.items()}
+         warmup_embeddings = []
+         embedding_c_parts = []
+@@ -598,7 +617,7 @@
+                         if self._vision else torch.cat(delta)
+                     )
+ 
+-            direction = (_aligned_update(reference, self._clustering_reference,
++            direction = (_aligned_update(reference, direction_reference,
+                                          layer_indices=self._direction_indices, selected=cache.selected)
+                          if self.active_conv1_direction else directions[state.cluster])
+             source_affinity = _layer_cosine(delta, direction)
+@@ -617,7 +636,7 @@
+                 for label in labels:
+                     aligned_k, cache_k, _ = fresh_alignment(client_id, label)
+                     delta_k = self._anchor_delta(aligned_k, download, self.models[label], cache_k)
+-                    direction_k = (_aligned_update(self.models[label], self._clustering_reference,
++                    direction_k = (_aligned_update(self.models[label], direction_reference,
+                                                    layer_indices=self._direction_indices, selected=cache_k.selected)
+                                    if self.active_conv1_direction else directions[label])
+                     candidates[label] = _layer_cosine(delta_k, direction_k)
+@@ -637,6 +656,11 @@
+                 record["direction_diagnostic"] = _direction_diagnostic(
+                     delta, direction, reference, cache, self._direction_indices)
+                 record["candidate_direction_diagnostics"] = candidate_diagnostics
++            if self.cluster_mean_direction:
++                record["direction_reference_diagnostic"] = {
++                    "type": "cluster_mean" if use_cluster_mean else "initial_model_fallback",
++                    "cluster_count": len(self.models), "frozen_before_aggregation": True,
++                }
+             if warmup:
+                 record["norm_check"] = _layer_norms(aligned, reference)
+ 
+--- a/run_cifar_bench.py
++++ b/run_cifar_bench.py
+@@ -49,6 +49,8 @@
+                         help="Apply only Embedding C's globally centered, unit-normalized classifier at round one")
+     parser.add_argument("--active-conv1-direction", action="store_true",
+                         help="Score conv1, final convolution and classifier only on supplied Sparse OTA coordinates")
++    parser.add_argument("--cluster-mean-direction", action="store_true",
++                        help="Center active-coordinate directions on the current equal-cluster mean")
+     parser.add_argument("--record-conv1-gradients", action="store_true")
+     parser.add_argument("--local-batchnorm", action="store_true")
+     parser.add_argument("--beta", type=float, default=0.3)
+@@ -63,6 +65,8 @@
+         parser.error("Warm-up rounds must be positive")
+     if args.active_conv1_direction and (args.method != "clusflot" or not args.embedding_c or not args.groupnorm):
+         parser.error("--active-conv1-direction requires ClusFLOT, --groupnorm and --embedding-c")
++    if args.cluster_mean_direction and not args.active_conv1_direction:
++        parser.error("--cluster-mean-direction requires --active-conv1-direction")
+     if args.embedding_classifier_only and (args.method != "clusflot" or not args.groupnorm
+                                            or args.warmup_rounds != 1 or args.embedding_c
+                                            or args.width_centering or args.layerwise_centering
+@@ -138,7 +142,8 @@
+                                       clusflot_embedding_panel=args.embedding_panel,
+                                       clusflot_embedding_c=args.embedding_c,
+                                       clusflot_embedding_classifier_only=args.embedding_classifier_only,
+-                                      clusflot_active_conv1_direction=args.active_conv1_direction)
++                                      clusflot_active_conv1_direction=args.active_conv1_direction,
++                                      clusflot_cluster_mean_direction=args.cluster_mean_direction)
+     if args.method in ("clusflot", "subflot"):
+         method_settings.update(sar_lambda=args.sar_lambda, ot_projection_dtype="float32",
+                                emd_cost_dtype="float64")
+@@ -230,6 +235,14 @@
+                 direction_update="same_cache_sparse_upload_minus_dispatch",
+                 direction_reference="candidate_cluster_minus_initial_model_on_same_selected_coordinates",
+                 direction_zero_vector_cosine=0.0,
++            )
++        if args.cluster_mean_direction:
++            method_settings.update(
++                cluster_mean_direction=True,
++                direction_reference="candidate_cluster_minus_current_equal_cluster_mean_on_same_selected_coordinates",
++                direction_cluster_mean_weighting="equal_per_cluster",
++                direction_cluster_mean_timing="frozen_at_round_start_before_aggregation",
++                direction_single_cluster_reference="initial_model",
+             )
+     if args.method == "mscfl":
+         method_settings.update(pre_epochs=args.mscfl_pre_epochs,
+--- a/run_har_bench.py
++++ b/run_har_bench.py
+@@ -53,11 +53,14 @@
+ def _server(method, model, rates, *, clusflot_alpha=0.5,
+             clusflot_warmup_rounds=1, clusflot_width_centering=False, clusflot_layerwise_centering=False,
+             clusflot_bias_rms_embedding=False, clusflot_embedding_panel=False, clusflot_embedding_c=False,
+-            clusflot_embedding_classifier_only=False, clusflot_active_conv1_direction=False):
++            clusflot_embedding_classifier_only=False, clusflot_active_conv1_direction=False,
++            clusflot_cluster_mean_direction=False):
+     if clusflot_embedding_classifier_only and method != "clusflot":
+         raise ValueError("Classifier-only embedding requires ClusFLOT")
+     if clusflot_active_conv1_direction and method != "clusflot":
+         raise ValueError("Active conv1 direction requires ClusFLOT")
++    if clusflot_cluster_mean_direction and method != "clusflot":
++        raise ValueError("Cluster-mean direction requires ClusFLOT")
+     if method in ("heterofl", "fedrolex"):
+         rolling = method == "fedrolex"
+         return SlicingServer(model, rates, rolling=rolling), {
+@@ -76,7 +79,8 @@
+                          bias_rms_embedding=clusflot_bias_rms_embedding, embedding_panel=clusflot_embedding_panel,
+                          embedding_c=clusflot_embedding_c,
+                          embedding_classifier_only=clusflot_embedding_classifier_only,
+-                         active_conv1_direction=clusflot_active_conv1_direction), {
++                         active_conv1_direction=clusflot_active_conv1_direction,
++                         cluster_mean_direction=clusflot_cluster_mean_direction), {
+         "clusters": 3, "alpha": clusflot_alpha, "alpha_reset": 0.9,
+         "sar_lambda": 1.0, "cache_period": 5, "window": 5, "kappa": 2.0,
+     }

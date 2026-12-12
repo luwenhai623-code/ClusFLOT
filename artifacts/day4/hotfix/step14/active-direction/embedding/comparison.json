@@ -1,0 +1,692 @@
+{
+  "definition": "sqrt(w_conv)*unit(rho-centered conv prefix), sqrt(w_head)*unit(global-centered full OT head)",
+  "weight_semantics": "contribution to squared Euclidean distance used by Ward; not raw concatenation coefficients",
+  "branch_weights_tested": [
+    [
+      0.5,
+      0.5
+    ],
+    [
+      0.35,
+      0.65
+    ],
+    [
+      0.4,
+      0.6
+    ]
+  ],
+  "extra_training": "two unchanged one-round replays, because previous logs stored only hashes/norms and no recoverable raw branch vectors",
+  "evaluation_labels_used_only_after_clustering": true,
+  "scenarios": {
+    "feature-static": {
+      "scenario": "feature-static",
+      "input_manifest_sha256": {
+        "config.json": "aeac4e649abd0fadae304c39fdcba2b79490f5ecc7cd364397cffa33db0e5fd1",
+        "clients.jsonl": "0d42325dff7662ba168864c7a8881bef9434ef6761eb2533cb5439da347e87f6",
+        "rounds.csv": "45869363a47cb63a111d174e49db33754341d66e528579cd5e18bea3388b6a3b",
+        "summary.json": "8e483e6c285a9842809b8ccf52b668f5af5cb6e8100beae5813b189787a90290",
+        "embedding-r1.npz": "c93d8e2d3379216811f9cc5c77a2496381dd73387ffed4f623038b4c607d7e0f",
+        "embedding-r1.json": "3a5fca3fb14c1e803dd1a17c7761cce36d8e7efa5656e367b00927a6b74f7573"
+      },
+      "same_raw_input_hashes_vs_step12": 30,
+      "same_all_client_json_fields_vs_step12": 30,
+      "same_all_non_timing_round_fields_vs_step12": true,
+      "same_baseline_C_cluster_assignments": 30,
+      "offline_weights_require_extra_training": false,
+      "branch_dimensions": [
+        224,
+        2570
+      ],
+      "variants": {
+        "0.50:0.50": {
+          "cluster_ids": [
+            0,
+            1,
+            2
+          ],
+          "cluster_sizes": [
+            11,
+            12,
+            7
+          ],
+          "rho_order": [
+            0.0,
+            0.25,
+            0.5,
+            0.75
+          ],
+          "cluster_by_rho_counts": [
+            [
+              3,
+              1,
+              3,
+              4
+            ],
+            [
+              3,
+              5,
+              1,
+              3
+            ],
+            [
+              2,
+              2,
+              3,
+              0
+            ]
+          ],
+          "rho_coverage_by_cluster": [
+            4,
+            4,
+            3
+          ],
+          "all_clusters_have_four_rho": false,
+          "cluster_assignment": {
+            "1": 0,
+            "2": 1,
+            "3": 2,
+            "4": 1,
+            "5": 1,
+            "6": 0,
+            "7": 0,
+            "8": 2,
+            "9": 0,
+            "10": 0,
+            "11": 1,
+            "12": 1,
+            "13": 0,
+            "14": 0,
+            "15": 2,
+            "16": 0,
+            "17": 0,
+            "18": 2,
+            "19": 2,
+            "20": 2,
+            "21": 1,
+            "22": 1,
+            "23": 1,
+            "24": 2,
+            "25": 0,
+            "26": 1,
+            "27": 1,
+            "28": 0,
+            "29": 1,
+            "30": 1
+          },
+          "rotation_order_degrees": [
+            0,
+            90,
+            180
+          ],
+          "cluster_by_rotation_counts": [
+            [
+              9,
+              0,
+              2
+            ],
+            [
+              1,
+              10,
+              1
+            ],
+            [
+              0,
+              0,
+              7
+            ]
+          ],
+          "matched_clients": 26,
+          "matched_accuracy": 0.8666666666666667,
+          "adjusted_rand_index": 0.6240642687602702,
+          "feature_gate": true,
+          "squared_distance_weights": [
+            0.5,
+            0.5
+          ],
+          "concatenation_multipliers": [
+            0.7071067811865476,
+            0.7071067811865476
+          ]
+        },
+        "0.35:0.65": {
+          "cluster_ids": [
+            0,
+            1,
+            2
+          ],
+          "cluster_sizes": [
+            18,
+            6,
+            6
+          ],
+          "rho_order": [
+            0.0,
+            0.25,
+            0.5,
+            0.75
+          ],
+          "cluster_by_rho_counts": [
+            [
+              5,
+              5,
+              7,
+              1
+            ],
+            [
+              3,
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              6
+            ]
+          ],
+          "rho_coverage_by_cluster": [
+            4,
+            2,
+            1
+          ],
+          "all_clusters_have_four_rho": false,
+          "cluster_assignment": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 1,
+            "6": 2,
+            "7": 2,
+            "8": 0,
+            "9": 2,
+            "10": 0,
+            "11": 1,
+            "12": 1,
+            "13": 2,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 2,
+            "23": 2,
+            "24": 0,
+            "25": 0,
+            "26": 1,
+            "27": 0,
+            "28": 0,
+            "29": 1,
+            "30": 0
+          },
+          "rotation_order_degrees": [
+            0,
+            90,
+            180
+          ],
+          "cluster_by_rotation_counts": [
+            [
+              8,
+              2,
+              8
+            ],
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ],
+          "matched_clients": 16,
+          "matched_accuracy": 0.5333333333333333,
+          "adjusted_rand_index": 0.17813765182186234,
+          "feature_gate": false,
+          "squared_distance_weights": [
+            0.35,
+            0.65
+          ],
+          "concatenation_multipliers": [
+            0.5916079783099616,
+            0.806225774829855
+          ]
+        },
+        "0.40:0.60": {
+          "cluster_ids": [
+            0,
+            1,
+            2
+          ],
+          "cluster_sizes": [
+            14,
+            10,
+            6
+          ],
+          "rho_order": [
+            0.0,
+            0.25,
+            0.5,
+            0.75
+          ],
+          "cluster_by_rho_counts": [
+            [
+              5,
+              3,
+              6,
+              0
+            ],
+            [
+              0,
+              2,
+              1,
+              7
+            ],
+            [
+              3,
+              3,
+              0,
+              0
+            ]
+          ],
+          "rho_coverage_by_cluster": [
+            3,
+            3,
+            2
+          ],
+          "all_clusters_have_four_rho": false,
+          "cluster_assignment": {
+            "1": 0,
+            "2": 1,
+            "3": 0,
+            "4": 2,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 0,
+            "9": 1,
+            "10": 0,
+            "11": 2,
+            "12": 2,
+            "13": 1,
+            "14": 0,
+            "15": 0,
+            "16": 0,
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 1,
+            "22": 1,
+            "23": 1,
+            "24": 0,
+            "25": 0,
+            "26": 2,
+            "27": 1,
+            "28": 0,
+            "29": 2,
+            "30": 1
+          },
+          "rotation_order_degrees": [
+            0,
+            90,
+            180
+          ],
+          "cluster_by_rotation_counts": [
+            [
+              7,
+              0,
+              7
+            ],
+            [
+              3,
+              4,
+              3
+            ],
+            [
+              0,
+              6,
+              0
+            ]
+          ],
+          "matched_clients": 16,
+          "matched_accuracy": 0.5333333333333333,
+          "adjusted_rand_index": 0.2302725968436155,
+          "feature_gate": false,
+          "squared_distance_weights": [
+            0.4,
+            0.6
+          ],
+          "concatenation_multipliers": [
+            0.6324555320336759,
+            0.7745966692414834
+          ]
+        }
+      }
+    },
+    "label-static": {
+      "scenario": "label-static",
+      "input_manifest_sha256": {
+        "config.json": "a01ffa341b6905e1ce95c8c02966c81dd75024303a88a16da3ae897d08b45cfe",
+        "clients.jsonl": "37336b58209d0555b8adae9e8bea46f06b257890051dd7479e33ddab5505942e",
+        "rounds.csv": "c33d0b19ae9edcff7b61652ff5ead8010bdf6913f9db6ccf04d193f37934494e",
+        "summary.json": "fe9f5b283ecb6b20119edc5abc897663b761c6fcd28c28f9f43f20059949cc3e",
+        "embedding-r1.npz": "c213460587e74acead8f3f3941d8bc5a36fd5328f12f5144b0ef6799f0356474",
+        "embedding-r1.json": "499bc3f42fd330805a0ad1f4fbb567c9320943b79183b1469da0f868a35db941"
+      },
+      "same_raw_input_hashes_vs_step12": 30,
+      "same_all_client_json_fields_vs_step12": 30,
+      "same_all_non_timing_round_fields_vs_step12": true,
+      "same_baseline_C_cluster_assignments": 30,
+      "offline_weights_require_extra_training": false,
+      "branch_dimensions": [
+        224,
+        2570
+      ],
+      "variants": {
+        "0.50:0.50": {
+          "cluster_ids": [
+            0,
+            1,
+            2
+          ],
+          "cluster_sizes": [
+            7,
+            16,
+            7
+          ],
+          "rho_order": [
+            0.0,
+            0.25,
+            0.5,
+            0.75
+          ],
+          "cluster_by_rho_counts": [
+            [
+              3,
+              3,
+              0,
+              1
+            ],
+            [
+              3,
+              4,
+              4,
+              5
+            ],
+            [
+              2,
+              1,
+              3,
+              1
+            ]
+          ],
+          "rho_coverage_by_cluster": [
+            3,
+            4,
+            4
+          ],
+          "all_clusters_have_four_rho": false,
+          "cluster_assignment": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 2,
+            "5": 2,
+            "6": 1,
+            "7": 2,
+            "8": 2,
+            "9": 1,
+            "10": 0,
+            "11": 0,
+            "12": 1,
+            "13": 1,
+            "14": 1,
+            "15": 0,
+            "16": 1,
+            "17": 0,
+            "18": 1,
+            "19": 1,
+            "20": 2,
+            "21": 1,
+            "22": 1,
+            "23": 0,
+            "24": 1,
+            "25": 1,
+            "26": 1,
+            "27": 1,
+            "28": 2,
+            "29": 1,
+            "30": 2
+          },
+          "label_association": {
+            "distance": "squared Hellinger on normalized training label frequencies",
+            "between_minus_within": 0.034179756221926205,
+            "null_mean": 0.002052713264760822,
+            "conditional_one_sided_p": 0.0719,
+            "permutations": 9999,
+            "permutation_seed": 42,
+            "exceedances": 718,
+            "null": "shuffle cluster labels within pruning-rate groups; preserve cluster-by-rho counts",
+            "scope": "post-hoc clustering-association diagnostic, not an accuracy significance test"
+          },
+          "label_gate": false,
+          "squared_distance_weights": [
+            0.5,
+            0.5
+          ],
+          "concatenation_multipliers": [
+            0.7071067811865476,
+            0.7071067811865476
+          ]
+        },
+        "0.35:0.65": {
+          "cluster_ids": [
+            0,
+            1,
+            2
+          ],
+          "cluster_sizes": [
+            7,
+            16,
+            7
+          ],
+          "rho_order": [
+            0.0,
+            0.25,
+            0.5,
+            0.75
+          ],
+          "cluster_by_rho_counts": [
+            [
+              3,
+              3,
+              0,
+              1
+            ],
+            [
+              3,
+              4,
+              4,
+              5
+            ],
+            [
+              2,
+              1,
+              3,
+              1
+            ]
+          ],
+          "rho_coverage_by_cluster": [
+            3,
+            4,
+            4
+          ],
+          "all_clusters_have_four_rho": false,
+          "cluster_assignment": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 2,
+            "5": 2,
+            "6": 1,
+            "7": 2,
+            "8": 2,
+            "9": 1,
+            "10": 0,
+            "11": 0,
+            "12": 1,
+            "13": 1,
+            "14": 1,
+            "15": 0,
+            "16": 1,
+            "17": 0,
+            "18": 1,
+            "19": 1,
+            "20": 2,
+            "21": 1,
+            "22": 1,
+            "23": 0,
+            "24": 1,
+            "25": 1,
+            "26": 1,
+            "27": 1,
+            "28": 2,
+            "29": 1,
+            "30": 2
+          },
+          "label_association": {
+            "distance": "squared Hellinger on normalized training label frequencies",
+            "between_minus_within": 0.034179756221926205,
+            "null_mean": 0.002052713264760822,
+            "conditional_one_sided_p": 0.0719,
+            "permutations": 9999,
+            "permutation_seed": 42,
+            "exceedances": 718,
+            "null": "shuffle cluster labels within pruning-rate groups; preserve cluster-by-rho counts",
+            "scope": "post-hoc clustering-association diagnostic, not an accuracy significance test"
+          },
+          "label_gate": false,
+          "squared_distance_weights": [
+            0.35,
+            0.65
+          ],
+          "concatenation_multipliers": [
+            0.5916079783099616,
+            0.806225774829855
+          ]
+        },
+        "0.40:0.60": {
+          "cluster_ids": [
+            0,
+            1,
+            2
+          ],
+          "cluster_sizes": [
+            7,
+            16,
+            7
+          ],
+          "rho_order": [
+            0.0,
+            0.25,
+            0.5,
+            0.75
+          ],
+          "cluster_by_rho_counts": [
+            [
+              3,
+              3,
+              0,
+              1
+            ],
+            [
+              3,
+              4,
+              4,
+              5
+            ],
+            [
+              2,
+              1,
+              3,
+              1
+            ]
+          ],
+          "rho_coverage_by_cluster": [
+            3,
+            4,
+            4
+          ],
+          "all_clusters_have_four_rho": false,
+          "cluster_assignment": {
+            "1": 0,
+            "2": 0,
+            "3": 1,
+            "4": 2,
+            "5": 2,
+            "6": 1,
+            "7": 2,
+            "8": 2,
+            "9": 1,
+            "10": 0,
+            "11": 0,
+            "12": 1,
+            "13": 1,
+            "14": 1,
+            "15": 0,
+            "16": 1,
+            "17": 0,
+            "18": 1,
+            "19": 1,
+            "20": 2,
+            "21": 1,
+            "22": 1,
+            "23": 0,
+            "24": 1,
+            "25": 1,
+            "26": 1,
+            "27": 1,
+            "28": 2,
+            "29": 1,
+            "30": 2
+          },
+          "label_association": {
+            "distance": "squared Hellinger on normalized training label frequencies",
+            "between_minus_within": 0.034179756221926205,
+            "null_mean": 0.002052713264760822,
+            "conditional_one_sided_p": 0.0719,
+            "permutations": 9999,
+            "permutation_seed": 42,
+            "exceedances": 718,
+            "null": "shuffle cluster labels within pruning-rate groups; preserve cluster-by-rho counts",
+            "scope": "post-hoc clustering-association diagnostic, not an accuracy significance test"
+          },
+          "label_gate": false,
+          "squared_distance_weights": [
+            0.4,
+            0.6
+          ],
+          "concatenation_multipliers": [
+            0.6324555320336759,
+            0.7745966692414834
+          ]
+        }
+      }
+    }
+  },
+  "simultaneous_feature_and_label_gate": {
+    "0.50:0.50": false,
+    "0.35:0.65": false,
+    "0.40:0.60": false
+  },
+  "feature_gate": "matched >=25/30 and ARI >0.55",
+  "label_gate": "conditional p <0.001",
+  "limitations": "exploratory same-seed clustering diagnostic; passing gates is not evidence of 40-round accuracy or drift gains"
+}

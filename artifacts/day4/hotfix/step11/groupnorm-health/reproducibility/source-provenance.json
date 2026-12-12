@@ -1,0 +1,31 @@
+{
+  "step": 11,
+  "runtime_archive_sha256": "79878ea444da3c21c33fd7fec6c8760aa824a48e6f1aa23ccc5f6a8195e14921",
+  "runtime_source_files": 17,
+  "step10_base_archive_sha256": "c92b27e3309bdfe99c1e992eac1a2a5552e649f3f1e4da414582853d00d48e45",
+  "source_delta_paths": [
+    "clusflot/core/client.py",
+    "clusflot/core/server.py",
+    "clusflot/models/prunable_models.py",
+    "run_cifar_bench.py",
+    "run_har_bench.py"
+  ],
+  "overlay_before_tree_sha256": "9b18605e66aa90812c34ef40c2c336319b22b53bbf19d0af4e69af1f16129111",
+  "overlay_after_tree_sha256": "a360d1bd5b7e32614012f789dbacb0b0bdd2a229f8000c48825dc3bcaa1382fd",
+  "exact_source_matches_checkout": true,
+  "source_patch_reconstructed_exact_archive_contents": true,
+  "runtime_worker_verified_overlay": true,
+  "observed_start_source_sha256": {
+    "feature-static": "79878ea444da3c21c33fd7fec6c8760aa824a48e6f1aa23ccc5f6a8195e14921",
+    "label-static": "79878ea444da3c21c33fd7fec6c8760aa824a48e6f1aa23ccc5f6a8195e14921"
+  },
+  "observed_done_archive_sha256": {
+    "feature-static": "1dac9098f793a553ca5f30545fed1472ff42bd3da87aa6e2739f46cd130e4391",
+    "label-static": "b8c20de08404495f477bc4ff6a74b7dfb011e845e0b8cc7b26ad83b0a85dd2bb"
+  },
+  "tests": "tests-metadata.json",
+  "python_tools_sha256": {
+    "clusflot_groupnorm_health_launch.py": "a409126c1bbca17d040f0af1a04f4cbabceef24c63464612bdc1cfd47d8351b8",
+    "clusflot_groupnorm_health_collect.py": "241ecfdf530670a3d9abf1395f68f31ab69cdf0d6eb9b37ea42f91d8dd81d885"
+  }
+}

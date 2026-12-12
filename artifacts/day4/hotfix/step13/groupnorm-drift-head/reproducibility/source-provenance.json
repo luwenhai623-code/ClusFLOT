@@ -1,0 +1,43 @@
+{
+  "step": 13,
+  "job": "groupnorm-drift-head",
+  "runtime_archive_sha256": "84181c10202733061b4c4ee4fbc511f10de066441719a1eabb8ea755a99e54ca",
+  "runtime_source_files": 17,
+  "step12_base_archive_sha256": "581ddf6fe10d44206246378a9014b63fcdf423b375ef5fc361aff40fb2c1ebd7",
+  "source_delta_paths": [
+    "clusflot/core/server.py",
+    "run_cifar_bench.py",
+    "run_har_bench.py"
+  ],
+  "overlay_before_tree_sha256": "be2f223ce3e16c79fed9d5762bb2270f59774f7441004dac5b5c323594b05932",
+  "overlay_after_tree_sha256": "865d68d11ab028ba4a8b02e52a0938d039361483d5dc45ae4e237bc94084fbb5",
+  "source_patch_reconstructed_exact_archive_contents": true,
+  "tests": "tests-metadata.json",
+  "helper_sha256": {
+    "clusflot_groupnorm_drift_head_launch.py": "b611678d1dd9e174cf35b2afe3f99dfead4b8b4b02165f6ea7a1827ebbff34ce",
+    "clusflot_groupnorm_drift_head_collect.py": "dff9a9ccfb8c4f7d9ba82d570db7fe262ede754efc8cff46e824c0a1fb560173",
+    "clusflot_groupnorm_drift_head_repro_archive.py": "f166c193c286e213c344355847df5a9fba5b56193a69a96f311d2c82b8a7d475"
+  },
+  "observed_start_source_sha256": {
+    "drift-clusflot": "84181c10202733061b4c4ee4fbc511f10de066441719a1eabb8ea755a99e54ca",
+    "drift-heterofl": "84181c10202733061b4c4ee4fbc511f10de066441719a1eabb8ea755a99e54ca",
+    "label-head": "84181c10202733061b4c4ee4fbc511f10de066441719a1eabb8ea755a99e54ca"
+  },
+  "observed_done_archive_sha256": {
+    "drift-clusflot": "d2e7db67deaf1103586c98aabae996030ec48310ba50ad489d9b99da7d949b0d",
+    "drift-heterofl": "8b1bd7236bba9be5cc982f5dc2650f0ce5a8c0d984d315d140034854fdcafc1b",
+    "label-head": "192633e2aaae24e3fdfee7e5456ed24467600638e7b0d80d358e5657c71aa6b2"
+  },
+  "run_complete": true,
+  "run_log_sha256": "9fc78c4c8487dd250d51c667aa2717867a2ba9f851a0c83eed0240dd3637c7ec",
+  "observed_done_archive_hash_scope": "ZIP hashes reported by the worker on completion; collector verifies raw archive bytes before installation",
+  "offline_transport_validation": {
+    "script": "clusflot_groupnorm_drift_head_transport_check.py",
+    "log": "transport-check.log",
+    "result": "pass",
+    "network_calls": 0,
+    "training_calls": 0,
+    "script_sha256": "0261325b19817cbad8963b873b7f7e30cafcea9eec1f1503e63ec669543e506e",
+    "log_sha256": "dec5ea759b9c202908200a5418ebeb6cd94910a8725c7b674a35a56fceb8dc9d"
+  }
+}

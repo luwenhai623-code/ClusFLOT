@@ -1,0 +1,15 @@
+Verified baseline and patched runtime source
+START bias-rms-warmup feature-static c92b27e3309bdfe99c1e992eac1a2a5552e649f3f1e4da414582853d00d48e45
+feature-static/clusflot/42 r01 acc=0.1049 shift=0.1030 flags=0 moved=0 server=0.806s EMD=0
+feature-static/clusflot/42 r02 acc=0.1145 shift=0.1107 flags=0 moved=0 server=0.202s EMD=0
+feature-static/clusflot/42 r03 acc=0.1260 shift=0.1080 flags=0 moved=0 server=0.193s EMD=0
+feature-static/clusflot/42 r04 acc=0.1522 shift=0.1323 flags=0 moved=0 server=0.278s EMD=0
+feature-static/clusflot/42 r05 acc=0.1616 shift=0.1370 flags=0 moved=0 server=0.542s EMD=120
+DONE bias-rms-warmup feature-static d58f795ee60b867041bc8a4e2aaed6ed56f88df37a5fb1fafdb5917d59863ee1
+START bias-rms-warmup label-static c92b27e3309bdfe99c1e992eac1a2a5552e649f3f1e4da414582853d00d48e45
+label-static/clusflot/42 r01 acc=0.4275 shift=n/a flags=0 moved=0 server=0.793s EMD=0
+label-static/clusflot/42 r02 acc=0.4465 shift=n/a flags=0 moved=0 server=0.221s EMD=0
+label-static/clusflot/42 r03 acc=0.4735 shift=n/a flags=0 moved=0 server=0.218s EMD=0
+label-static/clusflot/42 r04 acc=0.4962 shift=n/a flags=0 moved=0 server=0.264s EMD=0
+label-static/clusflot/42 r05 acc=0.5155 shift=n/a flags=0 moved=0 server=0.573s EMD=120
+DONE bias-rms-warmup label-static 72d545eee40ed6575d9ee395f9cc4801e5775c4fcbd9c42a7a749ed1359d9b25

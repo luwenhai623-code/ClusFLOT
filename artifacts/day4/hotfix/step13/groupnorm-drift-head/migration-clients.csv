@@ -1,0 +1,10 @@
+client,rho,old_rotation,new_rotation,r20_cluster,r21_source_cluster,target_cluster_frozen_r20,target_ambiguous,old_domain_already_misassigned_at_r20,already_in_new_target_before_switch,eligible_requires_cluster_change,r21_cluster,r21_triggered,r21_migrated,r21_detector_eligible,r21_cost,r21_threshold,r21_migration_age,r21_departed_preexisting_correct_target,r21_target_reached,r21_correct_migration_event,first_detection_round,first_detection_delay_rounds_after_r21,detection_rounds,migration_rounds,target_arrival_status,first_target_arrival_round_frozen_r20,first_observed_in_target_after_switch_round,first_correct_migration_round_frozen_r20,r40_cluster,r40_in_frozen_target
+2,0.25,2,0,1,1,0,False,True,False,True,1,False,False,True,0.6074143119622022,0.627327226378955,3,False,False,False,,,[],[],not_reached_by_r40,,,,1,False
+7,0.75,2,0,0,0,0,False,True,True,False,1,True,True,True,0.6391805387102067,0.6291629569940269,3,True,False,False,21,0,[21],[21],already_present_before_switch,,,,1,False
+9,0.75,0,1,0,0,1,False,False,False,True,1,True,True,True,0.6787186819128692,0.5996145920008421,3,False,True,True,21,0,"[21, 40]",[21],reached_after_switch,21,21,21,1,True
+11,0.0,1,2,1,1,2,False,False,False,True,2,True,True,True,0.5630770546558779,0.5281086278569419,3,False,True,True,21,0,[21],[21],reached_after_switch,21,21,21,2,True
+18,0.5,2,0,2,2,0,False,False,False,True,0,True,True,True,0.6258775759488344,0.5830212714988738,3,False,True,True,21,0,"[21, 36]",[21],reached_after_switch,21,21,21,0,True
+22,0.75,1,2,1,1,2,False,False,False,True,1,False,False,True,0.6139866791199893,0.6425544742681086,8,False,False,False,,,[],[],not_reached_by_r40,,,,1,False
+27,0.75,0,1,1,1,1,False,True,True,False,2,True,True,True,0.6667828760109842,0.647789235027507,3,True,False,False,21,0,[21],[21],already_present_before_switch,,,,2,False
+28,0.5,0,1,0,0,1,False,False,False,True,1,True,True,True,0.656248957850039,0.6183261347077786,6,False,True,True,21,0,[21],[21],reached_after_switch,21,21,21,1,True
+29,0.25,1,2,1,1,2,False,False,False,True,1,False,False,False,0.5601500121410936,,0,False,False,False,,,[],[],not_reached_by_r40,,,,1,False

@@ -1,0 +1,43 @@
+Verified baseline and patched runtime source
+START cluster-mean-direction drift-clusflot d4d2103966333d69b4986af153c284e16db97a3e05d4fb3ec5b56a238025c028
+feature-drift/clusflot/42 r01 acc=0.1861 shift=0.1500 flags=0 moved=0 server=1.290s EMD=120
+feature-drift/clusflot/42 r02 acc=0.2074 shift=0.1973 flags=0 moved=0 server=0.369s EMD=0
+feature-drift/clusflot/42 r03 acc=0.2276 shift=0.2270 flags=0 moved=0 server=0.446s EMD=0
+feature-drift/clusflot/42 r04 acc=0.2430 shift=0.2080 flags=0 moved=0 server=0.400s EMD=0
+feature-drift/clusflot/42 r05 acc=0.2616 shift=0.2540 flags=0 moved=0 server=0.387s EMD=0
+feature-drift/clusflot/42 r06 acc=0.2807 shift=0.2600 flags=0 moved=0 server=0.728s EMD=120
+feature-drift/clusflot/42 r07 acc=0.2798 shift=0.2830 flags=0 moved=0 server=0.394s EMD=0
+feature-drift/clusflot/42 r08 acc=0.2928 shift=0.2773 flags=0 moved=0 server=0.381s EMD=0
+feature-drift/clusflot/42 r09 acc=0.3121 shift=0.2840 flags=1 moved=0 server=0.488s EMD=12
+feature-drift/clusflot/42 r10 acc=0.3258 shift=0.3100 flags=1 moved=0 server=0.430s EMD=12
+feature-drift/clusflot/42 r11 acc=0.3269 shift=0.2973 flags=0 moved=0 server=0.809s EMD=120
+feature-drift/clusflot/42 r12 acc=0.3277 shift=0.3187 flags=0 moved=0 server=0.422s EMD=0
+feature-drift/clusflot/42 r13 acc=0.3406 shift=0.3093 flags=0 moved=0 server=0.399s EMD=0
+feature-drift/clusflot/42 r14 acc=0.3472 shift=0.2874 flags=0 moved=0 server=0.477s EMD=0
+feature-drift/clusflot/42 r15 acc=0.3526 shift=0.3230 flags=0 moved=0 server=0.411s EMD=0
+feature-drift/clusflot/42 r16 acc=0.3571 shift=0.3170 flags=0 moved=0 server=0.728s EMD=120
+feature-drift/clusflot/42 r17 acc=0.3652 shift=0.3420 flags=0 moved=0 server=0.480s EMD=0
+feature-drift/clusflot/42 r18 acc=0.3737 shift=0.3313 flags=0 moved=0 server=0.415s EMD=0
+feature-drift/clusflot/42 r19 acc=0.3781 shift=0.3314 flags=0 moved=0 server=0.428s EMD=0
+feature-drift/clusflot/42 r20 acc=0.3846 shift=0.3670 flags=0 moved=0 server=0.469s EMD=0
+feature-drift/clusflot/42 r21 acc=0.3707 shift=0.2940 flags=6 moved=6 server=0.920s EMD=168
+feature-drift/clusflot/42 r22 acc=0.3655 shift=0.3143 flags=0 moved=0 server=0.379s EMD=0
+feature-drift/clusflot/42 r23 acc=0.3759 shift=0.3270 flags=0 moved=0 server=0.484s EMD=0
+feature-drift/clusflot/42 r24 acc=0.3895 shift=0.3760 flags=0 moved=0 server=0.379s EMD=0
+feature-drift/clusflot/42 r25 acc=0.3867 shift=0.3480 flags=0 moved=0 server=0.358s EMD=0
+feature-drift/clusflot/42 r26 acc=0.3899 shift=0.3687 flags=0 moved=0 server=0.789s EMD=120
+feature-drift/clusflot/42 r27 acc=0.3880 shift=0.3570 flags=1 moved=1 server=0.432s EMD=12
+feature-drift/clusflot/42 r28 acc=0.4064 shift=0.3694 flags=0 moved=0 server=0.372s EMD=0
+feature-drift/clusflot/42 r29 acc=0.3954 shift=0.3663 flags=0 moved=0 server=0.398s EMD=0
+feature-drift/clusflot/42 r30 acc=0.4034 shift=0.3614 flags=0 moved=0 server=0.404s EMD=0
+feature-drift/clusflot/42 r31 acc=0.4069 shift=0.3930 flags=0 moved=0 server=0.712s EMD=120
+feature-drift/clusflot/42 r32 acc=0.4246 shift=0.3850 flags=0 moved=0 server=0.434s EMD=0
+feature-drift/clusflot/42 r33 acc=0.4081 shift=0.3504 flags=0 moved=0 server=0.415s EMD=0
+feature-drift/clusflot/42 r34 acc=0.4256 shift=0.3943 flags=0 moved=0 server=0.383s EMD=0
+feature-drift/clusflot/42 r35 acc=0.4389 shift=0.4304 flags=0 moved=0 server=0.485s EMD=0
+feature-drift/clusflot/42 r36 acc=0.4085 shift=0.3937 flags=0 moved=0 server=0.751s EMD=120
+feature-drift/clusflot/42 r37 acc=0.4284 shift=0.3930 flags=0 moved=0 server=0.401s EMD=0
+feature-drift/clusflot/42 r38 acc=0.4290 shift=0.4014 flags=0 moved=0 server=0.404s EMD=0
+feature-drift/clusflot/42 r39 acc=0.4371 shift=0.4277 flags=0 moved=0 server=0.434s EMD=0
+feature-drift/clusflot/42 r40 acc=0.4582 shift=0.4164 flags=0 moved=0 server=0.354s EMD=0
+DONE cluster-mean-direction drift-clusflot fbb33d5e0f45c25585ded535bdb7810a8420b995dbb6f61565624bab32e77b88

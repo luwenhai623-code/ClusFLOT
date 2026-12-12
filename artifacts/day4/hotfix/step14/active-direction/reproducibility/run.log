@@ -1,0 +1,70 @@
+Verified baseline and patched runtime source
+Resolve-Path : 找不到路径“%USERPROFILE%\clusflot-day4-diagnosis-active-direction\clusflot_embedding_weight_capture.py
+”，因为该路径不存在。
+所在位置 C:\WINDOWS\system32\WindowsPowerShell\v1.0\Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.p
+sm1:110 字符: 36
++                 $pathsToProcess += Resolve-Path $Path | Foreach-Objec ...
++                                    ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (%USERPROFILE%\...ight_capture.py:String) [Resolve-Path], ItemNotFoundE 
+   xception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.ResolvePathCommand
+ 
+Embedding capture script checksum mismatch
+所在位置 行:21 字符: 156
++ ... e6643a0110f7') { throw 'Embedding capture script checksum mismatch' }
++                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Embedding captu...ecksum mismatch:String) [], RuntimeException
+    + FullyQualifiedErrorId : Embedding capture script checksum mismatch
+ 
+Verified baseline and patched runtime source
+VERIFIED capture 4719b4da3b1ec59064fc8b6ca7355f0ab8b0d2e93ae9fb75e2bde6643a0110f7
+START active-direction feature-r1 ae2c06a3162d4a81d4207ef05876cf0e5d20dd9c2493f7995330a379e59f0237
+feature-static/clusflot/42 r01 acc=0.1861 shift=0.1500 flags=0 moved=0 server=1.216s EMD=120
+CAPTURED feature-static c93d8e2d3379216811f9cc5c77a2496381dd73387ffed4f623038b4c607d7e0f 30x224+30x2570
+DONE active-direction feature-r1 e39f57b2342ade1d6502e76b8c378a6b6de5ef000013792ed8e00376a24b6e16
+START active-direction label-r1 ae2c06a3162d4a81d4207ef05876cf0e5d20dd9c2493f7995330a379e59f0237
+label-static/clusflot/42 r01 acc=0.5114 shift=n/a flags=0 moved=0 server=1.208s EMD=120
+CAPTURED label-static c213460587e74acead8f3f3941d8bc5a36fd5328f12f5144b0ef6799f0356474 30x224+30x2570
+DONE active-direction label-r1 55b9607f303f40e76b108a51e8519328aa8547ce9964d259e23e568c3167966e
+START active-direction drift-clusflot ae2c06a3162d4a81d4207ef05876cf0e5d20dd9c2493f7995330a379e59f0237
+feature-drift/clusflot/42 r01 acc=0.1861 shift=0.1500 flags=0 moved=0 server=1.289s EMD=120
+feature-drift/clusflot/42 r02 acc=0.2074 shift=0.1973 flags=0 moved=0 server=0.403s EMD=0
+feature-drift/clusflot/42 r03 acc=0.2276 shift=0.2270 flags=0 moved=0 server=0.389s EMD=0
+feature-drift/clusflot/42 r04 acc=0.2430 shift=0.2080 flags=0 moved=0 server=0.413s EMD=0
+feature-drift/clusflot/42 r05 acc=0.2616 shift=0.2540 flags=0 moved=0 server=0.408s EMD=0
+feature-drift/clusflot/42 r06 acc=0.2807 shift=0.2600 flags=0 moved=0 server=0.763s EMD=120
+feature-drift/clusflot/42 r07 acc=0.2798 shift=0.2830 flags=0 moved=0 server=0.381s EMD=0
+feature-drift/clusflot/42 r08 acc=0.2928 shift=0.2773 flags=1 moved=0 server=0.469s EMD=12
+feature-drift/clusflot/42 r09 acc=0.3113 shift=0.2814 flags=3 moved=0 server=0.530s EMD=36
+feature-drift/clusflot/42 r10 acc=0.3258 shift=0.3077 flags=1 moved=0 server=0.447s EMD=12
+feature-drift/clusflot/42 r11 acc=0.3260 shift=0.2950 flags=1 moved=0 server=0.853s EMD=128
+feature-drift/clusflot/42 r12 acc=0.3288 shift=0.3170 flags=2 moved=0 server=0.499s EMD=24
+feature-drift/clusflot/42 r13 acc=0.3454 shift=0.3173 flags=1 moved=0 server=0.428s EMD=12
+feature-drift/clusflot/42 r14 acc=0.3430 shift=0.2823 flags=1 moved=0 server=0.508s EMD=12
+feature-drift/clusflot/42 r15 acc=0.3526 shift=0.3134 flags=0 moved=0 server=0.390s EMD=0
+feature-drift/clusflot/42 r16 acc=0.3585 shift=0.3257 flags=0 moved=0 server=0.769s EMD=120
+feature-drift/clusflot/42 r17 acc=0.3666 shift=0.3504 flags=1 moved=0 server=0.486s EMD=12
+feature-drift/clusflot/42 r18 acc=0.3780 shift=0.3367 flags=2 moved=0 server=0.445s EMD=24
+feature-drift/clusflot/42 r19 acc=0.3776 shift=0.3240 flags=0 moved=0 server=0.417s EMD=0
+feature-drift/clusflot/42 r20 acc=0.3837 shift=0.3660 flags=0 moved=0 server=0.443s EMD=0
+feature-drift/clusflot/42 r21 acc=0.3750 shift=0.3067 flags=6 moved=5 server=0.849s EMD=168
+feature-drift/clusflot/42 r22 acc=0.3764 shift=0.3397 flags=0 moved=0 server=0.437s EMD=0
+feature-drift/clusflot/42 r23 acc=0.3705 shift=0.3113 flags=0 moved=0 server=0.505s EMD=0
+feature-drift/clusflot/42 r24 acc=0.3824 shift=0.3470 flags=1 moved=0 server=0.426s EMD=12
+feature-drift/clusflot/42 r25 acc=0.3818 shift=0.3440 flags=0 moved=0 server=0.428s EMD=0
+feature-drift/clusflot/42 r26 acc=0.3936 shift=0.3596 flags=2 moved=1 server=0.915s EMD=136
+feature-drift/clusflot/42 r27 acc=0.3835 shift=0.3440 flags=1 moved=1 server=0.416s EMD=12
+feature-drift/clusflot/42 r28 acc=0.3988 shift=0.3417 flags=2 moved=0 server=0.472s EMD=24
+feature-drift/clusflot/42 r29 acc=0.3933 shift=0.3490 flags=1 moved=0 server=0.519s EMD=12
+feature-drift/clusflot/42 r30 acc=0.3907 shift=0.3463 flags=1 moved=0 server=0.392s EMD=12
+feature-drift/clusflot/42 r31 acc=0.3928 shift=0.3640 flags=0 moved=0 server=0.721s EMD=120
+feature-drift/clusflot/42 r32 acc=0.4206 shift=0.3870 flags=1 moved=0 server=0.545s EMD=12
+feature-drift/clusflot/42 r33 acc=0.4062 shift=0.3534 flags=0 moved=0 server=0.374s EMD=0
+feature-drift/clusflot/42 r34 acc=0.4101 shift=0.3550 flags=0 moved=0 server=0.409s EMD=0
+feature-drift/clusflot/42 r35 acc=0.4233 shift=0.4017 flags=0 moved=0 server=0.378s EMD=0
+feature-drift/clusflot/42 r36 acc=0.4017 shift=0.3773 flags=0 moved=0 server=0.727s EMD=120
+feature-drift/clusflot/42 r37 acc=0.4207 shift=0.3774 flags=0 moved=0 server=0.381s EMD=0
+feature-drift/clusflot/42 r38 acc=0.4235 shift=0.3947 flags=0 moved=0 server=0.392s EMD=0
+feature-drift/clusflot/42 r39 acc=0.4209 shift=0.3940 flags=0 moved=0 server=0.403s EMD=0
+feature-drift/clusflot/42 r40 acc=0.4375 shift=0.3870 flags=1 moved=0 server=0.438s EMD=12
+DONE active-direction drift-clusflot b055d6aeddc44268fdba1fc00b47a589ed373cff8a8fcc784f64ed849ef5ddd3

@@ -1,13 +1,19 @@
 # ClusFLOT
 
-当前 CIFAR-10 配置冻结在 Step 15：GroupNorm 主干、Sparse OTA、R1 Embedding C、当前簇均值特化方向。Day 4 收官比较固定 seed=42，五方法、三个场景、每场景 40 轮；所有方法共用数据划分、宽度分配和 SGD 训练预算。
+## 历史实验补档
+
+- [Day 4 · Step 3–15 历史诊断](artifacts/day4/hotfix/README.md) · [下载归档](https://github.com/luwenhai623-code/ClusFLOT/releases/tag/day4-diagnostics-steps3-15)
+
+## Day 4 与 Day 5 历史基准
+
+Day 4 的 CIFAR-10 配置冻结在 Step 15，GroupNorm 主干、Sparse OTA、R1 Embedding C、当前簇均值特化方向。Day 4 收官比较固定 seed=42，五方法、三个场景、每场景 40 轮；所有方法共用数据划分、宽度分配和 SGD 训练预算。
 
 - [Day 5 核心消融、可扩展性与敏感性报告](artifacts/day5/README.md) · [复现脚本](scripts/day5/)
 - [Day 4 收官结果与复现](artifacts/day4/final-cifar/README.md)
 - [统一协议与基线适配说明](artifacts/day4/final-cifar/protocol-review.md)
 - [保留的 UCI-HAR 三种子及渐进漂移结果](artifacts/day4/final-cifar/har-retained/README.md)
 
-下列内容保留开发过程中的历史实验，使用各自注明的源码和协议；旧 CIFAR 数值不并入收官比较。HAR 保留原始协议和对应源码，没有按新的 CIFAR 配置重跑。
+下列内容保留开发过程中的历史实验，使用各自注明的源码和协议；旧 CIFAR 数值不并入收官比较。Day 4 和 Day 5 的 HAR 数值使用早期划分。新实验使用 Step 16 的时间块划分，两套结果应分开引用。
 
 # ClusFLOT Day 1
 

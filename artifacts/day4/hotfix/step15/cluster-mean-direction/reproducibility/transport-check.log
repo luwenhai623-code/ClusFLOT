@@ -1,0 +1,8 @@
+Synthetic transport-only fixtures; not scientific run outputs. network_calls=0 training_calls=0.
+
+Stream ended with missing blocks for drift-clusflot, retrying
+SHA-256 mismatch for drift-clusflot, restarting its stream
+Collected and verified drift-clusflot (324675 bytes, SHA-256 51616a97b613d989ab6e1d3c585fc4e62581cd81c2740b52b354adc6c0ac8674)
+drift-clusflot config, completeness, hash, resume, atomic install and tamper checks PASS
+600 resume offsets gzip command under limit: 3637 PASS
+ALL OFFLINE SYNTHETIC CHECKS PASSED; network_calls=0 training_calls=0

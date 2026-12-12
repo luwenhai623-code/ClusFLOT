@@ -1,0 +1,18 @@
+{
+  "feature-static/clusflot/seed-42/config.json": "76e9ec7939a70d32e18270df2dab8d7cba3ef1b0bd9877334d1de247322b0247",
+  "feature-static/clusflot/seed-42/rounds.csv": "9b5e9ed05436a565b6937aff172359334810f9c86851c69a07033020c175bc3f",
+  "feature-static/clusflot/seed-42/clients.jsonl": "ad451cb63a1c3fbd9eec56339c909bc3a72a4c7f04c930bbdd004069c9b308bc",
+  "feature-static/clusflot/seed-42/summary.json": "cafd55b339a8b9c7b098affe182ef26b2ed8381eaa2a28480ce7cbca3f380c57",
+  "feature-static/heterofl/seed-42/config.json": "5c332f64103c34f7bddc13de98b1a5b67ee0d9a4c020152a9788ff57993f5c6f",
+  "feature-static/heterofl/seed-42/rounds.csv": "4de73dcd5bddb5a9add69e4f052a47cc59d580b1b516af1362124d9f27b5e55b",
+  "feature-static/heterofl/seed-42/clients.jsonl": "a7b2b709fa662d3c500d138e34552c17962c29971c89f638f21d7a5333f63302",
+  "feature-static/heterofl/seed-42/summary.json": "02ae2591a8e15155d9a08bd824cee1478c4efac3a5917f3c25a38916e760eb59",
+  "label-static/clusflot/seed-42/config.json": "75174ebdf7ceea96b1f7902a2f5103371ae4edc22a5a0ce3caf09e94bc08a2ca",
+  "label-static/clusflot/seed-42/rounds.csv": "c0d8b10cb09d6acf10c53fb1689119ab51e04047bd9049804abadf966f0348cf",
+  "label-static/clusflot/seed-42/clients.jsonl": "e20dfa467350a522345afeb23938d83c74aa8764c88b90aa9363f6b8f3dbd83c",
+  "label-static/clusflot/seed-42/summary.json": "60b874a4caf6d8e6f85254c0943a53e41abba0d27ed80d24bca70e3161a37835",
+  "label-static/heterofl/seed-42/config.json": "ce5fd5b25dd93a3a104a6e6bcc0b3a5ac7fe8ae5856f5644892f6785c7854f51",
+  "label-static/heterofl/seed-42/rounds.csv": "8283123a6ec16721207ee35ccb5d6183211075b537d7824e67cabb3f0d67b012",
+  "label-static/heterofl/seed-42/clients.jsonl": "64deab30511e57c6d6a97995dd4b6ce5d2fb4ea37b3aec67b0f09c1ac79c533c",
+  "label-static/heterofl/seed-42/summary.json": "8b5fa672a64a8b1db19e27a8f9ae5869d64055fe6f672af88eb3b10deb5ec0db"
+}

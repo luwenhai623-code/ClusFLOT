@@ -1,0 +1,23 @@
+{
+  "audit_command": ".venv-day1/bin/python /private/tmp/clusflot_embedding_weight_audit.py",
+  "exit_code": 0,
+  "scenarios": 2,
+  "completed_r1_client_records": 60,
+  "weights_evaluated": 3,
+  "same_raw_hashes_vs_step12": 60,
+  "same_all_client_fields_vs_step12": 60,
+  "all_three_simultaneous_gates": {
+    "0.50:0.50": false,
+    "0.35:0.65": false,
+    "0.40:0.60": false
+  },
+  "script_sha256": {
+    "clusflot_embedding_weight_capture.py": "4719b4da3b1ec59064fc8b6ca7355f0ab8b0d2e93ae9fb75e2bde6643a0110f7",
+    "clusflot_embedding_weight_audit.py": "8867c47713505660032eb4abe0268ca046d4cf6a42df0cfa3500bc13be1a76ba"
+  },
+  "outputs_sha256": {
+    "comparison.json": "aeb948e3fbcfec25578bb56d069b0653559357f0b61676f739ca11b8c0032ee1",
+    "summary.csv": "cd492219e4b6496a3819a70ebdbab4fb8c268bc880babea2fe285809edb26986",
+    "diagnostic.md": "4b591883e620e4df0d6d491757602fdbe7b8c97008a39cb68d57cce27bd2ea88"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "source_archive_sha256": "b7b03b830fd11f115ae5f5059b6b6c649f4e571bd1049ebb82972f6a04d682f3",
+  "output_zip_sha256": {
+    "feature-static": "993f9a8e6da2f445fa5f260cf0f69ccb936fd8f37087104fe2b8d794f8e3bf00",
+    "label-static": "a1a9dbbec77d8b2ebfb3f5bd7c1d8b541a010dba83dc551a68142b7ddc687892"
+  },
+  "regression_tests": {
+    "server": 8,
+    "ot_align": 11,
+    "all_passed": true
+  },
+  "requested_rounds_per_scenario": 1,
+  "changed_runtime_files": [
+    "clusflot/core/server.py",
+    "run_cifar_bench.py"
+  ],
+  "initialization_change": "visual warm-up L1 filter selection -> explicit prefix slicing",
+  "embedding_change": "OT-aligned classifier-only -> normalized raw common-prefix conv1 and classifier",
+  "common_prefix": {
+    "conv1_out": 8,
+    "classifier_in": 64,
+    "conv1_vector_elements": 224,
+    "classifier_vector_elements": 650,
+    "total_vector_elements": 874
+  },
+  "commands": {
+    "feature-static": "python run_cifar_bench.py --scenario feature-static --method clusflot --rounds 1 --seed 42 --beta 0.3 --device cuda --local-epochs 3 --batch-size 128 --optimizer sgd --lr 0.01 --sar-lambda 0.01 --alpha 0.7 --archive <cifar-10-python.tar.gz> --output <results>",
+    "label-static": "python run_cifar_bench.py --scenario label-static --method clusflot --rounds 1 --seed 42 --beta 0.3 --device cuda --local-epochs 3 --batch-size 128 --optimizer sgd --lr 0.01 --sar-lambda 0.01 --alpha 0.7 --archive <cifar-10-python.tar.gz> --output <results>"
+  }
+}
